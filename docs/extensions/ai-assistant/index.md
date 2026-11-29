@@ -182,6 +182,7 @@ WordPress capabilities of the user the AI acts as. *(The Chat AI channel uses no
 | `unysonplus/set-featured-image` | post ID, image ID (0 removes) | Sets or removes a featured image; undoable | `edit_post` |
 | `unysonplus/replace-text` | find, replace, options; then apply with the preview's plan code | Changes the same text everywhere on the site — preview first — see [Change text everywhere](#change-text-everywhere) | `edit_posts` (Theme Settings: `edit_theme_options`) |
 | `unysonplus/visual-check` | source URL, post ID (drafts too) or URL, optional device | Renders both pages in a real browser and says how different they look and, section by section, what is missing, moved or restyled — see [Compare with a source site](#compare-with-a-source-site) | `edit_posts` |
+| `unysonplus/preview-link` | post ID | A link that shows a draft (or private / scheduled) page exactly as visitors will see it, without signing in: valid 15 minutes, for that one page only, never indexed — see [Look at a draft](#look-at-a-draft) | `edit_post` on that page |
 | `unysonplus/list-revisions` | post ID | A page's AI revisions, newest first (the newest 20 are kept) | `edit_post` |
 | `unysonplus/undo` | post ID, optional revision ID | Restores a page revision; the current state is saved first, so an undo can itself be undone | `edit_post` |
 | `unysonplus/list-settings-revisions` | — | The Theme Settings values saved before each AI change, newest first (20 kept) | `edit_theme_options` |
@@ -777,6 +778,28 @@ The "main visual" is an icon or media option named after the element itself (`ic
 developers can adjust the list per element with the `fw_ai_assistant_visual_atts` filter.
 
 The check reads markup, not pixels. For how the page *looks* next to a reference, see the next section.
+
+### Look at a draft
+
+**New in AI Assistant 1.0.70.** An AI agent connected to your site can read and change your pages, but it
+cannot *see* a draft: WordPress shows drafts only to someone signed in in a browser, and an agent works through
+the site's API. So it could build a page and never notice a button hanging off to the left under a centred
+heading.
+
+Ask for **`preview_link`** with the page's ID and you get a link that opens the page exactly as visitors will
+see it, signed out, in any browser. The agent opens it, takes screenshots on desktop and phone, and fixes what
+looks wrong (alignment, spacing, contrast) before telling you the page is ready.
+
+- **Only for people who can edit that page.** Anyone else is refused.
+- **One page, 15 minutes.** The link opens that page only. It stops working after 15 minutes; ask again for a new
+  one. A wrong or old link shows "Page not found", as for any visitor.
+- **Never indexed or cached.** The page is sent with `noindex, nofollow` (the robots tag and the `X-Robots-Tag`
+  header) and no-cache headers, so a link that leaks is not picked up by search engines or caches.
+- **Published pages** simply return their public address.
+
+Example: *"Make a preview link for the Why WordPress draft and check it on phone and desktop."* The reply holds the
+link (`…/?page_id=2153&upw_ai_view=…`), its status, and when it expires. The same mechanism lets
+[`visual-check`](#compare-with-a-source-site) compare a draft with a source site.
 
 ### Compare with a source site
 

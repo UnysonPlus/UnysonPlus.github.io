@@ -6,7 +6,20 @@ description: Getting a scene out of Kinetic Scenes — a standalone HTML page, e
 
 # Export and WordPress
 
-**Export** in the top bar opens the export window.
+**Export** in the top bar opens the export window. It has one tab for each way out, and the ← → arrow keys move
+between them:
+
+| Tab | What it gives you |
+|---|---|
+| **Web page** | One `.html` file to open, host or send (below). |
+| **Embed code** | A snippet to paste into any page (below). |
+| **Share link** | The whole scene inside a link ([Share links](#share-links)). |
+| **Video** | An MP4 or WebM, rendered by the AI Dev Kit ([Video](./video)). |
+| **Other editors** | Video scenes only: the project for another video editor. |
+| **Web folder** | The scene and its media as a folder to put on a site ([Web export](./web-export)). |
+
+A video scene opens on **Video**; any other scene opens on **Web page**. Switching tabs never stops a video that is
+rendering. A warning about footage shows on the Share link and Embed code tabs, the two that can't carry it.
 
 <img src="/img/kinetic-scenes/export.png" alt="The export window" width="560" />
 

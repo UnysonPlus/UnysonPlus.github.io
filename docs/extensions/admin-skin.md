@@ -191,6 +191,62 @@ WordPress's own command palette (**Ctrl + K**, or **⌘ + K** on a Mac) gains Un
 Theme Settings, Extensions, the Admin Skin settings, and two that act rather than navigate — toggle
 light/dark, and toggle density.
 
+## Instant navigation
+
+Off by default. Turn it on under **Speed → Instant navigation**.
+
+Every click in wp-admin normally rebuilds the whole screen on your server, and because you are
+logged in, no page cache can help. On a typical install that is one to two seconds per click.
+Instant navigation builds the screens you are about to open **before** you click, so the click
+itself is immediate.
+
+It works in two ways at once:
+
+- **Your most-used screens, ahead of time.** Once the page you are on has finished loading and
+  gone quiet, the screens you open most often are built in the background. How many is up to you
+  (**Screens to build ahead**, 3 by default).
+- **Everything else, on hover.** Rest the pointer on any other menu item for a moment and it starts
+  building then, so by the time you click it is usually ready.
+
+On a test install, opening the Pages screen took **1.3 seconds** from click to a loaded screen
+without it, and **3 to 5 milliseconds** with it.
+
+### How it learns
+
+It counts the screens you actually open, in your browser only. Nothing is stored on the server,
+each person gets their own ranking, and older habits fade gradually, so the list follows what you
+do now. Clearing your browser's site data starts it fresh.
+
+### What it never builds ahead
+
+Building a screen ahead of time runs it, so anything that **does** something is left out:
+
+- the post and page editor (opening a post locks it for other editors, and *Add New* creates a
+  draft),
+- any link that trashes, deletes, activates or carries a security token,
+- the Customizer and the Site Editor (full-screen apps with their own navigation),
+- the update and install screens (they contact WordPress.org when they open).
+
+Those still open exactly as before; they are only not built in advance.
+
+### Smooth page changes
+
+With **Smooth page changes** on (the default while Instant navigation is on), each new screen fades
+in instead of flashing white, and the sidebar stays still while the content changes. It is skipped
+for anyone who has asked their system for reduced motion.
+
+### Limits
+
+- **Chrome and Edge only.** It uses the Speculation Rules API. Firefox and Safari simply behave as
+  before; nothing breaks.
+- **It costs server work.** Each screen built ahead is one extra page request, made every time you
+  change screen. With the default of 3, that is three extra requests per click. On a slow shared
+  host, lower **Screens to build ahead** to 1 or to *None (hover only)*.
+- **A screen built ahead can be a few seconds old.** Chrome discards one it has held for a few
+  minutes, but if you edit something and then open a list you had already hovered, refresh to be
+  sure you are seeing the change.
+- **Not on a data-saver connection or in background tabs.** It waits until the tab is in front.
+
 ## Settings
 
 **Unyson+ → Admin Skin**, or the **Settings** link on its card in **Unyson+ → Extensions** — both
@@ -217,6 +273,9 @@ open the same screen.
 | **Scrim** | How strongly the background is veiled, to keep text readable. |
 | **Glass blur** | How far a frosted skin blurs what is behind it. |
 | **Let users turn it off** | Adds a *Plain background* switch to each person's Appearance menu. |
+| **Instant navigation** | Builds your most-used screens before you click, and any other menu item on hover. See [Instant navigation](#instant-navigation). Off by default. |
+| **Screens to build ahead** | How many of your most-used screens are built once a page is idle: none (hover only) to 5. Default 3. |
+| **Smooth page changes** | Fades between screens with the sidebar held still. Only while Instant navigation is on. |
 
 ## Good to know
 

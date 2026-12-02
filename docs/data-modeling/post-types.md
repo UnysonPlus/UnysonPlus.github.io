@@ -24,12 +24,13 @@ displayed with the `[posts]` element, and edited with the Page Builder.
 
 <img src="/img/post-types-page.png" alt="The Post Types & Taxonomies admin page" width="1260" />
 
-The screen has three tabs:
+The screen has four tabs:
 
 | Tab | What it holds |
 | --- | --- |
 | **Post Types** | The two definition lists, plus a live overview of what is registered and how much content each type holds. |
 | **Blueprints** | One-click packs — post type, its taxonomies, and a matching field group. |
+| **Ordering** | Drag-and-drop ordering, switched on per post type — including post types a theme or plugin registers. |
 | **Tools** | JSON export / import (including Custom Post Type UI imports), PHP code export, and the key-rename migration. |
 
 :::tip[💡 Web dev tip: model content with the right type]
@@ -181,13 +182,85 @@ To switch a post type off, untick **Enabled** on its General tab rather than del
 definition and its content stay intact, and turning it back on is instant.
 :::
 
+## Ordering (drag and drop)
+
+Some lists need a hand-picked order: a casino toplist where a site must be number 1, team members in
+seniority, testimonials with the best one first. WordPress gives every item an order number
+(`menu_order`, the same one Pages use) but no way to set it except typing numbers one by one. The
+**Ordering** tab adds drag and drop.
+
+<img src="/img/post-types-ordering.png" alt="The Ordering tab, with a switch per post type" width="1672" />
+
+### Switch it on
+
+1. Open **Unyson+ → Post Types → Ordering**.
+2. Tick each post type that needs a manual order and click **Save ordering settings**.
+
+Every post type with an admin screen is listed, in two groups: **Your post types** (made on this
+screen) and **Other post types** — Posts, Pages and the ones a **theme or plugin registers in code**.
+A review or listing type added by a theme is ordered exactly like one made here, and it does not need
+to be redefined in this extension.
+
+The first time a type is switched on, its items are numbered in their **current date order, newest
+first**, so a list that was sorted by date looks the same until you drag something.
+
+### Drag the rows
+
+Open the type's list (for example **Reviews → All Reviews**, or use the **Reorder items →** link on
+the Ordering tab). Each row has a drag handle and its position number. Drag a row by the handle and
+drop it: the order **saves at once** ("Order saved." appears next to the title) and the numbers update.
+
+<img src="/img/post-types-drag.png" alt="Dragging a row on an ordered post type's list" width="1040" />
+
+- The list shows items in their manual order. Clicking a column heading still sorts by that column;
+  dragging pauses while the list is **sorted, searched or filtered**, because a partial list has no
+  single order to save. Clear them to drag again.
+- On a list with several pages, dragging reorders the items **on that page** among the places they
+  already hold; items on other pages do not move. Raise **Screen Options → Number of items per page**
+  to move an item across what are now page boundaries.
+- Drafts, private and scheduled items are ordered too, so a draft keeps its place when it is
+  published. Trashed items are left out.
+
+### Where the order is used
+
+- **The post type's archive**, and any list that asks for one ordered post type **without choosing an
+  order** of its own — `WP_Query` calls, widgets, and elements left on their default sort.
+- **Any list set to the manual order**: a query or element sorted by `menu_order`, such as the
+  Reviews Table's *Manual (page order)* sort.
+- **Not** lists that choose another order. A list sorted by date, title, rating or a picked set of
+  items keeps that order, so switching ordering on never quietly reshuffles a page that asked for
+  something else. (`get_posts()` sorts by date unless told otherwise, so code using it must pass
+  `'orderby' => 'menu_order', 'order' => 'ASC'` to follow the drag order.)
+
+A post type made on this screen with an **Archive → Order by** setting keeps that setting for its
+archive.
+
+### Options and limits
+
+| | |
+| --- | --- |
+| **Who can drag** | Anyone who can edit other people's items of that type (Editors and Administrators by default). The Ordering tab itself needs `manage_options`. |
+| **Where it is stored** | The switches in the WP option `fw_ext_post_types_ordering`; the order itself in each item's `menu_order`. Nothing else is added to the database. |
+| **Export / import** | The Tools tab's JSON export carries the list of ordered post types (`"ordering"`), and importing it switches the same types on. The item order itself stays with the content. |
+| **Switching it off** | Leaves the numbers in place and stops applying them; lists go back to their usual order. Switching it on again picks up the saved order. |
+| **For developers** | `FW_Post_Types_Ordering::is_ordered( $type )`; the filter `fw_ext_post_types_apply_order` (return `false` to keep a query out of the manual order); the action `fw_ext_post_types_reordered` ( `$type`, `$ids` in their new order ) after each drop. |
+
+### Example: set a toplist's number 1
+
+A casino site lists its reviews in a toplist and the editor wants NetBet first and DrückGlück second:
+
+1. **Ordering** tab → tick **Reviews** → Save.
+2. **Reviews → All Reviews** → drag NetBet to the top and DrückGlück under it.
+3. Make sure the toplist uses the manual order (Reviews Table → sort by *Manual (page order)*, its default). The front page
+   now shows them first, and the next change is another drag — no dates or numbers to edit.
+
 ## Tools
 
 <img src="/img/post-types-tools.png" alt="The Tools tab — Export, Import, Get PHP code and Rename a post type key" width="1260" />
 
 ### Export and import
 
-**Export** downloads every definition as JSON — useful for moving a schema to another site, keeping
+**Export** downloads every definition as JSON (plus the list of post types that use [drag-and-drop ordering](#ordering-drag-and-drop)) — useful for moving a schema to another site, keeping
 it in version control, or bundling it with a theme.
 
 **Import** accepts that file and also a **Custom Post Type UI** export, so an existing schema can be

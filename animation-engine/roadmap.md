@@ -39,13 +39,15 @@ the searchable icon sets were already in the [Icon](/shortcodes/media-elements/i
 ([Freeform (Div)](/shortcodes/layout-elements/flexbox/freeform)) and **7i · working together**
 ([Working together](/extensions/live-editor#working-together)): **Phase 7 is complete** (26 November 2026).
 
-- **To look into · "flow" effects.** Framer lists a flow effect among its newer tools. What it does and whether the
-  Animation Engine already covers it (Interactions, Layout Animation, Page Timelines) is to be checked before it is
-  planned.
+- **Looked into · "flow" effects (2 December 2026): already covered.** Framer's flow effect makes the rest of the page
+  glide when one block changes size (an FAQ opening). Layout Animation with **What glides: its own height** does exactly
+  this: the height animates the real layout, so every section below follows it smoothly (tested: a section below moved
+  through the in-between positions). A separate page-level option was built and tested and made the motion happen twice,
+  so it was dropped. See [Layout Animation → flow effect](/animation-engine/layout-animation#flow-effect).
 
 ### Build order
 
-All done. The "flow" effects item above is the only open point of this phase.
+All done, including the "flow" effects check above.
 
 ### Not planned
 

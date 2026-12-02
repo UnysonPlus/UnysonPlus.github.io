@@ -57,6 +57,21 @@ it, instead of animating on top of it.
 Click: the blue cards disappear and the others glide into the gaps. Click again: they come back, fading in, and the
 others glide back to make room.
 
+## Example: a flow effect (the page moves smoothly when an FAQ opens) {#flow-effect}
+
+Some design tools call this a **flow effect**: when one block grows or shrinks, everything below it glides to its new
+place instead of jumping. Layout Animation already does it:
+
+1. Select the **section** that holds the FAQ (the Accordion) and open **Animations → Layout Animation**.
+2. Set **What glides** to **Its own height, as it grows or shrinks** (or **Both**, to also glide the questions inside).
+
+Because the section's own height is animated, the page's real layout changes a little each frame, so every section
+below it moves down (or up) smoothly with it. Nothing has to be set on those sections. It works the same for a filter
+that hides cards, a "Read more" that opens, or a tab panel of a different height.
+
+Use it on one element per change (the one that grows). Setting it on a parent as well as its child makes the motion
+happen twice.
+
 ## Limits
 
 - **Removed items** disappear at once (they are no longer on the page to animate); the items around them glide.

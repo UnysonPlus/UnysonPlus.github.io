@@ -259,6 +259,31 @@ size on screen: Wide shows its Wide tab, Fit shows the tab its real width falls 
 clicking a tab in an option (say Phone landscape) moves the canvas to that size's frame, so you see the value you are
 editing. The command palette has one **Device:** entry per size.
 
+## Get started {#get-started}
+
+A new site has a short list of things to do before it is ready. The **Get started** button (✓ and a count such as
+2/8) in the toolbar opens it, and it opens by itself while the list is unfinished:
+
+<img src="/img/extensions/live-editor-get-started.png" alt="The Get started list: a progress bar, 2 of 8 done, then each step with a tick or an empty circle and a link to where it is done" width="378" />
+
+| Step | Done when |
+| --- | --- |
+| **Add your logo** | the site has a logo (Theme Settings → Header, or the WordPress Customizer) |
+| **Pick your colours** | the palette is no longer the starter one |
+| **Choose your fonts** | a heading or body font is set in Theme Settings → Typography |
+| **Set up the menu** | a menu is assigned to a place in the theme |
+| **Build your first page** | a page made with the builder is published |
+| **Choose the home page** | Settings → Reading shows a published page as the home page |
+| **Name the site for search engines** | the site title and tagline are set (not the install defaults) |
+| **Go live** | search engines are allowed and the maintenance page is off |
+
+Each step is checked against the site itself, so it ticks off wherever the work was done (Theme Settings, the
+Customizer, the Live Editor, the AI Assistant), and the list refreshes when you come back from another tab or save.
+**Hide this list** stops it opening by itself for you (the toolbar button keeps it); when every step is done the button
+goes away. Only people who can change Theme Settings see it.
+
+For developers: the filter `fw_le_checklist_items` adds or changes steps (`[ id, label, hint, done, url, link text ]`).
+
 ## Classes {#classes}
 
 The **Classes** button (the tag in the toolbar) opens a panel for the selected element's [classes](/theme/components/classes):

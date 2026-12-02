@@ -120,6 +120,8 @@ repeated. ([The comparison](./3d-motion-roadmap/framer-webflow-analysis.md#webfl
   that link themselves.
 - **8i · A "Get started" checklist.** A short checklist in the Live Editor for a new site (logo, colours, fonts, menu,
   first page, SEO, publish) that ticks itself off as each is done.
+  **Shipped 2 December 2026** (Live Editor 0.3.39): the [Get started](/extensions/live-editor#get-started) list, eight
+  steps checked against the site itself. **Phase 8 is complete.**
 
 ### Build order
 

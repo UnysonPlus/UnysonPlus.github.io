@@ -21,6 +21,10 @@ between them:
 A video scene opens on **Video**; any other scene opens on **Web page**. Switching tabs never stops a video that is
 rendering. A warning about footage shows on the Share link and Embed code tabs, the two that can't carry it.
 
+**Moving the window:** drag it by its title bar (the row with "Export" and ×) to see the stage behind it, for example
+while a video renders. It can go anywhere on screen, but part of its title bar always stays in view so you can drag it
+back, and it opens in the middle again next time.
+
 <img src="/img/kinetic-scenes/export.png" alt="The export window" width="560" />
 
 ## A page or an embed

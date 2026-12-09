@@ -58,6 +58,27 @@ The UnysonPlus theme has its own basic preloader under the same **Site-wide UX**
 | **Logo** *(optional)* | Shown above the animation — and centred for the Logo pulse style. |
 | **Minimum display (s)** | Keep the loader up at least this long so it never just flashes (0–4, default 0.4). |
 | **Fade out (s)** | How long the exit fade / curtain slide takes (0.2–1.5, default 0.5). |
+| **Fly the logo into the header** | When loading ends, the logo flies to the header logo and lands exactly on it while the screen fades (see below). Off by default. |
+| **Logo flight (s)** | How long the flight takes (0.3–2, default 0.9). |
+| **Header logo selector** *(optional)* | Leave empty to find the header logo by itself; set a CSS selector when a custom header uses its own markup. |
+
+### Logo flight into the header
+
+Turn on **Fly the logo into the header** and the loading screen stops feeling like a separate screen: when the page is
+ready, the logo on the loading screen shrinks and moves to the header logo, landing on it to the pixel, while the
+screen fades away behind it. Then the real header logo takes over, so nothing jumps.
+
+- **Which logo flies.** The **Logo** set above. When none is set, the loading screen shows a larger copy of the header
+  logo itself (an image or a text logo, in the header's own font and colour), so the flight works with no extra setup.
+- **Where it lands.** The visible header logo: an image logo, the icon mark, or the site title text. Sticky and
+  transparent headers work, and on a phone it lands on the smaller phone logo. For a hand-built header, give its logo
+  a CSS selector in **Header logo selector**.
+- **Timing.** The flight starts when the screen starts to fade (after **Minimum display**) and lasts **Logo flight**;
+  the screen stays until the logo has landed. A curved ease (fast in the middle, soft at both ends) makes it read as one
+  movement.
+- **Skipped when it can't help:** for visitors who ask for reduced motion (the screen just disappears), with the
+  **Custom (code)** style, and when no visible header logo is found (the screen then fades as usual).
+- The logo is scaled evenly, never stretched: a wide wordmark keeps its shape and is centred on the header logo.
 
 ### Custom (code)
 

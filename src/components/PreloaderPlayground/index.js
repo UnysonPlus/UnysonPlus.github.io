@@ -53,6 +53,26 @@ function contentFor(style, hasLogo) {
   return style === 'curtain' ? inner + `<div class="upw-pl-center">${logo}</div>` : `<div class="upw-pl-center">${logo}${inner}</div>`;
 }
 
+/* The logo flight (mirrors preloader.js flyLogo): a copy built at the header logo's box, animated from the
+   loading-screen logo's box back to identity so it lands exactly. Stage-relative instead of the viewport. */
+function flyLogo(overlay, dur) {
+  const stage = overlay.parentNode, src = overlay.querySelector('.upw-pl-logo'), target = stage.querySelector('.pl-head-logo');
+  if (!src || !target || !src.animate) return;
+  const st = stage.getBoundingClientRect(), a = src.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const fly = document.createElement('img');
+  fly.src = src.src; fly.alt = ''; fly.className = 'upw-pl-fly';
+  Object.assign(fly.style, {position: 'absolute', zIndex: 5, pointerEvents: 'none', transformOrigin: '0 0', objectFit: 'contain',
+    left: `${b.left - st.left}px`, top: `${b.top - st.top}px`, width: `${b.width}px`, height: `${b.height}px`, maxWidth: 'none'});
+  stage.appendChild(fly);
+  src.style.visibility = 'hidden'; target.style.visibility = 'hidden';
+  const k = a.height / b.height, tx = a.left + a.width / 2 - b.width * k / 2 - b.left, ty = a.top - b.top;
+  fly.animate([{transform: `translate(${tx}px,${ty}px) scale(${k})`}, {transform: 'none'}],
+    {duration: dur, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards'}).onfinish = () => {
+    target.style.visibility = '';
+    fly.animate([{opacity: 1}, {opacity: 0}], {duration: 160, fill: 'forwards'}).onfinish = () => fly.remove();
+  };
+}
+
 /* Loop the load → fade preview (mirrors preloader.js finish() + the counter ramp). */
 function runPreloader(overlay, s) {
   const hasLogo = s.logo === 'yes';
@@ -73,14 +93,19 @@ function runPreloader(overlay, s) {
     if (ramp) { clearInterval(ramp); ramp = null; }
     const numEl = overlay.querySelector('.upw-pl-num'), ringEl = overlay.querySelector('.upw-pl-ring');
     if (numEl) numEl.textContent = 100; if (ringEl) ringEl.style.setProperty('--pl-prog', 100);
+    if (s.handoff === 'yes' && hasLogo) flyLogo(overlay, (Number(s.flight) || 0.9) * 1000);
     overlay.classList.add('is-done');
   };
   const cycle = () => {
     if (cancelled) return;
     overlay.classList.remove('is-done');
+    const hl = overlay.parentNode && overlay.parentNode.querySelector('.pl-head-logo');
+    if (hl) hl.style.visibility = '';
+    overlay.parentNode && overlay.parentNode.querySelectorAll('.upw-pl-fly').forEach((n) => n.remove());
     overlay.innerHTML = contentFor(s.style, hasLogo);
     startRamp();
-    later(() => { if (cancelled) return; finish(); later(cycle, fadeMs + PAUSE); }, Math.max(SIM_LOAD, minMs));
+    const flyMs = s.handoff === 'yes' && hasLogo ? (Number(s.flight) || 0.9) * 1000 : 0;
+    later(() => { if (cancelled) return; finish(); later(cycle, Math.max(fadeMs, flyMs) + PAUSE); }, Math.max(SIM_LOAD, minMs));
   };
   cycle();
   return () => { cancelled = true; if (ramp) clearInterval(ramp); timers.forEach(clearTimeout); };
@@ -92,11 +117,15 @@ const GROUPS = [
   ['Appearance', [
     {id: 'bg', label: 'Background', type: 'color', default: '#0b1220'},
     {id: 'accent', label: 'Accent', type: 'color', default: '#2f74e6'},
-    {id: 'logo', label: 'Show logo', type: 'switch', on: 'yes', off: 'no', default: 'no'},
+    {id: 'logo', label: 'Show logo', type: 'switch', on: 'yes', off: 'no', default: 'yes'},
   ]],
   ['Timing', [
     sl('min', 'Minimum display (s)', 0, 4, 0.1, 0.4, 'so it never just flashes'),
     sl('fade', 'Fade out (s)', 0.2, 1.5, 0.05, 0.5),
+  ]],
+  ['Logo flight', [
+    {id: 'handoff', label: 'Fly the logo into the header', type: 'switch', on: 'yes', off: 'no', default: 'yes'},
+    sl('flight', 'Logo flight (s)', 0.3, 2, 0.05, 0.9, 'needs Show logo on'),
   ]],
 ];
 const ALL = GROUPS.flatMap(([, c]) => c);
@@ -111,7 +140,9 @@ function buildPhp(s) {
 'preloader_bg'     => [ 'predefined' => '', 'custom' => '${s.bg}' ],
 'preloader_accent' => [ 'predefined' => '', 'custom' => '${s.accent}' ],
 ${s.logo === 'yes' ? "'preloader_logo'   => [ 'url' => '…/logo.svg' ],\n" : ''}'preloader_min'    => ${Number(s.min)},
-'preloader_fade'   => ${Number(s.fade)},`;
+'preloader_fade'   => ${Number(s.fade)},${s.handoff === 'yes' ? `
+'preloader_handoff' => 'yes',
+'preloader_handoff_dur' => ${Number(s.flight)},` : ''}`;
 }
 
 export default function PreloaderPlayground() {
@@ -140,6 +171,9 @@ export default function PreloaderPlayground() {
           <div className={`${styles.stage} pl-demo`}>
             <button type="button" className={styles.replay} onClick={() => setNonce((n) => n + 1)}>↻ Replay</button>
             <div className={styles.page}>
+              <div style={{background: '#1C1E22', margin: '-0.2rem -0.2rem 0.9rem', padding: '0.55rem 0.8rem', borderRadius: 6}}>
+                <img className="pl-head-logo" src={SAMPLE_LOGO} alt="" style={{display: 'block', height: 18, width: 'auto'}} />
+              </div>
               <div className={styles.pageTitle} />
               <div className={styles.pageBar} style={{width: '90%'}} />
               <div className={styles.pageBar} style={{width: '80%'}} />

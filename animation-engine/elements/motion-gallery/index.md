@@ -767,7 +767,7 @@ image travels from its place in one design to its place in the next: a ring open
 |---|---|
 | **Hand off to the next gallery** | **Off**, **On scroll (pinned)** or **Every few seconds**. Set it on every gallery in the run. |
 | **Change design every (s)** | Every few seconds only: how long each design stays (2–15 s, default 4). |
-| **Handoff duration (s)** | Every few seconds only: how long the images take to move (0.4–3 s, default 1.2). On scroll, the scroll sets the pace. |
+| **Handoff duration (s)** | Every few seconds only: how long the images take to move (0.4–3 s, default 1.8). On scroll, the scroll sets the pace. |
 
 **On scroll** pins the stage and gives each design a stretch of the scroll, with a handoff between two stretches. The
 handoff follows the scrollbar, so scrolling back plays it backwards. This setting switches the galleries to
@@ -780,6 +780,10 @@ reached with the keyboard or a screen reader.
 How the images are matched: each image of the next design flies from an image of the same picture in the current design.
 A design that repeats pictures (a grid, a marquee) gets one flight per copy, so one picture can split into several.
 Pictures that only one side has fade out or in where they are, and different pictures are matched by order.
+
+The move is soft at both ends: the current design dissolves into the flying images as they lift off, and they
+dissolve into the next design as they land. On the way each image follows a gentle arc and lifts slightly.
+To make the images bigger, raise each design's own **Card size** (and **Ring size** for rings).
 
 Limits:
 

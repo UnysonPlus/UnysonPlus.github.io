@@ -157,11 +157,44 @@ keep their existing routes, and what does not match is filed as a motion gap.
 - **10d · Fix and learn.** Gaps go through the converter's usual findings loop, so a motion the engine cannot express yet
   becomes a request for the engine, not a one-off script.
 
+## Phase 12: Reusable effect parts, a curated library and Blender tools {#phase-12}
+
+*Added 9 December 2026.* A study of award-style product sites (a 3D drinks showcase, a fashion rack, and two lists
+of "effects AI won't build unless you ask") found about thirty effects that come from only **eight reusable parts**.
+So this phase builds the parts, and ships each named effect (vortex, black hole, scroll film, scan dissolve…) as a
+tested **preset** of one of them, never as a one-off script.
+
+- **12a · Shared-element handoff, starting with the loader → header logo.** One element flies and resizes into another
+  element's place. First use: the page loader's logo lands exactly on the header logo when loading ends, then the real
+  header takes over. Handles sticky and transparent headers, the smaller phone logo, light/dark logo versions, and
+  reduced motion (a plain fade).
+- **12b · Image-sequence player.** Frames on a canvas, played by scroll, hover or time: scroll film, a product turning,
+  a garment swinging. Frames come best from Blender (12i).
+- **12c · Physics core.** Springs and simple bodies: click physics, gravity spheres, cursor repel, spring hover.
+- **12d · Particle engine.** Emitters, shapes and forces, with your own images as particles: vortex, halo, dandelion,
+  light filaments, an image storm.
+- **12e · Shader backgrounds.** New WebGL Background presets: pixel-grid glow, black hole, clouds.
+- **12f · Mask transitions.** One reveal system for clip-path reveals, scan dissolve, cursor reveal and cloud cuts.
+- **12g · Scroll-driven theme.** The section or page colour follows the active slide or chapter.
+- **12h · 3D model parts.** Exploded view (a GLB whose named parts separate on scroll) and a glass material in Model
+  Viewer and WebGL Object.
+- **12i · Blender tools.** From the Kinetic Scenes kit's Blender tools, three exports with a matching WordPress import:
+  a compressed GLB with named parts, a frame sequence (WebP, uploaded as a zip) for 12b, and a looping hero video.
+- **12j · The curated effects library.** A short, browsable list in the builder with live previews and a demo page each.
+  An effect joins only if it works on a phone, has a reduced-motion version and stays within the
+  [performance budget](/animation-engine/performance#guardrails).
+
+**Not planned:** drag-into-slots (a shop feature), live cloth simulation (a Blender frame sequence is lighter and looks
+better), and any effect with no settings to reuse.
+
+**Build order:** 12a, then 12b with 12i's frame export, 12c, 12d, then 12e–12g, then 12h; 12j grows with each step.
+
 ## Order of work
 
 Decided 25 November 2026: **Phase 9 first, then Phase 7, then Phase 8, then Phase 10.** Phase 9 (the scroll core, in
 place of GSAP) shipped in Animation Engine 1.5.34: see [the scroll core](/animation-engine/scroll-core). Phase 11 (one
 motion core for every module) shipped in Animation Engine 1.5.35 and 1.5.36: see [the motion core](/animation-engine/motion-core).
+Phase 12 (added 9 December 2026) starts with 12a, the loader-to-header-logo handoff.
 
 ## Open ideas
 

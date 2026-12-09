@@ -832,6 +832,24 @@ fades out as the next fades in. It's fully reversible — untick **Chain** on an
 builder's right-click **Create choreography** helper is a one-click way to switch a set of galleries into a
 chained sequence.)
 
+## On phones
+
+Below 768px the Motion Gallery adapts by itself; there is nothing to set.
+
+- **The stage fits the cards.** A gallery's Stage Height is meant for a desktop screen. On a phone the gallery
+  measures where its cards actually sit once they have settled and shrinks its box to them (plus a small margin), so
+  there is no tall band of empty space above and below a ring or a wall. Designs whose cards change size a lot as they
+  move (a stack that deals cards out, a tunnel) keep their full height so nothing is cut off, and WebGL designs and
+  galleries used as a section background are left as they are.
+- **Scroll-to-spin pins in the middle of the screen.** A gallery on pinned Scroll-scrub holds its whole column (the
+  heading and the gallery together) in the vertical centre of the screen while you scroll, so the Entrance fade-in, the
+  spin and the fade-out play just as on a desktop, without a screen of white around a small ring. The pinned stretch is
+  half as long as on a desktop, which suits a thumb scroll.
+- **Nothing pushes the page sideways.** A ring or wall wider than the phone is clipped at the screen's edges, so the
+  page never scrolls left and right.
+
+Check a gallery on a phone (or the browser's phone view) after changing its Stage Height or design.
+
 ## Performance & accessibility
 
 - **Loads only when used** — the CSS + driver are enqueued only on pages with the element, and the

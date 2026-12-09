@@ -97,3 +97,11 @@ theme tree already survives updates, so this is deferred unless theme-independen
 
 That is roughly 45 elements in the picker and 29 in the Library — a visibly lighter picker, with every element
 still a click away.
+
+## See it in action: the demo link
+
+Each element's info panel in the Shortcodes Library (click an element to open it) ends with **See it in action on the
+demo site ↗**, which opens that element's page on demos.unysonplus.com in a new tab, so you can see what it does before
+adding it. The link shows only for elements that have a demo page. A theme or extension can add or change the links
+with the `upw_sc_picker_demo_paths` filter (an array of shortcode tag → path on the demo site, e.g.
+`'gallery_3d' => 'motion-gallery'`).

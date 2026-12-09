@@ -22,6 +22,11 @@ For richer, continuously scroll-driven motion (pinning, parallax, scrollytelling
 
 Every element has the **same Effects tab** — the same visual effects on each, applied to that element as scoped inline CSS. Leave a control at its default to skip it; an element with an untouched Effects tab gets no extra styling.
 
+The Effects tab sits just before **Advanced**, which is always the last tab. Its controls are in boxes, one per kind
+of effect (opacity and blend, outline, shadows, transform, filters, backdrop filters, transition, interaction, custom
+properties). These effects are fixed styling: the Live Editor's timelines and the Animation Engine do not read or
+animate them. For motion, use the Animations tab or a timeline.
+
 - **Opacity** — fade the whole element (below 100%).
 - **Blend Mode** — CSS `mix-blend-mode`: blends the element with whatever sits behind it (it needs something behind to blend with).
 - **Outline** — a line drawn *outside* the box (width, style, colour, offset) **without affecting layout**, unlike a border.

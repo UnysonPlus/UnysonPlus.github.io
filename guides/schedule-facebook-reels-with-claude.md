@@ -60,7 +60,7 @@ Go to **My Apps › Create App**, give it a name and your email, and you reach *
 **Tick only what you will use.** For Facebook alone that is **Manage everything on your Page**. We also ticked the
 Instagram and Threads use cases, because we want those next:
 
-<img src="/img/guides/meta-reels-use-cases.png" alt="Meta's Create an app screen, Use cases step, with three ticked: Access the Threads API, Manage messaging and content on Instagram, and Manage everything on your Page" width="640" />
+<img src="/img/guides/meta-reels-use-cases.png" alt="Meta's Create an app screen, Use cases step, with three ticked: Access the Threads API, Manage messaging and content on Instagram, and Manage everything on your Page" width="508" />
 
 :::warning Do not tick everything
 Our first try had eight use cases ticked, including ads and WhatsApp. Each one adds permissions the app does not
@@ -71,17 +71,17 @@ cases means an app with nothing to verify: ours came out with "No requirements i
 On the **Business** step, choose **I don't want to connect a business portfolio yet**. A portfolio is for apps that
 handle other businesses' data, and this one only posts to your own Page.
 
-<img src="/img/guides/meta-reels-business.png" alt="The Business step: the option I don't want to connect a business portfolio yet" width="640" />
+<img src="/img/guides/meta-reels-business.png" alt="The Business step: the option I don't want to connect a business portfolio yet" width="510" />
 
 The **Overview** should show your use cases, no business, and no requirements. Click **Create app**.
 
-<img src="/img/guides/meta-reels-overview.png" alt="The Overview step: the app name and email, the use cases, No business selected, and No requirements for the use cases on this app" width="640" />
+<img src="/img/guides/meta-reels-overview.png" alt="The Overview step: the app name and email, the use cases, No business selected, and No requirements for the use cases on this app" width="510" />
 
 ## Step 2: Add the permissions
 
 The app's dashboard lists one row per use case:
 
-<img src="/img/guides/meta-reels-dashboard.png" alt="The app dashboard with rows to customise the Threads, Page and Instagram use cases" width="760" />
+<img src="/img/guides/meta-reels-dashboard.png" alt="The app dashboard with rows to customise the Threads, Page and Instagram use cases" width="880" />
 
 Open **Customize the Manage everything on your Page use case** and add these three permissions:
 
@@ -96,7 +96,7 @@ Open **Customize the Manage everything on your Page use case** and add these thr
 3. Add the three permissions from step 2.
 4. Click **Generate Access Token**. A Facebook window opens: choose your Page and approve.
 
-<img src="/img/guides/meta-reels-token.png" alt="The Graph API Explorer: the Access Token box, Generate Access Token, the app chosen under Meta App, User Token, and the list of permissions" width="380" />
+<img src="/img/guides/meta-reels-token.png" alt="The Graph API Explorer: the Access Token box, Generate Access Token, the app chosen under Meta App, User Token, and the list of permissions" width="196" />
 
 You also need the app's **App ID** and **App secret**, from **App settings › Basic** (click **Show** for the secret).
 

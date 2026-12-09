@@ -72,17 +72,17 @@ The tool signs in to YouTube as **your own** small app, so Google needs to know 
    set up the consent screen first, choose **External**, type an app name and your email, and save.
 4. For **Application type** choose **Desktop app**. Give it any name and click **Create**.
 
-   <img src="/img/guides/youtube-claude-desktop-app.png" alt="Google Cloud, Create OAuth client ID: Application type set to Desktop app, with a name, and the Create button" width="620" />
+   <img src="/img/guides/youtube-claude-desktop-app.png" alt="Google Cloud, Create OAuth client ID: Application type set to Desktop app, with a name, and the Create button" width="460" />
 5. Click **Download JSON** and save the file next to the program as `client_secret.json`.
 6. Open **Audience** in the left menu and, under **Test users**, add the Google account that owns your channel.
 
-<img src="/img/guides/youtube-claude-test-users.png" alt="Google Cloud, Audience: the Add users panel with two email addresses entered as test users, and the Save button" width="760" />
+<img src="/img/guides/youtube-claude-test-users.png" alt="Google Cloud, Audience: the Add users panel with two email addresses entered as test users, and the Save button" width="949" />
 
 :::warning Do not skip the test user
 Without step 6 the sign-in stops at **"Access blocked: … has not completed the Google verification process"**
 (error 403, `access_denied`). Add the account under **Test users** and open the sign-in link again.
 
-<img src="/img/guides/youtube-claude-access-blocked.png" alt="Google sign-in showing Access blocked: the app has not completed the Google verification process, error 403 access_denied" width="700" />
+<img src="/img/guides/youtube-claude-access-blocked.png" alt="Google sign-in showing Access blocked: the app has not completed the Google verification process, error 403 access_denied" width="605" />
 :::
 
 Keep `client_secret.json` private. Together with the sign-in the tool saves later, it controls your channel. Keep
@@ -107,10 +107,10 @@ Ask Claude: *"Connect my YouTube channel."* It gives you a Google link. Then:
 1. Open the link and choose the account that owns the channel.
 2. Google warns **"Google hasn't verified this app"**. That is expected for your own app: click **Continue**.
 
-   <img src="/img/guides/youtube-claude-unverified.png" alt="Google's warning: Google hasn't verified this app, with Continue and Back to safety" width="640" />
+   <img src="/img/guides/youtube-claude-unverified.png" alt="Google's warning: Google hasn't verified this app, with Continue and Back to safety" width="567" />
 3. Tick every permission and click **Continue**.
 
-   <img src="/img/guides/youtube-claude-permissions.png" alt="Google's permission screen with Select all ticked: see, edit and delete your YouTube videos; manage your YouTube videos; view your YouTube account" width="600" />
+   <img src="/img/guides/youtube-claude-permissions.png" alt="Google's permission screen with Select all ticked: see, edit and delete your YouTube videos; manage your YouTube videos; view your YouTube account" width="542" />
 4. The browser lands on a page that **cannot be reached**, at an address starting with `http://localhost`. That is
    expected too. Copy the whole address from the address bar and paste it to Claude.
 

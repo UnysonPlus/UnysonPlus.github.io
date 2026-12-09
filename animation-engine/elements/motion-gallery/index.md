@@ -777,20 +777,22 @@ Scroll-scrub + Pin by itself, so each design also moves with the scroll during i
 gallery is off screen, while the mouse is over it, and while the browser tab is hidden. Only the gallery on show can be
 reached with the keyboard or a screen reader.
 
-How the images are matched: each image of the next design flies from an image of the same picture in the current design.
-A design that repeats pictures (a grid, a marquee) gets one flight per copy, so one picture can split into several.
-Pictures that only one side has fade out or in where they are, and different pictures are matched by order.
+How the images are matched: every picture moves from its exact spot in the current design (its 3D tilt included) to
+its spot in the next design. Only the extras change in place: when the next design shows a picture more than once
+(a grid or a marquee repeats your images to fill its slots), the extra copies fade in where they sit, and pictures the
+next design has no slot for fade out. So the more the designs show the same number of images (for a grid, Columns ×
+Rows = your number of images), the more of the change is movement rather than fading.
 
-The move is soft at both ends: the current design dissolves into the flying images as they lift off, and they
-dissolve into the next design as they land. On the way each image follows a gentle arc and lifts slightly.
 To make the images bigger, raise each design's own **Card size** (and **Ring size** for rings).
+
+On scroll, each design also plays its own scroll motion during its turn (a ring turns, a wave grid ripples), so you
+see three designs and two handoffs, with each design moving in between.
 
 Limits:
 
-- The images fly flat and settle into the next design's 3D tilt as they land.
 - The canvas designs (the ones drawn in WebGL) have no separate images to move, so a handoff to or from one of them
   is a crossfade.
-- Visitors who ask for reduced motion get a crossfade instead of the flight.
+- Visitors who ask for reduced motion get a crossfade instead of the movement.
 - A gallery used as a Section Background can't hand off.
 
 ## Card Ratio

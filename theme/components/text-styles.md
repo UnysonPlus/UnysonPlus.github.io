@@ -32,13 +32,12 @@ An [`addable-box`](/options/option-types/addable-box) stored under the (legacy) 
 	'line_height'    => array( 'type' => 'text' ),   // unitless or a length
 	'letter_spacing' => array( 'type' => 'text' ),   // bare number = em
 	'transform'      => array( 'type' => 'select' ), // none/uppercase/lowercase/capitalize
-	'class'          => array( 'type' => 'text' ),   // optional literal class override
 ),
 ```
 
-The **Class** field is the escape hatch: fill it (e.g. `display-1`) and the style targets that literal
-class — handy to override a Bootstrap class. Blank → the class is auto-derived as `.font-{slug}` from
-the name.
+Every Text Style's class is **`.font-{slug}`**, derived from its name (e.g. *Display 1* →
+`.font-display-1`). The **class chip** beside the Name field shows it, live as you type — click to copy
+and apply it to any element. (There is no separate "Class" field: a style's name *is* its class.)
 
 ## The output CSS
 

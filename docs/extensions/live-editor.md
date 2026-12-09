@@ -284,14 +284,6 @@ goes away. Only people who can change Theme Settings see it.
 
 For developers: the filter `fw_le_checklist_items` adds or changes steps (`[ id, label, hint, done, url, link text ]`).
 
-## Classes {#classes}
-
-The **Classes** button (the tag in the toolbar) opens a panel for the selected element's [classes](/theme/components/classes):
-named styles shared by many elements. Add or remove a class (one undo step), make a new one, or open a class to change
-it: the canvas shows the change on every element that has it, and **Save class** applies it on every page. The panel also
-says how many elements and pages use each class, and **where the element's look comes from**: which class, preset or
-setting sets each property.
-
 ## Hide / Show (responsive)
 
 Every item has a device-aware **Hide / Show** control (in the right-click menu).

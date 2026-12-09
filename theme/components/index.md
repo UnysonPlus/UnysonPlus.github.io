@@ -86,6 +86,24 @@ The whole layer is gated by `unysonplus_styling_presets_enabled()` (default on).
 no preset stylesheet, no preset pickers.
 :::
 
+## Finding a preset's class — the class chip
+
+Every preset in these libraries produces a CSS class (`.text-primary`, `.btn-success`,
+`.font-display-1`, `.section--alt`, `.boxp-card`, …). You don't have to guess or remember it: beside
+each preset's **Name** field, Theme Settings shows a small **class chip** with the exact class that
+preset emits.
+
+- It updates **live** as you type the name — rename *Primary* to *Brand* and the chip switches from
+  `.text-brand` to match.
+- **Click the chip to copy** the class to your clipboard, ready to paste into any element's **CSS
+  Class** field (or your own CSS). Color presets show two chips — the text class and the background
+  class.
+- It's a read-only convenience: the chip stores nothing and never changes the preset. For the custom
+  preset types (Buttons, Boxes, Icon Badges, Tables) it appears when you expand a preset's panel.
+
+This is why you rarely need to write a class by hand — pick the preset from an element's dropdown, or
+copy its class from the chip and apply it anywhere.
+
 ## Where each library is picked
 
 Presets are consumed through the option-type pickers documented under

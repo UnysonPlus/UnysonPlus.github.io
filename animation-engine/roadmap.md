@@ -105,9 +105,11 @@ repeated. ([The comparison](./3d-motion-roadmap/framer-webflow-analysis.md#webfl
   class restyles every element that has it. Combo classes (a class that only adds to another), a "where it comes
   from" view (which classes and presets a value is inherited from) and a count of where else the class is used. It
   sits on top of the presets rather than beside them, so a button preset is a class with a name.
-  **Shipped 27 November 2026** (Shortcodes 1.16.31, Live Editor 0.3.38): [Classes](/theme/components/classes) in Theme
+  **Shipped 27 November 2026** (Shortcodes 1.16.31, Live Editor 0.3.38): a generic Classes system in Theme
   Settings and on every element's Advanced tab, combo classes, and the Live Editor's Classes panel (live class editing,
   usage counts, the presets an element wears, and where each part of its look comes from).
+  **Removed December 2026:** it duplicated the element's **CSS Class** field; the per-preset **class chip** (each
+  preset's class shown beside its Name, click-to-copy) now covers finding and reusing a style's class.
 - **8g · Page A/B tests.** Two versions of a page (or of a section) shown to a share of visitors each, with the goal
   (a click, a form sent, a sale) measured in Visitor Insights and the winner kept with one click.
   **Shipped 27 November 2026** (Visitor Insights 1.0.18): [A/B tests](/extensions/visitor-insights/ab-tests) now test a

@@ -53,4 +53,7 @@ names each winning rule by its source.
   the element's own rules), so it is right even for styles no setting knows about, and needs no update when a new
   preset kind appears.
 
-**Status:** Accepted. See [Classes](/theme/components/classes).
+**Status:** Superseded (December 2026). The generic Classes system was removed: it duplicated the
+element's own **CSS Class** field, and the per-preset **class chip** now surfaces each preset's class
+beside its Name (live, click-to-copy), which covers the "find and reuse a style's class" need without a
+separate class manager. Elements still take any class in their CSS Class field.

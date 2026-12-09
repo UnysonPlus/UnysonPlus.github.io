@@ -756,6 +756,39 @@ Every design shares the same surrounding controls, so switching design keeps you
 - **Use as Section Background** — fill the parent Section behind its content; the gallery then
   auto-runs and stays non-interactive.
 
+## Handoff: one gallery turning into the next
+
+**Hand off to the next gallery** (Style tab, next to the entrance and chain options) lets several Motion Galleries act as
+one gallery that changes design. Put two or more galleries one after another (in one column or in separate sections), give
+them the same images, and pick a different design for each. On the page they share one stage, and at each change every
+image travels from its place in one design to its place in the next: a ring opens into a grid, the grid gathers into a fan.
+
+| Option | What it does |
+|---|---|
+| **Hand off to the next gallery** | **Off**, **On scroll (pinned)** or **Every few seconds**. Set it on every gallery in the run. |
+| **Change design every (s)** | Every few seconds only: how long each design stays (2–15 s, default 4). |
+| **Handoff duration (s)** | Every few seconds only: how long the images take to move (0.4–3 s, default 1.2). On scroll, the scroll sets the pace. |
+
+**On scroll** pins the stage and gives each design a stretch of the scroll, with a handoff between two stretches. The
+handoff follows the scrollbar, so scrolling back plays it backwards. This setting switches the galleries to
+Scroll-scrub + Pin by itself, so each design also moves with the scroll during its own turn.
+
+**Every few seconds** keeps each design's own motion running and changes design on a timer. It pauses while the
+gallery is off screen, while the mouse is over it, and while the browser tab is hidden. Only the gallery on show can be
+reached with the keyboard or a screen reader.
+
+How the images are matched: each image of the next design flies from an image of the same picture in the current design.
+A design that repeats pictures (a grid, a marquee) gets one flight per copy, so one picture can split into several.
+Pictures that only one side has fade out or in where they are, and different pictures are matched by order.
+
+Limits:
+
+- The images fly flat and settle into the next design's 3D tilt as they land.
+- The canvas designs (the ones drawn in WebGL) have no separate images to move, so a handoff to or from one of them
+  is a crossfade.
+- Visitors who ask for reduced motion get a crossfade instead of the flight.
+- A gallery used as a Section Background can't hand off.
+
 ## Card Ratio
 
 **Card Ratio** sets the shape of every card, so the same design can show wide landscape photos,

@@ -168,6 +168,9 @@ tested **preset** of one of them, never as a one-off script.
   element's place. First use: the page loader's logo lands exactly on the header logo when loading ends, then the real
   header takes over. Handles sticky and transparent headers, the smaller phone logo, light/dark logo versions, and
   reduced motion (a plain fade).
+  Second use: the **Motion Gallery handoff**, where galleries placed one after another share a stage and each image moves
+  from its place in one design to its place in the next, on scroll or every few seconds. *Both built in Animation
+  Engine 1.5.58, waiting for release; next for 12a: the flying images keep their 3D tilt instead of flying flat.*
 - **12b · Image-sequence player.** Frames on a canvas, played by scroll, hover or time: scroll film, a product turning,
   a garment swinging. Frames come best from Blender (12i).
 - **12c · Physics core.** Springs and simple bodies: click physics, gravity spheres, cursor repel, spring hover.

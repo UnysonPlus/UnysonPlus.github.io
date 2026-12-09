@@ -758,6 +758,8 @@ Every design shares the same surrounding controls, so switching design keeps you
 
 ## Handoff: one gallery turning into the next
 
+**Live demo:** [Motion Gallery Handoff](https://demos.unysonplus.com/motion-gallery-handoff/), a ring, a wave grid and a fan with the same twelve photos.
+
 **Hand off to the next gallery** (Style tab, next to the entrance and chain options) lets several Motion Galleries act as
 one gallery that changes design. Put two or more galleries one after another (in one column or in separate sections), give
 them the same images, and pick a different design for each. On the page they share one stage, and at each change every

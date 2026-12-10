@@ -178,8 +178,9 @@ tested **preset** of one of them, never as a one-off script.
   element gained **Autoplay loop** and **Drag to turn 360°** beside its two scroll modes; 1.5.63 takes the frames as one zip, which the AI Dev Kit's Blender tool can make from a model.*
 - **12c · Physics core.** Springs and simple bodies: click physics, gravity spheres, cursor repel, spring hover.
   *Built in Animation Engine 1.5.64: [Gravity Pile](/animation-engine/physics#gravity-pile) (items fall, float or gather,
-  and can be thrown) and [Repel Field](/animation-engine/physics#repel-field). Springs as a choice for hover and entrance
-  effects are next.*
+  and can be thrown) and [Repel Field](/animation-engine/physics#repel-field). Springs are a
+  choice for [hover effects](/animation-engine/hover#springs-and-easing) since 1.5.67 (entrance effects already had
+  them). 12c is complete.*
 - **12d · Particle engine.** Emitters, shapes and forces, with your own images as particles: vortex, halo, dandelion,
   light filaments, an image storm.
 - **12e · Shader backgrounds.** New WebGL Background presets: pixel-grid glow, black hole, clouds.

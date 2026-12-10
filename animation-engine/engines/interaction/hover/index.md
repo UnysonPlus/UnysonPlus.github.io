@@ -23,6 +23,27 @@ Open any element → **Animations** tab → **Add Animation → Interaction → 
 
 **Hover Target** (inside the card): on a gallery, grid or Motion Gallery, **Each item** (the default) makes only the hovered card react; **Whole element** applies the hover to the whole block. It is ignored on single elements.
 
+## Springs and easing
+
+Two settings in the same card change how the movement *feels*, on every hover effect you added to the element:
+
+| Option | What it does |
+| --- | --- |
+| **Easing** | The speed curve, from the shared picker. Choose a **Spring** (*Default*, *Snappy*, *Bouncy*, *Strong*) for a natural bounce: the element goes a little too far, then settles. Elastic, Bounce, Back, the Motion design curves and a custom curve are there too. *Default* keeps each effect exactly as it was. |
+| **Duration (s)** | How long the movement takes, up to 2 seconds. **0** is automatic: the effect's own speed, or 0.8 s for a spring, elastic or bounce curve so it has time to settle. |
+
+**Try it:** add **Lift** to a card, set *Easing* to **Spring Bouncy**, and hover.
+
+It works on the effects that move, grow or slide: Lift, Scale / Zoom, Push, Rotate, Skew, Text Swap, Fill Sweep,
+Underline Grow, Image Reveal (the zoom), Arrow Slide, Corner Brackets, Border Draw, Outline Expand, Letter Spacing and
+Peel Corner. **3D Tilt, Magnetic, Magnetic Letters and Depth Layers** follow the pointer as quickly as before and spring
+back when it leaves. Effects with their own looped or keyframed motion (Pulse, Shake, Bounce, Pop / Jelly, Squash,
+Liquid Goo) and colour or light effects keep their own timing.
+
+Springs need a 2023 or newer browser; in an older one the effect still works, without the movement in between. For visitors
+who asked for reduced motion, effects that turn off still turn off. The same springs are in the
+[Entrance Animation](/animation-engine/entrance-animation) and [Interactions](/animation-engine/interactions#easing-and-springs) settings.
+
 :::tip[Stack several hover effects]
 Hover Interaction is **stackable** — after you add it, its tile stays in **Add Animation**, so you can add it again to combine effects on one element (e.g. **Lift + Ripple + Glow Border**). Each card picks one effect and they all run together. Just avoid pairing two *motion* effects (Magnetic / 3D Tilt / Lift) — they share the element's transform — pick one of those plus any number of decorations.
 :::

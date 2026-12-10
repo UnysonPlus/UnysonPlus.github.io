@@ -163,6 +163,23 @@ An image that already sits inside a `<picture>` you wrote yourself is left alone
 srcset is only partly converted is left alone too, rather than being offered an incomplete set of
 widths.
 
+### Background photos too
+
+A photo set as a section's background (the usual way to build a hero) is not an `<img>`, so it cannot
+be wrapped in a `<picture>`. Since 1.1.85 it is offered as AVIF as well, when the copy exists: the
+background keeps its normal declaration and gets a second one that lets the browser choose by type.
+
+```html
+<section style="background-image:url(hero.jpg);
+                background-image:image-set(url('hero.avif') type('image/avif'), url('hero.jpg') type('image/jpeg'))">
+```
+
+A browser that does not understand the second line ignores it and loads the JPG. This is often the
+biggest single saving on a page, because the hero photo is the largest picture on it: on the page this
+was measured on, a 479 KB JPG became a 101 KB AVIF. It covers backgrounds written on the element
+itself, which is how the page builder writes a section's background; a background that lives in a
+stylesheet is not changed.
+
 ### AVIF quality
 
 <img src="/img/extensions/asset-optimizer/avif-quality.png" alt="The AVIF quality slider, set to 60" width="1658" />
@@ -253,6 +270,12 @@ seconds to 2.3** — nearly a second, with no change to the page itself.
 
 The hero is the first reasonably-sized image after your header, ignoring logos and icons. If a page
 has no such image, nothing is added.
+
+**When the first section has a background photo, that photo is the hero** (since 1.1.85), and it is
+the one preloaded, as AVIF when [Serve AVIF images](#serve-avif-images) is on and the copy exists.
+Before that, a page whose hero was a background photo with text or an animation over it got the first
+picture from further down the page preloaded instead: a wasted high-priority download, while the
+photo itself still waited for the stylesheet.
 
 :::tip[Measure it on a real connection]
 On a local site this setting appears to do nothing — there is no network latency to hide, so the order

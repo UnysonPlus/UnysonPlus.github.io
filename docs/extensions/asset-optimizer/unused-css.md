@@ -20,6 +20,14 @@ site the homepage went from **39.3 KiB to 16.3 KiB gzipped** with no rendering c
 purged copy is generated the first time a page is viewed and cached from then on, so visitors never
 wait for it.
 
+:::note[Update to 1.1.84 if pages answer slowly with this on]
+Versions before 1.1.84 did not reuse the copy: they rebuilt it on every view, and each view got a new
+file name, so browsers and a CDN could not keep it either. On a site with a large stylesheet that added
+several seconds to every page. From 1.1.84 the copy is built once per page (about ten times faster than
+before, too) and every later view reuses it. If the bundle or the page's content changes, a new copy is
+made; old ones are cleared out after a week.
+:::
+
 This is usually the largest single improvement available here, which is why it is step two of the
 [quick setup](./#start-here).
 

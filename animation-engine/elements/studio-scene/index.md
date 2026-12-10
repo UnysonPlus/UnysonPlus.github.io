@@ -57,6 +57,33 @@ Choose **With the page** when the scene must be ready the instant it is reached,
 page scrolls and starts right below a short section. Embed code copied from the Studio behaves the same way; add
 `data-upw-load="page"` to its `<div data-upw-scene>` to load the files with the page.
 
+### Starting only what is seen
+
+A scene is also a program: before it can play, the player has to build its layers, split its words into letters and
+prepare every animation. For a long scene that is seconds of work on a phone, and it used to happen for every scene on
+the page the moment the page opened. Since Animation Engine 1.5.68 (player 0.0.90) the work is spread out:
+
+- **Its place is kept from the first paint.** The page's HTML already holds an empty box of the scene's size (its
+  height setting, its shape on desktop and on phones, and the space left for a sticky header), so the sections below a
+  scene no longer jump down when the player starts.
+- **A scene starts when it comes near the screen**, about one screen away. Scenes further down the page do nothing
+  until a visitor scrolls towards them, and a scene that is hidden (for example a block hidden on phones) never starts
+  on that device.
+- **A long scene builds one part at a time.** The parts are its top-level groups, usually its acts. Only the part on
+  screen and the next one are built; the rest follow as the playhead reaches them, a couple of seconds ahead. A scene
+  of nineteen acts opens as fast as its first act. Jumping to a later moment builds that part at once.
+
+What still starts with the page: a scene that **plays as the page scrolls** (its height is part of the page's
+scrolling), a scene set to **play when the page loads**, and any scene whose media loading is **With the page**.
+
+Nothing changes in how a scene looks or plays, and there is nothing to switch on. On the page this was measured on (a
+home page with seven scenes, one of them four minutes long, on a simulated mid-range phone), the time the page was
+frozen while loading fell from about 8.7 seconds to about 3.5, and the layout shift score (CLS) from 0.83 to 0.
+
+Limits: the kept place uses the window's width to choose between the desktop and phone shape, so a scene in a narrow
+column on a wide screen is corrected when the player starts (before it is scrolled to, in most layouts). A scene whose
+layouts are chosen by the window's shape rather than its width, and a scroll-driven scene, get no kept place.
+
 **Custom code clips** in a scene run only when the page's author is allowed to publish unfiltered HTML (administrators
 and editors on a single site), the same rule as Motion Snippet. For any other author they are skipped and the rest of the
 scene plays.

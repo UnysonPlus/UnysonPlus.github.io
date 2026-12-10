@@ -118,6 +118,9 @@ The General tab is long because each option is a different trade. This is the wh
 | [How early to start](/extensions/asset-optimizer/instant-navigation#how-early-to-start) | **Moderate** | How keen the browser should be |
 | [Never speculate cart, checkout or account](/extensions/asset-optimizer/instant-navigation#keeping-it-away-from-the-wrong-pages) | On | Keep shop pages out of speculation |
 | [Never speculate these paths](/extensions/asset-optimizer/instant-navigation#keeping-it-away-from-the-wrong-pages) | Empty | Your own exclusions |
+| [CDN page cache](/extensions/asset-optimizer/cdn-page-cache) | Off | Let the CDN keep whole pages; cleared automatically on every save |
+| [Keep pages for](/extensions/asset-optimizer/cdn-page-cache#keep-pages-for) | **4 hours** | How long the CDN may keep a page |
+| [CDN zone ID / API token](/extensions/asset-optimizer/cdn-page-cache#set-it-up) | Empty | What the automatic clear signs in with |
 | [Only for logged-out visitors](/extensions/asset-optimizer/caching-and-scope#only-for-logged-out-visitors) | Off | Serve un-combined assets to editors |
 | [Exclude URLs](/extensions/asset-optimizer/caching-and-scope#exclude-urls) | Empty | Skip the combiner on particular pages |
 | [Stylesheets to combine](/extensions/asset-optimizer/css#choosing-which-stylesheets-to-merge) | All checked | The CSS tab's per-file list |
@@ -136,6 +139,7 @@ Two more behaviours have no setting at all and are always on:
 - **[JavaScript](/extensions/asset-optimizer/javascript)** — combining, deferring, minifying, and diagnosing a slow script.
 - **[Images](/extensions/asset-optimizer/images)** — WebP, quality, missing sizes, the hero preload and lazy-image warming.
 - **[Instant navigation](/extensions/asset-optimizer/instant-navigation)** — prefetch and prerender the next page.
+- **[CDN page cache](/extensions/asset-optimizer/cdn-page-cache)** — whole pages served from Cloudflare, cleared automatically when you save. The fix for a slow server response.
 - **[Caching and scope](/extensions/asset-optimizer/caching-and-scope)** — browser caching, and limiting where any of this applies.
 
 ## Typical workflow

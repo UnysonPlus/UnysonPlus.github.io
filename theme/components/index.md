@@ -100,6 +100,8 @@ preset emits.
   class.
 - It's a read-only convenience: the chip stores nothing and never changes the preset. For the custom
   preset types (Buttons, Boxes, Icon Badges, Tables) it appears when you expand a preset's panel.
+- The Button **Sizes** list carries a chip too, reading its **Slug** field — add a size with slug
+  `xl` and the chip shows `.btn-xl`, the class the size produces.
 
 This is why you rarely need to write a class by hand — pick the preset from an element's dropdown, or
 copy its class from the chip and apply it anywhere.

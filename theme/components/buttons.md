@@ -53,7 +53,9 @@ un-overridable.
 `button_sizes`, an [`addable-box`](/options/option-types/addable-box). Each entry produces a
 **`.btn-{slug}`** class controlling **only** dimensions: `font_size`, `line_height`, `padding_y`,
 `padding_x`, `border_radius`, and optional `min_width` / `max_width`. The **Slug** field is the class
-suffix (`sm` → `.btn-sm`). Pair a size with a preset: `btn btn-primary btn-lg`.
+suffix (`sm` → `.btn-sm`). Pair a size with a preset: `btn btn-primary btn-lg`. Expand a size and a
+[class chip](/theme/components#finding-a-presets-class--the-class-chip) under the Slug field shows the
+exact `.btn-{slug}` it emits — click to copy.
 
 ## 3. Hover Animations
 

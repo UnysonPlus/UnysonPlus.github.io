@@ -197,3 +197,8 @@ design:
   label: Design
   permalink: /design
   description: Design direction, composition and what separates a generated page from a designed one
+
+convention:
+  label: Convention
+  permalink: /convention
+  description: Naming, defaults and conventions that keep the codebase and its options consistent

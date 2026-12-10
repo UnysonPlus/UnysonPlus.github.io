@@ -175,8 +175,8 @@ tested **preset** of one of them, never as a one-off script.
   Engine 1.5.58, waiting for release; next for 12a: the flying images keep their 3D tilt instead of flying flat.*
 - **12b · Image-sequence player.** Frames on a canvas, played by scroll, hover or time: scroll film, a product turning,
   a garment swinging. Frames come best from Blender (12i). *Built in Animation Engine 1.5.62: the Image Sequence
-  element gained **Autoplay loop** and **Drag to turn 360°** beside its two scroll modes; next for 12b: frames from a
-  zip upload (with 12i).*
+  element gained **Autoplay loop** and **Drag to turn 360°** beside its two scroll modes; 1.5.63 (waiting for
+  release) takes the frames as one zip, which the AI Dev Kit's Blender tool can make from a model.*
 - **12c · Physics core.** Springs and simple bodies: click physics, gravity spheres, cursor repel, spring hover.
 - **12d · Particle engine.** Emitters, shapes and forces, with your own images as particles: vortex, halo, dandelion,
   light filaments, an image storm.
@@ -187,6 +187,7 @@ tested **preset** of one of them, never as a one-off script.
   Viewer and WebGL Object.
 - **12i · Blender tools.** From the Kinetic Scenes kit's Blender tools, three exports with a matching WordPress import:
   a compressed GLB with named parts, a frame sequence (WebP, uploaded as a zip) for 12b, and a looping hero video.
+  *The frame sequence is built (`blender frames`); the GLB and the video are next.*
 - **12j · The curated effects library.** A short, browsable list in the builder with live previews and a demo page each.
   An effect joins only if it works on a phone, has a reduced-motion version and stays within the
   [performance budget](/animation-engine/performance#guardrails).

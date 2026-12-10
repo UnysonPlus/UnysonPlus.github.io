@@ -618,7 +618,7 @@ Enqueuing here on every post-edit screen (where the builder + shortcode modals
 live) guarantees the assets are present before any modal opens. enqueue_static
 dedupes by handle, so this is a safe no-op when something already loaded them.
 
-<small>Source: `framework/includes/option-types/background-pro/class-fw-option-type-background-pro.php:714`</small>
+<small>Source: `framework/includes/option-types/background-pro/class-fw-option-type-background-pro.php:748`</small>
 
 ### `fw_option_type_responsive_force_admin_enqueue` {#fw_option_type_responsive_force_admin_enqueue}
 *🔌 pluggable*
@@ -636,7 +636,7 @@ so the device switcher could be unstyled/inert in those modals. Enqueuing on
 every post-edit screen guarantees the assets are present before any modal
 opens; wp_enqueue_* dedupes by handle, so this is a no-op when already loaded.
 
-<small>Source: `framework/includes/option-types/responsive/class-fw-option-type-responsive.php:247`</small>
+<small>Source: `framework/includes/option-types/responsive/class-fw-option-type-responsive.php:319`</small>
 
 ### `fw_option_type_spacing_force_admin_enqueue` {#fw_option_type_spacing_force_admin_enqueue}
 *🔌 pluggable*
@@ -658,7 +658,7 @@ every post-edit screen (where the builder and shortcode modals live) guarantees
 the assets are on the page before any modal opens. The option type's own
 `static_enqueued` guard makes this a no-op when something already enqueued it.
 
-<small>Source: `framework/includes/option-types/spacing/class-fw-option-type-spacing.php:472`</small>
+<small>Source: `framework/includes/option-types/spacing/class-fw-option-type-spacing.php:516`</small>
 
 ### `unysonplus_all_icon_pack_ids` {#unysonplus_all_icon_pack_ids}
 *🔌 pluggable*

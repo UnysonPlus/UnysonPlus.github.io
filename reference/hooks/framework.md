@@ -39,7 +39,7 @@ The framework is loaded
 ```php
 add_action( 'fw_init', $callback );
 ```
-<small>Fired in: `framework/bootstrap.php:208`</small>
+<small>Fired in: `framework/bootstrap.php:279`</small>
 
 ### `fw:backend-option-view:design-default:desc-under-label` {#h-fw-backend-option-view-design-default-desc-under-label}
 *🧪 filter*

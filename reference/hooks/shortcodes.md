@@ -10,10 +10,11 @@ hide_table_of_contents: true
 
 # Shortcodes — hooks
 
-**61 hooks** — 8 actions · 53 filters.
+**70 hooks** — 8 actions · 62 filters.
 
 | Hook | Type | Summary |
 | --- | --- | --- |
+| [`fw_business_info_site_details`](#h-fw-business-info-site-details) | filter | — |
 | [`fw_design_lib_catalog_url`](#h-fw-design-lib-catalog-url) | filter | Filters the remote URL of the design library's catalog.json in the UnysonPlus-Library repo used for Browse Library. |
 | [`fw_design_lib_dir`](#h-fw-design-lib-dir) | filter | Filters the server path to a shortcode's designs folder under uploads/unysonplus/designs. |
 | [`fw_design_lib_url`](#h-fw-design-lib-url) | filter | Filters the public URL of a shortcode's designs folder used for design thumbnails. |
@@ -33,17 +34,21 @@ hide_table_of_contents: true
 | [`fw_newsletter_subscribe_result`](#h-fw-newsletter-subscribe-result) | filter | Filters the newsletter subscription result; return a WP_Error to surface a failure message to the user. |
 | [`fw_option_type_table_allowed_cell_html`](#h-fw-option-type-table-allowed-cell-html) | filter | Filters the list of inline HTML tags/attributes allowed inside a table option cell. |
 | [`fw_option_type_table_defaults`](#h-fw-option-type-table-defaults) | filter | Filters the default option definitions used by the table option type's header/body settings. |
+| [`fw_sc_accordion_faq_inline`](#h-fw-sc-accordion-faq-inline) | filter | — |
 | [`fw_sc_design_pack_enabled`](#h-fw-sc-design-pack-enabled) | filter | Filters whether an installed design pack (for a shortcode tag/key) is enabled, letting code override the per-shortcode disabled toggle. |
 | [`fw_sc_designs`](#h-fw-sc-designs) | filter | Filters the merged registry of available designs discovered for a shortcode tag, letting code add, remove, or alter design entries. |
 | [`fw_sc_display_conditions`](#h-fw-sc-display-conditions) | filter | Filters the boolean visibility decision for a builder element, letting code override whether it renders based on its display-condition atts. |
-| [`fw_sc_svg_upload_allowed`](#h-fw-sc-svg-upload-allowed) | filter | Filters whether the current context may upload SVGs, letting a trusted flow lift the manage_options gate without an admin user. |
+| [`fw_sc_svg_upload_allowed`](#h-fw-sc-svg-upload-allowed) | filter | Filters whether the current context may upload SVGs, letting a trusted flow lift the role gate without a logged-in user. |
 | [`fw_shortcode_atts`](#h-fw-shortcode-atts) | filter | Filters raw shortcode attributes before rendering (deprecated since Shortcodes 1.3.0), allowing legacy attribute adjustment. |
 | [`fw_shortcode_column_thumbnails_data`](#h-fw-shortcode-column-thumbnails-data) | filter | Filters the column-width thumbnail data offered in the page builder, letting code add or alter available column layouts. |
+| [`fw_shortcode_get_config`](#h-fw-shortcode-get-config) | filter | Filters a shortcode's config after it is loaded from config.php, keyed by tag, letting code adjust it (e.g. pin a layout element's page-builder tab). |
 | [`fw_shortcode_get_options`](#h-fw-shortcode-get-options) | filter | Filters a shortcode's option definitions after they are loaded from options.php, keyed by tag, letting code adjust its options. |
 | [`fw_shortcode_lottie_library_src`](#h-fw-shortcode-lottie-library-src) | filter | Filters the URL of the vendored lottie-web library script, letting a site swap in a CDN or the full canvas-renderer build. |
 | [`fw_shortcode_map_provider`](#h-fw-shortcode-map-provider) | filter | Filters the registered map location providers, letting code add or modify map data sources and their callbacks/options. |
 | [`fw_shortcode_render_view`](#h-fw-shortcode-render-view) | filter | Filters the before/after wrapper markup applied around a shortcode's rendered view, keyed by atts and tag. |
 | [`fw_shortcode_render_view:atts`](#h-fw-shortcode-render-view-atts) | filter | Filters the attributes passed into a shortcode's view template at render time, letting code adjust per-tag render data. |
+| [`fw_theme_builder_dynamic_elements`](#h-fw-theme-builder-dynamic-elements) | filter | — |
+| [`fw_theme_builder_structure_elements`](#h-fw-theme-builder-structure-elements) | filter | — |
 | [`fw:ext:shortcodes:column:value-from-attributes`](#h-fw-ext-shortcodes-column-value-from-attributes) | filter | Filters the column item's parsed attribute values derived from its shortcode attributes. |
 | [`fw:ext:shortcodes:enqueue_custom_content`](#h-fw-ext-shortcodes-enqueue-custom-content) | action | Fires when shortcode static assets are enqueued into the front-end head, letting extensions add head-time statics. |
 | [`fw:ext:shortcodes:enqueue_shortcodes_static:after`](#h-fw-ext-shortcodes-enqueue-shortcodes-static-after) | action | Fires after a post's shortcode static assets are enqueued, passing the post content for follow-up work. |
@@ -52,10 +57,11 @@ hide_table_of_contents: true
 | [`fw:ext:shortcodes:table:button-shortcode-name`](#h-fw-ext-shortcodes-table-button-shortcode-name) | filter | If you disable default shortcode 'button' and create your own shortcode use this filter to specify its name. Fixes https://github.com/ThemeFuse/Unyson/issues/2056 |
 | [`fw:ext:wp-shortcodes:default-shortcodes`](#h-fw-ext-wp-shortcodes-default-shortcodes) | filter | Filter default shortcodes list that will be displayed in default post editor and all of the wp-editors. |
 | [`fw:ext:wp-shortcodes:sort`](#h-fw-ext-wp-shortcodes-sort) | filter | Filters the sorted list of default shortcodes available in the WP editor. |
+| [`sc_advanced_tab_options`](#h-sc-advanced-tab-options) | filter | Filters the shared Advanced tab every element uses, so an extension can add a per-element field (e.g. Visitor Insights' "Track as goal") without editing each shortcode's options. |
 | [`sc_anim_collection_items`](#h-sc-anim-collection-items) | filter | Filters the broad registry mapping collection element base classes to their item selectors for scroll-animation cascades. |
 | [`sc_anim_stagger_ms`](#h-sc-anim-stagger-ms) | filter | Filters the default per-item stagger delay in milliseconds for a collection's animation cascade, keyed by base class and atts. |
 | [`sc_animation_fields`](#h-sc-animation-fields) | filter | Filters the shortcode animation option fields, letting the Animation Engine append Scroll Motion and Hover field groups when active. |
-| [`sc_build_wrapper_attr`](#h-sc-build-wrapper-attr) | filter | Filters the assembled HTML attribute array for a shortcode wrapper element before it is rendered. |
+| [`sc_effects_tab_skip`](#h-sc-effects-tab-skip) | filter | Tags that should NOT receive the Effects tab. |
 | [`sc_hover_collection_items`](#h-sc-hover-collection-items) | filter | Filters the narrower registry mapping collection element base classes to their item selectors for per-card hover interactions. |
 | [`sc_icon_svg_library_fallback_ids`](#h-sc-icon-svg-library-fallback-ids) | filter | Let themes/extensions add their own recovery ids for an icon id. Return an array of '&lt;pack&gt;/&lt;name&gt;' candidates, tried in order. |
 | [`sc_icon_svg_library_markup`](#h-sc-icon-svg-library-markup) | filter | Filters the resolved SVG markup for a built-in library icon id, letting code override or patch an icon's glyph. |
@@ -69,14 +75,25 @@ hide_table_of_contents: true
 | [`sc_smooth_scroll_post_types`](#h-sc-smooth-scroll-post-types) | filter | Filters which post types (default page and post) get the per-page smooth-scroll toggle metabox in the editor. |
 | [`sc_theme_provides_settings_ui`](#h-sc-theme-provides-settings-ui) | filter | Filters whether the active theme ships the Unyson+ Theme Settings UI, so third-party themes can declare their own support. |
 | [`sc_theme_settings_url`](#h-sc-theme-settings-url) | filter | Filters the admin URL (with tab anchor) pointing to the theme's settings page for a given context. |
-| [`unysonplus_components_settings_options`](#h-unysonplus-components-settings-options) | filter | Filters the Components settings tab definitions (Color Presets, Text Styles, Spacing, Buttons) for the theme settings UI. |
+| [`unysonplus_components_settings_options`](#h-unysonplus-components-settings-options) | filter | — |
 | [`unysonplus_design_enabled_shortcodes`](#h-unysonplus-design-enabled-shortcodes) | filter | Filters the fallback list of shortcodes allowed to carry design library presets when the primary resolver is unavailable. |
 | [`unysonplus_editor_list_formats`](#h-unysonplus-editor-list-formats) | filter | Filters the styled-list format definitions (Pros, Cons, Steps, Arrow) offered in the TinyMCE list-styles menu. |
 | [`unysonplus_force_list_styles_css`](#h-unysonplus-force-list-styles-css) | filter | Filters whether to force-load the fw-list-* styled-list CSS, for dynamic content that injects styled lists outside the main post. |
 | [`upw_sc_lib_catalog_url`](#h-upw-sc-lib-catalog-url) | filter | Filters the remote shortcode-library catalog URL, letting a developer point at a local copy. |
 | [`upw_sc_lib_install_dir`](#h-upw-sc-lib-install-dir) | filter | Filters the directory library shortcodes install into (the active theme's shortcodes customization tree). |
+| [`upw_sc_picker_demo_paths`](#h-upw-sc-picker-demo-paths) | filter | — |
+| [`upw_sc_picker_essentials`](#h-upw-sc-picker-essentials) | filter | Filters the element tags the page-builder picker shows by default. |
+| [`upw_sc_picker_mode`](#h-upw-sc-picker-mode) | filter | Filters the resolved picker mode ('curated'\|'all'). |
 
 ---
+
+### `fw_business_info_site_details` {#h-fw-business-info-site-details}
+*🧪 filter*
+
+```php
+add_filter( 'fw_business_info_site_details', $callback );
+```
+<small>Fired in: `framework/extensions/shortcodes/shortcodes/business-info/views/view.php:76`</small>
 
 ### `fw_design_lib_catalog_url` {#h-fw-design-lib-catalog-url}
 *🧪 filter*
@@ -116,7 +133,7 @@ Filters the list of custom shortcode attribute coder instances to register along
 ```php
 add_filter( 'fw_ext_shortcodes_coders', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:718`</small>
+<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:820`</small>
 
 ### `fw_ext_shortcodes_column_description` {#h-fw-ext-shortcodes-column-description}
 *🧪 filter*
@@ -146,7 +163,7 @@ Filters the array of shortcode tags to disable so they are skipped when the shor
 ```php
 add_filter( 'fw_ext_shortcodes_disable_shortcodes', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:534`</small>
+<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:636`</small>
 
 ### `fw_ext_shortcodes_enqueue_static_before` {#h-fw-ext-shortcodes-enqueue-static-before}
 *🎬 action*
@@ -156,7 +173,7 @@ Fires before a shortcode's static assets are enqueued during content scan, passi
 ```php
 add_action( 'fw_ext_shortcodes_enqueue_static_before', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:651`</small>
+<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:753`</small>
 
 ### `fw_ext_shortcodes_enqueue_static:button` {#h-fw-ext-shortcodes-enqueue-static-button}
 *🎬 action*
@@ -186,7 +203,7 @@ Fires after a shortcode's static assets are enqueued during page scan, passing t
 ```php
 add_action( 'fw_ext_shortcodes:after_shortcode_enqueue_static', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:679`</small>
+<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:781`</small>
 
 ### `fw_ext:shortcodes:collect_shortcodes_data` {#h-fw-ext-shortcodes-collect-shortcodes-data}
 *🧪 filter*
@@ -196,7 +213,7 @@ Filters the collected structure of shortcode data, letting listeners register or
 ```php
 add_filter( 'fw_ext:shortcodes:collect_shortcodes_data', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:423`</small>
+<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:525`</small>
 
 ### `fw_ext:shortcodes:config_shortcode` {#h-fw-ext-shortcodes-config-shortcode}
 *🧪 filter*
@@ -206,7 +223,7 @@ Filters a shortcode's builder item config (icon, title template, popup size, loc
 ```php
 add_filter( 'fw_ext:shortcodes:config_shortcode', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:813`</small>
+<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:915`</small>
 
 ### `fw_newsletter_handled` {#h-fw-newsletter-handled}
 *🧪 filter*
@@ -268,6 +285,14 @@ add_filter( 'fw_option_type_table_defaults', $callback );
 ```
 <small>Fired in: `framework/extensions/shortcodes/shortcodes/table/includes/fw-option-type-table/class-fw-option-type-table.php:501`</small>
 
+### `fw_sc_accordion_faq_inline` {#h-fw-sc-accordion-faq-inline}
+*🧪 filter*
+
+```php
+add_filter( 'fw_sc_accordion_faq_inline', $callback );
+```
+<small>Fired in: `framework/extensions/shortcodes/shortcodes/accordion/views/view.php:501`</small>
+
 ### `fw_sc_design_pack_enabled` {#h-fw-sc-design-pack-enabled}
 *🧪 filter*
 
@@ -296,17 +321,17 @@ Filters the boolean visibility decision for a builder element, letting code over
 ```php
 add_filter( 'fw_sc_display_conditions', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-get-option-helpers.php:313`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-get-option-helpers.php:350`</small>
 
 ### `fw_sc_svg_upload_allowed` {#h-fw-sc-svg-upload-allowed}
 *🧪 filter*
 
-Filters whether the current context may upload SVGs, letting a trusted flow lift the manage_options gate without an admin user.
+Filters whether the current context may upload SVGs, letting a trusted flow lift the role gate without a logged-in user.
 
 ```php
 add_filter( 'fw_sc_svg_upload_allowed', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3384`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3414`</small>
 
 ### `fw_shortcode_atts` {#h-fw-shortcode-atts}
 *🧪 filter*
@@ -316,7 +341,7 @@ Filters raw shortcode attributes before rendering (deprecated since Shortcodes 1
 ```php
 add_filter( 'fw_shortcode_atts', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/class-fw-shortcode.php:190`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/class-fw-shortcode.php:197`</small>
 
 ### `fw_shortcode_column_thumbnails_data` {#h-fw-shortcode-column-thumbnails-data}
 *🧪 filter*
@@ -328,6 +353,16 @@ add_filter( 'fw_shortcode_column_thumbnails_data', $callback );
 ```
 <small>Fired in: `framework/extensions/shortcodes/shortcodes/column/includes/page-builder-column-item/class-page-builder-column-item.php:82`</small>
 
+### `fw_shortcode_get_config` {#h-fw-shortcode-get-config}
+*🧪 filter*
+
+Filters a shortcode's config after it is loaded from config.php, keyed by tag, letting code adjust it (e.g. pin a layout element's page-builder tab).
+
+```php
+add_filter( 'fw_shortcode_get_config', $callback );
+```
+<small>Fired in: `framework/extensions/shortcodes/includes/class-fw-shortcode.php:123`</small>
+
 ### `fw_shortcode_get_options` {#h-fw-shortcode-get-options}
 *🧪 filter*
 
@@ -336,7 +371,7 @@ Filters a shortcode's option definitions after they are loaded from options.php,
 ```php
 add_filter( 'fw_shortcode_get_options', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/class-fw-shortcode.php:135`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/class-fw-shortcode.php:142`</small>
 
 ### `fw_shortcode_lottie_library_src` {#h-fw-shortcode-lottie-library-src}
 *🧪 filter*
@@ -366,7 +401,7 @@ Filters the before/after wrapper markup applied around a shortcode's rendered vi
 ```php
 add_filter( 'fw_shortcode_render_view', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/class-fw-shortcode.php:216`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/class-fw-shortcode.php:223`</small>
 
 ### `fw_shortcode_render_view:atts` {#h-fw-shortcode-render-view-atts}
 *🧪 filter*
@@ -376,7 +411,23 @@ Filters the attributes passed into a shortcode's view template at render time, l
 ```php
 add_filter( 'fw_shortcode_render_view:atts', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/class-fw-shortcode.php:229`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/class-fw-shortcode.php:236`</small>
+
+### `fw_theme_builder_dynamic_elements` {#h-fw-theme-builder-dynamic-elements}
+*🧪 filter · 2 call sites*
+
+```php
+add_filter( 'fw_theme_builder_dynamic_elements', $callback );
+```
+<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:488`</small>
+
+### `fw_theme_builder_structure_elements` {#h-fw-theme-builder-structure-elements}
+*🧪 filter · 2 call sites*
+
+```php
+add_filter( 'fw_theme_builder_structure_elements', $callback );
+```
+<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:489`</small>
 
 ### `fw:ext:shortcodes:column:value-from-attributes` {#h-fw-ext-shortcodes-column-value-from-attributes}
 *🧪 filter*
@@ -396,7 +447,7 @@ Fires when shortcode static assets are enqueued into the front-end head, letting
 ```php
 add_action( 'fw:ext:shortcodes:enqueue_custom_content', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:582`</small>
+<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:684`</small>
 
 ### `fw:ext:shortcodes:enqueue_shortcodes_static:after` {#h-fw-ext-shortcodes-enqueue-shortcodes-static-after}
 *🎬 action*
@@ -406,7 +457,7 @@ Fires after a post's shortcode static assets are enqueued, passing the post cont
 ```php
 add_action( 'fw:ext:shortcodes:enqueue_shortcodes_static:after', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:608`</small>
+<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:710`</small>
 
 ### `fw:ext:shortcodes:enqueue_shortcodes_static:before` {#h-fw-ext-shortcodes-enqueue-shortcodes-static-before}
 *🎬 action*
@@ -416,7 +467,7 @@ Fires before a post's shortcode static assets are enqueued, passing the post con
 ```php
 add_action( 'fw:ext:shortcodes:enqueue_shortcodes_static:before', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:596`</small>
+<small>Fired in: `framework/extensions/shortcodes/class-fw-extension-shortcodes.php:698`</small>
 
 ### `fw:ext:shortcodes:enqueue-shortcodes-admin-scripts` {#h-fw-ext-shortcodes-enqueue-shortcodes-admin-scripts}
 *🎬 action*
@@ -458,6 +509,16 @@ add_filter( 'fw:ext:wp-shortcodes:sort', $callback );
 ```
 <small>Fired in: `framework/extensions/shortcodes/extensions/wp-shortcodes/class-fw-extension-wp-shortcodes.php:62`</small>
 
+### `sc_advanced_tab_options` {#h-sc-advanced-tab-options}
+*🧪 filter*
+
+Filters the shared Advanced tab every element uses, so an extension can add a per-element field (e.g. Visitor Insights' "Track as goal") without editing each shortcode's options.
+
+```php
+add_filter( 'sc_advanced_tab_options', $callback );
+```
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-get-option-helpers.php:225`</small>
+
 ### `sc_anim_collection_items` {#h-sc-anim-collection-items}
 *🧪 filter*
 
@@ -466,17 +527,17 @@ Filters the broad registry mapping collection element base classes to their item
 ```php
 add_filter( 'sc_anim_collection_items', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:683`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:902`</small>
 
 ### `sc_anim_stagger_ms` {#h-sc-anim-stagger-ms}
-*🧪 filter*
+*🧪 filter · 2 call sites*
 
 Filters the default per-item stagger delay in milliseconds for a collection's animation cascade, keyed by base class and atts.
 
 ```php
 add_filter( 'sc_anim_stagger_ms', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:771`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:990`</small>
 
 ### `sc_animation_fields` {#h-sc-animation-fields}
 *🧪 filter*
@@ -486,17 +547,17 @@ Filters the shortcode animation option fields, letting the Animation Engine appe
 ```php
 add_filter( 'sc_animation_fields', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:447`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:633`</small>
 
-### `sc_build_wrapper_attr` {#h-sc-build-wrapper-attr}
+### `sc_effects_tab_skip` {#h-sc-effects-tab-skip}
 *🧪 filter*
 
-Filters the assembled HTML attribute array for a shortcode wrapper element before it is rendered.
+Tags that should NOT receive the Effects tab.
 
 ```php
-add_filter( 'sc_build_wrapper_attr', $callback );
+add_filter( 'sc_effects_tab_skip', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:277`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:269`</small>
 
 ### `sc_hover_collection_items` {#h-sc-hover-collection-items}
 *🧪 filter*
@@ -506,7 +567,7 @@ Filters the narrower registry mapping collection element base classes to their i
 ```php
 add_filter( 'sc_hover_collection_items', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:711`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:930`</small>
 
 ### `sc_icon_svg_library_fallback_ids` {#h-sc-icon-svg-library-fallback-ids}
 *🧪 filter*
@@ -516,7 +577,7 @@ Let themes/extensions add their own recovery ids for an icon id. Return an array
 ```php
 add_filter( 'sc_icon_svg_library_fallback_ids', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3351`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3357`</small>
 
 ### `sc_icon_svg_library_markup` {#h-sc-icon-svg-library-markup}
 *🧪 filter*
@@ -526,7 +587,7 @@ Filters the resolved SVG markup for a built-in library icon id, letting code ove
 ```php
 add_filter( 'sc_icon_svg_library_markup', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3303`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3309`</small>
 
 ### `sc_needs_wrapper` {#h-sc-needs-wrapper}
 *🧪 filter*
@@ -536,7 +597,7 @@ Filters whether a shortcode's styling atts require a wrapper element, defaulting
 ```php
 add_filter( 'sc_needs_wrapper', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1879`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1944`</small>
 
 ### `sc_notification_default_icons` {#h-sc-notification-default-icons}
 *🧪 filter*
@@ -566,7 +627,7 @@ Filters the WP_Query args built by the posts shortcode before the query runs, le
 ```php
 add_filter( 'sc_posts_query_args', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:304`</small>
+<small>Fired in: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:388`</small>
 
 ### `sc_rating_star_paths` {#h-sc-rating-star-paths}
 *🧪 filter*
@@ -576,7 +637,7 @@ Filters the map of rating symbol shapes (star, heart, circle) with their viewBox
 ```php
 add_filter( 'sc_rating_star_paths', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3543`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3573`</small>
 
 ### `sc_rating_star_svg` {#h-sc-rating-star-svg}
 *🧪 filter*
@@ -586,7 +647,7 @@ Filters the inner SVG markup for a rating symbol, allowing a full path/markup ov
 ```php
 add_filter( 'sc_rating_star_svg', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3597`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3627`</small>
 
 ### `sc_section_background_effects` {#h-sc-section-background-effects}
 *🧪 filter*
@@ -616,7 +677,7 @@ Filters whether the active theme ships the Unyson+ Theme Settings UI, so third-p
 ```php
 add_filter( 'sc_theme_provides_settings_ui', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:112`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:128`</small>
 
 ### `sc_theme_settings_url` {#h-sc-theme-settings-url}
 *🧪 filter*
@@ -626,17 +687,15 @@ Filters the admin URL (with tab anchor) pointing to the theme's settings page fo
 ```php
 add_filter( 'sc_theme_settings_url', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:93`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:109`</small>
 
 ### `unysonplus_components_settings_options` {#h-unysonplus-components-settings-options}
 *🧪 filter*
 
-Filters the Components settings tab definitions (Color Presets, Text Styles, Spacing, Buttons) for the theme settings UI.
-
 ```php
 add_filter( 'unysonplus_components_settings_options', $callback );
 ```
-<small>Fired in: `framework/extensions/shortcodes/includes/components-options.php:66`</small>
+<small>Fired in: `framework/extensions/shortcodes/includes/components-options.php:69`</small>
 
 ### `unysonplus_design_enabled_shortcodes` {#h-unysonplus-design-enabled-shortcodes}
 *🧪 filter · 2 call sites*
@@ -687,5 +746,33 @@ Filters the directory library shortcodes install into (the active theme's shortc
 add_filter( 'upw_sc_lib_install_dir', $callback );
 ```
 <small>Fired in: `framework/extensions/shortcodes/includes/library/installer.php:33`</small>
+
+### `upw_sc_picker_demo_paths` {#h-upw-sc-picker-demo-paths}
+*🧪 filter*
+
+```php
+add_filter( 'upw_sc_picker_demo_paths', $callback );
+```
+<small>Fired in: `framework/extensions/shortcodes/includes/picker-curation.php:563`</small>
+
+### `upw_sc_picker_essentials` {#h-upw-sc-picker-essentials}
+*🧪 filter*
+
+Filters the element tags the page-builder picker shows by default.
+
+```php
+add_filter( 'upw_sc_picker_essentials', $callback );
+```
+<small>Fired in: `framework/extensions/shortcodes/includes/picker-curation.php:112`</small>
+
+### `upw_sc_picker_mode` {#h-upw-sc-picker-mode}
+*🧪 filter*
+
+Filters the resolved picker mode ('curated'|'all').
+
+```php
+add_filter( 'upw_sc_picker_mode', $callback );
+```
+<small>Fired in: `framework/extensions/shortcodes/includes/picker-curation.php:136`</small>
 
 ← Back to [Hooks overview](./index.md)

@@ -10,11 +10,15 @@ hide_table_of_contents: true
 
 # Portfolio — functions
 
-**20 public functions.** 0 are 🔌 pluggable (`function_exists()`-guarded, so a theme/child can override them).
+**24 public functions.** 1 are 🔌 pluggable (`function_exists()`-guarded, so a theme/child can override them).
 
 | Function | Summary |
 | --- | --- |
 | [`fw_ext_portfolio`](#fw_ext_portfolio) | Convenience accessor for the portfolio extension instance. |
+| [`fw_ext_portfolio_ai_fields`](#fw_ext_portfolio_ai_fields) | The project detail fields (the edit screen's post options), flattened: id =&gt; option. |
+| [`fw_ext_portfolio_ai_register`](#fw_ext_portfolio_ai_register) | — |
+| [`fw_ext_portfolio_ai_row`](#fw_ext_portfolio_ai_row) | — |
+| [`fw_ext_portfolio_ai_save`](#fw_ext_portfolio_ai_save) | — |
 | [`fw_ext_portfolio_get_gallery_images`](#fw_ext_portfolio_get_gallery_images) | Returns the saved project-gallery images for a portfolio post, or an empty array. |
 | [`fw_ext_portfolio_get_project_meta`](#fw_ext_portfolio_get_project_meta) | Read a project's "Project Details" meta (client, URL, date, services, summary, featured). Returns raw saved values; rendering helpers escape. |
 | [`fw_ext_portfolio_get_related`](#fw_ext_portfolio_get_related) | Query projects related to the given one (sharing a portfolio category). Falls back to the most recent projects when none share a category. |
@@ -48,6 +52,55 @@ Convenience accessor for the portfolio extension instance.
 **Returns** `FW_Extension_Portfolio\|null`
 
 <small>Source: `framework/extensions/portfolio/helpers.php:41`</small>
+
+### `fw_ext_portfolio_ai_fields` {#fw_ext_portfolio_ai_fields}
+
+```php
+fw_ext_portfolio_ai_fields()
+```
+
+The project detail fields (the edit screen's post options), flattened: id =&gt; option.
+
+**Returns** `array`
+
+<small>Source: `framework/extensions/portfolio/includes/ai-abilities.php:25`</small>
+
+### `fw_ext_portfolio_ai_register` {#fw_ext_portfolio_ai_register}
+*🔌 pluggable*
+
+```php
+fw_ext_portfolio_ai_register()
+```
+
+<small>Source: `framework/extensions/portfolio/includes/ai-abilities.php:57`</small>
+
+### `fw_ext_portfolio_ai_row` {#fw_ext_portfolio_ai_row}
+
+```php
+fw_ext_portfolio_ai_row( $p )
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$p` | `WP_Post` | — |
+
+**Returns** `array`
+
+<small>Source: `framework/extensions/portfolio/includes/ai-abilities.php:43`</small>
+
+### `fw_ext_portfolio_ai_save` {#fw_ext_portfolio_ai_save}
+
+```php
+fw_ext_portfolio_ai_save( $in )
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$in` | `array` | — |
+
+**Returns** `array\|WP_Error`
+
+<small>Source: `framework/extensions/portfolio/includes/ai-abilities.php:137`</small>
 
 ### `fw_ext_portfolio_get_gallery_images` {#fw_ext_portfolio_get_gallery_images}
 

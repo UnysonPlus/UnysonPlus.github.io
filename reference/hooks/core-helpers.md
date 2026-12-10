@@ -10,7 +10,7 @@ hide_table_of_contents: true
 
 # Core Helpers — hooks
 
-**25 hooks** — 12 actions · 13 filters.
+**28 hooks** — 12 actions · 16 filters.
 
 | Hook | Type | Summary |
 | --- | --- | --- |
@@ -26,6 +26,9 @@ hide_table_of_contents: true
 | [`fw_get_db_post_option:fw-storage-enabled`](#h-fw-get-db-post-option-fw-storage-enabled) | filter | Filters whether post-option DB storage/altering is enabled for a given post type, used to avoid recursive option-lookup loops. |
 | [`fw_google_fonts`](#h-fw-google-fonts) | filter | Filters the assembled Google Fonts list (family, variants, position) before it is cached and returned. |
 | [`fw_googleapis_webfonts_url`](#h-fw-googleapis-webfonts-url) | filter | Filters the remote URL fetched for the Google web-fonts catalog when the local cache is stale. |
+| [`fw_image_src_url`](#h-fw-image-src-url) | filter | Filters the URL of a cropped rendition, e.g. to swap in a WebP copy. |
+| [`fw_img_responsive_atts`](#h-fw-img-responsive-atts) | filter | Filters the responsive attributes for a hand-built image tag. |
+| [`fw_is_editor_context`](#h-fw-is-editor-context) | filter | Lets another editor say "this request renders a preview for an author" — a page builder whose preview is an ordinary front-end request (the Elementor widgets extension answers true in Elementor's preview frame), so empty elements show their hint there instead of rendering nothing. |
 | [`fw_option_value_error`](#h-fw-option-value-error) | filter | Filters the validation error for a single option value during save; return a non-empty string to mark the field invalid. |
 | [`fw_post_options_update`](#h-fw-post-options-update) | action | Fires after a post's options are saved, passing the post id and option id so listeners can react to the update. |
 | [`fw_settings_form_render`](#h-fw-settings-form-render) | action | Fires while rendering a Theme Settings form, passing ajax-submit and side-tabs flags so listeners can hook the form markup. |
@@ -70,7 +73,7 @@ Fires just before the closing form tag when an FW_Form renders, passing the form
 ```php
 add_action( 'fw_form_display:after', $callback );
 ```
-<small>Fired in: `framework/helpers/class-fw-form.php:352`</small>
+<small>Fired in: `framework/helpers/class-fw-form.php:355`</small>
 
 ### `fw_form_display:after_form` {#h-fw-form-display-after-form}
 *🎬 action*
@@ -80,7 +83,7 @@ Fires after the closing form tag when an FW_Form renders, passing the form insta
 ```php
 add_action( 'fw_form_display:after_form', $callback );
 ```
-<small>Fired in: `framework/helpers/class-fw-form.php:357`</small>
+<small>Fired in: `framework/helpers/class-fw-form.php:360`</small>
 
 ### `fw_form_display:before` {#h-fw-form-display-before}
 *🎬 action*
@@ -150,7 +153,7 @@ Filters the assembled Google Fonts list (family, variants, position) before it i
 ```php
 add_filter( 'fw_google_fonts', $callback );
 ```
-<small>Fired in: `framework/helpers/general.php:1535`</small>
+<small>Fired in: `framework/helpers/general.php:1547`</small>
 
 ### `fw_googleapis_webfonts_url` {#h-fw-googleapis-webfonts-url}
 *🧪 filter*
@@ -160,7 +163,37 @@ Filters the remote URL fetched for the Google web-fonts catalog when the local c
 ```php
 add_filter( 'fw_googleapis_webfonts_url', $callback );
 ```
-<small>Fired in: `framework/helpers/general.php:1573`</small>
+<small>Fired in: `framework/helpers/general.php:1585`</small>
+
+### `fw_image_src_url` {#h-fw-image-src-url}
+*🧪 filter · 4 call sites*
+
+Filters the URL of a cropped rendition, e.g. to swap in a WebP copy.
+
+```php
+add_filter( 'fw_image_src_url', $callback );
+```
+<small>Fired in: `framework/helpers/general.php:2614`</small>
+
+### `fw_img_responsive_atts` {#h-fw-img-responsive-atts}
+*🧪 filter*
+
+Filters the responsive attributes for a hand-built image tag.
+
+```php
+add_filter( 'fw_img_responsive_atts', $callback );
+```
+<small>Fired in: `framework/helpers/general.php:2301`</small>
+
+### `fw_is_editor_context` {#h-fw-is-editor-context}
+*🧪 filter*
+
+Lets another editor say "this request renders a preview for an author" — a page builder whose preview is an ordinary front-end request (the Elementor widgets extension answers true in Elementor's preview frame), so empty elements show their hint there instead of rendering nothing.
+
+```php
+add_filter( 'fw_is_editor_context', $callback );
+```
+<small>Fired in: `framework/helpers/general.php:1466`</small>
 
 ### `fw_option_value_error` {#h-fw-option-value-error}
 *🧪 filter*
@@ -260,7 +293,7 @@ Filters extra data appended to a FW_Form nonce name so sub-forms sharing one ins
 ```php
 add_filter( 'fw:form:nonce-name-data', $callback );
 ```
-<small>Fired in: `framework/helpers/class-fw-form.php:560`</small>
+<small>Fired in: `framework/helpers/class-fw-form.php:563`</small>
 
 ### `fw:get_options_values_from_input:before` {#h-fw-get-options-values-from-input-before}
 *🧪 filter*

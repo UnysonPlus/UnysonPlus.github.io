@@ -10,7 +10,7 @@ hide_table_of_contents: true
 
 # Builder (base) — hooks
 
-**6 hooks** — 4 actions · 2 filters.
+**7 hooks** — 5 actions · 2 filters.
 
 | Hook | Type | Summary |
 | --- | --- | --- |
@@ -20,6 +20,7 @@ hide_table_of_contents: true
 | [`fw_ext_builder:option_type:builder:before_enqueue`](#h-fw-ext-builder-option-type-builder-before-enqueue) | action | Fires before the builder option type enqueues its assets, passing the option and version for early asset setup. |
 | [`fw_ext_builder:option_type:builder:enqueue`](#h-fw-ext-builder-option-type-builder-enqueue) | action | Fires when the builder option type enqueues its assets, passing the option, version, and base URI. |
 | [`fw_ext_builder:template_components_register`](#h-fw-ext-builder-template-components-register) | action | Fires to let listeners register builder template components during component collection. |
+| [`fw_option_type_nested_builder_init`](#h-fw-option-type-nested-builder-init) | action | Lets other code register extra nested-builder items on this hook. |
 
 ---
 
@@ -82,5 +83,15 @@ Fires to let listeners register builder template components during component col
 add_action( 'fw_ext_builder:template_components_register', $callback );
 ```
 <small>Fired in: `framework/extensions/builder/includes/option-types/builder/includes/templates/class-fw-ext-builder-templates.php:162`</small>
+
+### `fw_option_type_nested_builder_init` {#h-fw-option-type-nested-builder-init}
+*🎬 action*
+
+Lets other code register extra nested-builder items on this hook.
+
+```php
+add_action( 'fw_option_type_nested_builder_init', $callback );
+```
+<small>Fired in: `framework/extensions/builder/includes/option-types/nested-builder/class-fw-option-type-nested-builder.php:36`</small>
 
 ← Back to [Hooks overview](./index.md)

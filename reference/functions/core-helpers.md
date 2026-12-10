@@ -10,7 +10,7 @@ hide_table_of_contents: true
 
 # Core Helpers — functions
 
-**100 public functions.** 5 are 🔌 pluggable (`function_exists()`-guarded, so a theme/child can override them).
+**104 public functions.** 9 are 🔌 pluggable (`function_exists()`-guarded, so a theme/child can override them).
 
 | Function | Summary |
 | --- | --- |
@@ -75,7 +75,11 @@ hide_table_of_contents: true
 | [`fw_human_bytes`](#fw_human_bytes) | Convert bytes to human readable format |
 | [`fw_human_time`](#fw_human_time) | Convert number of seconds to 'X &#123;units&#125;' |
 | [`fw_id_to_title`](#fw_id_to_title) | Try to make user friendly title from an id |
-| [`fw_image_tag`](#fw_image_tag) | Builds a responsive img tag for an attachment ID or image URL with sizing, srcset and loading hints. |
+| [`fw_image_tag`](#fw_image_tag) | Builds the image markup for an attachment ID or image URL: one responsive &lt;img&gt;, or a &lt;picture&gt; when the image changes per device. |
+| [`fw_image_tag_basic`](#fw_image_tag_basic) | Builds a responsive img tag for an attachment ID or image URL with sizing, srcset and loading hints. Called by fw_image_tag(), which adds per-device &lt;picture&gt; output on top; call fw_image_tag() in element views. |
+| [`fw_img_attachment_id_from_url`](#fw_img_attachment_id_from_url) | The attachment id behind an uploaded image URL, or 0. |
+| [`fw_img_responsive_attr_html`](#fw_img_responsive_attr_html) | fw_img_responsive_atts() rendered as escaped attribute text, ready to drop into an existing &lt;img&gt;. Returns '' when there is nothing to add, and always carries its own leading space so it can be concatenated directly. |
+| [`fw_img_responsive_atts`](#fw_img_responsive_atts) | The attributes that make a hand-built &lt;img&gt; responsive: srcset, sizes, width and height. |
 | [`fw_include_file_isolated`](#fw_include_file_isolated) | Use this function to not include files directly and to not give access to current context variables (like $this) |
 | [`fw_is_built_asset`](#fw_is_built_asset) | Was this framework-relative source path minified by our build pipeline? |
 | [`fw_is_callback`](#fw_is_callback) | Check is the current value is instance of FW_Callback class |
@@ -321,7 +325,7 @@ In the value is instance of FW_Callback class then it is executed and returns th
 
 **Returns** `mixed`
 
-<small>Source: `framework/helpers/general.php:2357`</small>
+<small>Source: `framework/helpers/general.php:2731`</small>
 
 ### `fw_callback` {#fw_callback}
 *since 2.6.14*
@@ -340,7 +344,7 @@ Recommend when the function call may require many resources or time (database re
 
 **Returns** `FW_Callback`
 
-<small>Source: `framework/helpers/general.php:2343`</small>
+<small>Source: `framework/helpers/general.php:2717`</small>
 
 ### `fw_collect_first_level_options` {#fw_collect_first_level_options}
 *⚠️ deprecated*
@@ -405,7 +409,7 @@ Returns the full URL of the current request, resolved against the site home and 
 
 **Returns** `string` Current url
 
-<small>Source: `framework/helpers/general.php:1608`</small>
+<small>Source: `framework/helpers/general.php:1620`</small>
 
 ### `fw_current_user_can` {#fw_current_user_can}
 
@@ -426,7 +430,7 @@ Return first capability that user can.
 
 **Returns** `string\|bool\|mixed`
 
-<small>Source: `framework/helpers/general.php:1665`</small>
+<small>Source: `framework/helpers/general.php:1677`</small>
 
 ### `fw_db_option_storage_load` {#fw_db_option_storage_load}
 *since 2.5.0*
@@ -617,7 +621,7 @@ Converts a hyphenated directory name into an underscore-separated class name (e.
 
 **Returns** `string` 'Foo_Bar'
 
-<small>Source: `framework/helpers/general.php:1827`</small>
+<small>Source: `framework/helpers/general.php:1839`</small>
 
 ### `fw_ext` {#fw_ext}
 
@@ -635,7 +639,7 @@ Alias
 
 **Returns** `FW_Extension\|null`
 
-<small>Source: `framework/helpers/general.php:1932`</small>
+<small>Source: `framework/helpers/general.php:1944`</small>
 
 ### `fw_extract_only_options` {#fw_extract_only_options}
 
@@ -875,7 +879,7 @@ Returns the cached list of Google fonts keyed by family, with position metadata.
 
 **Returns** `Array` with Google fonts
 
-<small>Source: `framework/helpers/general.php:1514`</small>
+<small>Source: `framework/helpers/general.php:1526`</small>
 
 ### `fw_get_google_fonts_v2` {#fw_get_google_fonts_v2}
 
@@ -887,7 +891,7 @@ Returns the Google fonts catalog as a JSON string, preferring the bundled static
 
 **Returns** `string` JSON encoded array with Google fonts
 
-<small>Source: `framework/helpers/general.php:1548`</small>
+<small>Source: `framework/helpers/general.php:1560`</small>
 
 ### `fw_get_image_sizes` {#fw_get_image_sizes}
 
@@ -903,7 +907,7 @@ Return all images sizes register by add_image_size() merged with WordPress defau
 
 **Returns** `array\|bool`
 
-<small>Source: `framework/helpers/general.php:2023`</small>
+<small>Source: `framework/helpers/general.php:2035`</small>
 
 ### `fw_get_json_last_error_message` {#fw_get_json_last_error_message}
 *since 2.4.10*
@@ -916,7 +920,7 @@ Returns a human-readable message for the last json_decode error, or null when th
 
 **Returns** `string\|null`
 
-<small>Source: `framework/helpers/general.php:2106`</small>
+<small>Source: `framework/helpers/general.php:2118`</small>
 
 ### `fw_get_mime_type_by_ext` {#fw_get_mime_type_by_ext}
 
@@ -932,7 +936,7 @@ Return mime_types by file extension ex : input : array( 'png', 'jpg', 'jpeg' ) =
 
 **Returns** `array`
 
-<small>Source: `framework/helpers/general.php:2139`</small>
+<small>Source: `framework/helpers/general.php:2151`</small>
 
 ### `fw_get_options_errors_from_input` {#fw_get_options_errors_from_input}
 
@@ -993,7 +997,7 @@ fw_get_path_url( dirname(__FILE__) .'/test.css' ) --&gt; http://site.url/path/to
 
 **Returns** `string\|null`
 
-<small>Source: `framework/helpers/general.php:2302`</small>
+<small>Source: `framework/helpers/general.php:2676`</small>
 
 ### `fw_get_stylesheet_customizations_directory` {#fw_get_stylesheet_customizations_directory}
 
@@ -1087,7 +1091,7 @@ fw_get_url_without_scheme( $url )
 
 Returns the given URL with its scheme stripped down to a protocol-relative '//' prefix.
 
-<small>Source: `framework/helpers/general.php:1937`</small>
+<small>Source: `framework/helpers/general.php:1949`</small>
 
 ### `fw_get_variables_from_file` {#fw_get_variables_from_file}
 
@@ -1156,7 +1160,7 @@ Use this id do not want to enter every time same last two parameters Info: Canno
 
 **Returns** `string`
 
-<small>Source: `framework/helpers/general.php:1650`</small>
+<small>Source: `framework/helpers/general.php:1662`</small>
 
 ### `fw_human_bytes` {#fw_human_bytes}
 *since 2.4.17*
@@ -1174,7 +1178,7 @@ Convert bytes to human readable format
 
 **Returns** `string`
 
-<small>Source: `framework/helpers/general.php:1744`</small>
+<small>Source: `framework/helpers/general.php:1756`</small>
 
 ### `fw_human_time` {#fw_human_time}
 
@@ -1193,7 +1197,7 @@ then you can use this string how you want, for e.g. append ' ago' =&gt; '2 minut
 
 **Returns** `string`
 
-<small>Source: `framework/helpers/general.php:1687`</small>
+<small>Source: `framework/helpers/general.php:1699`</small>
 
 ### `fw_id_to_title` {#fw_id_to_title}
 
@@ -1209,7 +1213,7 @@ Try to make user friendly title from an id
 
 **Returns** `string` 'Hello world'
 
-<small>Source: `framework/helpers/general.php:1909`</small>
+<small>Source: `framework/helpers/general.php:1921`</small>
 
 ### `fw_image_tag` {#fw_image_tag}
 *🔌 pluggable*
@@ -1218,7 +1222,45 @@ Try to make user friendly title from an id
 fw_image_tag( $source, $args = array() )
 ```
 
-Builds a responsive img tag for an attachment ID or image URL with sizing, srcset and loading hints.
+Builds the image markup for an attachment ID or image URL: one responsive &lt;img&gt;, or a &lt;picture&gt; when the image changes per device.
+
+Takes every argument fw_image_tag_basic() takes, plus:
+ - art         Per-device crops/images, from fw_image_art_resolve():
+               array( 'base'|'md'|'lg' =&gt; array( 'source' =&gt; attachment id,
+               'ratio' =&gt; '3/4', 'focal' =&gt; '50% 30%', 'sizes' =&gt; '' ) ).
+               When a device differs from the main image, the result is a
+               &lt;picture&gt; with a &lt;source&gt; per breakpoint (phone &lt; 768,
+               tablet &lt; 992, desktop &lt; 1200); the &lt;img&gt; stays the main
+               (large-desktop) picture and the fallback.
+ - lazy_attrs  true = write src/srcset as data-fw-lazy-src / data-fw-lazy-srcset
+               (on the &lt;img&gt; and every &lt;source&gt;), for a script that loads the
+               image itself just before it is shown (e.g. a slider's later
+               slides). Nothing loads until the script swaps them back.
+ - preload     true (with fetchpriority 'high') = also print one
+               &lt;link rel="preload" as="image"&gt; per device range, marked
+               data-fw-hoist so the Asset Optimizer moves them into &lt;head&gt;.
+               Each link carries its own media query, so a phone preloads the
+               phone crop and never the desktop one.
+ - inline_style false = no inline width/aspect-ratio/object-fit style; for
+               elements whose own CSS sizes the image (e.g. a cover background).
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$source` | `int\|string` | Attachment ID OR an image URL (art needs an ID). |
+| `$args` | `array` | — |
+
+**Returns** `string`
+
+<small>Source: `framework/helpers/general.php:2363`</small>
+
+### `fw_image_tag_basic` {#fw_image_tag_basic}
+*🔌 pluggable*
+
+```php
+fw_image_tag_basic( $source, $args = array() )
+```
+
+Builds a responsive img tag for an attachment ID or image URL with sizing, srcset and loading hints. Called by fw_image_tag(), which adds per-device &lt;picture&gt; output on top; call fw_image_tag() in element views.
 
 Modern &lt;img&gt; builder shared across shortcodes (media-image, reviews-table …).
 
@@ -1242,7 +1284,83 @@ Improvements over hand-built &lt;img&gt; tags from the Unyson era:
 
 **Returns** `string`
 
-<small>Source: `framework/helpers/general.php:2207`</small>
+<small>Source: `framework/helpers/general.php:2501`</small>
+
+### `fw_img_attachment_id_from_url` {#fw_img_attachment_id_from_url}
+*🔌 pluggable*
+
+```php
+fw_img_attachment_id_from_url( $url )
+```
+
+The attachment id behind an uploaded image URL, or 0.
+
+Memoized, because attachment_url_to_postid() is a database query and a page
+can render the same image many times. Also retries with the other scheme: a
+site that moved to https after its images were uploaded stores http URLs
+that otherwise resolve to nothing.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$url` | `string` | — |
+
+**Returns** `int`
+
+<small>Source: `framework/helpers/general.php:2209`</small>
+
+### `fw_img_responsive_attr_html` {#fw_img_responsive_attr_html}
+*🔌 pluggable*
+
+```php
+fw_img_responsive_attr_html( $url, $att_id = 0, $sizes = '' )
+```
+
+fw_img_responsive_atts() rendered as escaped attribute text, ready to drop into an existing &lt;img&gt;. Returns '' when there is nothing to add, and always carries its own leading space so it can be concatenated directly.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$url` | `string` | — |
+| `$att_id` | `int` | — |
+| `$sizes` | `string` | — |
+
+**Returns** `string`
+
+<small>Source: `framework/helpers/general.php:2316`</small>
+
+### `fw_img_responsive_atts` {#fw_img_responsive_atts}
+*🔌 pluggable*
+
+```php
+fw_img_responsive_atts( $url, $att_id = 0, $sizes = '' )
+```
+
+The attributes that make a hand-built &lt;img&gt; responsive: srcset, sizes, width and height.
+
+Why this is shared rather than per-element: an element that builds its own
+&lt;img&gt; from an image option gets only a URL, so it emits a single fixed file
+at whatever size happens to be stored - one width for a phone and a 5K
+monitor alike. Measured on a real page, a card rendered about 420 CSS px
+wide was downloading a 768px file, and the element offered the browser no
+smaller alternative because it emitted no srcset at all. Most of the
+bundled elements had the same gap.
+
+It also returns width/height, which is what stops the layout jumping while
+the image loads - the "image elements do not have explicit width and
+height" audit.
+
+Returns an EMPTY array when the URL is not a local attachment (an external
+image, or an SVG with no intrinsic size WordPress tracks), so a caller can
+merge it unconditionally and simply get nothing extra.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$url` | `string` | The image URL as stored by the option. |
+| `$att_id` | `int` | Optional known attachment id, to skip the lookup. |
+| `$sizes` | `string` | Optional `sizes` value; otherwise WordPress's default. |
+
+**Returns** `array&lt;string,string\|int&gt;`
+
+<small>Source: `framework/helpers/general.php:2266`</small>
 
 ### `fw_include_file_isolated` {#fw_include_file_isolated}
 
@@ -1296,7 +1414,7 @@ Check is the current value is instance of FW_Callback class
 
 **Returns** `bool`
 
-<small>Source: `framework/helpers/general.php:2374`</small>
+<small>Source: `framework/helpers/general.php:2748`</small>
 
 ### `fw_is_cli` {#fw_is_cli}
 *since 2.6.16*
@@ -1309,7 +1427,7 @@ Check for command line interface
 
 **Returns** `bool`
 
-<small>Source: `framework/helpers/general.php:2384`</small>
+<small>Source: `framework/helpers/general.php:2758`</small>
 
 ### `fw_is_editor_context` {#fw_is_editor_context}
 *since 2.16.23*
@@ -1349,7 +1467,7 @@ If currently is a Post Edit page display/submit
 
 **Returns** `bool`
 
-<small>Source: `framework/helpers/general.php:1782`</small>
+<small>Source: `framework/helpers/general.php:1794`</small>
 
 ### `fw_is_real_post_save` {#fw_is_real_post_save}
 *⚠️ deprecated*
@@ -1378,7 +1496,7 @@ and handle different save cases in their scripts using wp functions
 
 **Returns** `bool`
 
-<small>Source: `framework/helpers/general.php:1497`</small>
+<small>Source: `framework/helpers/general.php:1509`</small>
 
 ### `fw_is_valid_domain_name` {#fw_is_valid_domain_name}
 
@@ -1388,7 +1506,7 @@ fw_is_valid_domain_name( $domain_name )
 
 Returns whether the given string is a syntactically valid domain name.
 
-<small>Source: `framework/helpers/general.php:1636`</small>
+<small>Source: `framework/helpers/general.php:1648`</small>
 
 ### `fw_locate_theme_path` {#fw_locate_theme_path}
 
@@ -1437,7 +1555,7 @@ Make stylesheet contents (portable) independent of directory location For e.g. r
 
 **Returns** `bool\|string` false - on failure; string - stylesheet contents
 
-<small>Source: `framework/helpers/general.php:1983`</small>
+<small>Source: `framework/helpers/general.php:1995`</small>
 
 ### `fw_min_uri` {#fw_min_uri}
 *🔌 pluggable*
@@ -1482,7 +1600,7 @@ Return types from file extensions ex : input array( 'png', 'jpg', 'zip' ) =&gt; 
 
 **Returns** `array`
 
-<small>Source: `framework/helpers/general.php:2163`</small>
+<small>Source: `framework/helpers/general.php:2175`</small>
 
 ### `fw_oembed_get` {#fw_oembed_get}
 
@@ -1499,7 +1617,7 @@ This function is a wrapper function that set correct width and height for iframe
 
 **Returns** `bool\|string`
 
-<small>Source: `framework/helpers/general.php:1843`</small>
+<small>Source: `framework/helpers/general.php:1855`</small>
 
 ### `fw_prepare_option_value` {#fw_prepare_option_value}
 
@@ -1562,7 +1680,7 @@ Try to find file path by its uri and read the file contents
 
 **Returns** `bool\|string` false or string - the file contents
 
-<small>Source: `framework/helpers/general.php:1948`</small>
+<small>Source: `framework/helpers/general.php:1960`</small>
 
 ### `fw_render_view` {#fw_render_view}
 *🔌 pluggable*
@@ -1592,7 +1710,7 @@ fw_resize( $url, $width = false, $height = false, $crop = false )
 
 Resizes an image URL to the given dimensions via FW_Resize, returning the original URL on failure.
 
-<small>Source: `framework/helpers/general.php:2177`</small>
+<small>Source: `framework/helpers/general.php:2189`</small>
 
 ### `fw_secure_rand` {#fw_secure_rand}
 
@@ -1608,7 +1726,7 @@ http://www.zimuel.it/en/strong-cryptography-in-php/
 
 **Returns** `string`
 
-<small>Source: `framework/helpers/general.php:1871`</small>
+<small>Source: `framework/helpers/general.php:1883`</small>
 
 ### `fw_set_db_customizer_option` {#fw_set_db_customizer_option}
 
@@ -1740,7 +1858,7 @@ fw_string_to_icon_html( $icon, array $attributes = array() )
 
 **Returns** `string`
 
-<small>Source: `framework/helpers/general.php:2062`</small>
+<small>Source: `framework/helpers/general.php:2074`</small>
 
 ### `fw_stripslashes_deep_keys` {#fw_stripslashes_deep_keys}
 
@@ -1760,7 +1878,7 @@ fw_strlen( $string )
 
 Returns the UTF-8 length of a string, using mb_strlen() when available.
 
-<small>Source: `framework/helpers/general.php:1770`</small>
+<small>Source: `framework/helpers/general.php:1782`</small>
 
 ### `fw_typography_size_css` {#fw_typography_size_css}
 *🔌 pluggable*
@@ -1778,7 +1896,7 @@ Resolve a typography `size` value to a CSS length string, tolerating every shape
 
 **Returns** `string` CSS length, or '' when there's nothing to emit.
 
-<small>Source: `framework/helpers/general.php:2404`</small>
+<small>Source: `framework/helpers/general.php:2778`</small>
 
 ### `fw_unique_increment` {#fw_unique_increment}
 

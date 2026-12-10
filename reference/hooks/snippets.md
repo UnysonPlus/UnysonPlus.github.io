@@ -28,7 +28,7 @@ Filters the supports array (title, editor, revisions) used when registering the 
 ```php
 add_filter( 'fw_ext_snippets_feature_supports', $callback );
 ```
-<small>Fired in: `framework/extensions/snippets/class-fw-extension-snippets.php:506`</small>
+<small>Fired in: `framework/extensions/snippets/class-fw-extension-snippets.php:399`</small>
 
 ### `fw_ext_snippets_post_type_name` {#h-fw-ext-snippets-post-type-name}
 *🧪 filter*
@@ -38,7 +38,7 @@ Filters the singular and plural labels used when registering the snippets post t
 ```php
 add_filter( 'fw_ext_snippets_post_type_name', $callback );
 ```
-<small>Fired in: `framework/extensions/snippets/class-fw-extension-snippets.php:497`</small>
+<small>Fired in: `framework/extensions/snippets/class-fw-extension-snippets.php:390`</small>
 
 ### `fw_ext_snippets_strip_auto_sections` {#h-fw-ext-snippets-strip-auto-sections}
 *🧪 filter*

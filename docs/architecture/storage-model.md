@@ -87,6 +87,25 @@ and 13× on the offending tab. It was a bug in one control, not a limit of serve
 The general lesson generalises past this framework: *"the admin feels slow"* gets attributed to a
 stack's age far more often than anyone profiles it.
 :::
+
+:::note[The builder's option data is cached, not re-sent every open]
+The second half of that same cost was the builder's own item data — every element's option
+definitions, several megabytes of it — which used to be printed **inline into every edit screen**, so
+the browser downloaded it afresh on each page open and nothing could cache it.
+
+It is now written once to a content-hashed file under
+`uploads/unysonplus/builder-data/<var>-<hash>.js` and enqueued as a dependency of the script that
+reads it. The global variable exists before that script runs, exactly as an inline
+`wp_localize_script()` did, so nothing downstream changes — but the browser and any CDN now cache the
+file, and the hash in its name changes only when the data itself does. The handful of per-request
+random ids (the `unique` option type) are blanked before hashing and regenerated in the browser, so
+they can't churn the hash. Stale versions are swept after a one-day grace (long enough for an
+edit screen that was already loading the old copy to finish). If the file can't be written, it falls
+back to the inline path, so the editor never breaks.
+
+Developers can force the inline path for a given script with the
+[`fw:ext:page-builder:localize_cached`](/hooks/page-builder) filter.
+:::
 - **The builder mounts on the Classic Editor screen.** A real coupling to a WordPress surface being
   de-emphasised over time.
 - **DOM depth is middling.** A section renders roughly `section > .fw-container > .fw-row > …` —

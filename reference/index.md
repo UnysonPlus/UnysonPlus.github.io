@@ -16,10 +16,10 @@ scan, so it always matches the shipped code (never hand-written).
 
 ## What's here
 
-- **[Functions](./functions/index.md)** — 844 public helper functions
+- **[Functions](./functions/index.md)** — 1280 public helper functions
   (`fw_` / `unysonplus_` / `upw_` / `sc_` / `fw_ext_`), grouped by subsystem, with signatures,
   parameters, return values and source locations. Pluggable (`function_exists`-guarded) functions are flagged.
-- **[Hooks](./hooks/index.md)** — 342 actions & filters, grouped by subsystem — the
+- **[Hooks](./hooks/index.md)** — 882 actions & filters, grouped by subsystem — the
   supported extension points.
 
 ## What's not here

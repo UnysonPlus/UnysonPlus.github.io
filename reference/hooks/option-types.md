@@ -113,7 +113,7 @@ Filters the preset color palette offered by the Background Pro option type's col
 ```php
 add_filter( 'fw_option_type_background_pro_color_palette', $callback );
 ```
-<small>Fired in: `framework/includes/option-types/background-pro/class-fw-option-type-background-pro.php:267`</small>
+<small>Fired in: `framework/includes/option-types/background-pro/class-fw-option-type-background-pro.php:275`</small>
 
 ### `fw_option_type_spacing_scale` {#h-fw-option-type-spacing-scale}
 *🧪 filter*
@@ -123,7 +123,7 @@ Filters the spacing option type's scale array so a theme or extension can supply
 ```php
 add_filter( 'fw_option_type_spacing_scale', $callback );
 ```
-<small>Fired in: `framework/includes/option-types/spacing/class-fw-option-type-spacing.php:108`</small>
+<small>Fired in: `framework/includes/option-types/spacing/class-fw-option-type-spacing.php:120`</small>
 
 ### `fw_option_type_typography_v2_google_fonts` {#h-fw-option-type-typography-v2-google-fonts}
 *🧪 filter*
@@ -173,7 +173,7 @@ Filters which container types are allowed inside an addable-box option (default:
 ```php
 add_filter( 'fw:option-type:addable-box:limit-container-types', $callback );
 ```
-<small>Fired in: `framework/includes/option-types/addable-box/class-fw-option-type-addable-box.php:121`</small>
+<small>Fired in: `framework/includes/option-types/addable-box/class-fw-option-type-addable-box.php:127`</small>
 
 ### `fw:option-type:addable-popup:value-from-input` {#h-fw-option-type-addable-popup-value-from-input}
 *🧪 filter*

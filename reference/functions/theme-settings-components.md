@@ -14,7 +14,7 @@ hide_table_of_contents: true
 
 | Function | Summary |
 | --- | --- |
-| [`fw_admin_safe_custom_css`](#fw_admin_safe_custom_css) | Make site Custom CSS wp-admin-safe. misc_custom_css is folded into the shared presets stylesheet, which the page builder ALSO loads in wp-admin (canvas WYSIWYG) — so an unscoped top-level `body` / `html` rule (background, overflow, …) would repaint the EDITOR chrome ("the front end leaked into the backend"). This rewrites those global selectors to front-end-only variants (`body:not(.wp-admin)`, `html:not(:has(.wp-admin))`) so a global rule can never leak into the admin, while class/id/descendant rules (`.pb-*`, `.upwc-*`, `#x`) are left untouched so they still skin the builder canvas. Applies to ALL Custom CSS — hand-written OR emitted by the Site Converter — so this cannot recur regardless of who wrote the CSS. Already-scoped selectors are left alone (idempotent). |
+| [`fw_admin_safe_custom_css`](#fw_admin_safe_custom_css) | Make site Custom CSS wp-admin-safe. misc_custom_css is folded into the shared presets stylesheet, which the page builder ALSO loads in wp-admin (canvas WYSIWYG) — so an unscoped top-level `body` / `html` rule (background, overflow, …) would repaint the EDITOR chrome ("the front end leaked into the backend"). This rewrites those global selectors to front-end-only variants (`body:where(:not(.wp-admin))`, `html:where(:not(:has(.wp-admin)))`) so a global rule can never leak into the admin, while class/id/descendant rules (`.pb-*`, `.upwc-*`, `#x`) are left untouched so they still skin the builder canvas. Applies to ALL Custom CSS — hand-written OR emitted by the Site Converter — so this cannot recur regardless of who wrote the CSS. Already-scoped selectors are left alone (idempotent). |
 | [`unysonplus_collect_preset_leaf_keys`](#unysonplus_collect_preset_leaf_keys) | Walk an options schema and collect the LEAF option ids (the keys that actually store a value). Containers (tab / box / group) hold no value of their own, so we recurse through them. Used by the preset migration to copy exactly the preset keys — and nothing else — out of the legacy extension store. |
 | [`unysonplus_icons_settings_options`](#unysonplus_icons_settings_options) | Builds the Icons theme-settings options tree (Library/Browse/Upload installer sub-tabs). |
 | [`unysonplus_migrate_presets_to_theme_store`](#unysonplus_migrate_presets_to_theme_store) | One-time move of saved presets from the legacy theme-INDEPENDENT store (fw_ext_settings_options:shortcodes) into the CURRENT theme's theme-scoped settings (fw_theme_settings_options:&#123;theme-id&#125;). Runs once; the legacy store is left intact as a backup. Only seeds keys not already present in the theme store, and only the preset leaf keys (the Smooth Scroll toggle stays put). |
@@ -49,7 +49,7 @@ hide_table_of_contents: true
 fw_admin_safe_custom_css( $css )
 ```
 
-Make site Custom CSS wp-admin-safe. misc_custom_css is folded into the shared presets stylesheet, which the page builder ALSO loads in wp-admin (canvas WYSIWYG) — so an unscoped top-level `body` / `html` rule (background, overflow, …) would repaint the EDITOR chrome ("the front end leaked into the backend"). This rewrites those global selectors to front-end-only variants (`body:not(.wp-admin)`, `html:not(:has(.wp-admin))`) so a global rule can never leak into the admin, while class/id/descendant rules (`.pb-*`, `.upwc-*`, `#x`) are left untouched so they still skin the builder canvas. Applies to ALL Custom CSS — hand-written OR emitted by the Site Converter — so this cannot recur regardless of who wrote the CSS. Already-scoped selectors are left alone (idempotent).
+Make site Custom CSS wp-admin-safe. misc_custom_css is folded into the shared presets stylesheet, which the page builder ALSO loads in wp-admin (canvas WYSIWYG) — so an unscoped top-level `body` / `html` rule (background, overflow, …) would repaint the EDITOR chrome ("the front end leaked into the backend"). This rewrites those global selectors to front-end-only variants (`body:where(:not(.wp-admin))`, `html:where(:not(:has(.wp-admin)))`) so a global rule can never leak into the admin, while class/id/descendant rules (`.pb-*`, `.upwc-*`, `#x`) are left untouched so they still skin the builder canvas. Applies to ALL Custom CSS — hand-written OR emitted by the Site Converter — so this cannot recur regardless of who wrote the CSS. Already-scoped selectors are left alone (idempotent).
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ unysonplus_migrate_presets_to_theme_store()
 
 One-time move of saved presets from the legacy theme-INDEPENDENT store (fw_ext_settings_options:shortcodes) into the CURRENT theme's theme-scoped settings (fw_theme_settings_options:&#123;theme-id&#125;). Runs once; the legacy store is left intact as a backup. Only seeds keys not already present in the theme store, and only the preset leaf keys (the Smooth Scroll toggle stays put).
 
-<small>Source: `framework/extensions/shortcodes/includes/theme-settings/loader.php:324`</small>
+<small>Source: `framework/extensions/shortcodes/includes/theme-settings/loader.php:374`</small>
 
 ### `unysonplus_presets_in_theme_settings_enabled` {#unysonplus_presets_in_theme_settings_enabled}
 *🔌 pluggable*
@@ -238,7 +238,7 @@ upw_ts_custom_css()
 
 Returns the site-wide custom CSS from Theme Settings, sanitized, or an empty string.
 
-<small>Source: `framework/extensions/shortcodes/includes/theme-settings/miscellaneous-handlers.php:69`</small>
+<small>Source: `framework/extensions/shortcodes/includes/theme-settings/miscellaneous-handlers.php:78`</small>
 
 ### `upw_ts_get_options` {#upw_ts_get_options}
 *🔌 pluggable*
@@ -271,7 +271,7 @@ upw_ts_image_size_crop_map()
 
 Saved crop value → add_image_size() $crop argument.
 
-<small>Source: `framework/extensions/shortcodes/includes/theme-settings/miscellaneous-handlers.php:337`</small>
+<small>Source: `framework/extensions/shortcodes/includes/theme-settings/miscellaneous-handlers.php:350`</small>
 
 ### `upw_ts_maintenance_user_is_allowed` {#upw_ts_maintenance_user_is_allowed}
 *🔌 pluggable*
@@ -282,7 +282,7 @@ upw_ts_maintenance_user_is_allowed()
 
 Returns whether the current logged-in user has a role allowed to bypass maintenance mode.
 
-<small>Source: `framework/extensions/shortcodes/includes/theme-settings/miscellaneous-handlers.php:229`</small>
+<small>Source: `framework/extensions/shortcodes/includes/theme-settings/miscellaneous-handlers.php:238`</small>
 
 ### `upw_ts_merge_into_misc` {#upw_ts_merge_into_misc}
 *🔌 pluggable*
@@ -324,7 +324,7 @@ upw_ts_register_image_sizes()
 
 Registers custom image sizes defined in Theme Settings via add_image_size, skipping reserved or invalid entries.
 
-<small>Source: `framework/extensions/shortcodes/includes/theme-settings/miscellaneous-handlers.php:356`</small>
+<small>Source: `framework/extensions/shortcodes/includes/theme-settings/miscellaneous-handlers.php:369`</small>
 
 ### `upw_ts_selectable_image_sizes` {#upw_ts_selectable_image_sizes}
 *🔌 pluggable*
@@ -341,7 +341,7 @@ Expose custom sizes (with "Show in editor" on) in the media / block-editor size 
 
 **Returns** `array`
 
-<small>Source: `framework/extensions/shortcodes/includes/theme-settings/miscellaneous-handlers.php:386`</small>
+<small>Source: `framework/extensions/shortcodes/includes/theme-settings/miscellaneous-handlers.php:399`</small>
 
 ### `upw_ts_setting` {#upw_ts_setting}
 *🔌 pluggable*

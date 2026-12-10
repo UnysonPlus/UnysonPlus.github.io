@@ -10,15 +10,29 @@ hide_table_of_contents: true
 
 # Core Includes — hooks
 
-**36 hooks** — 0 actions · 36 filters.
+**50 hooks** — 2 actions · 48 filters.
 
 | Hook | Type | Summary |
 | --- | --- | --- |
+| [`fw_admin_app_focus_default`](#h-fw-admin-app-focus-default) | filter | Whether app screens hide the WordPress menu for someone who has not chosen yet. A workspace (FW_Workspaces) turns this on. |
+| [`fw_admin_menu_editor_groups`](#h-fw-admin-menu-editor-groups) | filter | — |
+| [`fw_image_crop_quality`](#h-fw-image-crop-quality) | filter | Encoder quality for generated crops, 1-100. |
+| [`fw_image_crop_widths`](#h-fw-image-crop-widths) | filter | — |
+| [`fw_image_rendition_saved`](#h-fw-image-rendition-saved) | action | Fires after a cropped rendition is written, e.g. to make a WebP copy of it. |
 | [`fw_rate_limit`](#h-fw-rate-limit) | filter | Filters a rate limit before it is applied for an action; return 0 or less to disable limiting for that action. |
 | [`fw_rate_limit_client_ip`](#h-fw-rate-limit-client-ip) | filter | Filters the raw client IP used for rate limiting, for use behind a validated proxy or CDN. |
 | [`fw_update_guard_message`](#h-fw-update-guard-message) | filter | Filters the title of the update-confirmation dialog shown before updating the Unyson+ Framework. |
 | [`fw_update_guard_title`](#h-fw-update-guard-title) | filter | Filters the title of the update-confirmation dialog shown before updating the Unyson+ Framework. |
+| [`fw_upw_default_extensions`](#h-fw-upw-default-extensions) | filter | — |
 | [`fw_upw_internal_post_types`](#h-fw-upw-internal-post-types) | filter | Filters the list of internal WordPress post type keys treated as plumbing (attachment, revision, etc.) and excluded from user content. |
+| [`fw_upw_pinned_layout_tags`](#h-fw-upw-pinned-layout-tags) | filter | Filters the shortcode tags whose page-builder tab an active theme cannot override. |
+| [`fw_upw_seo_plugin_active`](#h-fw-upw-seo-plugin-active) | filter | Filters the name of the detected third-party SEO plugin ('' = none). |
+| [`fw_workspaces_member_home`](#h-fw-workspaces-member-home) | filter | Where members kept out of wp-admin are sent. Membership answers with its account page. Must not be a wp-admin address. |
+| [`fw_workspaces_private_allow`](#h-fw-workspaces-private-allow) | filter | Lets a request through to the front end although the site has no public website. |
+| [`fw_workspaces_register`](#h-fw-workspaces-register) | action | Register workspaces here with fw_register_workspace(). |
+| [`fw:breakpoints`](#h-fw-breakpoints) | filter | — |
+| [`fw:breakpoints:css_sources`](#h-fw-breakpoints-css-sources) | filter | — |
+| [`fw:breakpoints:more`](#h-fw-breakpoints-more) | filter | — |
 | [`fw:dynamic-content:permalink_choices_limit`](#h-fw-dynamic-content-permalink-choices-limit) | filter | Filters the maximum number of permalink choices listed per post type in the dynamic-content link picker (default 200). |
 | [`fw:dynamic-content:tags`](#h-fw-dynamic-content-tags) | filter | Filters the registry of Dynamic Content tags, letting extensions register pickable tags with labels, params, and resolvers. |
 | [`unysonplus_border_presets`](#h-unysonplus-border-presets) | filter | Filters the effective column border presets (saved Theme Settings values or defaults) returned to consumers. |
@@ -27,7 +41,7 @@ hide_table_of_contents: true
 | [`unysonplus_color_presets`](#h-unysonplus-color-presets) | filter | Filters the effective named color presets (saved Theme Settings values or defaults) returned to consumers. |
 | [`unysonplus_container_width_presets`](#h-unysonplus-container-width-presets) | filter | Filters the effective container width presets (saved store values or built-in defaults) returned to consumers. |
 | [`unysonplus_custom_hover_animations`](#h-unysonplus-custom-hover-animations) | filter | Filters the effective custom button hover animations (saved Theme Settings values or seeded samples). |
-| [`unysonplus_default_border_presets`](#h-unysonplus-default-border-presets) | filter | Filters the built-in default column border presets (Card, Outline, Soft Shadow, Hover Lift) before user overrides apply. |
+| [`unysonplus_default_border_presets`](#h-unysonplus-default-border-presets) | filter | Filters the built-in default column border presets (Card, Outline, Soft Shadow, Hover Lift, Hover Grow) before user overrides apply. |
 | [`unysonplus_default_button_color_presets`](#h-unysonplus-default-button-color-presets) | filter | Filters the built-in default button color presets (solid, outline, gradient, link) before user overrides apply. |
 | [`unysonplus_default_button_size_presets`](#h-unysonplus-default-button-size-presets) | filter | Filters the built-in default button size presets (xs through xl) before user overrides apply. |
 | [`unysonplus_default_color_presets`](#h-unysonplus-default-color-presets) | filter | Filters the built-in default named color palette (Primary, Secondary, and the Material-style hues) before user overrides. |
@@ -52,6 +66,52 @@ hide_table_of_contents: true
 | [`unysonplus_type_scale_config`](#h-unysonplus-type-scale-config) | filter | Filters the default modular type-scale config (base size, desktop and mobile ratios, step counts, floor). |
 
 ---
+
+### `fw_admin_app_focus_default` {#h-fw-admin-app-focus-default}
+*🧪 filter*
+
+Whether app screens hide the WordPress menu for someone who has not chosen yet. A workspace (FW_Workspaces) turns this on.
+
+```php
+add_filter( 'fw_admin_app_focus_default', $callback );
+```
+<small>Fired in: `framework/includes/admin-app/class-fw-admin-app.php:220`</small>
+
+### `fw_admin_menu_editor_groups` {#h-fw-admin-menu-editor-groups}
+*🧪 filter*
+
+```php
+add_filter( 'fw_admin_menu_editor_groups', $callback );
+```
+<small>Fired in: `framework/includes/workspaces/class-fw-admin-menu-editor.php:804`</small>
+
+### `fw_image_crop_quality` {#h-fw-image-crop-quality}
+*🧪 filter*
+
+Encoder quality for generated crops, 1-100.
+
+```php
+add_filter( 'fw_image_crop_quality', $callback );
+```
+<small>Fired in: `framework/includes/image-crops.php:148`</small>
+
+### `fw_image_crop_widths` {#h-fw-image-crop-widths}
+*🧪 filter*
+
+```php
+add_filter( 'fw_image_crop_widths', $callback );
+```
+<small>Fired in: `framework/includes/image-crops.php:129`</small>
+
+### `fw_image_rendition_saved` {#h-fw-image-rendition-saved}
+*🎬 action*
+
+Fires after a cropped rendition is written, e.g. to make a WebP copy of it.
+
+```php
+add_action( 'fw_image_rendition_saved', $callback );
+```
+<small>Fired in: `framework/includes/image-crops.php:196`</small>
 
 ### `fw_rate_limit` {#h-fw-rate-limit}
 *🧪 filter*
@@ -93,6 +153,14 @@ add_filter( 'fw_update_guard_title', $callback );
 ```
 <small>Fired in: `framework/includes/update-guard/update-guard.php:54`</small>
 
+### `fw_upw_default_extensions` {#h-fw-upw-default-extensions}
+*🧪 filter*
+
+```php
+add_filter( 'fw_upw_default_extensions', $callback );
+```
+<small>Fired in: `framework/includes/default-extensions.php:38`</small>
+
 ### `fw_upw_internal_post_types` {#h-fw-upw-internal-post-types}
 *🧪 filter*
 
@@ -102,6 +170,80 @@ Filters the list of internal WordPress post type keys treated as plumbing (attac
 add_filter( 'fw_upw_internal_post_types', $callback );
 ```
 <small>Fired in: `framework/includes/post-type-choices.php:24`</small>
+
+### `fw_upw_pinned_layout_tags` {#h-fw-upw-pinned-layout-tags}
+*🧪 filter*
+
+Filters the shortcode tags whose page-builder tab an active theme cannot override.
+
+```php
+add_filter( 'fw_upw_pinned_layout_tags', $callback );
+```
+<small>Fired in: `framework/includes/theme-overrides.php:351`</small>
+
+### `fw_upw_seo_plugin_active` {#h-fw-upw-seo-plugin-active}
+*🧪 filter · 2 call sites*
+
+Filters the name of the detected third-party SEO plugin ('' = none).
+
+```php
+add_filter( 'fw_upw_seo_plugin_active', $callback );
+```
+<small>Fired in: `framework/includes/seo-plugin-detect.php:46`</small>
+
+### `fw_workspaces_member_home` {#h-fw-workspaces-member-home}
+*🧪 filter*
+
+Where members kept out of wp-admin are sent. Membership answers with its account page. Must not be a wp-admin address.
+
+```php
+add_filter( 'fw_workspaces_member_home', $callback );
+```
+<small>Fired in: `framework/includes/workspaces/class-fw-workspaces.php:355`</small>
+
+### `fw_workspaces_private_allow` {#h-fw-workspaces-private-allow}
+*🧪 filter*
+
+Lets a request through to the front end although the site has no public website.
+
+```php
+add_filter( 'fw_workspaces_private_allow', $callback );
+```
+<small>Fired in: `framework/includes/workspaces/class-fw-workspaces.php:797`</small>
+
+### `fw_workspaces_register` {#h-fw-workspaces-register}
+*🎬 action*
+
+Register workspaces here with fw_register_workspace().
+
+```php
+add_action( 'fw_workspaces_register', $callback );
+```
+<small>Fired in: `framework/includes/workspaces/class-fw-workspaces.php:147`</small>
+
+### `fw:breakpoints` {#h-fw-breakpoints}
+*🧪 filter*
+
+```php
+add_filter( 'fw:breakpoints', $callback );
+```
+<small>Fired in: `framework/includes/breakpoints.php:27`</small>
+
+### `fw:breakpoints:css_sources` {#h-fw-breakpoints-css-sources}
+*🧪 filter*
+
+```php
+add_filter( 'fw:breakpoints:css_sources', $callback );
+```
+<small>Fired in: `framework/includes/breakpoints-css.php:23`</small>
+
+### `fw:breakpoints:more` {#h-fw-breakpoints-more}
+*🧪 filter*
+
+```php
+add_filter( 'fw:breakpoints:more', $callback );
+```
+<small>Fired in: `framework/includes/breakpoints.php:93`</small>
 
 ### `fw:dynamic-content:permalink_choices_limit` {#h-fw-dynamic-content-permalink-choices-limit}
 *🧪 filter*
@@ -131,7 +273,7 @@ Filters the effective column border presets (saved Theme Settings values or defa
 ```php
 add_filter( 'unysonplus_border_presets', $callback );
 ```
-<small>Fired in: `framework/includes/presets/border-presets.php:138`</small>
+<small>Fired in: `framework/includes/presets/border-presets.php:155`</small>
 
 ### `unysonplus_button_color_presets` {#h-unysonplus-button-color-presets}
 *🧪 filter · 2 call sites*
@@ -141,7 +283,7 @@ Filters the effective button color presets (saved Theme Settings values or defau
 ```php
 add_filter( 'unysonplus_button_color_presets', $callback );
 ```
-<small>Fired in: `framework/includes/presets/button-presets.php:193`</small>
+<small>Fired in: `framework/includes/presets/button-presets.php:212`</small>
 
 ### `unysonplus_button_size_presets` {#h-unysonplus-button-size-presets}
 *🧪 filter · 2 call sites*
@@ -151,7 +293,7 @@ Filters the effective button size presets (saved Theme Settings values or defaul
 ```php
 add_filter( 'unysonplus_button_size_presets', $callback );
 ```
-<small>Fired in: `framework/includes/presets/button-presets.php:238`</small>
+<small>Fired in: `framework/includes/presets/button-presets.php:257`</small>
 
 ### `unysonplus_color_presets` {#h-unysonplus-color-presets}
 *🧪 filter · 2 call sites*
@@ -181,12 +323,12 @@ Filters the effective custom button hover animations (saved Theme Settings value
 ```php
 add_filter( 'unysonplus_custom_hover_animations', $callback );
 ```
-<small>Fired in: `framework/includes/presets/button-presets.php:323`</small>
+<small>Fired in: `framework/includes/presets/button-presets.php:349`</small>
 
 ### `unysonplus_default_border_presets` {#h-unysonplus-default-border-presets}
 *🧪 filter*
 
-Filters the built-in default column border presets (Card, Outline, Soft Shadow, Hover Lift) before user overrides apply.
+Filters the built-in default column border presets (Card, Outline, Soft Shadow, Hover Lift, Hover Grow) before user overrides apply.
 
 ```php
 add_filter( 'unysonplus_default_border_presets', $callback );
@@ -211,7 +353,7 @@ Filters the built-in default button size presets (xs through xl) before user ove
 ```php
 add_filter( 'unysonplus_default_button_size_presets', $callback );
 ```
-<small>Fired in: `framework/includes/presets/button-presets.php:216`</small>
+<small>Fired in: `framework/includes/presets/button-presets.php:235`</small>
 
 ### `unysonplus_default_color_presets` {#h-unysonplus-default-color-presets}
 *🧪 filter*
@@ -231,7 +373,7 @@ Filters the seeded sample custom button hover animations (Pulse Ring, Swing, etc
 ```php
 add_filter( 'unysonplus_default_custom_hover_animations', $callback );
 ```
-<small>Fired in: `framework/includes/presets/button-presets.php:257`</small>
+<small>Fired in: `framework/includes/presets/button-presets.php:276`</small>
 
 ### `unysonplus_default_font_size_presets` {#h-unysonplus-default-font-size-presets}
 *🧪 filter*
@@ -331,7 +473,7 @@ Filters the global custom CSS string folded into the cacheable presets styleshee
 ```php
 add_filter( 'unysonplus_global_css', $callback );
 ```
-<small>Fired in: `framework/includes/css-tokens.php:1486`</small>
+<small>Fired in: `framework/includes/css-tokens.php:1887`</small>
 
 ### `unysonplus_icon_badge_presets` {#h-unysonplus-icon-badge-presets}
 *🧪 filter · 2 call sites*
@@ -361,7 +503,7 @@ Filters theme-contributed page-level CSS (page background, custom CSS) appended 
 ```php
 add_filter( 'unysonplus_page_css', $callback );
 ```
-<small>Fired in: `framework/includes/dynamic-css.php:138`</small>
+<small>Fired in: `framework/includes/dynamic-css.php:149`</small>
 
 ### `unysonplus_preset_store_extension` {#h-unysonplus-preset-store-extension}
 *🧪 filter · 2 call sites*

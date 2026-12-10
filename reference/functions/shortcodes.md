@@ -10,7 +10,7 @@ hide_table_of_contents: true
 
 # Shortcodes — functions
 
-**345 public functions.** 316 are 🔌 pluggable (`function_exists()`-guarded, so a theme/child can override them).
+**412 public functions.** 365 are 🔌 pluggable (`function_exists()`-guarded, so a theme/child can override them).
 
 | Function | Summary |
 | --- | --- |
@@ -50,8 +50,10 @@ hide_table_of_contents: true
 | [`fw_sc_accordion_format_number`](#fw_sc_accordion_format_number) | Render the numbering label for one accordion item. |
 | [`fw_sc_accordion_int_to_alpha`](#fw_sc_accordion_int_to_alpha) | Excel-style alpha index: 1=a/A, 26=z/Z, 27=aa/AA, 28=ab/AB, ... Clamps n&lt;1 to 1 so non-positive inputs still produce a letter. |
 | [`fw_sc_accordion_int_to_roman`](#fw_sc_accordion_int_to_roman) | Returns the Roman numeral form of a positive integer. Clamps n&lt;1 to 1. |
+| [`fw_sc_bp_layers`](#fw_sc_bp_layers) | The responsive breakpoint → class-infix map every structural shortcode iterates to emit per-device utility classes: base = no infix, md = "-md", lg = "-lg", xl = "-xl". Centralised so section / flexbox / column share ONE definition instead of each re-declaring the literal array( 'base' =&gt; '', 'md' =&gt; '-md', 'lg' =&gt; '-lg' ). |
 | [`fw_sc_design_capable_tags`](#fw_sc_design_capable_tags) | Discovered shortcodes that have designs to manage — a built-in views/designs/registry.php OR one or more installed design packs. |
 | [`fw_sc_design_enqueue`](#fw_sc_design_enqueue) | Enqueue a design's CSS/JS (origin-agnostic), with the shortcode's base handle as a dependency + any declared vendor deps (e.g. 'splide'). Safe to call for built-in designs too. Call from the `fw_ext_shortcodes_enqueue_static:&lt;tag&gt;` handler after resolving the active design. |
+| [`fw_sc_design_enqueue_now`](#fw_sc_design_enqueue_now) | RENDER-TIME design-skin CSS enqueue — the ROBUST path for built-in SKIN designs. |
 | [`fw_sc_design_pack_count`](#fw_sc_design_pack_count) | Number of INSTALLED design packs (origin=uploads) for a shortcode. |
 | [`fw_sc_design_pack_enabled`](#fw_sc_design_pack_enabled) | Whether an installed design pack is enabled. Default true; a disabled map is stored per shortcode (mirrors icon-v3's per-pack toggle). Filterable. |
 | [`fw_sc_design_pack_option_fragments`](#fw_sc_design_pack_option_fragments) | Collect installed design PACKS' option fragments for a shortcode: key =&gt; options-array (the pack's options.php returns $options). The host shortcode merges these into its `design_settings` multi-picker `choices[&lt;key&gt;]` so a pack's controls appear (design-scoped) when selected. |
@@ -61,6 +63,7 @@ hide_table_of_contents: true
 | [`fw_sc_design_set_enabled`](#fw_sc_design_set_enabled) | Enable/disable a design (built-in or pack) for a shortcode by updating the shared `fw_sc_design_packs_disabled` option map (tag =&gt; [disabled keys]). 'default' can never be disabled. Returns true on success. |
 | [`fw_sc_designs`](#fw_sc_designs) | The merged design registry for a shortcode: built-in + installed packs. |
 | [`fw_sc_designs_manage`](#fw_sc_designs_manage) | Every design for a shortcode INCLUDING disabled ones (each with an `enabled` flag), for the management UI. Thin wrapper over fw_sc_designs( $tag, true ). |
+| [`fw_sc_resp_value`](#fw_sc_resp_value) | Read a responsive &#123; base, md, lg, xl &#125; option value from a shortcode's $atts, tolerating a legacy flat scalar (which folds into `base`; md/lg/xl blank). The structural shortcodes (section / flexbox / column) all store their per-device controls this way, so this is the single reader they share — replacing the per-view `$fx_resp` closure and the repeated `if ( ! is_array( $v ) ) &#123; $v = array( 'base' =&gt; (string) $v ); &#125;` blocks. |
 | [`fw_text_expander_add_class`](#fw_text_expander_add_class) | Append CSS classes to a paragraph token's opening tag. If the token already has a `class="..."` attribute, merge into it; otherwise add a fresh class attribute. Used by the per-element color picks to color visible / hidden paragraphs independently. |
 | [`fw_text_expander_append_html_simple`](#fw_text_expander_append_html_simple) | Append HTML to a paragraph token's inner (immutable return). Used to inject buttons / bridge spans into specific paragraphs. |
 | [`fw_text_expander_inline_text`](#fw_text_expander_inline_text) | Reduce HTML to a clean inline string by stripping every &lt;p&gt; wrapper. Used only for the native &lt;details&gt; summary. |
@@ -86,15 +89,19 @@ hide_table_of_contents: true
 | [`sc_avatar_initials`](#sc_avatar_initials) | Derives 1-2 uppercase initials from a name, or from an explicit override. |
 | [`sc_bac_color_var`](#sc_bac_color_var) | Read a compact-color att and, if a CUSTOM hex was picked, return a CSS var declaration "&lt;name&gt;:&lt;hex&gt;;". Preset (class) picks fall back to the stylesheet default (return ''). Mirrors image-box's accent/overlay vars. |
 | [`sc_bac_image`](#sc_bac_image) | Resolve an upload att to [ url, alt ] (full-size url, alt from the library). |
+| [`sc_bac_img_html`](#sc_bac_img_html) | One comparison photo through the shared renderer: pre-cropped files at the desktop Image Ratio, plus a &lt;picture&gt; source per device when "Crop on Smaller Screens" is set. Both photos are passed the same ratio, crops and focal point, so they always line up. Falls back to the plain responsive &lt;img&gt; for a URL-only image. |
+| [`sc_bac_main_ratio`](#sc_bac_main_ratio) | The Image Ratio class ('ratio-16-9', 'original') as a ratio string ('16/9', '' = uncropped). |
 | [`sc_bac_registry`](#sc_bac_registry) | Returns the cached before-after design registry array. |
 | [`sc_bac_render`](#sc_bac_render) | Renders the before-after shortcode, dispatching to the comparison or spotlight type. |
 | [`sc_bac_render_comparison`](#sc_bac_render_comparison) | Renders the before-after comparison (slider) variant markup for the given images and design. |
 | [`sc_bac_render_spotlight`](#sc_bac_render_spotlight) | Renders the before-after spotlight (reveal) variant markup for the given images and design. |
+| [`sc_bg_pro_overlay_image`](#sc_bg_pro_overlay_image) | JUST the overlay tint of a background-pro value as a CSS `background-image` value (gradient + flat colour), or '' when none. `sc_bg_pro_style` folds the overlay into the section's OWN `background-image`, which paints BEHIND a VIDEO background (the video is a separate JS-injected `fs-background-container` element on top). So when a section has a video, the caller renders THIS as a real overlay LAYER above the video instead, keeping white hero text legible over the footage (the openhero hero: heading vanished as the video reveal brightened). |
 | [`sc_bg_pro_style`](#sc_bg_pro_style) | Compile a `background-pro` value into an inline CSS style string. |
 | [`sc_bg_pro_video_attr`](#sc_bg_pro_video_attr) | Compile a `background-pro` value's video layer into the Formstone `data-background-options` attribute (the existing section video player). Returns an empty array when video is disabled / has no source — the caller then knows not to add the `background-video` class. |
 | [`sc_bi_fmt`](#sc_bi_fmt) | Format "HH:MM" per 12/24-hour. |
 | [`sc_bi_mins`](#sc_bi_mins) | "HH:MM" -&gt; minutes since midnight, or null if invalid. |
 | [`sc_bi_render`](#sc_bi_render) | Renders the business-info shortcode markup for the resolved design. |
+| [`sc_box_preset_has_padding`](#sc_box_preset_has_padding) | Whether the Box Preset behind a `boxp-&#123;slug&#125;` class sets its own padding. A padded preset insets the WHOLE card, so card elements whose body adds its own padding (a flush-image card) use this to avoid stacking the two insets. |
 | [`sc_bq_render`](#sc_bq_render) | Renders the blockquote shortcode markup for the resolved design. |
 | [`sc_build_wrapper_attr`](#sc_build_wrapper_attr) | Builds the outer wrapper attributes (base class, unique id, extra attrs) for a shortcode. |
 | [`sc_button_kses_label`](#sc_button_kses_label) | Sanitize a button label that may contain an inline &lt;svg&gt; icon (or basic inline formatting) without flattening it to escaped source text. |
@@ -129,7 +136,25 @@ hide_table_of_contents: true
 | [`sc_easing_field`](#sc_easing_field) | Build a POPOVER easing picker option (scalar passthrough value = the easing key). $args: label, desc, value (default key, defaults to 'default'). |
 | [`sc_easing_gsap`](#sc_easing_gsap) | Resolve an easing key to the nearest GSAP ease name ('' = default). |
 | [`sc_easing_image_choices`](#sc_easing_image_choices) | Build the image-picker tiles (key =&gt; &#123;small,large,label&#125;) pointing at the curve SVGs. |
+| [`sc_easing_normalize`](#sc_easing_normalize) | A saved easing value in today's form: the Animation Engine's older short keys (Interactions, States, Scroll Keyframes: out / inout / in / back / sine) become their exact "Classic" entries, and a custom curve is kept only as a well-formed cubic-bezier(x1, y1, x2, y2) with x1 / x2 in 0..1. |
 | [`sc_editor_notice`](#sc_editor_notice) | Returns an italic editor-only placeholder notice div wrapping the escaped text. |
+| [`sc_effects_apply_wrapper`](#sc_effects_apply_wrapper) | — |
+| [`sc_effects_backdrop_css`](#sc_effects_backdrop_css) | — |
+| [`sc_effects_blend_choices`](#sc_effects_blend_choices) | — |
+| [`sc_effects_color`](#sc_effects_color) | Normalise an rgba-color-picker value (string, or &#123;color,opacity&#125;) to a CSS colour, or '' . |
+| [`sc_effects_cursor_choices`](#sc_effects_cursor_choices) | — |
+| [`sc_effects_f`](#sc_effects_f) | Trim a float for CSS: 1.000 → 1, 1.250 → 1.25. |
+| [`sc_effects_filter_css`](#sc_effects_filter_css) | — |
+| [`sc_effects_grouped`](#sc_effects_grouped) | Wrap the flat Effects fields in `group` boxes, one per section (a new group starts at every *_head heading). `group` is a layout container only, so the values stay flat on $atts. |
+| [`sc_effects_inject_tab`](#sc_effects_inject_tab) | Append the shared Effects tab to every tab-structured shortcode option set. Guarded: skips an option set that is not laid out as tabs (so a flat / utility shortcode is left alone), and never double-adds. `sc_effects_tab_shortcodes` filters the tag denylist. |
+| [`sc_effects_inline_css`](#sc_effects_inline_css) | Build the inline CSS declaration string for an element's effects, or '' when nothing is set. Only non-default values emit, so an element with an untouched Effects tab gets no extra style. |
+| [`sc_effects_needs_wrapper`](#sc_effects_needs_wrapper) | An element whose ONLY styling is an effect still needs its wrapper, so the inline CSS has somewhere to live. A plain heading / button normally skips the wrapper; this forces it when any effect is set (mirrors how Interactions and States opt an element into a wrapper). |
+| [`sc_effects_num`](#sc_effects_num) | — |
+| [`sc_effects_origin_choices`](#sc_effects_origin_choices) | — |
+| [`sc_effects_shadows_css`](#sc_effects_shadows_css) | addable-box of box-shadow → a `box-shadow` value (layers joined), or '' . |
+| [`sc_effects_transform_css`](#sc_effects_transform_css) | The transform + transform-origin, as [ 'transform' =&gt; …, 'origin' =&gt; … ]. |
+| [`sc_effects_transition_css`](#sc_effects_transition_css) | — |
+| [`sc_effects_vars_css`](#sc_effects_vars_css) | addable-box of &#123;name,val&#125; → `--name:value;…`, or '' . Names are kept to CSS-var-safe characters. |
 | [`sc_element_scope_class`](#sc_element_scope_class) | Derive a prefix-independent scope class for per-element Custom CSS — e.g. `u1a2b3c4d`. Derived from `unique_id` ALONE (fixed 8-char slug, leading `u` so it's a valid class start) so the front-end wrapper and the per-page CSS aggregator (framework/includes/dynamic-css.php) compute the SAME class without needing to know each shortcode's type-specific unique_id_prefix. |
 | [`sc_element_unique_class`](#sc_element_unique_class) | Derive the element's prefixed unique class — e.g. `bt-1a2b3c4d`. |
 | [`sc_emit_button_admin_preview_css`](#sc_emit_button_admin_preview_css) | Theme Settings → Buttons → Color Presets renders each row's preview as `&lt;span class="btn btn-preview-&#123;id&#125;"&gt;Name&lt;/span&gt;` inside the postbox header. fw-settings.css supplies the base `.btn` shape, but its color/bg come from an inline `&lt;style&gt;` block that postbox-header CSS can steamroll. This emitter adds a more-specific rule that forces a visible button look in that exact context. |
@@ -142,7 +167,10 @@ hide_table_of_contents: true
 | [`sc_emit_color_select_admin_css`](#sc_emit_color_select_admin_css) | Color each &lt;option&gt; in any Styling-tab color dropdown according to its palette color. Scoped by `select.sc-color-text` and `select.sc-color-bg`, which sc_color_field() adds automatically — so adding a new custom color field (via sc_color_field) gets the visual preview for free, with no change needed to this emitter. |
 | [`sc_emit_font_size_select_admin_css`](#sc_emit_font_size_select_admin_css) | Size each &lt;option&gt; in any Styling-tab font-size dropdown proportionally to its preset value. Linear-mapped to [12, 32]px so the dropdown stays usable while preserving relative ordering. Scoped by `select.sc-font-size`, which sc_font_size_field() adds automatically. |
 | [`sc_emit_styling_admin_css`](#sc_emit_styling_admin_css) | Admin-CSS for the Styling tab — flexes the nested per-side group (`.fw-backend-options-group.sc-spacing-row`) so the 4 Top/Right/Bottom/Left dropdowns share a single row, and overrides short-select's fixed 100px width so they fill the available cell. |
+| [`sc_enqueue_lightbox`](#sc_enqueue_lightbox) | Enqueue the shared, dependency-free lightbox (overlay CSS + delegated-handler JS). Any `&lt;a href="&lt;full&gt;" data-fw-lightbox="&lt;group&gt;"&gt;` (optional `data-fw-caption`) opens it on click. Used by the Gallery and Media Image shortcodes; the assets live beside the gallery (its original home) but carry a neutral `fw-lightbox` handle so ANY shortcode can reuse them and the file loads once. Safe to call repeatedly. |
 | [`sc_eval_display_conditions`](#sc_eval_display_conditions) | Display Conditions — per-element visibility gate (the Theme Builder "show this element when…" feature). Mirrors Divi's render-then-strip model: the element renders normally, then its output is discarded if its conditions don't pass. |
+| [`sc_exit_effects`](#sc_exit_effects) | The Exit Animation effects. Every exit is an ENTRANCE PLAYED BACKWARDS (`animation-direction: reverse` on the entrance's own keyframes), so no extra Animate.css partials ship and an exit always matches the look of its entrance. Each row: exit key =&gt; [ label, entrance keyframe it reverses, reversed?, group ]. Up/Down swap when reversed (Fade In Up rises from below; run backwards it sinks = Fade Out Down); Left/Right and the corners keep their names (Fade In Left comes from the left; backwards it leaves to the left). Hinge is already an exit in Animate.css, so it plays forwards. |
+| [`sc_exit_resolve`](#sc_exit_resolve) | Resolve an Exit Animation choice to what the runtime plays: array( keyframe effect class, reversed? ). 'reverse' = the element's own entrance run backwards (an attention-seeker, or no entrance at all, falls back to a plain fade, since those have no "hidden" start to return to). |
 | [`sc_expand_multi_animation_fields`](#sc_expand_multi_animation_fields) | Expand `anim_meta['multi']` module fields into up to $max instance slots (base + `&lt;key&gt;__2..__N`). Each field (base and slot) is tagged `anim_meta['multi_base']` (the base key) and `anim_meta['multi_index']` (1..N) so the container can group slots under one inserter tile and reveal the next empty one on "Add". Single-instance fields pass through untouched, order kept. |
 | [`sc_ext_page_builder_is_builder_post`](#sc_ext_page_builder_is_builder_post) | Adds 'unyson page-builder' body classes when the current post uses the page builder. |
 | [`sc_extract_spacing_classes`](#sc_extract_spacing_classes) | Removes the spacing atts and returns their flattened, sanitized margin/padding class names. |
@@ -154,7 +182,9 @@ hide_table_of_contents: true
 | [`sc_fl_icon`](#sc_fl_icon) | Renders a feature-list picked icon via the central icon renderer, falling back to inline font/upload markup. |
 | [`sc_fl_render`](#sc_fl_render) | Renders the feature-list shortcode, resolving its design and folding legacy icon/badge designs into the new model. |
 | [`sc_flatten_spacing_value`](#sc_flatten_spacing_value) | Flatten the nested value of a `spacing` option (margin + padding subtrees, each with all/top/right/bottom/left slots holding Bootstrap utility class names) into a flat list of class-safe strings. |
+| [`sc_focal_point_choices`](#sc_focal_point_choices) | The nine focal points (object-position values), as the Image element offers them. |
 | [`sc_font_size_field`](#sc_font_size_field) | Build a single font-size-preset select field for the Styling tab. |
+| [`sc_free_box`](#sc_free_box) | The Freeform box of an item (roadmap 7h), from its hidden `free_box` att: JSON &#123;x, y, w, z&#125; with x and w in % of the Freeform canvas width, y in px from its top, z the layer. Null when the item has none. `o` is the stacking order on small screens: top to bottom, then left to right. |
 | [`sc_gallery_caption_text`](#sc_gallery_caption_text) | Resolve the caption string for one item from the chosen source field. Returns '' when the source field is empty. |
 | [`sc_gallery_gap_css`](#sc_gallery_gap_css) | Resolve a Gap-Scale slug (e.g. "3") to a CSS length for the layout `gap`. Returns `var(--gap-&lt;slug&gt;, &lt;fallback&gt;)` so it stays live with the site's Spacing → Gap Scale presets (css-tokens.php emits the `--gap-*` tokens). Empty slug (the "None" choice) → 0. |
 | [`sc_gallery_gap_size`](#sc_gallery_gap_size) | Like sc_gallery_gap_css() but returns the CONCRETE size string (e.g. "1rem") from the live Gap Scale — for places that need a real length, not a CSS var (e.g. Splide's JS `gap` option in the Carousel design). |
@@ -164,13 +194,14 @@ hide_table_of_contents: true
 | [`sc_gallery_ratio_css`](#sc_gallery_ratio_css) | Map a saved ratio key (e.g. '4-3') to a CSS aspect-ratio value ('4 / 3'). 'original' (or unknown) returns '' so the caller can skip the property. |
 | [`sc_gallery_render_tile`](#sc_gallery_render_tile) | Renders a single gallery tile, wiring click action, captions, hover zoom, and box/image styling. |
 | [`sc_get_advanced_tab`](#sc_get_advanced_tab) | Returns a reusable "Advanced" tab for shortcodes. Includes Unique ID, CSS ID, and CSS Class. |
-| [`sc_get_animation_fields`](#sc_get_animation_fields) | Returns the inner fields for the Animations tab. |
+| [`sc_get_animation_fields`](#sc_get_animation_fields) | — |
 | [`sc_get_border_preset_choices`](#sc_get_border_preset_choices) | Dropdown choices for a column's Border Preset picker, sourced from the saved Border Presets (Theme Settings → General → Borders). Each preset's name-based slug becomes the option value `boxp-&#123;slug&#125;` (matching the generated CSS class in css-tokens.php). A blank "None" is prepended. Adding a preset in Theme Settings instantly shows up in every Column's Border Preset dropdown. |
 | [`sc_get_button_size_choices`](#sc_get_button_size_choices) | Returns dropdown choices for a button's size picker, sourced from the user's saved button size presets (Theme Settings → Buttons → Sizes). Each preset's `slug` becomes the option value `btn-&#123;slug&#125;`. Adding a row in Theme Settings instantly shows up in every Button shortcode's Size dropdown. |
 | [`sc_get_button_style_choices`](#sc_get_button_style_choices) | Returns dropdown choices for a button's style / outline picker, sourced from the user's saved button color presets (Theme Settings → Buttons). Each preset's `id` becomes the option value `btn-&#123;id&#125;` (filled) or `btn-outline-&#123;id&#125;` (outline). Adding a row in Theme Settings instantly shows up in every Button shortcode's dropdown. |
 | [`sc_get_button_style_default`](#sc_get_button_style_default) | The default Button Style for a freshly-added button: the first REAL preset (Primary, in the default order) — NOT the bare `.btn` base. `sc_get_button_style_choices()` prepends a `'' =&gt; Default` row, so the naive `key()` of the first choice is `''` (an unstyled button); this skips that leading blank and returns the first non-empty `btn-&#123;slug&#125;` key so a dropped-in CTA looks intentional out of the box. The blank "Default" row stays selectable (and the Site Converter still sets it explicitly). Returns '' only when no presets exist. |
 | [`sc_get_color_preset_slug_choices`](#sc_get_color_preset_slug_choices) | Slug-keyed choices for any select that picks a Color Preset by slug (e.g. Theme Settings → Buttons color fields). Returns `[ '' =&gt; 'Default', slug =&gt; display_name, … ]`. Pairs with `sc_emit_color_preset_select_admin_css` for option-level colouring. |
 | [`sc_get_color_select_choices`](#sc_get_color_select_choices) | Builds select choices from the color presets, keyed by kind-slug, for a color-picker field. |
+| [`sc_get_effects_fields`](#sc_get_effects_fields) | The inner fields of the shared "Effects" tab. Flat (no value-nesting groups), except the two addable-box repeaters (stacked shadows + CSS variables), so the wrapper filter can read each value straight off $atts. |
 | [`sc_get_font_size_preset_choices`](#sc_get_font_size_preset_choices) | Builds select choices from font-size/text-style presets that set any typographic property. |
 | [`sc_get_gap_select_choices`](#sc_get_gap_select_choices) | Returns dropdown choices for a column-gap picker, sourced from the live Gap Scale (Theme Settings → General → Spacing → Gaps, or plugin defaults). |
 | [`sc_get_hover_animation_choices`](#sc_get_hover_animation_choices) | Choices for a button's Hover Animation picker. The built-in values are CSS classes shipped in button/static/css/hover-fx.css — MOTION-ONLY effects (transform / shadow / radius / text) that layer over any button preset (solid, outline, gradient) without touching its colors. The user's Custom Hover Animations (Theme Settings → Buttons) are appended as `btnfx-c-&#123;slug&#125;` entries, generated into the preset stylesheet by css-tokens.php. (Flat map: no optgroups.) |
@@ -182,6 +213,7 @@ hide_table_of_contents: true
 | [`sc_get_shortcode_attr`](#sc_get_shortcode_attr) | Get Shortcode Attributes |
 | [`sc_get_spacing_select_choices`](#sc_get_spacing_select_choices) | Returns the spacing-utility choices for a select field with the given prefix. Reads the live spacing scale (Theme Settings override or plugin defaults) so adding entries in Shortcode Settings → General → Spacing immediately appears in every Styling-tab Margin/Padding dropdown across all shortcodes. |
 | [`sc_get_table_preset_choices`](#sc_get_table_preset_choices) | Table Preset choices for the Table shortcode's `table-style-picker` field: `tbl-&#123;slug&#125; =&gt; Name`, with a blank "None" prepended. The slug matches the generated CSS class in css-tokens.php. Adding a preset in Shortcode Settings → Components → Tables instantly shows up here. |
+| [`sc_has_responsive_position`](#sc_has_responsive_position) | True when element_position / element_overflow set any md/lg/xl override (so the wrapper needs the scope class for sc_position_responsive_css()'s @media rules to target). |
 | [`sc_hl_render`](#sc_hl_render) | Renders the highlight-text shortcode, resolving its effect, tag, alignment, and text content. |
 | [`sc_hover_collection_items`](#sc_hover_collection_items) | The narrow registry of collections whose VIEW stamps the per-card HOVER attrs on each item (via upw_hover_collection_item_attr, applied in the view). The engine Hover module skips the wrapper ONLY for these, so hover isn't lost on collections that aren't wired yet. Gallery is wired; add an element here only once its view stamps the item hover. |
 | [`sc_hover_item_markup`](#sc_hover_item_markup) | Per-item hover markup pieces for a collection view. Returns array( 'class' =&gt; ' sc-hover ...', 'attr' =&gt; ' data-hover="..." ...' ) to splice onto each item element — honouring the "Hover Target" scope (empty strings when scope is "Whole element", no hover, or the engine is inactive). Keeps every collection view's stamping identical to the Gallery reference. |
@@ -195,11 +227,12 @@ hide_table_of_contents: true
 | [`sc_icon_enqueue_lottie`](#sc_icon_enqueue_lottie) | Enqueue the bundled lottie-web player + the UnysonPlus hydrator, once. Called from sc_icon_render() only when a Lottie icon is actually output, so pages without animated icons never load the ~168 KB player. |
 | [`sc_icon_enqueue_pack`](#sc_icon_enqueue_pack) | Enqueue only the icon pack CSS a single icon-v2 value needs. Safe to call repeatedly (WP dedupes by handle). No-op for uploads / none / unknown. |
 | [`sc_icon_enqueue_rive`](#sc_icon_enqueue_rive) | Enqueue the bundled Rive canvas runtime (rive.js + rive.wasm) + the UnysonPlus hydrator, once. Called from sc_icon_render() only when a Rive icon is actually output, so pages without a Rive icon never load the heavy (~2 MB) WASM runtime. The hydrator pins the WASM URL to our bundled copy via the localized upwRiveWasm, so the runtime never reaches out to a CDN. |
-| [`sc_icon_flatten_svg_css`](#sc_icon_flatten_svg_css) | Flatten an SVG's internal CSS into presentation attributes so the markup survives sanitisation intact. Adobe Illustrator exports style everything through a &lt;style&gt; block of `.stN&#123;...&#125;` classes (plus inline style="...") - wp_kses strips both, which used to turn AI exports black. This inlines: 1. every simple single-class rule (`.st0&#123;fill:#123&#125;`) onto the elements carrying that class, and 2. every inline style="prop:val" list, as plain attributes (fill="#123"), then drops the &lt;style&gt; block. Only a safe property allowlist is inlined - anything else is discarded. |
+| [`sc_icon_flatten_svg_css`](#sc_icon_flatten_svg_css) | — |
+| [`sc_icon_img_dims_attr`](#sc_icon_img_dims_attr) | width / height attributes for an icon rendered as &lt;img&gt;, so the browser reserves its box before the file loads (no layout shift; Lighthouse "explicit width and height"). The size comes from the attachment's metadata, or for an SVG without it from the file's own width / height / viewBox. With $args['img_size'] the pair is scaled to that width (ratio kept). CSS still sizes the icon; the attributes only give the ratio and a fallback size. |
 | [`sc_icon_join_classes`](#sc_icon_join_classes) | Join class fragments, dropping empties and collapsing internal gaps. |
 | [`sc_icon_render`](#sc_icon_render) | Renders an icon value (font, SVG, emoji, or upload) into markup, the central single-source icon renderer. |
-| [`sc_icon_sanitize_svg`](#sc_icon_sanitize_svg) | Sanitise inline SVG markup against the shared allowlist. Returns '' if not SVG. |
-| [`sc_icon_svg_allowed`](#sc_icon_svg_allowed) | wp_kses allowlist for inline icon SVG (scripts / handlers / external refs stripped). |
+| [`sc_icon_sanitize_svg`](#sc_icon_sanitize_svg) | — |
+| [`sc_icon_svg_allowed`](#sc_icon_svg_allowed) | Back-compat delegates — the SVG sanitiser now lives in framework/includes/svg-sanitize.php (fw_upw_*), so the CORE icon / image-mask option types are defended even on a core-only build. These sc_icon_* names are kept as thin wrappers for existing callers. |
 | [`sc_icon_svg_library_fallback`](#sc_icon_svg_library_fallback) | Returns equivalent icon-pack SVG markup for an unavailable icon id, hopping brand glyphs across packs. |
 | [`sc_icon_svg_library_markup`](#sc_icon_svg_library_markup) | Resolve a library SVG id ('&lt;pack&gt;/&lt;name&gt;', e.g. 'lucide/star', 'tabler/home') to its raw inline-&lt;svg&gt; markup via the multi-pack engine. Filterable so extra libraries can be provided. Returns '' if unknown. |
 | [`sc_iconbox_render_icon_container`](#sc_iconbox_render_icon_container) | leading space (e.g. ` style="background-color:#000"`). The caller is responsible for escaping; we append it verbatim into the opening tag. |
@@ -208,10 +241,13 @@ hide_table_of_contents: true
 | [`sc_image_mask_imagepicker_choices`](#sc_image_mask_imagepicker_choices) | image-picker choices for the mask control — each shape as a thumbnail tile (the shared mask SVGs). Same shape as the Image Box mask picker, so both render an identical visual grid. |
 | [`sc_image_mask_library`](#sc_image_mask_library) | Returns the shared, memoized image-mask library keyed by slug, matching the Image Box mask shapes. |
 | [`sc_image_mask_svg_uri`](#sc_image_mask_svg_uri) | The picker-thumbnail SVG URI for a shape (shared Image Box asset dir). |
+| [`sc_image_ratio_choices`](#sc_image_ratio_choices) | Crop shapes offered for per-device crops. |
 | [`sc_image_style_class`](#sc_image_style_class) | Read + validate a saved Image Style value into a safe `imgs-&#123;slug&#125;` class (or '' when unset / malformed). The shared reader for every element that consumes sc_image_style_field(), so validation lives in one place. The class goes on the image WRAPPER (the `.imgs-wrap` base rule consumes the preset's token vars). |
 | [`sc_image_style_field`](#sc_image_style_field) | The shared "Image Style" preset picker any element with an image drops into its options (crop, corners, mask, filter, scrim). Consumes the Theme Settings → Components → Image Styles library. Saved value is a flat `imgs-&#123;slug&#125;` string. |
+| [`sc_imgbox_attachment_id_from_url`](#sc_imgbox_attachment_id_from_url) | Attachment ID for an image URL, tolerating the forms that defeat attachment_url_to_postid() outright. |
 | [`sc_imgbox_family_to_key`](#sc_imgbox_family_to_key) | Map a family + its variation values to an existing flat design key. |
 | [`sc_imgbox_icon_markup`](#sc_imgbox_icon_markup) | Renders an image-box icon, preferring the picked icon then a legacy custom emoji/SVG icon. |
+| [`sc_imgbox_img_dimension_atts`](#sc_imgbox_img_dimension_atts) | width / height / srcset / sizes for the rendered &lt;img&gt;, from the attachment. |
 | [`sc_imgbox_locate_part`](#sc_imgbox_locate_part) | Returns the file path to an image-box design part template for a sanitized part slug. |
 | [`sc_imgbox_registry`](#sc_imgbox_registry) | Returns the memoized image-box design registry loaded from the parts registry file. |
 | [`sc_imgbox_render`](#sc_imgbox_render) | Renders the image-box shortcode, resolving its design family and variations to a part template and content. |
@@ -269,11 +305,16 @@ hide_table_of_contents: true
 | [`sc_options_get_id`](#sc_options_get_id) | Get the ID |
 | [`sc_options_get_user_visibility`](#sc_options_get_user_visibility) | Get Visibility Options |
 | [`sc_options_vertical_center_container`](#sc_options_vertical_center_container) | Get the image from options |
+| [`sc_overflow_layer`](#sc_overflow_layer) | One device layer's overflow value from the (responsive) element_overflow att; '' if unset/invalid. |
 | [`sc_plugin_provides_settings_ui`](#sc_plugin_provides_settings_ui) | The plugin always provides the preset editor now — the Shortcodes extension Settings form (settings-options.php), stored theme-independently. So a Settings UI is always reachable regardless of the active theme. (Formerly defined in the now-removed shortcode-options/loader.php.) |
-| [`sc_position_style`](#sc_position_style) | Build the inline CSS for the shared "Position" control (Advanced tab → element_position, a multi-picker). Emits position + offsets + z-index ONLY for a positioned value; offsets and z-index are omitted for static (they do nothing there). Offset values are whitelisted to safe CSS lengths (px/%/em/rem/vh/vw/vmin/vmax, auto, 0, negatives) so nothing arbitrary reaches style. |
+| [`sc_position_decls`](#sc_position_decls) | Build the position + offsets + z-index CSS declarations for ONE multi-picker value (one device layer). Returns e.g. "position:sticky;top:20px;z-index:5;" or '' for Default / an unpositioned value. Offsets + z-index are omitted for `static` (they do nothing there). |
+| [`sc_position_mp_layer`](#sc_position_mp_layer) | Extract one device layer's multi-picker value from the (now responsive) element_position att. Tolerates the legacy FLAT multi-picker shape (&#123; position, relative:&#123;…&#125; &#125;) by treating it as the `base` layer, so elements positioned before this control went responsive still render. |
+| [`sc_position_responsive_css`](#sc_position_responsive_css) | Scoped per-device CSS for the Position / Overflow controls' md/lg/xl layers, keyed to the element's `.u&#123;hash&#125;` scope class so it rides the per-page dynamic CSS file (dynamic-css.php) — the base layer stays inline (sc_position_style). Returns '' when no md/lg/xl override is set (the ~everything case), so it is a no-op for elements that aren't positioned responsively. Mirrors sc_section_dynamic_css()'s "called by BOTH the view and the aggregator" contract. |
+| [`sc_position_style`](#sc_position_style) | Inline style for the BASE layer of position/offsets/z-index + overflow — applies at all widths, exactly as before this control went responsive (so existing output is byte-identical). The md/lg/xl overrides are emitted as scoped @media CSS by sc_position_responsive_css() (per-page dynamic CSS). |
 | [`sc_posts_build_query_args`](#sc_posts_build_query_args) | Builds the WP_Query args for the posts shortcode from its atts and the current page number. |
 | [`sc_posts_card_registry`](#sc_posts_card_registry) | Returns the memoized posts card-design registry loaded from the parts registry file. |
 | [`sc_posts_dp`](#sc_posts_dp) | Reads a posts att by new nested path, falling back to the legacy flat key then a default. |
+| [`sc_posts_enqueue_now`](#sc_posts_enqueue_now) | — |
 | [`sc_posts_gap_size`](#sc_posts_gap_size) | Resolves a posts gap value to a CSS size from a Gap Scale preset slug or a legacy px value. |
 | [`sc_posts_get_ordered_slugs`](#sc_posts_get_ordered_slugs) | Returns the ordered, enabled card-block slugs (from the Card Rows designer, else element_order, else defaults), minus any excluded ones. |
 | [`sc_posts_locate_part`](#sc_posts_locate_part) | Resolves a card template part by slug, preferring child theme then parent theme then the bundled view. |
@@ -292,16 +333,21 @@ hide_table_of_contents: true
 | [`sc_posts_render_readmore`](#sc_posts_render_readmore) | Renders a post's read-more link in the chosen style with a visually-hidden title for accessible, crawlable link text. |
 | [`sc_posts_render_title`](#sc_posts_render_title) | Renders a post's title as a permalink-linked heading using the configured tag. |
 | [`sc_posts_slug_enabled`](#sc_posts_slug_enabled) | Is a card block explicitly enabled in the Elements → block list? Checks the raw `element_order` (independent of the self-heal in sc_posts_get_ordered_slugs) so a single block can be toggled off. Returns true when the list is empty (defaults = all on) or the slug is absent (forward-compatible with blocks added after a saved order). |
+| [`sc_posts_switch_atts`](#sc_posts_switch_atts) | The on/off switches had no yes/no choices before Shortcodes 1.15.70, so a saved value may be true/false while every read compares against 'yes'. Turn those into 'yes'/'no'. |
 | [`sc_pt_icon`](#sc_pt_icon) | Renders a picked icon (via the central icon renderer, or icon-font/upload fallback) for the pricing table. |
 | [`sc_pt_render`](#sc_pt_render) | Renders the Pricing Table shortcode from its atts, resolving the design skin, plans, columns, and featured emphasis. |
 | [`sc_rating_star_paths`](#sc_rating_star_paths) | Symbol key =&gt; &#123; vb: viewBox, d: filled path &#125;. Filterable to add shapes. |
 | [`sc_rating_stars`](#sc_rating_stars) | Render a two-tone rating (gray base row + filled row overlaid and clipped to the value, so fractional ratings show a partial last symbol). Self-contained: the symbol &lt;symbol&gt; sprite and the base CSS are printed once per request. |
 | [`sc_rating_style_field`](#sc_rating_style_field) | Reusable "Rating style" options (Symbol + Filled/Empty color + Size) for any star-showing element. Returns an option-id =&gt; option-def array to merge into a group. Read the saved values back with sc_rating_style_from_atts(). |
 | [`sc_rating_style_from_atts`](#sc_rating_style_from_atts) | Pull the sc_rating_style_field values from an element's atts → sc_rating_stars() args. |
+| [`sc_ratio_from_class`](#sc_ratio_from_class) | A ratio class ('ratio-16-9', 'original') as a ratio string ('16/9', '' = uncropped). |
 | [`sc_remove_styling_options`](#sc_remove_styling_options) | Recursively drop the `tab_styling` tab and any preset-picker option (button-style-picker / border-style-picker / table-style-picker), and prune containers (tab/box/group) that become empty as a result. |
 | [`sc_render_card`](#sc_render_card) | Renders a single testimonial card with the configured style, alignment, avatar, rating, and per-element color options. |
 | [`sc_render_rating`](#sc_render_rating) | Renders a star rating for a value 0-5 via the shared rating engine, falling back to inline SVG stars. |
 | [`sc_render_rating_set_style`](#sc_render_rating_set_style) | Stores and returns the request-scoped testimonial rating style so every design partial reuses it. |
+| [`sc_responsive_image_art`](#sc_responsive_image_art) | Read the fields back into fw_image_tag()'s 'art' spec. |
+| [`sc_responsive_image_box_vars`](#sc_responsive_image_box_vars) | Per-device box shape, for elements whose image fills a box sized by CSS aspect-ratio (Before/After, Image Box …). Returns inline CSS variables "&#123;$var&#125;-lg / -md / -base: &lt;ratio&gt;" when some device's crop differs from the desktop ratio, else ''. The element's stylesheet applies them inside matching max-width media queries (1199.98 / 991.98 / 767.98px), e.g. @media (max-width: 767.98px) &#123; .el[style*="--x-ar-base"] .el__box &#123; aspect-ratio: var(--x-ar-base); &#125; &#125; 'Original shape' resolves to that device's photo's own proportions. |
+| [`sc_responsive_image_fields`](#sc_responsive_image_fields) | The per-device image options, ready to merge into an options array. |
 | [`sc_sanitize_class`](#sc_sanitize_class) | Sanitize a string for safe use as a CSS class name. Allowed: a-z A-Z 0-9 _ -. Everything else is stripped. |
 | [`sc_section_align_fields`](#sc_section_align_fields) | Returns the column horizontal/vertical align and reverse-columns option definitions, with SVG thumbnails, worded for the given host noun. |
 | [`sc_section_background_effects`](#sc_section_background_effects) | Returns the filterable registry of custom Section-Background effects, cached per request. |
@@ -332,21 +378,28 @@ hide_table_of_contents: true
 | [`sc_svg_mime_type_icon`](#sc_svg_mime_type_icon) | The Edit-Media screen (and any other surface that falls back to a mime icon) gates its real preview on wp_attachment_is_image(), whose extension whitelist excludes svg. Serve the SVG itself as its own "icon" so those surfaces preview the actual artwork instead of a generic document glyph. |
 | [`sc_svg_prepare_attachment_js`](#sc_svg_prepare_attachment_js) | Media-modal / grid JS payload: give SVGs a usable preview + dimensions. |
 | [`sc_svg_sanitize_upload`](#sc_svg_sanitize_upload) | Prefilters SVG uploads to enforce admin permission and sanitize the file, rejecting anything that fails. |
-| [`sc_svg_upload_allowed`](#sc_svg_upload_allowed) | Returns whether the current context may upload SVGs (manage_options capability or the filter override). |
+| [`sc_svg_upload_allowed`](#sc_svg_upload_allowed) | Returns whether the current context may upload SVGs (a permitted role, or the trusted-flow filter). |
 | [`sc_svg_upload_mimes`](#sc_svg_upload_mimes) | Adds the SVG MIME type to the allowed upload types when SVG uploads are permitted for the current context. |
+| [`sc_svg_upload_roles`](#sc_svg_upload_roles) | The role slugs permitted to upload SVGs, from Page Builder settings (default: administrator only). |
+| [`sc_taglist_render`](#sc_taglist_render) | Renders the tag-list shortcode, parsing one item per line (with optional "Label \| URL" links) into linked tags. |
 | [`sc_testimonial_fields`](#sc_testimonial_fields) | Extracts a testimonial item's fields (content, author, job, site, rating, avatar) with safe defaults for the design templates. |
 | [`sc_testimonial_quote_html`](#sc_testimonial_quote_html) | Sanitizes a testimonial quote to a safe inline subset (bold/italic/link/break) and converts newlines to &lt;br&gt;. |
 | [`sc_text_block_dropcap_wrap`](#sc_text_block_dropcap_wrap) | Wraps the first N letters of the HTML in a drop-cap span, honoring leading tags and entities, with no JavaScript. |
 | [`sc_theme_provides_settings_ui`](#sc_theme_provides_settings_ui) | True if the active theme (parent or directly active) ships the Unyson+-style Theme Settings UI (Color Presets / Typography / Spacing / Buttons tabs). Default: only `unysonplus-theme` matches. Third-party themes that re-implement those tabs should hook the `sc_theme_provides_settings_ui` filter and return true — they should also hook `sc_theme_settings_url` to point at their own URL. |
 | [`sc_theme_settings_url`](#sc_theme_settings_url) | Returns a URL to the Theme Settings page, optionally scrolled to a tab. Used in field help-text links so users can jump from a shortcode picker directly to where they can ADD MORE presets. |
+| [`sc_timeline_render`](#sc_timeline_render) | — |
 | [`sc_tl_icon`](#sc_tl_icon) | Renders a timeline item's picked icon via the central icon renderer, with a minimal font/upload fallback. |
-| [`sc_tl_render`](#sc_tl_render) | Renders the tag-list shortcode, parsing one item per line (with optional "Label \| URL" links) into linked tags. |
+| [`sc_ts_more_lines_field`](#sc_ts_more_lines_field) | "Visible Lines" for the Read More clamp (shared by the Expand and Popup choices). |
 | [`sc_tt_icon`](#sc_tt_icon) | Renders a tooltip trigger's picked icon via the central icon renderer, with a minimal font/upload fallback. |
 | [`sc_tt_render`](#sc_tt_render) | Renders the tooltip shortcode, resolving the design and building the trigger and tip content markup. |
+| [`sc_ui_icon_palette`](#sc_ui_icon_palette) | Shared admin-UI icon palette (field/structure/ink/… colours) used by the option-picker SVG/CSS builders. Memoised. Falls back to sensible defaults when fw_upw_icon_palette() is unavailable. |
 | [`sc_vp_parse`](#sc_vp_parse) | Resolve a video URL to [ type, src ] where type is youtube\|vimeo\|file. |
 | [`sc_vp_render`](#sc_vp_render) | Renders the video-popup shortcode, resolving the design, poster image, and parsed video source. |
+| [`sc_wrapper_is_bare`](#sc_wrapper_is_bare) | True when the wrapper carries NOTHING that needs a dedicated element — so a shortcode with its own layout container (e.g. image-content's CSS-grid div) can merge the wrapper's identity onto that container and emit one fewer &lt;div&gt;. |
 | [`unysonplus_components_color_choices`](#unysonplus_components_color_choices) | Compact-color-picker choices from the current Color Presets: slug =&gt; array( 'label' =&gt; Name, 'color' =&gt; #hex ) Wired into every preset's color fields; css-tokens.php resolves the saved slug back to a hex when emitting CSS. |
 | [`unysonplus_components_settings_options`](#unysonplus_components_settings_options) | Builds the Components theme-settings options tree (color and gap defaults) for the settings page. |
+| [`upw_page_animation_fields`](#upw_page_animation_fields) | PAGE-scoped animation stack — the SAME `animation-stack` card inserter shortcodes use (Add Animation + category tabs), but filtered to the modules that make sense on a whole page/body: Entrance (`animation` + `animation_settings` — the page fades/zooms in), Scroll Motion (`gsap_motion`), and Backgrounds (`bg_effect`, multi — a page-wide ambient background). Per-element-only modules (Hover, Text Effects, Physics, Flip, per-element Scroll variants) are dropped. Reused by the theme's Page Settings → Animations tab; the container is transparent so each card still saves under its own key (identical to a shortcode). (Page Transitions is intentionally absent — it is a SITE-WIDE navigation effect with no per-element card.) |
+| [`upw_sc_is_builder_edit_screen`](#upw_sc_is_builder_edit_screen) | True on a post add/edit screen, where the page-builder palette can appear. |
 | [`upw_sc_lib_ajax_manage`](#upw_sc_lib_ajax_manage) | AJAX handler to install, uninstall, or refresh shortcode-library items, returning the updated item/installed lists. |
 | [`upw_sc_lib_bundled_catalog`](#upw_sc_lib_bundled_catalog) | Bundled fallback catalog shipped beside this installer, so the gallery works offline. |
 | [`upw_sc_lib_catalog`](#upw_sc_lib_catalog) | The gallery catalog: remote fetch (12h transient) with the bundled catalog as fallback. Adds `_catalog_ok` = whether the remote (not just the fallback) was reachable. |
@@ -354,11 +407,25 @@ hide_table_of_contents: true
 | [`upw_sc_lib_install`](#upw_sc_lib_install) | Download + install ONE shortcode by slug: fetch its zip, verify sha256, extract into the theme's shortcodes customization tree (atomic). Returns true or WP_Error. |
 | [`upw_sc_lib_install_dir`](#upw_sc_lib_install_dir) | Install target: the ACTIVE theme's shortcodes customization tree (loader auto-registers here). |
 | [`upw_sc_lib_installed_slugs`](#upw_sc_lib_installed_slugs) | Slugs currently installed in the theme's shortcodes customization tree (folder + config.php). |
+| [`upw_sc_lib_installed_version`](#upw_sc_lib_installed_version) | Read the stamped installed version for a slug, or '' when there is no stamp yet. |
 | [`upw_sc_lib_installer_payload`](#upw_sc_lib_installer_payload) | Data localized to the gallery JS. |
-| [`upw_sc_lib_items`](#upw_sc_lib_items) | Merged gallery items, each tagged with state: installed \| available. |
+| [`upw_sc_lib_items`](#upw_sc_lib_items) | Merged gallery items, each tagged with state: available \| installed \| update. |
 | [`upw_sc_lib_normalize_catalog`](#upw_sc_lib_normalize_catalog) | Normalize a raw catalog into &#123; version, base_url, shortcodes:&#123; slug =&gt; &#123;...&#125; &#125; &#125;. |
 | [`upw_sc_lib_resolve_url`](#upw_sc_lib_resolve_url) | Resolve a catalog-relative path (thumb / payload) against the catalog base_url. |
+| [`upw_sc_lib_stamp_version`](#upw_sc_lib_stamp_version) | Write the version stamp for an installed slug (best-effort; a read-only FS just leaves it unstamped). |
 | [`upw_sc_lib_uninstall`](#upw_sc_lib_uninstall) | Remove ONE installed shortcode's folder (guarded to the install dir + a catalog slug). |
+| [`upw_sc_lib_updates_count`](#upw_sc_lib_updates_count) | Count of installed shortcodes with a newer version available (for the header badge). |
+| [`upw_sc_lib_version_file`](#upw_sc_lib_version_file) | Version stamp — the catalog version an installed copy was last installed/updated from. Kept in a hidden sidecar file inside the slug folder, so the library can compare it against the live catalog version and tell when a newer version is available. Without it the library only knows "present vs not" and can never surface an update. |
+| [`upw_sc_picker_activated`](#upw_sc_picker_activated) | The non-essential element tags the user has activated (added to the picker) from the Shortcodes Library. Sanitised list of tags. |
+| [`upw_sc_picker_demo_paths`](#upw_sc_picker_demo_paths) | Where each element's live demo page is on demos.unysonplus.com (path, no slashes), for the "See it in action" link in the Shortcodes Library modal. Only pages that exist are listed; filter 'upw_sc_picker_demo_paths' to change. |
+| [`upw_sc_picker_essentials`](#upw_sc_picker_essentials) | The essential element tags shown in the picker by default (underscore form). Dynamic-Content and Header/Footer elements already appear only in their own editing contexts, so they are kept here too and never clutter a page picker. |
+| [`upw_sc_picker_hidden_tags`](#upw_sc_picker_hidden_tags) | The element tags whose tiles are hidden in the curated picker: every builder element that is not an essential, not activated, and not used anywhere on the site (nor on the page being edited). Independent of the current mode -- the body class decides whether the hide &lt;style&gt; is active. |
+| [`upw_sc_picker_hide_css`](#upw_sc_picker_hide_css) | Build the CSS that hides the given tags' picker tiles. One rule per tag, gated by body.upw-sc-picker-curated. The editor JS rebuilds the same string when an element is activated / deactivated, so keep the selector shape in sync with picker-curation.js (`hideCss`). |
+| [`upw_sc_picker_library_entries`](#upw_sc_picker_library_entries) | Every non-essential builder element, for the Shortcodes Library modal: each one's tag, its title, the picker TAB it belongs to (so the modal can group them the way the picker's own tab list does), and whether the user has activated it. Essentials are omitted -- they are always in the picker and are not managed here. |
+| [`upw_sc_picker_library_url`](#upw_sc_picker_library_url) | The Shortcodes Library admin URL (the Library tab of the Shortcodes settings page), where the elements kept out of the picker can be installed. |
+| [`upw_sc_picker_mode`](#upw_sc_picker_mode) | The picker mode: 'curated' (trim to essentials + used + activated) or 'all' (show every element). EVERY site is curated by default -- new and existing alike -- because the site-wide "used" safety net (upw_sc_picker_used_tags_site) keeps anything a site already uses in the picker, so nothing goes missing when the update rolls out; only the genuinely unused elements move to the Library. |
+| [`upw_sc_picker_tags_in_use`](#upw_sc_picker_tags_in_use) | Element tags already used on the post currently being edited, so their tiles stay visible even when curated. Cheap: scans the stored builder JSON for the "shortcode":"&lt;tag&gt;" references rather than decoding the whole tree. |
+| [`upw_sc_picker_used_tags_site`](#upw_sc_picker_used_tags_site) | Every element tag used ANYWHERE on the site (any page / post / template whose builder tree references it). These always stay in the picker, so an element a site already uses can never go missing from it -- even after an update turns curation on. Cached (invalidated whenever a post is saved or deleted); a cheap regex over the stored builder JSON, not a full tree decode. |
 
 ---
 
@@ -425,7 +492,7 @@ number, so treat it as "unset" and substitute the counter's real default size,
 weight and line-height. A value the user actually customised (any other size, or a
 bold weight) is left untouched.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/counter/views/view.php:55`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/counter/views/view.php:65`</small>
 
 ### `fw_counter_enqueue_font` {#fw_counter_enqueue_font}
 *🔌 pluggable*
@@ -436,7 +503,7 @@ fw_counter_enqueue_font( $t )
 
 Enqueue a typography-v2 value's Google font, if one was chosen.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/counter/views/view.php:80`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/counter/views/view.php:90`</small>
 
 ### `fw_counter_part` {#fw_counter_part}
 *🔌 pluggable*
@@ -447,7 +514,7 @@ fw_counter_part( $tag, $inner, $font, $color )
 
 Render one counter part (prefix / num / suffix) as a &lt;span&gt; carrying its typography (inline style) + colour (preset class or custom inline style).
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/counter/views/view.php:100`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/counter/views/view.php:110`</small>
 
 ### `fw_counter_typography_css` {#fw_counter_typography_css}
 *🔌 pluggable*
@@ -727,7 +794,7 @@ Pick the inner-flexbox alias for a given nesting depth (depth 1 = first flexbox 
 
 **Returns** `string`
 
-<small>Source: `framework/extensions/shortcodes/helpers.php:105`</small>
+<small>Source: `framework/extensions/shortcodes/helpers.php:124`</small>
 
 ### `fw_flexbox_inner_alias_pool` {#fw_flexbox_inner_alias_pool}
 *since 2.10.x*
@@ -805,7 +872,7 @@ Render the numbering label for one accordion item.
 
 **Returns** `string` Empty string when $style is 'none'.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/accordion/views/view.php:102`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/accordion/views/view.php:106`</small>
 
 ### `fw_sc_accordion_int_to_alpha` {#fw_sc_accordion_int_to_alpha}
 *🔌 pluggable*
@@ -816,7 +883,7 @@ fw_sc_accordion_int_to_alpha( $n, $upper = false )
 
 Excel-style alpha index: 1=a/A, 26=z/Z, 27=aa/AA, 28=ab/AB, ... Clamps n&lt;1 to 1 so non-positive inputs still produce a letter.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/accordion/views/view.php:57`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/accordion/views/view.php:61`</small>
 
 ### `fw_sc_accordion_int_to_roman` {#fw_sc_accordion_int_to_roman}
 *🔌 pluggable*
@@ -827,7 +894,20 @@ fw_sc_accordion_int_to_roman( $n )
 
 Returns the Roman numeral form of a positive integer. Clamps n&lt;1 to 1.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/accordion/views/view.php:73`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/accordion/views/view.php:77`</small>
+
+### `fw_sc_bp_layers` {#fw_sc_bp_layers}
+*since 3.0.x*
+
+```php
+fw_sc_bp_layers()
+```
+
+The responsive breakpoint → class-infix map every structural shortcode iterates to emit per-device utility classes: base = no infix, md = "-md", lg = "-lg", xl = "-xl". Centralised so section / flexbox / column share ONE definition instead of each re-declaring the literal array( 'base' =&gt; '', 'md' =&gt; '-md', 'lg' =&gt; '-lg' ).
+
+**Returns** `array&#123;base:string,md:string,lg:string,xl:string&#125;`
+
+<small>Source: `framework/extensions/shortcodes/helpers.php:142`</small>
 
 ### `fw_sc_design_capable_tags` {#fw_sc_design_capable_tags}
 *🔌 pluggable*
@@ -840,7 +920,7 @@ Discovered shortcodes that have designs to manage — a built-in views/designs/r
 
 **Returns** `array` tag =&gt; title (sorted by title).
 
-<small>Source: `framework/extensions/shortcodes/includes/pluggable-designs.php:310`</small>
+<small>Source: `framework/extensions/shortcodes/includes/pluggable-designs.php:387`</small>
 
 ### `fw_sc_design_enqueue` {#fw_sc_design_enqueue}
 *🔌 pluggable*
@@ -853,6 +933,37 @@ Enqueue a design's CSS/JS (origin-agnostic), with the shortcode's base handle as
 
 <small>Source: `framework/extensions/shortcodes/includes/pluggable-designs.php:236`</small>
 
+### `fw_sc_design_enqueue_now` {#fw_sc_design_enqueue_now}
+*🔌 pluggable*
+
+```php
+fw_sc_design_enqueue_now( $tag, $design )
+```
+
+RENDER-TIME design-skin CSS enqueue — the ROBUST path for built-in SKIN designs.
+
+Skin designs ship their layout CSS as static/css/design/&lt;key&gt;.css and rely on the
+shortcode's static.php enqueuing it per instance from the
+`fw_ext_shortcodes_enqueue_static:&lt;tag&gt;` action. That action is fired from a scan whose
+shortcode regex is NOT recursive: `enqueue_shortcode_static()` re-scans inner content only one
+level at a time, so on a deeply nested page-builder / Site-Converter tree it reaches the outer
+elements and never the deeper ones. (Measured on a converted page: the scan runs over 1.94 MB of
+builder-generated shortcodes and fires for 34 tags — `flexbox` among them, carrying an 8,784-char
+entity-encoded atts blob — while a nested `testimonials` with a registered listener never fires.
+So the encoded blob is not the cause; the nesting depth is.) When the action never fires the skin
+CSS never loads, and a `cards` / `horizontal` design silently collapses to an unstyled block stack. Calling this from the shortcode's view.php AFTER resolving $design
+closes that gap deterministically: it enqueues the skin CSS, and because render runs AFTER
+wp_head (past the printed head batch) it prints the one handle inline — a body &lt;link&gt; is
+valid and applies. Deduped per handle, so multiple instances / the head action can't double
+it. Probes both `static/css/design/` (skins) and `static/css/designs/` (layout packs).
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$tag` | `string` | shortcode tag (underscored, e.g. 'steps'). |
+| `$design` | `string` | resolved design key (e.g. 'cards'). |
+
+<small>Source: `framework/extensions/shortcodes/includes/pluggable-designs.php:277`</small>
+
 ### `fw_sc_design_pack_count` {#fw_sc_design_pack_count}
 *🔌 pluggable*
 
@@ -862,7 +973,7 @@ fw_sc_design_pack_count( $tag )
 
 Number of INSTALLED design packs (origin=uploads) for a shortcode.
 
-<small>Source: `framework/extensions/shortcodes/includes/pluggable-designs.php:294`</small>
+<small>Source: `framework/extensions/shortcodes/includes/pluggable-designs.php:371`</small>
 
 ### `fw_sc_design_pack_enabled` {#fw_sc_design_pack_enabled}
 *🔌 pluggable*
@@ -884,7 +995,7 @@ fw_sc_design_pack_option_fragments( $tag )
 
 Collect installed design PACKS' option fragments for a shortcode: key =&gt; options-array (the pack's options.php returns $options). The host shortcode merges these into its `design_settings` multi-picker `choices[&lt;key&gt;]` so a pack's controls appear (design-scoped) when selected.
 
-<small>Source: `framework/extensions/shortcodes/includes/pluggable-designs.php:262`</small>
+<small>Source: `framework/extensions/shortcodes/includes/pluggable-designs.php:339`</small>
 
 ### `fw_sc_design_partial` {#fw_sc_design_partial}
 *🔌 pluggable*
@@ -928,7 +1039,7 @@ fw_sc_design_set_enabled( $tag, $key, $enabled )
 
 Enable/disable a design (built-in or pack) for a shortcode by updating the shared `fw_sc_design_packs_disabled` option map (tag =&gt; [disabled keys]). 'default' can never be disabled. Returns true on success.
 
-<small>Source: `framework/extensions/shortcodes/includes/pluggable-designs.php:340`</small>
+<small>Source: `framework/extensions/shortcodes/includes/pluggable-designs.php:417`</small>
 
 ### `fw_sc_designs` {#fw_sc_designs}
 *🔌 pluggable*
@@ -962,7 +1073,31 @@ fw_sc_designs_manage( $tag )
 
 Every design for a shortcode INCLUDING disabled ones (each with an `enabled` flag), for the management UI. Thin wrapper over fw_sc_designs( $tag, true ).
 
-<small>Source: `framework/extensions/shortcodes/includes/pluggable-designs.php:287`</small>
+<small>Source: `framework/extensions/shortcodes/includes/pluggable-designs.php:364`</small>
+
+### `fw_sc_resp_value` {#fw_sc_resp_value}
+*since 3.0.x*
+
+```php
+fw_sc_resp_value( $atts, $key, $default = '' )
+```
+
+Read a responsive &#123; base, md, lg, xl &#125; option value from a shortcode's $atts, tolerating a legacy flat scalar (which folds into `base`; md/lg/xl blank). The structural shortcodes (section / flexbox / column) all store their per-device controls this way, so this is the single reader they share — replacing the per-view `$fx_resp` closure and the repeated `if ( ! is_array( $v ) ) &#123; $v = array( 'base' =&gt; (string) $v ); &#125;` blocks.
+
+Each layer is returned cast to string. A missing md/lg/xl is '' (blank = inherit
+the smaller device, which each caller resolves in its own cascade). The `xl`
+(≥1200px) layer is additive: values stored before xl existed simply have a blank
+xl that inherits lg, so no migration is needed.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$atts` | `array` | Shortcode atts. |
+| `$key` | `string` | Option key to read. |
+| `$default` | `string` | Value for `base` when nothing is set (md/lg/xl stay ''). |
+
+**Returns** `array&#123;base:string,md:string,lg:string,xl:string&#125;`
+
+<small>Source: `framework/extensions/shortcodes/helpers.php:166`</small>
 
 ### `fw_text_expander_add_class` {#fw_text_expander_add_class}
 *🔌 pluggable*
@@ -1081,7 +1216,7 @@ Map a stored alignment value to its Bootstrap text-* utility class. `''` (inheri
 
 **Returns** `string` text-start \| text-center \| text-end \| ''
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:822`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:847`</small>
 
 ### `sc_alignment_field` {#sc_alignment_field}
 *🔌 pluggable*
@@ -1104,7 +1239,7 @@ duplicate the left→text-start / center→text-center / right→text-end mappin
 | --- | --- | --- |
 | `$args` | `array` | label, value (default 'left'), desc, inherit (bool — when |
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:771`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:795`</small>
 
 ### `sc_anim_collection_items` {#sc_anim_collection_items}
 *🔌 pluggable*
@@ -1121,7 +1256,7 @@ NOT change its hover behavior.
 
 **Returns** `array&lt;string,string&gt;` base_class =&gt; descendant CSS selector for its items.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:681`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:900`</small>
 
 ### `sc_animation_flag` {#sc_animation_flag}
 *🔌 pluggable*
@@ -1132,7 +1267,7 @@ sc_animation_flag( $set = false )
 
 Marks/queries a per-request flag that says "at least one animated shortcode has rendered on this page". Used to gate the wp_footer enqueue.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:528`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:747`</small>
 
 ### `sc_animation_use` {#sc_animation_use}
 *🔌 pluggable*
@@ -1143,7 +1278,7 @@ sc_animation_use( $effect = null )
 
 On-demand asset registry for entrance animations — records which Animate.css effect classes actually rendered this request, so wp_footer enqueues ONLY those effects' CSS partials (+ the shared base) instead of the whole 72 KB bundle. Pass an 'animate__&lt;name&gt;' class to record it; call with no arg to read the set.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:542`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:761`</small>
 
 ### `sc_announce_color` {#sc_announce_color}
 *🔌 pluggable*
@@ -1198,7 +1333,7 @@ Both flow through the same sc_sanitize_class() filter and end up in the
 same flat class list. Existing posts saved before the composite migration
 keep rendering correctly.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1927`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2046`</small>
 
 ### `sc_attr_to_html` {#sc_attr_to_html}
 *🔌 pluggable*
@@ -1264,7 +1399,7 @@ sc_bac_color_var( $raw, $name )
 
 Read a compact-color att and, if a CUSTOM hex was picked, return a CSS var declaration "&lt;name&gt;:&lt;hex&gt;;". Preset (class) picks fall back to the stylesheet default (return ''). Mirrors image-box's accent/overlay vars.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/before-after/views/view.php:78`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/before-after/views/view.php:79`</small>
 
 ### `sc_bac_image` {#sc_bac_image}
 *🔌 pluggable*
@@ -1276,6 +1411,28 @@ sc_bac_image( $raw )
 Resolve an upload att to [ url, alt ] (full-size url, alt from the library).
 
 <small>Source: `framework/extensions/shortcodes/shortcodes/before-after/views/view.php:53`</small>
+
+### `sc_bac_img_html` {#sc_bac_img_html}
+*🔌 pluggable*
+
+```php
+sc_bac_img_html( $img, $alt, $atts, $main_ratio, $sizes, $extra_class = '' )
+```
+
+One comparison photo through the shared renderer: pre-cropped files at the desktop Image Ratio, plus a &lt;picture&gt; source per device when "Crop on Smaller Screens" is set. Both photos are passed the same ratio, crops and focal point, so they always line up. Falls back to the plain responsive &lt;img&gt; for a URL-only image.
+
+<small>Source: `framework/extensions/shortcodes/shortcodes/before-after/views/view.php:104`</small>
+
+### `sc_bac_main_ratio` {#sc_bac_main_ratio}
+*🔌 pluggable*
+
+```php
+sc_bac_main_ratio( $ratio )
+```
+
+The Image Ratio class ('ratio-16-9', 'original') as a ratio string ('16/9', '' = uncropped).
+
+<small>Source: `framework/extensions/shortcodes/shortcodes/before-after/views/view.php:92`</small>
 
 ### `sc_bac_registry` {#sc_bac_registry}
 *🔌 pluggable*
@@ -1297,7 +1454,7 @@ sc_bac_render( $atts )
 
 Renders the before-after shortcode, dispatching to the comparison or spotlight type.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/before-after/views/view.php:91`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/before-after/views/view.php:128`</small>
 
 ### `sc_bac_render_comparison` {#sc_bac_render_comparison}
 *🔌 pluggable*
@@ -1308,7 +1465,7 @@ sc_bac_render_comparison( $atts, $before, $after, $b_alt, $a_alt, $ratio, $round
 
 Renders the before-after comparison (slider) variant markup for the given images and design.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/before-after/views/view.php:132`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/before-after/views/view.php:169`</small>
 
 ### `sc_bac_render_spotlight` {#sc_bac_render_spotlight}
 *🔌 pluggable*
@@ -1319,7 +1476,24 @@ sc_bac_render_spotlight( $atts, $before, $after, $b_alt, $a_alt, $ratio, $rounde
 
 Renders the before-after spotlight (reveal) variant markup for the given images and design.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/before-after/views/view.php:257`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/before-after/views/view.php:308`</small>
+
+### `sc_bg_pro_overlay_image` {#sc_bg_pro_overlay_image}
+*🔌 pluggable*
+
+```php
+sc_bg_pro_overlay_image( $bgv )
+```
+
+JUST the overlay tint of a background-pro value as a CSS `background-image` value (gradient + flat colour), or '' when none. `sc_bg_pro_style` folds the overlay into the section's OWN `background-image`, which paints BEHIND a VIDEO background (the video is a separate JS-injected `fs-background-container` element on top). So when a section has a video, the caller renders THIS as a real overlay LAYER above the video instead, keeping white hero text legible over the footage (the openhero hero: heading vanished as the video reveal brightened).
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$bgv` | `array` | A background-pro value. |
+
+**Returns** `string` A `background-image` value ('' when the overlay is empty/transparent).
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2734`</small>
 
 ### `sc_bg_pro_style` {#sc_bg_pro_style}
 *🔌 pluggable*
@@ -1344,7 +1518,7 @@ Shared by the Section, Masonry Section and Bleed Section shortcodes.
 
 **Returns** `string` Inline style declarations (may be '').
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2510`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2646`</small>
 
 ### `sc_bg_pro_video_attr` {#sc_bg_pro_video_attr}
 *🔌 pluggable*
@@ -1361,7 +1535,7 @@ Compile a `background-pro` value's video layer into the Formstone `data-backgrou
 
 **Returns** `array` data-attr name =&gt; JSON string (or empty array).
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2587`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2761`</small>
 
 ### `sc_bi_fmt` {#sc_bi_fmt}
 *🔌 pluggable*
@@ -1396,6 +1570,23 @@ Renders the business-info shortcode markup for the resolved design.
 
 <small>Source: `framework/extensions/shortcodes/shortcodes/business-info/views/view.php:43`</small>
 
+### `sc_box_preset_has_padding` {#sc_box_preset_has_padding}
+*🔌 pluggable*
+
+```php
+sc_box_preset_has_padding( $boxp_class )
+```
+
+Whether the Box Preset behind a `boxp-&#123;slug&#125;` class sets its own padding. A padded preset insets the WHOLE card, so card elements whose body adds its own padding (a flush-image card) use this to avoid stacking the two insets.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$boxp_class` | `string` | a `boxp-&#123;slug&#125;` class (from sc_card_box_style_class()). |
+
+**Returns** `bool`
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1579`</small>
+
 ### `sc_bq_render` {#sc_bq_render}
 *🔌 pluggable*
 
@@ -1415,7 +1606,7 @@ sc_build_wrapper_attr( $atts )
 
 Builds the outer wrapper attributes (base class, unique id, extra attrs) for a shortcode.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:192`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:292`</small>
 
 ### `sc_button_kses_label` {#sc_button_kses_label}
 *🔌 pluggable*
@@ -1455,7 +1646,7 @@ Turn saved sc_button_style_field() values into button classes + inline width + a
 
 **Returns** `array` &#123; classes: string[], style: string (inline, e.g. "width: 200px;"), align: '' \| left \| center \| right &#125;
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3815`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3846`</small>
 
 ### `sc_button_style_field` {#sc_button_style_field}
 *🔌 pluggable*
@@ -1472,7 +1663,7 @@ The shared Button STYLE option group — Button Style preset, Size, Shape, Width
 
 **Returns** `array` Option definitions keyed style / size / shape / width / alignment / hover_animation.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3697`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3728`</small>
 
 ### `sc_cal_color` {#sc_cal_color}
 *🔌 pluggable*
@@ -1545,7 +1736,7 @@ Read + validate a card element's saved Box Style value into a safe `boxp-&#123;s
 
 **Returns** `string` a `boxp-&#123;slug&#125;` class, or '' .
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1532`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1564`</small>
 
 ### `sc_card_box_style_field` {#sc_card_box_style_field}
 *🔌 pluggable*
@@ -1562,7 +1753,7 @@ The shared "Box Style" card control — a `border-style-picker` of the saved Box
 
 **Returns** `array` option field.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1504`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1536`</small>
 
 ### `sc_card_preview_mount_html` {#sc_card_preview_mount_html}
 *🔌 pluggable*
@@ -1592,7 +1783,7 @@ The shared "Card Rows" slot designer — an addable, drag-sortable list of ROWS,
 | --- | --- | --- |
 | `$args` | `array` | 'label','desc','slots'=&gt;[slug=&gt;Label], 'value'=&gt;[ …seed rows… ] |
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1548`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1609`</small>
 
 ### `sc_card_rows_render` {#sc_card_rows_render}
 *🔌 pluggable*
@@ -1603,7 +1794,7 @@ sc_card_rows_render( $rows, $slot_map, $prefix )
 
 Assemble Card Rows → HTML. $slot_map = [ slug =&gt; html ]; empty slots (and empty rows) collapse. CSS classes: "&#123;prefix&#125;__row &#123;prefix&#125;-row--&#123;dir&#125; &#123;prefix&#125;-j-&#123;justify&#125; &#123;prefix&#125;-a-&#123;align&#125;".
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1647`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1709`</small>
 
 ### `sc_card_rows_value` {#sc_card_rows_value}
 *🔌 pluggable*
@@ -1614,7 +1805,7 @@ sc_card_rows_value( $atts, $key = 'card_rows' )
 
 Normalise a saved Card Rows value → a clean list of &#123; slots[], dir, justify, align &#125;. '' rows drop.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1622`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1684`</small>
 
 ### `sc_code_block_beautify_html` {#sc_code_block_beautify_html}
 *🔌 pluggable*
@@ -1668,7 +1859,7 @@ The rendered &lt;select&gt; gets class="sc-color-text" or class="sc-color-bg" so
 admin-CSS emitter can scope its option-coloring rules consistently regardless
 of what field name the shortcode chose.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:501`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:525`</small>
 
 ### `sc_color_field_compact` {#sc_color_field_compact}
 *🔌 pluggable*
@@ -1701,7 +1892,7 @@ Usage: shortcodes call this directly when composing their Styling-tab
 field. `sc_color_field()` (plain &lt;select&gt;, no custom picker) remains
 available for fields that don't want the inline custom-color sidekick.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:552`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:576`</small>
 
 ### `sc_color_is_light` {#sc_color_is_light}
 *🔌 pluggable*
@@ -1715,7 +1906,7 @@ Returns true if a hex color is essentially white — luminance so high its text 
 Threshold 0.95 chosen so White (1.0) and Light (0.976) trigger the
 backdrop, but Yellow (0.87) does not.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:248`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:264`</small>
 
 ### `sc_color_to_css` {#sc_color_to_css}
 *🔌 pluggable*
@@ -1746,7 +1937,7 @@ property, an inline `color:`/`background:`, a JS/canvas color), not a class.
 
 **Returns** `string` a CSS color token (possibly empty if $fallback is '')
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:682`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:706`</small>
 
 ### `sc_ct_cell` {#sc_ct_cell}
 *🔌 pluggable*
@@ -1790,7 +1981,7 @@ sc_design_presets_panel_html()
 
 The Presets-tab panel markup (server-rendered, safe). JS wires the buttons.
 
-<small>Source: `framework/extensions/shortcodes/includes/design-presets.php:38`</small>
+<small>Source: `framework/extensions/shortcodes/includes/design-presets.php:40`</small>
 
 ### `sc_design_presets_tab` {#sc_design_presets_tab}
 *🔌 pluggable*
@@ -1801,7 +1992,7 @@ sc_design_presets_tab()
 
 The "Presets" tab (a single full-width html panel).
 
-<small>Source: `framework/extensions/shortcodes/includes/design-presets.php:57`</small>
+<small>Source: `framework/extensions/shortcodes/includes/design-presets.php:59`</small>
 
 ### `sc_divider_shape_path` {#sc_divider_shape_path}
 *🔌 pluggable*
@@ -1823,7 +2014,7 @@ sc_easing_css( $key )
 
 Resolve an easing key to a CSS animation-timing-function value ('' = no override / Default).
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-easing-helper.php:39`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-easing-helper.php:72`</small>
 
 ### `sc_easing_defs` {#sc_easing_defs}
 *🔌 pluggable*
@@ -1845,7 +2036,7 @@ sc_easing_field( $args = array() )
 
 Build a POPOVER easing picker option (scalar passthrough value = the easing key). $args: label, desc, value (default key, defaults to 'default').
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-easing-helper.php:87`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-easing-helper.php:120`</small>
 
 ### `sc_easing_gsap` {#sc_easing_gsap}
 *🔌 pluggable*
@@ -1856,7 +2047,7 @@ sc_easing_gsap( $key )
 
 Resolve an easing key to the nearest GSAP ease name ('' = default).
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-easing-helper.php:58`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-easing-helper.php:91`</small>
 
 ### `sc_easing_image_choices` {#sc_easing_image_choices}
 *🔌 pluggable*
@@ -1867,7 +2058,18 @@ sc_easing_image_choices()
 
 Build the image-picker tiles (key =&gt; &#123;small,large,label&#125;) pointing at the curve SVGs.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-easing-helper.php:67`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-easing-helper.php:100`</small>
+
+### `sc_easing_normalize` {#sc_easing_normalize}
+*🔌 pluggable*
+
+```php
+sc_easing_normalize( $key )
+```
+
+A saved easing value in today's form: the Animation Engine's older short keys (Interactions, States, Scroll Keyframes: out / inout / in / back / sine) become their exact "Classic" entries, and a custom curve is kept only as a well-formed cubic-bezier(x1, y1, x2, y2) with x1 / x2 in 0..1.
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-easing-helper.php:43`</small>
 
 ### `sc_editor_notice` {#sc_editor_notice}
 *🔌 pluggable*
@@ -1900,7 +2102,184 @@ markup, so a caller can decide to show it in other contexts too.
 
 **Returns** `string` HTML.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:303`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:445`</small>
+
+### `sc_effects_apply_wrapper` {#sc_effects_apply_wrapper}
+*🔌 pluggable*
+
+```php
+sc_effects_apply_wrapper( $attr, $atts )
+```
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:342`</small>
+
+### `sc_effects_backdrop_css` {#sc_effects_backdrop_css}
+*🔌 pluggable*
+
+```php
+sc_effects_backdrop_css( $atts )
+```
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:493`</small>
+
+### `sc_effects_blend_choices` {#sc_effects_blend_choices}
+*🔌 pluggable*
+
+```php
+sc_effects_blend_choices()
+```
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:36`</small>
+
+### `sc_effects_color` {#sc_effects_color}
+*🔌 pluggable*
+
+```php
+sc_effects_color( $value, $fallback = '' )
+```
+
+Normalise an rgba-color-picker value (string, or &#123;color,opacity&#125;) to a CSS colour, or '' .
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:389`</small>
+
+### `sc_effects_cursor_choices` {#sc_effects_cursor_choices}
+*🔌 pluggable*
+
+```php
+sc_effects_cursor_choices()
+```
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:59`</small>
+
+### `sc_effects_f` {#sc_effects_f}
+*🔌 pluggable*
+
+```php
+sc_effects_f( $n )
+```
+
+Trim a float for CSS: 1.000 → 1, 1.250 → 1.25.
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:381`</small>
+
+### `sc_effects_filter_css` {#sc_effects_filter_css}
+*🔌 pluggable*
+
+```php
+sc_effects_filter_css( $atts )
+```
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:472`</small>
+
+### `sc_effects_grouped` {#sc_effects_grouped}
+*🔌 pluggable*
+
+```php
+sc_effects_grouped( $fields )
+```
+
+Wrap the flat Effects fields in `group` boxes, one per section (a new group starts at every *_head heading). `group` is a layout container only, so the values stay flat on $atts.
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:234`</small>
+
+### `sc_effects_inject_tab` {#sc_effects_inject_tab}
+*🔌 pluggable*
+
+```php
+sc_effects_inject_tab( $options, $tag )
+```
+
+Append the shared Effects tab to every tab-structured shortcode option set. Guarded: skips an option set that is not laid out as tabs (so a flat / utility shortcode is left alone), and never double-adds. `sc_effects_tab_shortcodes` filters the tag denylist.
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:264`</small>
+
+### `sc_effects_inline_css` {#sc_effects_inline_css}
+*🔌 pluggable*
+
+```php
+sc_effects_inline_css( $atts )
+```
+
+Build the inline CSS declaration string for an element's effects, or '' when nothing is set. Only non-default values emit, so an element with an untouched Effects tab gets no extra style.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$atts` | `array` | The element's attributes. |
+
+**Returns** `string` e.g. "opacity:.5;mix-blend-mode:multiply;transform:rotate(4deg);"
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:566`</small>
+
+### `sc_effects_needs_wrapper` {#sc_effects_needs_wrapper}
+*🔌 pluggable*
+
+```php
+sc_effects_needs_wrapper( $needs, $atts )
+```
+
+An element whose ONLY styling is an effect still needs its wrapper, so the inline CSS has somewhere to live. A plain heading / button normally skips the wrapper; this forces it when any effect is set (mirrors how Interactions and States opt an element into a wrapper).
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:361`</small>
+
+### `sc_effects_num` {#sc_effects_num}
+*🔌 pluggable*
+
+```php
+sc_effects_num( $atts, $key, $def = 0 )
+```
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:374`</small>
+
+### `sc_effects_origin_choices` {#sc_effects_origin_choices}
+*🔌 pluggable*
+
+```php
+sc_effects_origin_choices()
+```
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:79`</small>
+
+### `sc_effects_shadows_css` {#sc_effects_shadows_css}
+*🔌 pluggable*
+
+```php
+sc_effects_shadows_css( $value )
+```
+
+addable-box of box-shadow → a `box-shadow` value (layers joined), or '' .
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:407`</small>
+
+### `sc_effects_transform_css` {#sc_effects_transform_css}
+*🔌 pluggable*
+
+```php
+sc_effects_transform_css( $atts )
+```
+
+The transform + transform-origin, as [ 'transform' =&gt; …, 'origin' =&gt; … ].
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:434`</small>
+
+### `sc_effects_transition_css` {#sc_effects_transition_css}
+*🔌 pluggable*
+
+```php
+sc_effects_transition_css( $atts )
+```
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:506`</small>
+
+### `sc_effects_vars_css` {#sc_effects_vars_css}
+*🔌 pluggable*
+
+```php
+sc_effects_vars_css( $value )
+```
+
+addable-box of &#123;name,val&#125; → `--name:value;…`, or '' . Names are kept to CSS-var-safe characters.
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:525`</small>
 
 ### `sc_element_scope_class` {#sc_element_scope_class}
 *🔌 pluggable*
@@ -1955,7 +2334,7 @@ Scoped to `.btn-preview-` only (not `btn-size-preview-`) so size previews
 can express their own font-size / padding / border-radius without being
 forced into a uniform 4px×14px/13px shape.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2411`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2547`</small>
 
 ### `sc_emit_button_hover_animation_preview_css` {#sc_emit_button_hover_animation_preview_css}
 *🔌 pluggable*
@@ -1966,7 +2345,7 @@ sc_emit_button_hover_animation_preview_css()
 
 Theme Settings → Buttons → Hover Animations row previews. Each row's template renders `&lt;span class="btn btn-primary btnfx-preview-&#123;id&#125;"&gt;`; this admin_head emitter replays the saved CSS for that row with &#123;&#123;BTN&#125;&#125; -&gt; .btnfx-preview-&#123;id&#125; and &#123;&#123;ANIM&#125;&#125; -&gt; a per-id keyframes name, so hovering the row's button plays the effect. Mirrors the front-end generation in css-tokens.php (same scrub), but keyed by the box id (the template has the id, not the name-derived slug).
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2364`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2494`</small>
 
 ### `sc_emit_button_preview_saved_css` {#sc_emit_button_preview_saved_css}
 *🔌 pluggable*
@@ -1977,7 +2356,7 @@ sc_emit_button_preview_saved_css()
 
 Saved-state colour rules for Theme Settings → Buttons preview spans. The addable-box template's inline `&lt;style&gt;` provides live-edit updates, but it gets re-rendered (and briefly cleared for siblings) when postbox toggles fire. This admin_head emitter gives every `.btn-preview-&#123;id&#125;` a stable baseline so toggling one row doesn't blank another row's preview. No `!important` — the inline rule still wins (DOM-late source order, same specificity) when present.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2257`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2371`</small>
 
 ### `sc_emit_button_size_preview_saved_css` {#sc_emit_button_size_preview_saved_css}
 *🔌 pluggable*
@@ -1988,7 +2367,7 @@ sc_emit_button_size_preview_saved_css()
 
 Saved-state rules for Theme Settings → Buttons → Sizes preview spans. The addable-box template's inline `&lt;style&gt;` provides live-edit updates, but it gets re-rendered (and briefly cleared for siblings) when postbox toggles fire. This admin_head emitter gives every `.btn-size-preview-&#123;id&#125;` a stable baseline so toggling one row doesn't blank another row's preview. No `!important` — the inline rule still wins (DOM-late source order) when present, so live-edit isn't blocked.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2297`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2411`</small>
 
 ### `sc_emit_button_size_select_admin_css` {#sc_emit_button_size_select_admin_css}
 *🔌 pluggable*
@@ -2001,7 +2380,7 @@ Size each &lt;option&gt; in the Button shortcode's Size dropdown by the correspo
 
 Scoped by `select.sc-button-size`.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2223`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2337`</small>
 
 ### `sc_emit_button_style_select_admin_css` {#sc_emit_button_style_select_admin_css}
 *🔌 pluggable*
@@ -2018,7 +2397,7 @@ Resolves predefined slugs via the Color Presets lookup (custom hex wins).
 Outline / link presets (no background) preview as colored text on a neutral
 backdrop. Chrome/Firefox/Edge honor option styling; Safari plain-text falls back.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2144`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2258`</small>
 
 ### `sc_emit_color_preset_select_admin_css` {#sc_emit_color_preset_select_admin_css}
 *🔌 pluggable*
@@ -2031,7 +2410,7 @@ Colour each &lt;option&gt; in dropdowns whose value is a raw Color Preset slug (
 
 Used by Theme Settings → Buttons (each row has 4 such selects).
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2051`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2170`</small>
 
 ### `sc_emit_color_select_admin_css` {#sc_emit_color_select_admin_css}
 *🔌 pluggable*
@@ -2045,7 +2424,7 @@ Color each &lt;option&gt; in any Styling-tab color dropdown according to its pal
 Chrome / Firefox / Edge honor &lt;option&gt; coloring. Safari ignores it (plain
 text fallback) — same trade-off as any native-select-styling approach.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2012`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2131`</small>
 
 ### `sc_emit_font_size_select_admin_css` {#sc_emit_font_size_select_admin_css}
 *🔌 pluggable*
@@ -2056,7 +2435,7 @@ sc_emit_font_size_select_admin_css()
 
 Size each &lt;option&gt; in any Styling-tab font-size dropdown proportionally to its preset value. Linear-mapped to [12, 32]px so the dropdown stays usable while preserving relative ordering. Scoped by `select.sc-font-size`, which sc_font_size_field() adds automatically.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2084`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2203`</small>
 
 ### `sc_emit_styling_admin_css` {#sc_emit_styling_admin_css}
 *🔌 pluggable*
@@ -2067,7 +2446,18 @@ sc_emit_styling_admin_css()
 
 Admin-CSS for the Styling tab — flexes the nested per-side group (`.fw-backend-options-group.sc-spacing-row`) so the 4 Top/Right/Bottom/Left dropdowns share a single row, and overrides short-select's fixed 100px width so they fill the available cell.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2426`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2562`</small>
+
+### `sc_enqueue_lightbox` {#sc_enqueue_lightbox}
+*🔌 pluggable*
+
+```php
+sc_enqueue_lightbox()
+```
+
+Enqueue the shared, dependency-free lightbox (overlay CSS + delegated-handler JS). Any `&lt;a href="&lt;full&gt;" data-fw-lightbox="&lt;group&gt;"&gt;` (optional `data-fw-caption`) opens it on click. Used by the Gallery and Media Image shortcodes; the assets live beside the gallery (its original home) but carry a neutral `fw-lightbox` handle so ANY shortcode can reuse them and the file loads once. Safe to call repeatedly.
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1991`</small>
 
 ### `sc_eval_display_conditions` {#sc_eval_display_conditions}
 *🔌 pluggable*
@@ -2083,7 +2473,31 @@ error, exception) returns the original output, so a bug here can never blank a
 page. A cheap raw pre-check skips the (heavier) atts decode for the ~99% of
 elements that set no condition. Extend the verdict via `fw_sc_display_conditions`.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-get-option-helpers.php:257`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-get-option-helpers.php:294`</small>
+
+### `sc_exit_effects` {#sc_exit_effects}
+*🔌 pluggable*
+
+```php
+sc_exit_effects()
+```
+
+The Exit Animation effects. Every exit is an ENTRANCE PLAYED BACKWARDS (`animation-direction: reverse` on the entrance's own keyframes), so no extra Animate.css partials ship and an exit always matches the look of its entrance. Each row: exit key =&gt; [ label, entrance keyframe it reverses, reversed?, group ]. Up/Down swap when reversed (Fade In Up rises from below; run backwards it sinks = Fade Out Down); Left/Right and the corners keep their names (Fade In Left comes from the left; backwards it leaves to the left). Hinge is already an exit in Animate.css, so it plays forwards.
+
+**Returns** `array&lt;string,array&#123;0:string,1:string,2:bool,3:string&#125;&gt;`
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:48`</small>
+
+### `sc_exit_resolve` {#sc_exit_resolve}
+*🔌 pluggable*
+
+```php
+sc_exit_resolve( $choice, $entrance )
+```
+
+Resolve an Exit Animation choice to what the runtime plays: array( keyframe effect class, reversed? ). 'reverse' = the element's own entrance run backwards (an attention-seeker, or no entrance at all, falls back to a plain fade, since those have no "hidden" start to return to).
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:106`</small>
 
 ### `sc_expand_multi_animation_fields` {#sc_expand_multi_animation_fields}
 *🔌 pluggable*
@@ -2094,7 +2508,7 @@ sc_expand_multi_animation_fields( $fields, $max = 4 )
 
 Expand `anim_meta['multi']` module fields into up to $max instance slots (base + `&lt;key&gt;__2..__N`). Each field (base and slot) is tagged `anim_meta['multi_base']` (the base key) and `anim_meta['multi_index']` (1..N) so the container can group slots under one inserter tile and reveal the next empty one on "Add". Single-instance fields pass through untouched, order kept.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:487`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:700`</small>
 
 ### `sc_ext_page_builder_is_builder_post` {#sc_ext_page_builder_is_builder_post}
 *🔌 pluggable*
@@ -2135,7 +2549,7 @@ inner element instead of the outer wrapper (currently: `[column]`).
 
 **Returns** `string[]` Flat list of sanitized class names from the spacing tree.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:475`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:499`</small>
 
 ### `sc_extract_styling_atts` {#sc_extract_styling_atts}
 *🔌 pluggable*
@@ -2146,7 +2560,7 @@ sc_extract_styling_atts( &$atts, array $keys )
 
 Extracts the given styling keys from atts, returning their collected classes and inline styles.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:369`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:385`</small>
 
 ### `sc_extract_styling_classes` {#sc_extract_styling_classes}
 *🔌 pluggable*
@@ -2171,7 +2585,7 @@ Use in view.php when a shortcode wants to apply styling-tab picks to an inner el
 
 **Returns** `array` CSS-safe class names (one per non-empty extracted att).
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:278`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:294`</small>
 
 ### `sc_fb_icon` {#sc_fb_icon}
 *🔌 pluggable*
@@ -2204,7 +2618,7 @@ sc_filter_styling_options( $options, $tag = '' )
 
 Filters shortcode options, stripping the styling layer when styling presets are disabled.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2485`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2621`</small>
 
 ### `sc_fl_icon` {#sc_fl_icon}
 *🔌 pluggable*
@@ -2250,7 +2664,18 @@ same way the legacy flat keys (margin, margin_top, padding_bottom, …) do.
 
 **Returns** `string[]` Sanitized class names; never includes empty strings.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:407`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:423`</small>
+
+### `sc_focal_point_choices` {#sc_focal_point_choices}
+*🔌 pluggable*
+
+```php
+sc_focal_point_choices()
+```
+
+The nine focal points (object-position values), as the Image element offers them.
+
+<small>Source: `framework/extensions/shortcodes/includes/responsive-image-fields.php:47`</small>
 
 ### `sc_font_size_field` {#sc_font_size_field}
 *🔌 pluggable*
@@ -2268,7 +2693,24 @@ Build a single font-size-preset select field for the Styling tab.
 The rendered &lt;select&gt; gets class="sc-font-size" so the admin-CSS emitter
 can size its options proportionally.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:732`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:756`</small>
+
+### `sc_free_box` {#sc_free_box}
+*🔌 pluggable*
+
+```php
+sc_free_box( $atts )
+```
+
+The Freeform box of an item (roadmap 7h), from its hidden `free_box` att: JSON &#123;x, y, w, z&#125; with x and w in % of the Freeform canvas width, y in px from its top, z the layer. Null when the item has none. `o` is the stacking order on small screens: top to bottom, then left to right.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$atts` | `array` | — |
+
+**Returns** `array\|null` &#123; x, y, w, z, o &#125;
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:406`</small>
 
 ### `sc_gallery_caption_text` {#sc_gallery_caption_text}
 *🔌 pluggable*
@@ -2279,7 +2721,7 @@ sc_gallery_caption_text( $item, $source )
 
 Resolve the caption string for one item from the chosen source field. Returns '' when the source field is empty.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:214`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:226`</small>
 
 ### `sc_gallery_gap_css` {#sc_gallery_gap_css}
 *🔌 pluggable*
@@ -2290,7 +2732,7 @@ sc_gallery_gap_css( $slug, $fallback = '1rem' )
 
 Resolve a Gap-Scale slug (e.g. "3") to a CSS length for the layout `gap`. Returns `var(--gap-&lt;slug&gt;, &lt;fallback&gt;)` so it stays live with the site's Spacing → Gap Scale presets (css-tokens.php emits the `--gap-*` tokens). Empty slug (the "None" choice) → 0.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:427`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:444`</small>
 
 ### `sc_gallery_gap_size` {#sc_gallery_gap_size}
 *🔌 pluggable*
@@ -2301,7 +2743,7 @@ sc_gallery_gap_size( $slug, $fallback = '1rem' )
 
 Like sc_gallery_gap_css() but returns the CONCRETE size string (e.g. "1rem") from the live Gap Scale — for places that need a real length, not a CSS var (e.g. Splide's JS `gap` option in the Carousel design).
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:442`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:459`</small>
 
 ### `sc_gallery_get_items` {#sc_gallery_get_items}
 *🔌 pluggable*
@@ -2321,7 +2763,7 @@ full, full_w, full_h, alt, caption, title, description.
 
 **Returns** `array[]` List of items with keys: id, url, w, h, srcset, sizes,
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:134`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:140`</small>
 
 ### `sc_gallery_img_html` {#sc_gallery_img_html}
 *🔌 pluggable*
@@ -2332,7 +2774,7 @@ sc_gallery_img_html( $item, $args = array() )
 
 Build the responsive &lt;img&gt; for one item. Alt falls back to the caption / title only for accessibility (never the URL). Always lazy + async.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:231`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:243`</small>
 
 ### `sc_gallery_item_link` {#sc_gallery_item_link}
 
@@ -2342,7 +2784,7 @@ sc_gallery_item_link( $item, $force_new_tab = false )
 
 Resolve an item's "Open Link" URL + anchor attrs. Returns array( url, attrs ) — url is '' when the item has no link. Order: the item's own link (the Post Type source stamps each entry with its post's permalink) → the image's Media-Library "Link URL" meta. External hosts get target=_blank automatically (the tag_list convention); $force_new_tab forces it for internal links too.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:283`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:295`</small>
 
 ### `sc_gallery_ratio_css` {#sc_gallery_ratio_css}
 *🔌 pluggable*
@@ -2353,7 +2795,7 @@ sc_gallery_ratio_css( $ratio )
 
 Map a saved ratio key (e.g. '4-3') to a CSS aspect-ratio value ('4 / 3'). 'original' (or unknown) returns '' so the caller can skip the property.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:467`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:484`</small>
 
 ### `sc_gallery_render_tile` {#sc_gallery_render_tile}
 *🔌 pluggable*
@@ -2364,7 +2806,7 @@ sc_gallery_render_tile( $item, $args = array() )
 
 Renders a single gallery tile, wiring click action, captions, hover zoom, and box/image styling.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:300`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/gallery/static.php:312`</small>
 
 ### `sc_get_advanced_tab` {#sc_get_advanced_tab}
 *🔌 pluggable*
@@ -2386,17 +2828,7 @@ Returns a reusable "Advanced" tab for shortcodes. Includes Unique ID, CSS ID, an
 sc_get_animation_fields()
 ```
 
-Returns the inner fields for the Animations tab.
-
-Use inside each shortcode's options.php:
-
-    'tab_animation' =&gt; [
-        'title'   =&gt; __( 'Animations', 'fw' ),
-        'type'    =&gt; 'tab',
-        'options' =&gt; sc_get_animation_fields(),
-    ],
-
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:38`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:123`</small>
 
 ### `sc_get_border_preset_choices` {#sc_get_border_preset_choices}
 *🔌 pluggable*
@@ -2407,7 +2839,7 @@ sc_get_border_preset_choices()
 
 Dropdown choices for a column's Border Preset picker, sourced from the saved Border Presets (Theme Settings → General → Borders). Each preset's name-based slug becomes the option value `boxp-&#123;slug&#125;` (matching the generated CSS class in css-tokens.php). A blank "None" is prepended. Adding a preset in Theme Settings instantly shows up in every Column's Border Preset dropdown.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1321`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1348`</small>
 
 ### `sc_get_button_size_choices` {#sc_get_button_size_choices}
 *🔌 pluggable*
@@ -2418,7 +2850,7 @@ sc_get_button_size_choices()
 
 Returns dropdown choices for a button's size picker, sourced from the user's saved button size presets (Theme Settings → Buttons → Sizes). Each preset's `slug` becomes the option value `btn-&#123;slug&#125;`. Adding a row in Theme Settings instantly shows up in every Button shortcode's Size dropdown.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1155`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1181`</small>
 
 ### `sc_get_button_style_choices` {#sc_get_button_style_choices}
 *🔌 pluggable*
@@ -2435,7 +2867,7 @@ option prepended. false → `btn-&#123;id&#125;` keys.
 | --- | --- | --- |
 | `$outline` | `bool` | true → `btn-outline-&#123;id&#125;` keys + a blank "No Outline" |
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1269`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1296`</small>
 
 ### `sc_get_button_style_default` {#sc_get_button_style_default}
 *🔌 pluggable*
@@ -2446,7 +2878,7 @@ sc_get_button_style_default()
 
 The default Button Style for a freshly-added button: the first REAL preset (Primary, in the default order) — NOT the bare `.btn` base. `sc_get_button_style_choices()` prepends a `'' =&gt; Default` row, so the naive `key()` of the first choice is `''` (an unstyled button); this skips that leading blank and returns the first non-empty `btn-&#123;slug&#125;` key so a dropped-in CTA looks intentional out of the box. The blank "Default" row stays selectable (and the Site Converter still sets it explicitly). Returns '' only when no presets exist.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1304`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1331`</small>
 
 ### `sc_get_color_preset_slug_choices` {#sc_get_color_preset_slug_choices}
 *🔌 pluggable*
@@ -2457,7 +2889,7 @@ sc_get_color_preset_slug_choices()
 
 Slug-keyed choices for any select that picks a Color Preset by slug (e.g. Theme Settings → Buttons color fields). Returns `[ '' =&gt; 'Default', slug =&gt; display_name, … ]`. Pairs with `sc_emit_color_preset_select_admin_css` for option-level colouring.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1245`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1272`</small>
 
 ### `sc_get_color_select_choices` {#sc_get_color_select_choices}
 *🔌 pluggable*
@@ -2468,7 +2900,18 @@ sc_get_color_select_choices( $kind = 'text' )
 
 Builds select choices from the color presets, keyed by kind-slug, for a color-picker field.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1051`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1077`</small>
+
+### `sc_get_effects_fields` {#sc_get_effects_fields}
+*🔌 pluggable*
+
+```php
+sc_get_effects_fields()
+```
+
+The inner fields of the shared "Effects" tab. Flat (no value-nesting groups), except the two addable-box repeaters (stacked shadows + CSS variables), so the wrapper filter can read each value straight off $atts.
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-effects-helper.php:104`</small>
 
 ### `sc_get_font_size_preset_choices` {#sc_get_font_size_preset_choices}
 *🔌 pluggable*
@@ -2479,7 +2922,7 @@ sc_get_font_size_preset_choices()
 
 Builds select choices from font-size/text-style presets that set any typographic property.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1759`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1821`</small>
 
 ### `sc_get_gap_select_choices` {#sc_get_gap_select_choices}
 *🔌 pluggable*
@@ -2505,7 +2948,7 @@ class (`section--gap-&#123;slug&#125;`) or a utility class (`g-&#123;slug&#125;`
 
 **Returns** `array`
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1125`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1151`</small>
 
 ### `sc_get_hover_animation_choices` {#sc_get_hover_animation_choices}
 *🔌 pluggable*
@@ -2516,7 +2959,7 @@ sc_get_hover_animation_choices()
 
 Choices for a button's Hover Animation picker. The built-in values are CSS classes shipped in button/static/css/hover-fx.css — MOTION-ONLY effects (transform / shadow / radius / text) that layer over any button preset (solid, outline, gradient) without touching its colors. The user's Custom Hover Animations (Theme Settings → Buttons) are appended as `btnfx-c-&#123;slug&#125;` entries, generated into the preset stylesheet by css-tokens.php. (Flat map: no optgroups.)
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1178`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1204`</small>
 
 ### `sc_get_icon_badge_preset_choices` {#sc_get_icon_badge_preset_choices}
 *🔌 pluggable*
@@ -2527,7 +2970,7 @@ sc_get_icon_badge_preset_choices()
 
 Dropdown choices for an element's Icon Badge Preset picker, sourced from the saved Icon Badge presets (Theme Settings → Components → Icon Badges). Each preset's name-based slug becomes the option value `iconb-&#123;slug&#125;` (matching the generated CSS class in css-tokens.php). A blank "None" is prepended. Adding a preset in Theme Settings instantly shows up in every Icon Badge Preset dropdown.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1347`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1374`</small>
 
 ### `sc_get_image_style_choices` {#sc_get_image_style_choices}
 *🔌 pluggable*
@@ -2538,7 +2981,7 @@ sc_get_image_style_choices()
 
 Image Style choices for the `image_style` select: `imgs-&#123;slug&#125; =&gt; Name`, with a blank "None" prepended. The slug matches the generated `.imgs-&#123;slug&#125;` class in css-tokens.php. Adding a style in Theme Settings → Components → Image Styles instantly shows up here.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1673`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1735`</small>
 
 ### `sc_get_option` {#sc_get_option}
 *🔌 pluggable*
@@ -2605,7 +3048,7 @@ Returns the spacing-utility choices for a select field with the given prefix. Re
 Values are Bootstrap-style class names (e.g. m-0, m-1, m-3, m-huge).
 Labels show the underlying spacing value so users can see what they're picking.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1074`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1100`</small>
 
 ### `sc_get_table_preset_choices` {#sc_get_table_preset_choices}
 *🔌 pluggable*
@@ -2616,7 +3059,18 @@ sc_get_table_preset_choices()
 
 Table Preset choices for the Table shortcode's `table-style-picker` field: `tbl-&#123;slug&#125; =&gt; Name`, with a blank "None" prepended. The slug matches the generated CSS class in css-tokens.php. Adding a preset in Shortcode Settings → Components → Tables instantly shows up here.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1739`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1801`</small>
+
+### `sc_has_responsive_position` {#sc_has_responsive_position}
+*🔌 pluggable*
+
+```php
+sc_has_responsive_position( $atts )
+```
+
+True when element_position / element_overflow set any md/lg/xl override (so the wrapper needs the scope class for sc_position_responsive_css()'s @media rules to target).
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:280`</small>
 
 ### `sc_hl_render` {#sc_hl_render}
 *🔌 pluggable*
@@ -2640,7 +3094,7 @@ The narrow registry of collections whose VIEW stamps the per-card HOVER attrs on
 
 **Returns** `array&lt;string,string&gt;` base_class =&gt; item selector.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:705`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:924`</small>
 
 ### `sc_hover_item_markup` {#sc_hover_item_markup}
 *🔌 pluggable*
@@ -2657,7 +3111,7 @@ Per-item hover markup pieces for a collection view. Returns array( 'class' =&gt;
 
 **Returns** `array&#123;class:string,attr:string&#125;`
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:730`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:949`</small>
 
 ### `sc_hs_icon` {#sc_hs_icon}
 *🔌 pluggable*
@@ -2708,7 +3162,7 @@ Read + validate an element's saved Icon Badge Preset value into a safe `iconb-&#
 
 **Returns** `string` an `iconb-&#123;slug&#125;` class, or '' .
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1487`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1519`</small>
 
 ### `sc_icon_badge_preset_field` {#sc_icon_badge_preset_field}
 *🔌 pluggable*
@@ -2725,7 +3179,7 @@ The shared "Icon Badge Preset" control — a `border-style-picker` of the saved 
 
 **Returns** `array` option field.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1378`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1405`</small>
 
 ### `sc_icon_badge_preset_previews` {#sc_icon_badge_preset_previews}
 *🔌 pluggable*
@@ -2736,7 +3190,7 @@ sc_icon_badge_preset_previews()
 
 Ready-to-use inline preview styles for each Icon Badge preset, keyed by its `iconb-&#123;slug&#125;` class: iconb-&#123;slug&#125; =&gt; array( 'tile_style' =&gt; '…', 'icon_style' =&gt; '…' ). Derived from each preset's DEFAULT state (shape + tile fill + border + icon colour, colours resolved against the Color Presets). Fed to the `border-style-picker` in badge mode so it draws a REAL mini tile per choice with inline styles — the preview is correct without depending on the generated front-end `.iconb-` CSS being present (and cached) in wp-admin. Preview tile SIZE is fixed by CSS (uniform rows), so the preset's own badge/icon size is intentionally not applied here.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1411`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1438`</small>
 
 ### `sc_icon_custom_markup` {#sc_icon_custom_markup}
 *🔌 pluggable*
@@ -2747,7 +3201,7 @@ sc_icon_custom_markup( $custom )
 
 Render a free-form "Custom Icon (emoji / SVG)" value: inline SVG is sanitised, anything else (an emoji or short text) is HTML-escaped.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3259`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3265`</small>
 
 ### `sc_icon_enqueue_lottie` {#sc_icon_enqueue_lottie}
 *🔌 pluggable*
@@ -2758,7 +3212,7 @@ sc_icon_enqueue_lottie()
 
 Enqueue the bundled lottie-web player + the UnysonPlus hydrator, once. Called from sc_icon_render() only when a Lottie icon is actually output, so pages without animated icons never load the ~168 KB player.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2934`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3190`</small>
 
 ### `sc_icon_enqueue_pack` {#sc_icon_enqueue_pack}
 *🔌 pluggable*
@@ -2769,7 +3223,7 @@ sc_icon_enqueue_pack( $value )
 
 Enqueue only the icon pack CSS a single icon-v2 value needs. Safe to call repeatedly (WP dedupes by handle). No-op for uploads / none / unknown.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2743`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2920`</small>
 
 ### `sc_icon_enqueue_rive` {#sc_icon_enqueue_rive}
 *🔌 pluggable*
@@ -2780,7 +3234,7 @@ sc_icon_enqueue_rive()
 
 Enqueue the bundled Rive canvas runtime (rive.js + rive.wasm) + the UnysonPlus hydrator, once. Called from sc_icon_render() only when a Rive icon is actually output, so pages without a Rive icon never load the heavy (~2 MB) WASM runtime. The hydrator pins the WASM URL to our bundled copy via the localized upwRiveWasm, so the runtime never reaches out to a CDN.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2958`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3214`</small>
 
 ### `sc_icon_flatten_svg_css` {#sc_icon_flatten_svg_css}
 *🔌 pluggable*
@@ -2789,9 +3243,26 @@ Enqueue the bundled Rive canvas runtime (rive.js + rive.wasm) + the UnysonPlus h
 sc_icon_flatten_svg_css( $markup )
 ```
 
-Flatten an SVG's internal CSS into presentation attributes so the markup survives sanitisation intact. Adobe Illustrator exports style everything through a &lt;style&gt; block of `.stN&#123;...&#125;` classes (plus inline style="...") - wp_kses strips both, which used to turn AI exports black. This inlines: 1. every simple single-class rule (`.st0&#123;fill:#123&#125;`) onto the elements carrying that class, and 2. every inline style="prop:val" list, as plain attributes (fill="#123"), then drops the &lt;style&gt; block. Only a safe property allowlist is inlined - anything else is discarded.
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3253`</small>
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3088`</small>
+### `sc_icon_img_dims_attr` {#sc_icon_img_dims_attr}
+*🔌 pluggable*
+
+```php
+sc_icon_img_dims_attr( $value, $url, $args = array() )
+```
+
+width / height attributes for an icon rendered as &lt;img&gt;, so the browser reserves its box before the file loads (no layout shift; Lighthouse "explicit width and height"). The size comes from the attachment's metadata, or for an SVG without it from the file's own width / height / viewBox. With $args['img_size'] the pair is scaled to that width (ratio kept). CSS still sizes the icon; the attributes only give the ratio and a fallback size.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$value` | `array` | Icon value (may carry 'attachment-id'). |
+| `$url` | `string` | Image URL. |
+| `$args` | `array` | sc_icon_render() args. |
+
+**Returns** `string` ' width="…" height="…"' or ''.
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2950`</small>
 
 ### `sc_icon_join_classes` {#sc_icon_join_classes}
 *🔌 pluggable*
@@ -2802,7 +3273,7 @@ sc_icon_join_classes( $parts )
 
 Join class fragments, dropping empties and collapsing internal gaps.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2754`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2931`</small>
 
 ### `sc_icon_render` {#sc_icon_render}
 *🔌 pluggable*
@@ -2813,7 +3284,7 @@ sc_icon_render( $value, $args = array() )
 
 Renders an icon value (font, SVG, emoji, or upload) into markup, the central single-source icon renderer.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2762`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3003`</small>
 
 ### `sc_icon_sanitize_svg` {#sc_icon_sanitize_svg}
 *🔌 pluggable*
@@ -2822,9 +3293,7 @@ Renders an icon value (font, SVG, emoji, or upload) into markup, the central sin
 sc_icon_sanitize_svg( $markup )
 ```
 
-Sanitise inline SVG markup against the shared allowlist. Returns '' if not SVG.
-
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3203`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3257`</small>
 
 ### `sc_icon_svg_allowed` {#sc_icon_svg_allowed}
 *🔌 pluggable*
@@ -2833,9 +3302,9 @@ Sanitise inline SVG markup against the shared allowlist. Returns '' if not SVG.
 sc_icon_svg_allowed()
 ```
 
-wp_kses allowlist for inline icon SVG (scripts / handlers / external refs stripped).
+Back-compat delegates — the SVG sanitiser now lives in framework/includes/svg-sanitize.php (fw_upw_*), so the CORE icon / image-mask option types are defended even on a core-only build. These sc_icon_* names are kept as thin wrappers for existing callers.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2989`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3249`</small>
 
 ### `sc_icon_svg_library_fallback` {#sc_icon_svg_library_fallback}
 *🔌 pluggable*
@@ -2861,7 +3330,7 @@ list to maintain as more brands come and go.
 
 **Returns** `string` markup, or '' if nothing equivalent exists
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3326`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3332`</small>
 
 ### `sc_icon_svg_library_markup` {#sc_icon_svg_library_markup}
 *🔌 pluggable*
@@ -2872,7 +3341,7 @@ sc_icon_svg_library_markup( $id )
 
 Resolve a library SVG id ('&lt;pack&gt;/&lt;name&gt;', e.g. 'lucide/star', 'tabler/home') to its raw inline-&lt;svg&gt; markup via the multi-pack engine. Filterable so extra libraries can be provided. Returns '' if unknown.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3274`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3280`</small>
 
 ### `sc_iconbox_render_icon_container` {#sc_iconbox_render_icon_container}
 *🔌 pluggable*
@@ -2944,6 +3413,23 @@ The picker-thumbnail SVG URI for a shape (shared Image Box asset dir).
 
 <small>Source: `framework/extensions/shortcodes/includes/image-mask-library.php:77`</small>
 
+### `sc_image_ratio_choices` {#sc_image_ratio_choices}
+*🔌 pluggable*
+
+```php
+sc_image_ratio_choices( $inherit = true )
+```
+
+Crop shapes offered for per-device crops.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$inherit` | `bool` | Include '' = "Same as the larger screen" (per-device fields). |
+
+**Returns** `array`
+
+<small>Source: `framework/extensions/shortcodes/includes/responsive-image-fields.php:29`</small>
+
 ### `sc_image_style_class` {#sc_image_style_class}
 *🔌 pluggable*
 
@@ -2960,7 +3446,7 @@ Read + validate a saved Image Style value into a safe `imgs-&#123;slug&#125;` cl
 
 **Returns** `string` a `imgs-&#123;slug&#125;` class, or ''.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1726`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1788`</small>
 
 ### `sc_image_style_field` {#sc_image_style_field}
 *🔌 pluggable*
@@ -2971,7 +3457,32 @@ sc_image_style_field( $args = array() )
 
 The shared "Image Style" preset picker any element with an image drops into its options (crop, corners, mask, filter, scrim). Consumes the Theme Settings → Components → Image Styles library. Saved value is a flat `imgs-&#123;slug&#125;` string.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1697`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1759`</small>
+
+### `sc_imgbox_attachment_id_from_url` {#sc_imgbox_attachment_id_from_url}
+*🔌 pluggable*
+
+```php
+sc_imgbox_attachment_id_from_url( $url )
+```
+
+Attachment ID for an image URL, tolerating the forms that defeat attachment_url_to_postid() outright.
+
+That function matches the stored URL character for character, so a
+protocol-relative `//host/path` (what the Site Converter emits) or an
+http/https mismatch finds nothing - and the caller is then left with no
+width, height or srcset to work with. Both are normalised here first.
+
+Memoised per request: this is a DB query, and one page can render the
+same image several times.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$url` | `string` | — |
+
+**Returns** `int` 0 when the URL is not an attachment in this library.
+
+<small>Source: `framework/extensions/shortcodes/shortcodes/image-box/views/view.php:105`</small>
 
 ### `sc_imgbox_family_to_key` {#sc_imgbox_family_to_key}
 *🔌 pluggable*
@@ -3001,7 +3512,54 @@ sc_imgbox_icon_markup( $custom_icon, $picked_icon )
 
 Renders an image-box icon, preferring the picked icon then a legacy custom emoji/SVG icon.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/image-box/views/view.php:115`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/image-box/views/view.php:218`</small>
+
+### `sc_imgbox_img_dimension_atts` {#sc_imgbox_img_dimension_atts}
+*🔌 pluggable*
+
+```php
+sc_imgbox_img_dimension_atts( $att_id, $image_url )
+```
+
+width / height / srcset / sizes for the rendered &lt;img&gt;, from the attachment.
+
+Why this exists: the tag used to carry only src, alt, class, loading and
+decoding, so it had no intrinsic size for the browser to reserve space
+with and no smaller file to choose from. Lighthouse reports the first as
+"Image elements do not have explicit width and height".
+
+Be accurate about the CLS benefit, which is situational and was NOT
+reproducible on the page this was written against: measured there, layout
+shift was 0.1577 both with and without these attributes, because the
+design's own CSS already pins the media box to a fixed height, so the
+space was reserved either way. It is the designs that let the image size
+itself that stand to gain. The attributes are correct to emit regardless -
+they are right, they silence the audit, and they help wherever CSS is not
+already doing the job - but do not expect a CLS number to move on a page
+whose box is already fixed.
+
+The srcset is likewise only as good as the sizes that exist: an
+attachment registering just `medium` and `thumbnail` offers the browser a
+300w and the full-size original and nothing in between, so a 1024px slot
+still takes the original. The gain arrives when the intermediate sizes
+are present.
+
+The width/height pair only has to carry the right ASPECT RATIO: the
+shortcode's own CSS sizes the image (width:100%;height:100%), so these
+are a hint for reserving space, never a constraint that fights the layout
+(verified: with width="1440" height="611" the image still rendered at the
+CSS-driven 1024x434).
+
+              (an external URL, which cannot be measured server-side).
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$att_id` | `int` | Attachment ID from the image option, 0 if unknown. |
+| `$image_url` | `string` | Used to recover the ID when the option has none. |
+
+**Returns** `array` Attribute map; empty for an image outside the media library
+
+<small>Source: `framework/extensions/shortcodes/shortcodes/image-box/views/view.php:167`</small>
 
 ### `sc_imgbox_locate_part` {#sc_imgbox_locate_part}
 *🔌 pluggable*
@@ -3034,7 +3592,7 @@ sc_imgbox_render( $atts )
 
 Renders the image-box shortcode, resolving its design family and variations to a part template and content.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/image-box/views/view.php:155`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/image-box/views/view.php:258`</small>
 
 ### `sc_imgbox_resolve_design` {#sc_imgbox_resolve_design}
 *🔌 pluggable*
@@ -3063,7 +3621,7 @@ sc_imgbox_sanitize_clip( $clip )
 
 Sanitizes an image-box custom clip-path value, rejecting url()/expression/js and disallowed characters.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/image-box/views/view.php:91`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/image-box/views/view.php:194`</small>
 
 ### `sc_imgbox_sanitize_svg` {#sc_imgbox_sanitize_svg}
 *🔌 pluggable*
@@ -3084,7 +3642,7 @@ sc_kses_svg( $html )
 
 wp_kses_post PLUS a safe inline-SVG element set. Headings / rich text can legitimately carry a decorative inline `&lt;svg&gt;` (a hand-drawn underline squiggle, a highlight stroke); wp_kses_post strips it, so the graphic vanishes. Allow the SHAPE + PRESENTATION element/attribute set only — never `&lt;script&gt;` / `&lt;foreignObject&gt;` / `on*` handlers, so no script surface is introduced. wp_kses also LOWERCASES attribute names, but a handful of SVG attrs are case-SENSITIVE (`viewBox`, `preserveAspectRatio`, gradient units) and break when lowercased — restore them.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:344`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:360`</small>
 
 ### `sc_lg_item` {#sc_lg_item}
 *🔌 pluggable*
@@ -3106,7 +3664,7 @@ sc_lg_render( $atts )
 
 Renders the logo-grid shortcode, resolving its design and emitting the grid of logo items.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/logo-grid/views/view.php:62`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/logo-grid/views/view.php:69`</small>
 
 ### `sc_lottie_render` {#sc_lottie_render}
 *🔌 pluggable*
@@ -3142,13 +3700,15 @@ Spec — `att_id =&gt; migration`, where migration is either:
   - an array:
       'cb'   =&gt; callable,                 // required
       'arg'  =&gt; 'value' | 'atts',         // pass the att's value (default) or the whole atts
-      'when' =&gt; 'not_array'|'missing'|'always',
+      'when' =&gt; 'not_array'|'missing'|'always'|callable,
 
   'value'     → $cb( $atts[$id] )         (transform one option's value)
   'atts'      → $cb( $atts )              (build from several legacy atts, e.g. background)
   when 'not_array' (default) → runs only while the value isn't already an array
   when 'missing'            → runs only while the att is empty/unset
   when 'always'            → runs every time
+  when a callable          → runs while $when( $current ) is true (e.g. a value that
+                             holds only the option defaults, as after a defaults merge)
 A callback returning null leaves the att untouched (e.g. "no legacy data").
 
   $atts = sc_migrate_atts( $atts, array(
@@ -3163,7 +3723,7 @@ A callback returning null leaves the att untouched (e.g. "no legacy data").
 
 **Returns** `array`
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2676`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2852`</small>
 
 ### `sc_mp_icon` {#sc_mp_icon}
 *🔌 pluggable*
@@ -3196,7 +3756,7 @@ sc_needs_wrapper( $atts )
 
 Decide whether a shortcode view.php should render its wrapper element. Returns true if any of the wrapper-affecting atts are set. Filter `sc_needs_wrapper` lets future tabs opt in without per-shortcode edits.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1829`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1884`</small>
 
 ### `sc_nl_render` {#sc_nl_render}
 *🔌 pluggable*
@@ -3239,7 +3799,7 @@ helper supports both option-types without branching.
 
 **Returns** `array&#123;` class: string, style: string &#125;
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:624`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:648`</small>
 
 ### `sc_notification_render_icon` {#sc_notification_render_icon}
 *🔌 pluggable*
@@ -3692,6 +4252,17 @@ Get the image from options
 
 <small>Source: `framework/extensions/shortcodes/includes/shortcode-option-helpers.php:1229`</small>
 
+### `sc_overflow_layer` {#sc_overflow_layer}
+*🔌 pluggable*
+
+```php
+sc_overflow_layer( $atts, $layer )
+```
+
+One device layer's overflow value from the (responsive) element_overflow att; '' if unset/invalid.
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:220`</small>
+
 ### `sc_plugin_provides_settings_ui` {#sc_plugin_provides_settings_ui}
 *🔌 pluggable*
 
@@ -3701,7 +4272,60 @@ sc_plugin_provides_settings_ui()
 
 The plugin always provides the preset editor now — the Shortcodes extension Settings form (settings-options.php), stored theme-independently. So a Settings UI is always reachable regardless of the active theme. (Formerly defined in the now-removed shortcode-options/loader.php.)
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:128`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:144`</small>
+
+### `sc_position_decls` {#sc_position_decls}
+*🔌 pluggable*
+
+```php
+sc_position_decls( $mp )
+```
+
+Build the position + offsets + z-index CSS declarations for ONE multi-picker value (one device layer). Returns e.g. "position:sticky;top:20px;z-index:5;" or '' for Default / an unpositioned value. Offsets + z-index are omitted for `static` (they do nothing there).
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$mp` | `array` | A single-layer multi-picker value &#123; position, &lt;pos&gt;:&#123; pos_offsets, element_zindex &#125; &#125;. |
+
+**Returns** `string`
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:177`</small>
+
+### `sc_position_mp_layer` {#sc_position_mp_layer}
+*🔌 pluggable*
+
+```php
+sc_position_mp_layer( $mp, $layer )
+```
+
+Extract one device layer's multi-picker value from the (now responsive) element_position att. Tolerates the legacy FLAT multi-picker shape (&#123; position, relative:&#123;…&#125; &#125;) by treating it as the `base` layer, so elements positioned before this control went responsive still render.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$mp` | `mixed` | The element_position att (responsive &#123; base, md, lg, xl &#125; or legacy flat). |
+| `$layer` | `string` | base\|md\|lg\|xl |
+
+**Returns** `array` The multi-picker value for that layer (possibly empty).
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:158`</small>
+
+### `sc_position_responsive_css` {#sc_position_responsive_css}
+*🔌 pluggable*
+
+```php
+sc_position_responsive_css( $atts, $scope )
+```
+
+Scoped per-device CSS for the Position / Overflow controls' md/lg/xl layers, keyed to the element's `.u&#123;hash&#125;` scope class so it rides the per-page dynamic CSS file (dynamic-css.php) — the base layer stays inline (sc_position_style). Returns '' when no md/lg/xl override is set (the ~everything case), so it is a no-op for elements that aren't positioned responsively. Mirrors sc_section_dynamic_css()'s "called by BOTH the view and the aggregator" contract.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$atts` | `array` | element atts (expects element_position / element_overflow / unique_id) |
+| `$scope` | `string` | element scope class (sc_element_scope_class), no leading dot |
+
+**Returns** `string` CSS (no &lt;style&gt; tag)
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:259`</small>
 
 ### `sc_position_style` {#sc_position_style}
 *🔌 pluggable*
@@ -3710,15 +4334,9 @@ The plugin always provides the preset editor now — the Shortcodes extension Se
 sc_position_style( $atts )
 ```
 
-Build the inline CSS for the shared "Position" control (Advanced tab → element_position, a multi-picker). Emits position + offsets + z-index ONLY for a positioned value; offsets and z-index are omitted for static (they do nothing there). Offset values are whitelisted to safe CSS lengths (px/%/em/rem/vh/vw/vmin/vmax, auto, 0, negatives) so nothing arbitrary reaches style.
+Inline style for the BASE layer of position/offsets/z-index + overflow — applies at all widths, exactly as before this control went responsive (so existing output is byte-identical). The md/lg/xl overrides are emitted as scoped @media CSS by sc_position_responsive_css() (per-page dynamic CSS).
 
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `$atts` | `array` | shortcode atts |
-
-**Returns** `string` e.g. "position:absolute;top:20px;right:0;z-index:5;" or '' when Default/Static-less.
-
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:149`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-build-helper.php:238`</small>
 
 ### `sc_posts_build_query_args` {#sc_posts_build_query_args}
 *🔌 pluggable*
@@ -3729,7 +4347,7 @@ sc_posts_build_query_args( $atts, $paged = 1 )
 
 Builds the WP_Query args for the posts shortcode from its atts and the current page number.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:200`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:280`</small>
 
 ### `sc_posts_card_registry` {#sc_posts_card_registry}
 *🔌 pluggable*
@@ -3740,7 +4358,7 @@ sc_posts_card_registry()
 
 Returns the memoized posts card-design registry loaded from the parts registry file.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:87`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:146`</small>
 
 ### `sc_posts_dp` {#sc_posts_dp}
 *🔌 pluggable*
@@ -3751,7 +4369,16 @@ sc_posts_dp( $atts, $new_path, $old_flat, $default = '' )
 
 Reads a posts att by new nested path, falling back to the legacy flat key then a default.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:34`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:93`</small>
+
+### `sc_posts_enqueue_now` {#sc_posts_enqueue_now}
+*🔌 pluggable*
+
+```php
+sc_posts_enqueue_now( $style, $mode, $ptype, $filters )
+```
+
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:19`</small>
 
 ### `sc_posts_gap_size` {#sc_posts_gap_size}
 *🔌 pluggable*
@@ -3762,7 +4389,7 @@ sc_posts_gap_size( $val )
 
 Resolves a posts gap value to a CSS size from a Gap Scale preset slug or a legacy px value.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:52`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:111`</small>
 
 ### `sc_posts_get_ordered_slugs` {#sc_posts_get_ordered_slugs}
 *🔌 pluggable*
@@ -3773,7 +4400,7 @@ sc_posts_get_ordered_slugs( $atts, $exclude = [] )
 
 Returns the ordered, enabled card-block slugs (from the Card Rows designer, else element_order, else defaults), minus any excluded ones.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:642`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:726`</small>
 
 ### `sc_posts_locate_part` {#sc_posts_locate_part}
 *🔌 pluggable*
@@ -3784,7 +4411,7 @@ sc_posts_locate_part( $slug )
 
 Resolves a card template part by slug, preferring child theme then parent theme then the bundled view.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:178`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:242`</small>
 
 ### `sc_posts_normalize_atts` {#sc_posts_normalize_atts}
 *🔌 pluggable*
@@ -3795,7 +4422,7 @@ sc_posts_normalize_atts( $atts )
 
 Resolves picker-moved options (design/card/pagination/readmore groups) back to flat att keys and derives responsive column counts.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:107`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:166`</small>
 
 ### `sc_posts_render` {#sc_posts_render}
 *🔌 pluggable*
@@ -3806,7 +4433,7 @@ sc_posts_render( $atts )
 
 Renders the full Posts shortcode markup from its atts (query, layout, cards, pagination, filters, slider).
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:792`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:882`</small>
 
 ### `sc_posts_render_block` {#sc_posts_render_block}
 *🔌 pluggable*
@@ -3817,7 +4444,7 @@ sc_posts_render_block( $slug, $atts, $post_id, $cat_overlay_html = '' )
 
 Renders a single card block by slug (image, cats, title, meta, excerpt, readmore).
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:585`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:669`</small>
 
 ### `sc_posts_render_body_rows` {#sc_posts_render_body_rows}
 *🔌 pluggable*
@@ -3828,7 +4455,7 @@ sc_posts_render_body_rows( $atts, $post_id, $exclude = [ 'image' ] )
 
 Renders a card's body blocks grouped into the designed Card Rows, excluding the image, with a flat-stack fallback.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:608`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:692`</small>
 
 ### `sc_posts_render_card` {#sc_posts_render_card}
 *🔌 pluggable*
@@ -3839,7 +4466,7 @@ sc_posts_render_card( $atts, $post_id, $card_style, $index = 0 )
 
 Renders one post card by including the template part mapped to the given card style.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:701`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:785`</small>
 
 ### `sc_posts_render_cards` {#sc_posts_render_cards}
 *🔌 pluggable*
@@ -3850,7 +4477,7 @@ sc_posts_render_cards( $atts, $posts_list, $start_index = 0 )
 
 Renders the inner card markup for a list of posts, applying first-post, alternate, and featured treatments.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:730`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:814`</small>
 
 ### `sc_posts_render_cats` {#sc_posts_render_cats}
 *🔌 pluggable*
@@ -3861,7 +4488,7 @@ sc_posts_render_cats( $atts, $post_id )
 
 Renders category/taxonomy chip links for a post, honoring the block toggle, taxonomy, and max-count options.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:410`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:494`</small>
 
 ### `sc_posts_render_excerpt` {#sc_posts_render_excerpt}
 *🔌 pluggable*
@@ -3872,7 +4499,7 @@ sc_posts_render_excerpt( $atts, $post_id )
 
 Renders a post's excerpt from the chosen source, trimmed to the configured word length and suffix.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:492`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:576`</small>
 
 ### `sc_posts_render_filter_bar` {#sc_posts_render_filter_bar}
 *🔌 pluggable*
@@ -3883,7 +4510,7 @@ sc_posts_render_filter_bar( $atts )
 
 Renders the AJAX category filter bar of buttons for the chosen taxonomy's terms.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:1058`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:1157`</small>
 
 ### `sc_posts_render_image` {#sc_posts_render_image}
 *🔌 pluggable*
@@ -3894,7 +4521,7 @@ sc_posts_render_image( $atts, $post_id, $cat_overlay_html = '' )
 
 Renders a post's featured image (or fallback) as a permalink anchor with ratio, image-style preset, and optional category overlay.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:442`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:526`</small>
 
 ### `sc_posts_render_meta` {#sc_posts_render_meta}
 *🔌 pluggable*
@@ -3905,7 +4532,7 @@ sc_posts_render_meta( $atts, $post_id )
 
 Renders a post's meta bar (date, author, comments, reading time) in the chosen layout and separator style.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:315`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:399`</small>
 
 ### `sc_posts_render_pagination` {#sc_posts_render_pagination}
 *🔌 pluggable*
@@ -3916,7 +4543,7 @@ sc_posts_render_pagination( $query, $align )
 
 Renders numbered pagination links for the query within an aligned nav wrapper.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:1036`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:1135`</small>
 
 ### `sc_posts_render_readmore` {#sc_posts_render_readmore}
 *🔌 pluggable*
@@ -3927,7 +4554,7 @@ sc_posts_render_readmore( $atts, $post_id )
 
 Renders a post's read-more link in the chosen style with a visually-hidden title for accessible, crawlable link text.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:519`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:603`</small>
 
 ### `sc_posts_render_title` {#sc_posts_render_title}
 *🔌 pluggable*
@@ -3938,7 +4565,7 @@ sc_posts_render_title( $atts, $post_id )
 
 Renders a post's title as a permalink-linked heading using the configured tag.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:566`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:650`</small>
 
 ### `sc_posts_slug_enabled` {#sc_posts_slug_enabled}
 *🔌 pluggable*
@@ -3949,7 +4576,18 @@ sc_posts_slug_enabled( $atts, $slug )
 
 Is a card block explicitly enabled in the Elements → block list? Checks the raw `element_order` (independent of the self-heal in sc_posts_get_ordered_slugs) so a single block can be toggled off. Returns true when the list is empty (defaults = all on) or the slug is absent (forward-compatible with blocks added after a saved order).
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:395`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:479`</small>
+
+### `sc_posts_switch_atts` {#sc_posts_switch_atts}
+*🔌 pluggable*
+
+```php
+sc_posts_switch_atts( $atts )
+```
+
+The on/off switches had no yes/no choices before Shortcodes 1.15.70, so a saved value may be true/false while every read compares against 'yes'. Turn those into 'yes'/'no'.
+
+<small>Source: `framework/extensions/shortcodes/shortcodes/posts/views/view.php:265`</small>
 
 ### `sc_pt_icon` {#sc_pt_icon}
 *🔌 pluggable*
@@ -3982,7 +4620,7 @@ sc_rating_star_paths()
 
 Symbol key =&gt; &#123; vb: viewBox, d: filled path &#125;. Filterable to add shapes.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3541`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3571`</small>
 
 ### `sc_rating_stars` {#sc_rating_stars}
 *🔌 pluggable*
@@ -4000,7 +4638,7 @@ color value or CSS string), size (sm|md|lg|CSS length), label.
 | `$rating` | `float` | 0..max. |
 | `$args` | `array` | max (5), symbol (star\|heart\|circle\|…), fill/empty (compact |
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3561`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3591`</small>
 
 ### `sc_rating_style_field` {#sc_rating_style_field}
 *🔌 pluggable*
@@ -4011,7 +4649,7 @@ sc_rating_style_field( $args = array() )
 
 Reusable "Rating style" options (Symbol + Filled/Empty color + Size) for any star-showing element. Returns an option-id =&gt; option-def array to merge into a group. Read the saved values back with sc_rating_style_from_atts().
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3627`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3657`</small>
 
 ### `sc_rating_style_from_atts` {#sc_rating_style_from_atts}
 *🔌 pluggable*
@@ -4022,7 +4660,18 @@ sc_rating_style_from_atts( $atts, $prefix = 'rating_' )
 
 Pull the sc_rating_style_field values from an element's atts → sc_rating_stars() args.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3673`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3703`</small>
+
+### `sc_ratio_from_class` {#sc_ratio_from_class}
+*🔌 pluggable*
+
+```php
+sc_ratio_from_class( $class )
+```
+
+A ratio class ('ratio-16-9', 'original') as a ratio string ('16/9', '' = uncropped).
+
+<small>Source: `framework/extensions/shortcodes/includes/responsive-image-fields.php:147`</small>
 
 ### `sc_remove_styling_options` {#sc_remove_styling_options}
 *🔌 pluggable*
@@ -4033,7 +4682,7 @@ sc_remove_styling_options( $options )
 
 Recursively drop the `tab_styling` tab and any preset-picker option (button-style-picker / border-style-picker / table-style-picker), and prune containers (tab/box/group) that become empty as a result.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2451`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:2587`</small>
 
 ### `sc_render_card` {#sc_render_card}
 *🔌 pluggable*
@@ -4044,7 +4693,7 @@ sc_render_card( $t, $args )
 
 Renders a single testimonial card with the configured style, alignment, avatar, rating, and per-element color options.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/testimonials/static.php:202`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/testimonials/static.php:215`</small>
 
 ### `sc_render_rating` {#sc_render_rating}
 *🔌 pluggable*
@@ -4055,7 +4704,7 @@ sc_render_rating( $rating )
 
 Renders a star rating for a value 0-5 via the shared rating engine, falling back to inline SVG stars.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/testimonials/static.php:151`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/testimonials/static.php:164`</small>
 
 ### `sc_render_rating_set_style` {#sc_render_rating_set_style}
 *🔌 pluggable*
@@ -4066,7 +4715,74 @@ sc_render_rating_set_style( $style = null )
 
 Stores and returns the request-scoped testimonial rating style so every design partial reuses it.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/testimonials/static.php:138`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/testimonials/static.php:151`</small>
+
+### `sc_responsive_image_art` {#sc_responsive_image_art}
+*🔌 pluggable*
+
+```php
+sc_responsive_image_art( $atts, $prefix, $main_id, $main_ratio = '', $override = array() )
+```
+
+Read the fields back into fw_image_tag()'s 'art' spec.
+
+also come from different arrays: pass $crops / $images).
+                          (e.g. slider-wide crops + per-slide images).
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$atts` | `array` | The element atts holding the fields (crops/images may |
+| `$prefix` | `string` | Same prefix as sc_responsive_image_fields(). |
+| `$main_id` | `int` | The main (desktop) attachment id. |
+| `$main_ratio` | `string` | The main ratio ('' = none). |
+| `$override` | `array` | Optional 'focal' / 'crops' / 'images' values that win over $atts |
+
+**Returns** `array` Empty when nothing differs per device.
+
+<small>Source: `framework/extensions/shortcodes/includes/responsive-image-fields.php:130`</small>
+
+### `sc_responsive_image_box_vars` {#sc_responsive_image_box_vars}
+*🔌 pluggable*
+
+```php
+sc_responsive_image_box_vars( $atts, $prefix, $main_id, $main_ratio, $var )
+```
+
+Per-device box shape, for elements whose image fills a box sized by CSS aspect-ratio (Before/After, Image Box …). Returns inline CSS variables "&#123;$var&#125;-lg / -md / -base: &lt;ratio&gt;" when some device's crop differs from the desktop ratio, else ''. The element's stylesheet applies them inside matching max-width media queries (1199.98 / 991.98 / 767.98px), e.g. @media (max-width: 767.98px) &#123; .el[style*="--x-ar-base"] .el__box &#123; aspect-ratio: var(--x-ar-base); &#125; &#125; 'Original shape' resolves to that device's photo's own proportions.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$atts` | `array` | — |
+| `$prefix` | `string` | Field prefix (sc_responsive_image_fields). |
+| `$main_id` | `int` | Main (desktop) attachment. |
+| `$main_ratio` | `string` | Desktop ratio ('' = original). |
+| `$var` | `string` | CSS variable stem, e.g. '--bac-ar'. |
+
+**Returns** `string`
+
+<small>Source: `framework/extensions/shortcodes/includes/responsive-image-fields.php:169`</small>
+
+### `sc_responsive_image_fields` {#sc_responsive_image_fields}
+*🔌 pluggable*
+
+```php
+sc_responsive_image_fields( $args = array() )
+```
+
+The per-device image options, ready to merge into an options array.
+
+@type string   $prefix  Option-id prefix, e.g. 'img_' → img_focal, img_crops, img_images.
+    @type string[] $fields  Which to include: 'focal', 'crops', 'images' (default all three).
+    @type string   $focal_label, $crops_label, $images_label  Optional label overrides.
+&#125;
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$args` | `array` | &#123; |
+
+**Returns** `array`
+
+<small>Source: `framework/extensions/shortcodes/includes/responsive-image-fields.php:73`</small>
 
 ### `sc_sanitize_class` {#sc_sanitize_class}
 *🔌 pluggable*
@@ -4077,7 +4793,7 @@ sc_sanitize_class( $value )
 
 Sanitize a string for safe use as a CSS class name. Allowed: a-z A-Z 0-9 _ -. Everything else is stripped.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:46`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:62`</small>
 
 ### `sc_section_align_fields` {#sc_section_align_fields}
 *🔌 pluggable*
@@ -4107,7 +4823,7 @@ those classes onto a wrapper whose descendant `.fw-row`(s) should react.
 
 **Returns** `array` &#123; column_halign, column_valign, reverse_columns &#125; option defs.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:916`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:941`</small>
 
 ### `sc_section_background_effects` {#sc_section_background_effects}
 *🔌 pluggable*
@@ -4304,7 +5020,7 @@ Build a single Bootstrap-spacing select field for the Styling tab.
 names (e.g. 'm-3', 'py-2') which the spacing-override block in css-tokens.php
 makes site-customizable via Theme Settings → General → Spacing.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:844`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:869`</small>
 
 ### `sc_spacing_has_value` {#sc_spacing_has_value}
 *🔌 pluggable*
@@ -4317,7 +5033,7 @@ True iff a `spacing` att has at least one non-empty leaf — i.e. the user actua
 
 Used by sc_needs_wrapper.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:450`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:474`</small>
 
 ### `sc_sr_render` {#sc_sr_render}
 *🔌 pluggable*
@@ -4394,7 +5110,7 @@ sc_styling_att_keys()
 
 Single source of truth for the att keys that the Styling tab produces. Used by sc_needs_wrapper() and sc_apply_styling_classes() so adding a new field only requires updating one place.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1796`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1851`</small>
 
 ### `sc_styling_help_text` {#sc_styling_help_text}
 *🔌 pluggable*
@@ -4413,7 +5129,7 @@ Returns the localised `help` tooltip string for a Styling-tab preset picker. Swi
 
 **Returns** `string` HTML-safe help string with a single anchor.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:144`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:160`</small>
 
 ### `sc_svg_attachment_metadata` {#sc_svg_attachment_metadata}
 
@@ -4423,7 +5139,7 @@ sc_svg_attachment_metadata( $metadata, $attachment_id )
 
 WordPress generates NO metadata for SVG attachments, which breaks the admin: the grid shows no thumbnail, Edit Media says "Image data does not exist", and image functions return no dimensions. Provide metadata from the SVG's own width/height/viewBox so SVGs behave like normal images.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3460`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3490`</small>
 
 ### `sc_svg_check_filetype` {#sc_svg_check_filetype}
 
@@ -4433,7 +5149,7 @@ sc_svg_check_filetype( $data, $file, $filename, $mimes )
 
 Filters WordPress filetype detection to accept .svg as image/svg+xml when SVG uploads are allowed.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3397`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3427`</small>
 
 ### `sc_svg_file_dimensions` {#sc_svg_file_dimensions}
 
@@ -4443,7 +5159,7 @@ sc_svg_file_dimensions( $file )
 
 Read an SVG file's intrinsic dimensions: width/height attributes first, else the viewBox, else the SVG default 300x150.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3438`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3468`</small>
 
 ### `sc_svg_image_downsize` {#sc_svg_image_downsize}
 
@@ -4453,7 +5169,7 @@ sc_svg_image_downsize( $out, $attachment_id, $size )
 
 wp_get_attachment_image()/image_downsize(): serve the SVG itself at its intrinsic size.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3498`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3528`</small>
 
 ### `sc_svg_mime_type_icon` {#sc_svg_mime_type_icon}
 
@@ -4463,7 +5179,7 @@ sc_svg_mime_type_icon( $icon, $mime, $post_id )
 
 The Edit-Media screen (and any other surface that falls back to a mime icon) gates its real preview on wp_attachment_is_image(), whose extension whitelist excludes svg. Serve the SVG itself as its own "icon" so those surfaces preview the actual artwork instead of a generic document glyph.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3520`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3550`</small>
 
 ### `sc_svg_prepare_attachment_js` {#sc_svg_prepare_attachment_js}
 
@@ -4473,7 +5189,7 @@ sc_svg_prepare_attachment_js( $response, $attachment )
 
 Media-modal / grid JS payload: give SVGs a usable preview + dimensions.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3479`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3509`</small>
 
 ### `sc_svg_sanitize_upload` {#sc_svg_sanitize_upload}
 
@@ -4483,7 +5199,7 @@ sc_svg_sanitize_upload( $file )
 
 Prefilters SVG uploads to enforce admin permission and sanitize the file, rejecting anything that fails.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3407`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3437`</small>
 
 ### `sc_svg_upload_allowed` {#sc_svg_upload_allowed}
 
@@ -4491,9 +5207,9 @@ Prefilters SVG uploads to enforce admin permission and sanitize the file, reject
 sc_svg_upload_allowed()
 ```
 
-Returns whether the current context may upload SVGs (manage_options capability or the filter override).
+Returns whether the current context may upload SVGs (a permitted role, or the trusted-flow filter).
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3382`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3400`</small>
 
 ### `sc_svg_upload_mimes` {#sc_svg_upload_mimes}
 *🔌 pluggable*
@@ -4504,7 +5220,28 @@ sc_svg_upload_mimes( $mimes )
 
 Adds the SVG MIME type to the allowed upload types when SVG uploads are permitted for the current context.
 
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3418`</small>
+
+### `sc_svg_upload_roles` {#sc_svg_upload_roles}
+
+```php
+sc_svg_upload_roles()
+```
+
+The role slugs permitted to upload SVGs, from Page Builder settings (default: administrator only).
+
 <small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:3388`</small>
+
+### `sc_taglist_render` {#sc_taglist_render}
+*🔌 pluggable*
+
+```php
+sc_taglist_render( $atts )
+```
+
+Renders the tag-list shortcode, parsing one item per line (with optional "Label | URL" links) into linked tags.
+
+<small>Source: `framework/extensions/shortcodes/shortcodes/tag-list/views/view.php:9`</small>
 
 ### `sc_testimonial_fields` {#sc_testimonial_fields}
 *🔌 pluggable*
@@ -4515,7 +5252,7 @@ sc_testimonial_fields( $t )
 
 Extracts a testimonial item's fields (content, author, job, site, rating, avatar) with safe defaults for the design templates.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/testimonials/static.php:118`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/testimonials/static.php:131`</small>
 
 ### `sc_testimonial_quote_html` {#sc_testimonial_quote_html}
 *🔌 pluggable*
@@ -4526,7 +5263,7 @@ sc_testimonial_quote_html( $content )
 
 Sanitizes a testimonial quote to a safe inline subset (bold/italic/link/break) and converts newlines to &lt;br&gt;.
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/testimonials/static.php:95`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/testimonials/static.php:108`</small>
 
 ### `sc_text_block_dropcap_wrap` {#sc_text_block_dropcap_wrap}
 *🔌 pluggable*
@@ -4550,7 +5287,7 @@ True if the active theme (parent or directly active) ships the Unyson+-style The
 
 Cached per-request: theme can't change mid-request.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:108`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:124`</small>
 
 ### `sc_theme_settings_url` {#sc_theme_settings_url}
 *🔌 pluggable*
@@ -4570,7 +5307,16 @@ Contexts and corresponding tab anchors on unysonplus-theme:
 Filterable via `sc_theme_settings_url` so non-unysonplus themes can
 point at their own settings page / different tab IDs.
 
-<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:74`</small>
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:90`</small>
+
+### `sc_timeline_render` {#sc_timeline_render}
+*🔌 pluggable*
+
+```php
+sc_timeline_render( $atts )
+```
+
+<small>Source: `framework/extensions/shortcodes/shortcodes/timeline/views/view.php:39`</small>
 
 ### `sc_tl_icon` {#sc_tl_icon}
 *🔌 pluggable*
@@ -4583,16 +5329,16 @@ Renders a timeline item's picked icon via the central icon renderer, with a mini
 
 <small>Source: `framework/extensions/shortcodes/shortcodes/timeline/views/view.php:19`</small>
 
-### `sc_tl_render` {#sc_tl_render}
+### `sc_ts_more_lines_field` {#sc_ts_more_lines_field}
 *🔌 pluggable*
 
 ```php
-sc_tl_render( $atts )
+sc_ts_more_lines_field()
 ```
 
-Renders the tag-list shortcode, parsing one item per line (with optional "Label | URL" links) into linked tags.
+"Visible Lines" for the Read More clamp (shared by the Expand and Popup choices).
 
-<small>Source: `framework/extensions/shortcodes/shortcodes/tag-list/views/view.php:9`</small>
+<small>Source: `framework/extensions/shortcodes/shortcodes/testimonials/options.php:7`</small>
 
 ### `sc_tt_icon` {#sc_tt_icon}
 *🔌 pluggable*
@@ -4616,6 +5362,17 @@ Renders the tooltip shortcode, resolving the design and building the trigger and
 
 <small>Source: `framework/extensions/shortcodes/shortcodes/tooltip/views/view.php:40`</small>
 
+### `sc_ui_icon_palette` {#sc_ui_icon_palette}
+*🔌 pluggable*
+
+```php
+sc_ui_icon_palette()
+```
+
+Shared admin-UI icon palette (field/structure/ink/… colours) used by the option-picker SVG/CSS builders. Memoised. Falls back to sensible defaults when fw_upw_icon_palette() is unavailable.
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:6`</small>
+
 ### `sc_vp_parse` {#sc_vp_parse}
 *🔌 pluggable*
 
@@ -4637,6 +5394,24 @@ sc_vp_render( $atts )
 Renders the video-popup shortcode, resolving the design, poster image, and parsed video source.
 
 <small>Source: `framework/extensions/shortcodes/shortcodes/video-popup/views/view.php:34`</small>
+
+### `sc_wrapper_is_bare` {#sc_wrapper_is_bare}
+*🔌 pluggable*
+
+```php
+sc_wrapper_is_bare( $atts )
+```
+
+True when the wrapper carries NOTHING that needs a dedicated element — so a shortcode with its own layout container (e.g. image-content's CSS-grid div) can merge the wrapper's identity onto that container and emit one fewer &lt;div&gt;.
+
+It extends sc_needs_wrapper() (which covers CSS ID/Class, Custom CSS, Custom
+Attributes, colors, the Margin & Padding composite, font size and animation)
+with the three Advanced-tab items that helper doesn't check but which DO land
+on the wrapper: Responsive Hide, Overflow and Position (+ a raw css_style).
+
+**Returns** `bool` True = safe to merge (wrapper is empty); false = keep the wrapper.
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-styling-helper.php:1961`</small>
 
 ### `unysonplus_components_color_choices` {#unysonplus_components_color_choices}
 *🔌 pluggable*
@@ -4660,6 +5435,29 @@ Builds the Components theme-settings options tree (color and gap defaults) for t
 
 <small>Source: `framework/extensions/shortcodes/includes/components-options.php:48`</small>
 
+### `upw_page_animation_fields` {#upw_page_animation_fields}
+*🔌 pluggable*
+
+```php
+upw_page_animation_fields()
+```
+
+PAGE-scoped animation stack — the SAME `animation-stack` card inserter shortcodes use (Add Animation + category tabs), but filtered to the modules that make sense on a whole page/body: Entrance (`animation` + `animation_settings` — the page fades/zooms in), Scroll Motion (`gsap_motion`), and Backgrounds (`bg_effect`, multi — a page-wide ambient background). Per-element-only modules (Hover, Text Effects, Physics, Flip, per-element Scroll variants) are dropped. Reused by the theme's Page Settings → Animations tab; the container is transparent so each card still saves under its own key (identical to a shortcode). (Page Transitions is intentionally absent — it is a SITE-WIDE navigation effect with no per-element card.)
+
+<small>Source: `framework/extensions/shortcodes/includes/shortcode-animation-helper.php:676`</small>
+
+### `upw_sc_is_builder_edit_screen` {#upw_sc_is_builder_edit_screen}
+
+```php
+upw_sc_is_builder_edit_screen()
+```
+
+True on a post add/edit screen, where the page-builder palette can appear.
+
+**Returns** `bool`
+
+<small>Source: `framework/extensions/shortcodes/includes/picker-curation.php:330`</small>
+
 ### `upw_sc_lib_ajax_manage` {#upw_sc_lib_ajax_manage}
 
 ```php
@@ -4668,7 +5466,7 @@ upw_sc_lib_ajax_manage()
 
 AJAX handler to install, uninstall, or refresh shortcode-library items, returning the updated item/installed lists.
 
-<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:256`</small>
+<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:317`</small>
 
 ### `upw_sc_lib_bundled_catalog` {#upw_sc_lib_bundled_catalog}
 
@@ -4708,7 +5506,7 @@ upw_sc_lib_install( $slug )
 
 Download + install ONE shortcode by slug: fetch its zip, verify sha256, extract into the theme's shortcodes customization tree (atomic). Returns true or WP_Error.
 
-<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:153`</small>
+<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:205`</small>
 
 ### `upw_sc_lib_install_dir` {#upw_sc_lib_install_dir}
 
@@ -4730,6 +5528,16 @@ Slugs currently installed in the theme's shortcodes customization tree (folder +
 
 <small>Source: `framework/extensions/shortcodes/includes/library/installer.php:120`</small>
 
+### `upw_sc_lib_installed_version` {#upw_sc_lib_installed_version}
+
+```php
+upw_sc_lib_installed_version( $slug )
+```
+
+Read the stamped installed version for a slug, or '' when there is no stamp yet.
+
+<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:141`</small>
+
 ### `upw_sc_lib_installer_payload` {#upw_sc_lib_installer_payload}
 
 ```php
@@ -4738,7 +5546,7 @@ upw_sc_lib_installer_payload()
 
 Data localized to the gallery JS.
 
-<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:232`</small>
+<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:286`</small>
 
 ### `upw_sc_lib_items` {#upw_sc_lib_items}
 
@@ -4746,9 +5554,14 @@ Data localized to the gallery JS.
 upw_sc_lib_items()
 ```
 
-Merged gallery items, each tagged with state: installed | available.
+Merged gallery items, each tagged with state: available | installed | update.
 
-<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:131`</small>
+`update` = installed, and the stamped version is older than the catalog version. Installed copies
+with no stamp yet (installed before update-tracking, or installed while offline) adopt the current
+catalog version as their baseline the first time a trusted remote catalog is seen — so only a
+FUTURE catalog bump flags them, never a one-off "update everything" burst on upgrade.
+
+<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:161`</small>
 
 ### `upw_sc_lib_normalize_catalog` {#upw_sc_lib_normalize_catalog}
 
@@ -4770,6 +5583,16 @@ Resolve a catalog-relative path (thumb / payload) against the catalog base_url.
 
 <small>Source: `framework/extensions/shortcodes/includes/library/installer.php:78`</small>
 
+### `upw_sc_lib_stamp_version` {#upw_sc_lib_stamp_version}
+
+```php
+upw_sc_lib_stamp_version( $slug, $version )
+```
+
+Write the version stamp for an installed slug (best-effort; a read-only FS just leaves it unstamped).
+
+<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:147`</small>
+
 ### `upw_sc_lib_uninstall` {#upw_sc_lib_uninstall}
 
 ```php
@@ -4778,6 +5601,153 @@ upw_sc_lib_uninstall( $slug )
 
 Remove ONE installed shortcode's folder (guarded to the install dir + a catalog slug).
 
-<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:210`</small>
+<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:264`</small>
+
+### `upw_sc_lib_updates_count` {#upw_sc_lib_updates_count}
+
+```php
+upw_sc_lib_updates_count()
+```
+
+Count of installed shortcodes with a newer version available (for the header badge).
+
+<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:191`</small>
+
+### `upw_sc_lib_version_file` {#upw_sc_lib_version_file}
+
+```php
+upw_sc_lib_version_file( $slug )
+```
+
+Version stamp — the catalog version an installed copy was last installed/updated from. Kept in a hidden sidecar file inside the slug folder, so the library can compare it against the live catalog version and tell when a newer version is available. Without it the library only knows "present vs not" and can never surface an update.
+
+<small>Source: `framework/extensions/shortcodes/includes/library/installer.php:136`</small>
+
+### `upw_sc_picker_activated` {#upw_sc_picker_activated}
+
+```php
+upw_sc_picker_activated()
+```
+
+The non-essential element tags the user has activated (added to the picker) from the Shortcodes Library. Sanitised list of tags.
+
+**Returns** `array` list of tags
+
+<small>Source: `framework/extensions/shortcodes/includes/picker-curation.php:67`</small>
+
+### `upw_sc_picker_demo_paths` {#upw_sc_picker_demo_paths}
+
+```php
+upw_sc_picker_demo_paths()
+```
+
+Where each element's live demo page is on demos.unysonplus.com (path, no slashes), for the "See it in action" link in the Shortcodes Library modal. Only pages that exist are listed; filter 'upw_sc_picker_demo_paths' to change.
+
+**Returns** `array` tag =&gt; path
+
+<small>Source: `framework/extensions/shortcodes/includes/picker-curation.php:554`</small>
+
+### `upw_sc_picker_essentials` {#upw_sc_picker_essentials}
+
+```php
+upw_sc_picker_essentials()
+```
+
+The essential element tags shown in the picker by default (underscore form). Dynamic-Content and Header/Footer elements already appear only in their own editing contexts, so they are kept here too and never clutter a page picker.
+
+**Returns** `array` tag =&gt; true
+
+<small>Source: `framework/extensions/shortcodes/includes/picker-curation.php:89`</small>
+
+### `upw_sc_picker_hidden_tags` {#upw_sc_picker_hidden_tags}
+
+```php
+upw_sc_picker_hidden_tags()
+```
+
+The element tags whose tiles are hidden in the curated picker: every builder element that is not an essential, not activated, and not used anywhere on the site (nor on the page being edited). Independent of the current mode -- the body class decides whether the hide &lt;style&gt; is active.
+
+**Returns** `array` list of tags
+
+<small>Source: `framework/extensions/shortcodes/includes/picker-curation.php:241`</small>
+
+### `upw_sc_picker_hide_css` {#upw_sc_picker_hide_css}
+
+```php
+upw_sc_picker_hide_css( $tags )
+```
+
+Build the CSS that hides the given tags' picker tiles. One rule per tag, gated by body.upw-sc-picker-curated. The editor JS rebuilds the same string when an element is activated / deactivated, so keep the selector shape in sync with picker-curation.js (`hideCss`).
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$tags` | `array` | — |
+
+**Returns** `string`
+
+<small>Source: `framework/extensions/shortcodes/includes/picker-curation.php:312`</small>
+
+### `upw_sc_picker_library_entries` {#upw_sc_picker_library_entries}
+
+```php
+upw_sc_picker_library_entries()
+```
+
+Every non-essential builder element, for the Shortcodes Library modal: each one's tag, its title, the picker TAB it belongs to (so the modal can group them the way the picker's own tab list does), and whether the user has activated it. Essentials are omitted -- they are always in the picker and are not managed here.
+
+**Returns** `array` list of array( tag, title, tab, activated )
+
+<small>Source: `framework/extensions/shortcodes/includes/picker-curation.php:266`</small>
+
+### `upw_sc_picker_library_url` {#upw_sc_picker_library_url}
+
+```php
+upw_sc_picker_library_url()
+```
+
+The Shortcodes Library admin URL (the Library tab of the Shortcodes settings page), where the elements kept out of the picker can be installed.
+
+**Returns** `string`
+
+<small>Source: `framework/extensions/shortcodes/includes/picker-curation.php:344`</small>
+
+### `upw_sc_picker_mode` {#upw_sc_picker_mode}
+
+```php
+upw_sc_picker_mode()
+```
+
+The picker mode: 'curated' (trim to essentials + used + activated) or 'all' (show every element). EVERY site is curated by default -- new and existing alike -- because the site-wide "used" safety net (upw_sc_picker_used_tags_site) keeps anything a site already uses in the picker, so nothing goes missing when the update rolls out; only the genuinely unused elements move to the Library.
+
+A site can still opt out of curation entirely through the `upw_sc_picker_mode`
+filter (return 'all').
+
+**Returns** `string` 'curated'\|'all'
+
+<small>Source: `framework/extensions/shortcodes/includes/picker-curation.php:127`</small>
+
+### `upw_sc_picker_tags_in_use` {#upw_sc_picker_tags_in_use}
+
+```php
+upw_sc_picker_tags_in_use()
+```
+
+Element tags already used on the post currently being edited, so their tiles stay visible even when curated. Cheap: scans the stored builder JSON for the "shortcode":"&lt;tag&gt;" references rather than decoding the whole tree.
+
+**Returns** `array` tag =&gt; true
+
+<small>Source: `framework/extensions/shortcodes/includes/picker-curation.php:146`</small>
+
+### `upw_sc_picker_used_tags_site` {#upw_sc_picker_used_tags_site}
+
+```php
+upw_sc_picker_used_tags_site()
+```
+
+Every element tag used ANYWHERE on the site (any page / post / template whose builder tree references it). These always stay in the picker, so an element a site already uses can never go missing from it -- even after an update turns curation on. Cached (invalidated whenever a post is saved or deleted); a cheap regex over the stored builder JSON, not a full tree decode.
+
+**Returns** `array` tag =&gt; true
+
+<small>Source: `framework/extensions/shortcodes/includes/picker-curation.php:190`</small>
 
 ← Back to [Functions overview](./index.md)

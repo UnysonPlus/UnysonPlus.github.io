@@ -70,7 +70,7 @@ the buttons — and measure before moving to the next:
    **[Move late CSS into the head](/extensions/asset-optimizer/css#move-late-css-into-the-head)** — both
    rearrange when CSS arrives, so watch the top of a few pages as they load.
 4. **[Browser cache for static files](/extensions/asset-optimizer/caching-and-scope#browser-cache-for-static-files)**
-   — free for repeat visits, but it writes a block to `wp-content/.htaccess`, so it asks first by being off.
+   — free for repeat visits, but it writes a block to `wp-content/.htaccess` and `wp-includes/.htaccess`, so it asks first by being off.
 
 ## How it discovers assets
 

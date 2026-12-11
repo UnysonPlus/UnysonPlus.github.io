@@ -101,6 +101,9 @@ page. It carries its own copy of the player, so no request leaves the site.
   picture in its first half second, the element tells the browser to fetch that picture straight away, before the player
   has started. On a page whose hero is a scene, that picture is usually the largest thing on the first screen, so this
   shortens the wait for it (Largest Contentful Paint). At most two pictures, and only for the first scene on the page.
+- **Its fonts load early too.** For that same first scene, the element also asks the browser for the scene's font
+  stylesheet straight away. The player holds the first frame until its fonts are in, and without this the browser only
+  learns about them after the player script has run.
 - The element offers the same playback choices (on load, in view, as the page scrolls, with its own scroll length).
 - Breakpoints follow the **element's** width, not the screen's: in a half-width column a scene uses whichever layout fits.
 - A scene with photos, footage or music should go through **Export › For a web page** first: it sizes and trims the media

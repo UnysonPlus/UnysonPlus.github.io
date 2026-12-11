@@ -21,8 +21,10 @@ site that was seven days for images and fonts, and **no caching instruction at a
 scripts, so returning visitors re-downloaded them every time.
 
 **Browser cache for static files** extends the same one-year policy to all of it, by adding a block to
-`wp-content/.htaccess`. Anything already in that file is left untouched, and switching the option off
-removes only the block it added.
+`wp-content/.htaccess`, and the same block to `wp-includes/.htaccess` so the scripts WordPress itself
+ships (jQuery, the emoji loader) get it too. Anything already in those files is left untouched, and
+switching the option off removes only the block it added. After an update that adds a folder to this
+list, press **Save Changes** once so the new file is written.
 
 Be clear about what this is worth: it only helps people who come back. A first-time visitor downloads
 everything either way, so this will not rescue a slow page — and it will not move a page-speed score,

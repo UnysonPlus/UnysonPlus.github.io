@@ -40,22 +40,72 @@ arriving), measures what is drawn there, then puts the playhead back. It finds:
 - **A list with uneven gaps** between its lines, and **a list off-centre** under a centred heading above it (lists inside
   a panel, like a menu, are left alone).
 - **Words off the stage.**
+- **A lonely word:** a headline that wraps and leaves one word alone on its last line.
+
+With the [AI Dev Kit](./ai.md) running, the button also **looks at the finished picture**. It plays the scene, picks
+the moments when each text is up and still, and photographs them with and without the words. What the words add to the
+picture is what a viewer can see of them, so it works over any photo, footage or gradient:
+
+- **Words too faint:** their colour is too close to what is behind them. Large words should reach a contrast of 3 to 1
+  and small ones 4.5 to 1. Clearly hard to read is a warning; a little faint is a note. A shadow or an outline that
+  helps counts.
+- **Words hidden** behind another layer, wholly or partly.
+- **Promises that are not kept**, followed frame by frame (see [Must be seen](#must-be-seen)).
+
+<img src="/img/kinetic-scenes/check-picture.png" alt="Check scene listing a text too faint against its background and a price that arrives too late" width="338" />
+
+A short video takes about 5 to 30 seconds to look at. A video is checked in the shape it is made in; a web scene in its
+widest layout and on a phone. Words still arriving, leaving or being wiped on are left alone, so a clean scene shows
+nothing here. Without the kit, the Studio makes the other checks and says this one was skipped.
 
 Each item says when it was measured. **Show at** jumps the playhead there and selects the layer. It checks the screen
 size the stage is showing, so switch layouts and run it again for each one. **Fix with AI** sends these items too.
 
-The AI Dev Kit runs the same measurements: `stills` renders one frame of each part at that moment and lists what it
+The AI Dev Kit runs the same measurements: `check` (and the `scene_check` tool for agents) lists everything above, and
+`check --quick` skips looking at the picture; `stills` renders one frame of each part at that moment and lists what it
 measured, and AI assist's **Look and fix** fixes every item before looking at the frames itself.
 
 ## Timing and motion
 
 - **Clips fighting:** two moving clips on one layer at once. Fix: start the second when the first ends.
 - **Nothing moves** for more than 1.5 s. Fix: a slow float on the biggest text that is on screen.
+- **Vanishing:** a layer that disappears in a single frame with nothing taking its place. Fix: fade it out. A hard cut,
+  where several layers change together, is left alone.
 - **Slow entrances:** text and reveals over about a second read as slow. Fix: make them 0.8 s.
 - **Too many transitions:** more than three kinds feels like a template sampler.
 - **Same act twice:** two acts in a row that arrive the same way with the same layout.
 - **Identical entrances:** three or more layers entering with the same preset and timing; vary them for a lead and a
   rhythm.
+
+## Must be seen
+
+A scene changes many times, by hand and by AI, and an edit in one place can quietly push something else off its time.
+**Must be seen** (Inspector, for any layer or group) says what has to stay true of the layers that matter: the headline,
+the price, the call to action.
+
+<img src="/img/kinetic-scenes/must-be-seen.png" alt="The Must be seen section of the Inspector" width="338" />
+
+| Field | The promise |
+|---|---|
+| **On screen by** | Fully there by this second of the scene. |
+| **Stays at least** | Fully on screen for at least this many seconds in a row. |
+| **Gone by** | Off the screen by this second. |
+| **Never cut off** | No part of it outside the picture. |
+
+All four are optional. A promise moves nothing by itself: when a change breaks one, Check scene shows a warning, and
+the timing ones have a fix (**Bring it in 0.8 s earlier**, **Hold it 0.2 s longer**).
+
+**Example.** The price in an ad must be up by 3 seconds and stay for 2. Set **On screen by** to 3 and **Stays at least**
+to 2. If you later lengthen the opening and the price slides to 3.8 s, the Check tab says so at once.
+
+In the scene file it is a layer's `expect`:
+
+```json
+{ "id": "price", "type": "text", "text": "Loaves from $6", "expect": { "inBy": 3, "hold": 2, "inFrame": true } }
+```
+
+`inBy`, `hold` and `goneBy` are seconds of the whole scene; `inFrame` is true or left out. Ask your AI for it in plain
+words: "the price must be on screen by 3 seconds and stay for at least 2".
 
 ## Video
 

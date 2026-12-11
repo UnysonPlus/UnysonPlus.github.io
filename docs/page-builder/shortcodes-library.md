@@ -10,7 +10,7 @@ description: Add the extra elements you want to the page builder's element list,
 The page builder starts with the elements most pages need. The rest wait in the **Shortcodes Library**, so the
 element list stays short. Open it with the **Shortcodes Library** button above your page.
 
-<img src="img/shortcodes-library.png" alt="The Shortcodes Library window: element cards with tick boxes grouped by tab, a bar with Select all, Activate and Remove buttons, and a panel describing the chosen element" width="1080" />
+<img src="/img/page-builder/shortcodes-library.png" alt="The Shortcodes Library window: element cards with tick boxes grouped by tab, a bar with Select all, Activate and Remove buttons, and a panel describing the chosen element" width="1080" />
 
 Activating an element adds it to the element list for everyone who edits the site. It changes nothing on your pages,
 and neither does removing it.

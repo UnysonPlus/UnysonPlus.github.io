@@ -38,7 +38,7 @@ The library tracks **which version of each installed shortcode you have** and co
 the catalog, so when a newer version is published it tells you — no more removing and
 reinstalling to get the latest.
 
-<img src="img/shortcode-library-update.png" alt="A shortcode card showing an amber Update available badge, a version line reading v2.0.1 to v2.0.2, and an Update button, with a 1 Update count and Update all button in the toolbar" width="1142" />
+<img src="/img/shortcodes/shortcode-library-update.png" alt="A shortcode card showing an amber Update available badge, a version line reading v2.0.1 to v2.0.2, and an Update button, with a 1 Update count and Update all button in the toolbar" width="1142" />
 
 When an update is available you'll see:
 

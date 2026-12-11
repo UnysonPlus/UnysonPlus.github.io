@@ -1,26 +1,29 @@
 ---
 sidebar_position: 8
-title: "CDN page cache — serve whole pages from Cloudflare, cleared automatically"
-sidebar_label: "CDN page cache"
-description: "Let Cloudflare keep whole WordPress pages and answer visitors in milliseconds, with the cache cleared automatically every time you save a page, a menu or Theme Settings. Free, no page-cache plugin needed."
-keywords: [wordpress page cache, cloudflare cache html wordpress, cloudflare cache everything wordpress, automatic cache purge, time to first byte, ttfb, server response time]
+title: "Cloudflare page cache for WordPress — set it up step by step"
+sidebar_label: "Cloudflare page cache"
+description: "Step-by-step guide with screenshots: let Cloudflare keep whole WordPress pages and answer visitors in a fraction of a second, with the cache cleared automatically every time you save. Free plan, no page-cache plugin."
+keywords: [wordpress page cache, cloudflare cache html wordpress, cloudflare cache everything wordpress, cloudflare api token cache purge, cloudflare zone id, cloudflare cache rule wordpress, automatic cache purge, time to first byte, ttfb, server response time]
 ---
 
-# CDN page cache
+# Cloudflare page cache
 
 Everything else in the Asset Optimizer shortens what the browser does with a page once it has it. This
 setting shortens the wait for the page itself.
 
 WordPress builds every page from scratch on every view. On ordinary hosting that takes one to three
 seconds before the first byte leaves the server, and PageSpeed reports it as **"Reduce initial server
-response time"**. A CDN in front of your site can answer from a data centre near the visitor in a few
-hundredths of a second instead, if two things are true:
+response time"**. Cloudflare can answer from a data centre near the visitor instead, if two things are true:
 
-1. it is **allowed to keep your pages** (by default a CDN keeps images, CSS and JavaScript, never HTML), and
+1. it is **allowed to keep your pages** (by default it keeps images, CSS and JavaScript, never HTML), and
 2. something **tells it when a page has changed**, so an edit does not sit unseen for hours.
 
-**CDN page cache** does both. It marks the pages that are safe to keep, and it clears the CDN's copies
-automatically whenever you change something visitors can see.
+**Cloudflare page cache** does both. It marks the pages that are safe to keep, and it clears Cloudflare's
+copies automatically whenever you change something visitors can see.
+
+On the site this was built for, the wait for the home page went from about **2 to 6 seconds** to about
+**0.25 seconds**, and the PageSpeed-style score rose from 71 to 86 on desktop and from 34 to 53 on mobile,
+with nothing else changed.
 
 **It works with Cloudflare only** (the free plan is enough). The settings, the token and the rule below are all
 Cloudflare's. Another CDN has no settings screen here: a developer can connect one through the
@@ -28,49 +31,112 @@ Cloudflare's. Another CDN has no settings screen here: a developer can connect o
 
 ## What you need
 
-- Your domain running through Cloudflare (the orange cloud is on for the site's DNS record).
+- Your domain already running through Cloudflare (the orange cloud is on for the site's DNS record).
+- The Asset Optimizer extension, active.
 - About ten minutes, once.
 
 ## Set it up
 
-Do the steps in this order. The order matters: the clearing has to work **before** Cloudflare starts
-keeping pages.
+There are five steps. **Do them in this order**: the clearing has to work before Cloudflare starts keeping
+pages, or you could be left looking at old pages you cannot refresh.
 
-### 1. Create an API token that can clear the cache
+| Step | Where | What you do |
+| --- | --- | --- |
+| [1](#step-1-create-the-api-token) | Cloudflare | Create an API token that can clear the cache |
+| [2](#step-2-copy-the-zone-id) | Cloudflare | Copy your domain's Zone ID |
+| [3](#step-3-switch-it-on-in-wordpress) | WordPress | Paste both, switch the cache on, check a clear works |
+| [4](#step-4-add-the-cache-rule) | Cloudflare | Add one Cache Rule that allows pages to be cached |
+| [5](#step-5-check-it) | Your browser | Confirm pages now come from Cloudflare |
 
-Open [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens)
-(**My Profile → API Tokens**), then **Create Token → Create Custom Token**.
+In the screenshots the domain is shown as `yourdomain.com`, and the token and IDs are made-up examples.
 
-| Field | Value |
-| --- | --- |
-| Token name | anything, for example `WordPress cache clear` |
-| Permissions | **Zone** · **Cache Purge** · **Purge** |
-| Zone Resources | **Include** · **Specific zone** · your domain |
+### Step 1: Create the API token {#step-1-create-the-api-token}
 
-Create it and copy the token. It is shown once. This token can do exactly one thing, clear the cache of
-that one domain, which is what you want from a token that is stored on a website. Do not use the Global
-API Key.
+The token is what lets WordPress tell Cloudflare "drop your copies". It is given **one** permission, so
+even if it leaked it could do nothing but clear your cache.
 
-### 2. Copy the zone ID
+**1.** Open [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens)
+(your profile icon → **My Profile** → **API tokens**) and click **Create token**.
+
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/token-1-list.png" alt="The API tokens page in Cloudflare with the Create token button" width="980" />
+
+**2.** Give it a name you will recognise (for example your site's name). Under **Policies**, click
+**Start from scratch** and choose **Start with a Zone policy**. Skip the ready-made rows, including
+"WordPress": they grant more than is needed.
+
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/token-2-zone-policy.png" alt="Create token: Start from scratch, then Start with a Zone policy" width="960" />
+
+**3.** In the policy that opens, set **Include** · **Specific zone** · your domain. Not "All zones".
+
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/token-3-zone.png" alt="The Zone policy limited to one specific zone" width="956" />
+
+**4.** In the permission list below it, open **Cache & Performance** and tick **Cache Purge: Purge**.
+Nothing else. The group then shows **1/7**. Leave **Token expiration** on **No expiration**, otherwise
+the automatic clearing stops on the day the token runs out, and leave the IP address filter empty.
+
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/token-4-cache-purge.png" alt="Cache and Performance opened with Cache Purge ticked, and No expiration selected" width="896" />
+
+**5.** Click **Continue to summary**. It should list your domain and **Cache Purge: Purge**, nothing more.
+Click **Create Token**.
+
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/token-5-summary.png" alt="The token summary: one domain, Cache Purge: Purge, no expiration" width="900" />
+
+**6.** Copy the token now with the copy button. **Cloudflare shows it only this once.** Keep the tab open
+until you have pasted it in step 3.
+
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/token-6-created.png" alt="The token was created; copy it now because it is shown only once" width="800" />
+
+:::caution[Not the Global API Key]
+Do not use the **Global API Key** from the *API keys* page, and not your Cloudflare password. Those can
+change everything in your account. A token with the single Cache Purge permission is all this needs.
+:::
+
+### Step 2: Copy the Zone ID {#step-2-copy-the-zone-id}
 
 Open [your domain in Cloudflare](https://dash.cloudflare.com/?to=/:account/:zone) (the link asks which
-domain). On its **Overview** page, scroll to the **API** section at the bottom right and copy the **Zone ID**:
-32 letters and digits. It is not your Cloudflare e-mail or a user name.
+domain). On its **Overview** page, scroll down: at the bottom of the right-hand column is a box named
+**API**. Copy the **Zone ID** with its copy button.
 
-### 3. Switch it on in WordPress
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/zone-id.png" alt="The API box on the domain Overview page, with Zone ID and Account ID" width="360" />
 
-**Unyson+ → Asset Optimizer → Caching → Cloudflare page cache**. The box lists these same steps with the links.
+It is 32 letters and digits. Take the **Zone ID**, not the Account ID below it, and not your e-mail or a
+user name.
+
+### Step 3: Switch it on in WordPress {#step-3-switch-it-on-in-wordpress}
+
+Go to **Unyson+ → Asset Optimizer** and open the **Caching** tab.
+
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/wp-tabs.png" alt="The Asset Optimizer tabs, with Caching" width="560" />
+
+In the **Cloudflare page cache** box (it lists these same steps, with the links):
 
 | Setting | What to enter |
 | --- | --- |
-| **Cloudflare page cache** | On |
-| **Keep pages for** | 4 hours is a good start (see [below](#keep-pages-for)) |
 | **Cloudflare API token** | the token from step 1 |
 | **Cloudflare zone ID** | the Zone ID from step 2 |
+| **Cloudflare page cache** | switch it to **Yes** |
+| **Keep pages for** | leave **4 hours** to start (see [below](#keep-pages-for)) |
 
-Save. Then edit any published page and save it. Under the settings form, the **Cloudflare page cache** line should
-now read *"last cleared … ago (this site)"*. If it says **FAILED**, fix the zone ID or the token before
-going on.
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/wp-settings.png" alt="The Cloudflare page cache box: the set-up steps, the switch, Keep pages for, the API token and the zone ID" width="1672" />
+
+Click **Save Changes**.
+
+:::caution[If your browser fills the two fields in by itself]
+Password managers sometimes put your WordPress user name and password into these fields. Check them before
+saving: the zone ID is 32 letters and digits, and the token is the long value Cloudflare showed you once.
+:::
+
+**Now test the clear.** Open any published page, click **Update**, then come back to the Asset Optimizer
+screen. There is no pop-up: the result is on the line just above the *Cache* figures, under the
+**Save Changes** button.
+
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/wp-status.png" alt="The status line: Cloudflare page cache: last cleared 2 minutes ago (this site), after: content: page #12" width="640" />
+
+- **"last cleared … ago"** means it works. Go on to step 4.
+- **"FAILED"** means the token or the zone ID is wrong. Fix it before step 4; see [The status line](#the-status-line).
+
+At this point nothing is cached yet. WordPress is only marking pages, and Cloudflare ignores the marks
+until the rule in the next step exists.
 
 :::tip[Keeping the token out of the database]
 Both values can live in `wp-config.php` instead, and those win over the settings:
@@ -81,21 +147,23 @@ define( 'FW_AO_CDN_TOKEN', 'your-token' );
 ```
 :::
 
-:::caution[If your browser fills the two fields in by itself]
-Password managers sometimes put your WordPress user name and password into these fields. Check them before
-saving: the zone ID is 32 letters and digits, and the token is the long value Cloudflare showed you once.
-:::
+### Step 4: Add the Cache Rule {#step-4-add-the-cache-rule}
 
-### 4. Tell Cloudflare that pages may be cached
+This is the step that makes pages fast. It tells Cloudflare that pages may be kept, and for whom they must
+never be.
 
-Open [Caching → Cache Rules](https://dash.cloudflare.com/?to=/:account/:zone/caching/cache-rules) for the
-domain, then **Create rule**.
+**1.** In Cloudflare, open your domain, then **Caching → Cache Rules**
+([direct link](https://dash.cloudflare.com/?to=/:account/:zone/caching/cache-rules)). Click **Create rule**
+and choose **Cache Rules**.
 
-- **Rule name:** `Cache pages for visitors`
-- **When incoming requests match:** click **Edit expression** and paste this, with your own host name:
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/rule-1-create.png" alt="Caching, Cache Rules: Create rule, then Cache Rules" width="1342" />
+
+**2.** Name it `Cache pages for visitors`. Under **If incoming requests match…** keep **Custom filter
+expression**, click **Edit expression**, delete the default text in the box, and paste this with **your own
+host name** on the first line (with `www.` if your site uses it):
 
 ```
-(http.host eq "www.example.com"
+(http.host eq "www.yourdomain.com"
  and http.request.method in {"GET" "HEAD"}
  and http.request.uri.query eq ""
  and not starts_with(http.request.uri.path, "/wp-admin")
@@ -108,29 +176,58 @@ domain, then **Create rule**.
  and not http.cookie contains "wp_woocommerce_session")
 ```
 
-- **Cache eligibility:** Eligible for cache
+Under **Then…**, choose **Eligible for cache**.
+
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/rule-2-expression.png" alt="The rule expression pasted in, and Cache eligibility set to Eligible for cache" width="925" />
+
+What the expression says, line by line: only this site; only normal page views; no addresses with a query
+string; never the admin, the REST API or the login page; and never for someone who is logged in, has opened
+a password-protected page, has commented, or has a shop cart or session.
+
+**3.** Scroll down and set the two time settings:
+
 - **Edge TTL:** *Use cache-control header if present, bypass cache if not*
 - **Browser TTL:** *Respect origin TTL*
 
-Deploy the rule.
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/rule-3-ttl.png" alt="Edge TTL: use cache-control header if present, bypass cache if not. Browser TTL: respect origin TTL" width="925" />
 
-The two TTL choices are what make this safe: Cloudflare keeps a page only when WordPress said it may, and
-for only as long as WordPress said. The cookie lines make sure you, while logged in, and a shopper with a
-cart never get a stored page.
+These two choices are what make the rule safe: Cloudflare keeps a page **only** when WordPress marked it,
+and only for as long as WordPress said. A page WordPress marks private is never kept, whatever the rule
+matches.
 
-### 5. Check it
+**4.** Leave every other setting as it is. At the bottom, wait for **Rule validation passed** and click
+**Deploy**.
 
-Open a page of your site in a private window, then reload it. In the browser's developer tools
-(Network → the page itself → Headers) look for:
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/rule-4-deploy.png" alt="Rule validation passed, and the Deploy button" width="925" />
+
+The rule is now listed as **Active**.
+
+<img src="/img/extensions/asset-optimizer/cdn-page-cache/rule-5-active.png" alt="The Cache Rules list with the new rule active" width="1342" />
+
+### Step 5: Check it {#step-5-check-it}
+
+Open a page of your site in a **private window** (so you are logged out) and reload it two or three times.
+In the browser's developer tools (F12 → Network → click the page itself → Headers), look for
+`cf-cache-status`:
 
 | Header | Meaning |
 | --- | --- |
-| `cf-cache-status: HIT` | Cloudflare answered. The page did not touch WordPress. |
+| `cf-cache-status: HIT` | Cloudflare answered. The page did not touch WordPress. This is the goal. |
 | `cf-cache-status: MISS` / `EXPIRED` | WordPress built it this time; the next view is a HIT. |
-| `cf-cache-status: DYNAMIC` | Not cached. The rule is not matching, or the page was marked private. |
-| `cf-cache-status: BYPASS` | WordPress marked this page private (see the list below). |
+| `cf-cache-status: BYPASS` | WordPress marked this view private (see the list below). Normal for the first view after a clear. |
+| `cf-cache-status: DYNAMIC` | Not cached. The rule is not matching (check the host name on its first line), or you are logged in. |
 
-Or from a terminal, twice: `curl -sI https://www.example.com/ | grep -i "cf-cache-status\|cache-control"`.
+Or from a terminal, three times in a row:
+
+```
+curl -sI https://www.yourdomain.com/ | grep -i "cf-cache-status\|cache-control"
+```
+
+A working set-up looks like this: the first view after a change is `BYPASS` or `MISS` and takes as long as
+it always did; from the second or third view on it is `HIT` and arrives in a fraction of a second.
+
+**Last check:** edit a page, save it, and reload it in the private window. Your change should be there, and
+the header goes back to `MISS` once before it is a `HIT` again.
 
 ## Which pages are cached
 
@@ -197,7 +294,8 @@ Under the settings form, next to the cache figures:
 | --- | --- |
 | *ready. Nothing has needed clearing yet.* | Set up, no change since. |
 | *last cleared 2 mins ago (this site), after: content: page #12* | Working. Shows what triggered it. |
-| *the last clear … FAILED: HTTP 401 …* | The token or zone ID is wrong, or the token lacks the Cache Purge permission. Visitors may see old pages until it is fixed. |
+| *the last clear … FAILED: HTTP 401 …* | The token is wrong, or it lacks the **Cache Purge** permission ([step 1](#step-1-create-the-api-token)). Visitors may see old pages until it is fixed. |
+| *the last clear … FAILED: HTTP 403 / 404 …* | The zone ID is not this domain's ([step 2](#step-2-copy-the-zone-id)), or the token was limited to a different zone. |
 | *pages are marked cacheable, but the automatic clear is off…* | The token is missing, or the zone ID is not 32 letters and digits. Do not add the Cloudflare rule in this state. |
 
 ## Limits and things to know

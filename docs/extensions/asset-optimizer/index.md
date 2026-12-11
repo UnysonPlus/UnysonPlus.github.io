@@ -147,7 +147,7 @@ Two more behaviours have no setting at all and are always on:
 - **[JavaScript](/extensions/asset-optimizer/javascript)** — combining, deferring, minifying, and diagnosing a slow script.
 - **[Images](/extensions/asset-optimizer/images)** — WebP, quality, missing sizes, the hero preload and lazy-image warming.
 - **[Instant navigation](/extensions/asset-optimizer/instant-navigation)** — prefetch and prerender the next page.
-- **[CDN page cache](/extensions/asset-optimizer/cdn-page-cache)** — whole pages served from Cloudflare, cleared automatically when you save. The fix for a slow server response.
+- **[Cloudflare page cache](/extensions/asset-optimizer/cdn-page-cache)** — whole pages served from Cloudflare, cleared automatically when you save. The fix for a slow server response.
 - **[Caching and scope](/extensions/asset-optimizer/caching-and-scope)** — browser caching, and limiting where any of this applies.
 
 ## Typical workflow

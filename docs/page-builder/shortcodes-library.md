@@ -10,10 +10,10 @@ description: Add the extra elements you want to the page builder's element list,
 The page builder starts with the elements most pages need. The rest wait in the **Shortcodes Library**, so the
 element list stays short. Open it with the **Shortcodes Library** button above your page.
 
-<img src="/img/page-builder/shortcodes-library.png" alt="The Shortcodes Library window: element cards with tick boxes grouped by tab, a bar with Select all, Activate and Remove buttons, and a panel describing the chosen element" width="1080" />
+<img src="/img/page-builder/shortcodes-library.png" alt="The Shortcodes Library window: element cards with tick boxes grouped by tab, a bar with Select all, Activate and Deactivate buttons, and a panel describing the chosen element" width="1080" />
 
 Activating an element adds it to the element list for everyone who edits the site. It changes nothing on your pages,
-and neither does removing it.
+and neither does deactivating it.
 
 ## Add one element
 
@@ -27,7 +27,7 @@ Tick the box on each card you want, then click **Activate** in the bar at the bo
 - **Select all** beside a heading ticks that group.
 - **Select all** in the bottom bar ticks every card showing. Search first and it ticks only the results.
 
-**Remove** takes the ticked elements back out of the list. **Reset to essentials** removes every extra you activated.
+**Deactivate** takes the ticked elements back out of the list. **Reset to essentials** deactivates every extra you activated.
 
 ## Insert an element without leaving the Library
 
@@ -45,7 +45,8 @@ To update or delete a downloaded element, see [Shortcode Library](/shortcodes/sh
 ## Elements already used on your site
 
 An element used on any page, draft or template always stays in the list. Its card has no tick box, and the panel says
-**In use on your site**.
+**In use on your site**. To deactivate it, take it off those pages first: once nothing uses it, the panel shows
+**Deactivate**.
 
 ## Classic Layout
 
@@ -60,7 +61,7 @@ Either way, existing pages look and edit exactly as before.
 
 ## Who can change it
 
-Activating and removing elements needs an administrator account.
+Activating and deactivating elements needs an administrator account.
 
 ## For developers
 

@@ -19,8 +19,16 @@ use, fixes the image delivery problems that usually dominate a slow page, and ca
 before a visitor clicks it.
 
 Activate it from **Unyson+ → Extensions**, then open **Unyson+ → Asset Optimizer**. Its settings are
-in three tabs: **General** (everything below), **CSS** (which stylesheets to merge) and **JavaScript**
-(which scripts to merge).
+in six tabs, each split into titled boxes:
+
+| Tab | Boxes | What is there |
+| --- | --- | --- |
+| **General** | Combining · Where it runs | The two master switches, *Only for logged-out visitors*, *Exclude URLs* |
+| **CSS** | Delivery · Unused CSS · CSS Files | Scope and delivery, first-screen and leftover CSS, the unused-CSS purge and its safelist, the list of stylesheets to merge |
+| **JavaScript** | Combined script · JavaScript Files | Defer, minify, the offset map, the list of scripts to merge |
+| **Images** | Modern formats · Sizes and quality · Loading | WebP and AVIF, image quality and missing sizes, the hero preload and image warming |
+| **Caching** | Browser cache · Cloudflare page cache | Static-file cache headers; whole pages kept by Cloudflare with the automatic clear |
+| **Navigation** | Instant navigation | Prefetch and prerender of the next page |
 
 :::tip[💡 Web dev tip: measure, then change one thing]
 Every option here is a trade, and the right answer depends on your site. Take a baseline with
@@ -90,7 +98,7 @@ loads as its own request again, and the next page view puts it back.
 
 ## Every setting, and where it is explained
 
-The General tab is long because each option is a different trade. This is the whole list:
+Each option is a different trade. This is the whole list (the table above says which tab each one is on):
 
 | Setting | Default | What it is for |
 | --- | --- | --- |
@@ -118,9 +126,9 @@ The General tab is long because each option is a different trade. This is the wh
 | [How early to start](/extensions/asset-optimizer/instant-navigation#how-early-to-start) | **Moderate** | How keen the browser should be |
 | [Never speculate cart, checkout or account](/extensions/asset-optimizer/instant-navigation#keeping-it-away-from-the-wrong-pages) | On | Keep shop pages out of speculation |
 | [Never speculate these paths](/extensions/asset-optimizer/instant-navigation#keeping-it-away-from-the-wrong-pages) | Empty | Your own exclusions |
-| [CDN page cache](/extensions/asset-optimizer/cdn-page-cache) | Off | Let the CDN keep whole pages; cleared automatically on every save |
+| [Cloudflare page cache](/extensions/asset-optimizer/cdn-page-cache) | Off | Let Cloudflare keep whole pages; cleared automatically on every save |
 | [Keep pages for](/extensions/asset-optimizer/cdn-page-cache#keep-pages-for) | **4 hours** | How long the CDN may keep a page |
-| [CDN zone ID / API token](/extensions/asset-optimizer/cdn-page-cache#set-it-up) | Empty | What the automatic clear signs in with |
+| [Cloudflare API token / zone ID](/extensions/asset-optimizer/cdn-page-cache#set-it-up) | Empty | What the automatic clear signs in with |
 | [Only for logged-out visitors](/extensions/asset-optimizer/caching-and-scope#only-for-logged-out-visitors) | Off | Serve un-combined assets to editors |
 | [Exclude URLs](/extensions/asset-optimizer/caching-and-scope#exclude-urls) | Empty | Skip the combiner on particular pages |
 | [Stylesheets to combine](/extensions/asset-optimizer/css#choosing-which-stylesheets-to-merge) | All checked | The CSS tab's per-file list |

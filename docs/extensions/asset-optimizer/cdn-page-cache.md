@@ -22,8 +22,9 @@ hundredths of a second instead, if two things are true:
 **CDN page cache** does both. It marks the pages that are safe to keep, and it clears the CDN's copies
 automatically whenever you change something visitors can see.
 
-It is built for **Cloudflare** (the free plan is enough). Another CDN can be connected by a developer
-through the [filters](#for-developers).
+**It works with Cloudflare only** (the free plan is enough). The settings, the token and the rule below are all
+Cloudflare's. Another CDN has no settings screen here: a developer can connect one through the
+[filters](#for-developers), by pointing the clear request at that service's own purge API.
 
 ## What you need
 
@@ -37,7 +38,8 @@ keeping pages.
 
 ### 1. Create an API token that can clear the cache
 
-In Cloudflare: **My Profile → API Tokens → Create Token → Create Custom Token**.
+Open [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens)
+(**My Profile → API Tokens**), then **Create Token → Create Custom Token**.
 
 | Field | Value |
 | --- | --- |
@@ -51,20 +53,22 @@ API Key.
 
 ### 2. Copy the zone ID
 
-On the domain's **Overview** page in Cloudflare, in the right-hand column under **API**, copy the **Zone ID**.
+Open [your domain in Cloudflare](https://dash.cloudflare.com/?to=/:account/:zone) (the link asks which
+domain). On its **Overview** page, scroll to the **API** section at the bottom right and copy the **Zone ID**:
+32 letters and digits. It is not your Cloudflare e-mail or a user name.
 
 ### 3. Switch it on in WordPress
 
-**Unyson+ → Asset Optimizer → General**:
+**Unyson+ → Asset Optimizer → Caching → Cloudflare page cache**. The box lists these same steps with the links.
 
 | Setting | What to enter |
 | --- | --- |
-| **CDN page cache** | On |
+| **Cloudflare page cache** | On |
 | **Keep pages for** | 4 hours is a good start (see [below](#keep-pages-for)) |
-| **CDN zone ID** | the Zone ID from step 2 |
-| **CDN API token** | the token from step 1 |
+| **Cloudflare API token** | the token from step 1 |
+| **Cloudflare zone ID** | the Zone ID from step 2 |
 
-Save. Then edit any published page and save it. Under the settings form, the **CDN page cache** line should
+Save. Then edit any published page and save it. Under the settings form, the **Cloudflare page cache** line should
 now read *"last cleared … ago (this site)"*. If it says **FAILED**, fix the zone ID or the token before
 going on.
 
@@ -77,9 +81,15 @@ define( 'FW_AO_CDN_TOKEN', 'your-token' );
 ```
 :::
 
+:::caution[If your browser fills the two fields in by itself]
+Password managers sometimes put your WordPress user name and password into these fields. Check them before
+saving: the zone ID is 32 letters and digits, and the token is the long value Cloudflare showed you once.
+:::
+
 ### 4. Tell Cloudflare that pages may be cached
 
-In Cloudflare: **Caching → Cache Rules → Create rule**.
+Open [Caching → Cache Rules](https://dash.cloudflare.com/?to=/:account/:zone/caching/cache-rules) for the
+domain, then **Create rule**.
 
 - **Rule name:** `Cache pages for visitors`
 - **When incoming requests match:** click **Edit expression** and paste this, with your own host name:
@@ -188,7 +198,7 @@ Under the settings form, next to the cache figures:
 | *ready. Nothing has needed clearing yet.* | Set up, no change since. |
 | *last cleared 2 mins ago (this site), after: content: page #12* | Working. Shows what triggered it. |
 | *the last clear … FAILED: HTTP 401 …* | The token or zone ID is wrong, or the token lacks the Cache Purge permission. Visitors may see old pages until it is fixed. |
-| *pages are marked cacheable, but the automatic clear is off…* | No zone ID or token saved. Do not add the Cloudflare rule in this state. |
+| *pages are marked cacheable, but the automatic clear is off…* | The token is missing, or the zone ID is not 32 letters and digits. Do not add the Cloudflare rule in this state. |
 
 ## Limits and things to know
 

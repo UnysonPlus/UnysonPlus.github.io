@@ -7,7 +7,7 @@ description: "Combine stylesheets into one cached file, choose a site-wide or pe
 
 # CSS
 
-Six of the General tab's options and the whole **CSS** tab deal with stylesheets: how they are merged,
+The **CSS** tab deals with stylesheets: how they are merged,
 how they reach the browser, and how to clear the ones that hold up the first paint.
 
 ## Combine CSS

@@ -239,11 +239,17 @@ Mailer and Snippets; `.bind()` → `.on()` in the form builder). That work is re
 it does not warrant a migration plan of its own, and it should never be the reason to touch a file that
 is otherwise working.
 
-The honest ranking of remaining legacy debt, by value rather than by size:
+The honest ranking of remaining legacy debt, by value rather than by size — now that Backbone,
+Underscore and the builder canvas are all done (the first two removed entirely, the canvas moved onto
+`fw.Class` / `fw.Collection` / `fw.View`):
 
-1. **Underscore in non-canvas files** (~4 in shortcodes, one of which is dead code) — small, isolated
-2. **jQuery, opportunistically** — no payload win, so quality only
-3. **The builder canvas** — Backbone, jQuery UI and the drag-drop model, together, when forced
+1. **jQuery, opportunistically** — no payload win in `wp-admin`, so quality only; done while a file is
+   already open for another reason, never as a project of its own
+2. **jQuery UI `sortable` / `draggable` in the canvas** — not a dependency swap but an interaction-model
+   rewrite, deliberately left until there is a concrete reason to touch the drag-drop model
+
+Everything above those — the Underscore calls (gone in 2.16.19, canvas and shortcodes alike) and the
+canvas's Backbone (gone in the same release) — has been cleared.
 
 ## The PHP side
 
@@ -260,15 +266,13 @@ criticism of the framework's structure that is actually correct.
 
 ## Housekeeping the audit surfaced
 
-Small, concrete, worth doing early:
-
-- **Dead vendored files.** `shortcodes/section/static/js/{core,transition,background}.js` are the old
-  Formstone jQuery stack. They were replaced by a vanilla `background.init.js` and are **no longer
-  enqueued anywhere** — but they still ship, and still appear in `build-manifest.php`. They should be
-  removed.
+- **Dead vendored files.** ✅ Done. `shortcodes/section/static/js/{core,transition,background}.js` were
+  the old Formstone jQuery stack, replaced by a vanilla `background.init.js` that keeps the
+  `fs-background-*` class names the CSS depends on. All three are now deleted and no longer appear in
+  `build-manifest.php`; `background.init.js` is the only script the section still ships.
 - **The public technology claims must stay verifiable.** Any statement about namespaced or typed PHP
   should match what a developer finds when they `grep`. Overstating is the one thing that would make
-  the "modern framework" case collapse on contact.
+  the "modern framework" case collapse on contact. (This is a standing discipline, not a one-off.)
 
 ## The order of work
 

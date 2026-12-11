@@ -68,6 +68,43 @@ What gets dropped is a name that appears in neither the stylesheet nor the page.
 mean a script inventing the string at runtime; if your site does that, add the name to the safelist.
 On a measured page this removed 16 of 40 keyframes blocks, about 1.9 KB.
 
+## Unused embedded fonts
+
+Some stylesheets carry a whole font inside them (an icon font written into the file as data). From
+1.1.97 such an `@font-face` block is dropped when nothing uses its family: no rule left in the trimmed
+stylesheet names it, and no inline style on the page does. On one measured site a single unused icon
+font was 148 KB of a 755 KB stylesheet. Fonts that are loaded from a file are never removed, since the
+browser only downloads those when they are used.
+
+## How a rule is judged
+
+A rule stays when every class and id it needs is on the page. Three details, all tightened in 1.1.97:
+
+- **Protected classes count as present, not as a pass for the whole rule.** `.card.is-open` is kept
+  when the page has a `card`, because a script may add `is-open` later. It is dropped when the page has
+  no `card` at all. Before 1.1.97 one protected word kept the entire rule, so `.wp-editor .active` and
+  thousands like it stayed on every page.
+- **Attribute rules are judged by their classes too.** `.menu[aria-expanded="true"]` needs a `menu` on
+  the page. A rule that tests the class attribute itself, such as `[class*="col-"]`, is kept when a
+  class on the page can match it.
+- **Entries you add yourself still keep the whole rule**, exactly as before.
+
+On the measured site this took the home page's stylesheet from 755 KB to 219 KB (150 KB to about 40 KB
+compressed) with no visible change on any page checked.
+
+:::note[Cart, checkout and account pages keep the full stylesheet]
+WooCommerce redraws parts of these pages after they load, with markup the scan never sees, so the
+optimizer leaves their CSS whole. To skip other pages, return `true` from the `fw_ao_skip_purge`
+filter.
+:::
+
+:::note[Update to 1.1.98 if a page sometimes loads with wrong spacing]
+Each page has a small stylesheet of its own (the spacing and custom CSS set on its sections and
+elements). Before 1.1.98 the combined file could be built with the one from the page viewed just
+before, so a page occasionally came out without its own rules until its next view. With a page cache
+or CDN in front, that copy could be the one that was stored. After updating, clear the caches once.
+:::
+
 ## The safelist
 
 A page is scanned as it arrives, and a lot of CSS exists for moments that scan never sees — a menu

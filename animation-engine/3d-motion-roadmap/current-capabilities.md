@@ -122,7 +122,8 @@ which is exactly why the [focus areas](./focus-areas) are so specific.
   (foreground images or text that appear, hold and exit on scroll).
 - **[Image Sequence](/animation-engine/image-sequence)** (frame-scrub "video from stills"),
   **[SVG Draw](/animation-engine/svg-draw)** (self-drawing line art, scroll-scrub) and
-  **[SVG Morph](/animation-engine/svg-morph)** (a shape morphing into another).
+  **[SVG Morph](/animation-engine/svg-morph)** (a shape morphing into another),
+  **[Particle Effects](/animation-engine/particle-effects)** (vortex, halo, dandelion, light filaments, image storm, embers, words).
 
 ## Extensible
 

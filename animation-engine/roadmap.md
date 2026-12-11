@@ -182,7 +182,8 @@ tested **preset** of one of them, never as a one-off script.
   choice for [hover effects](/animation-engine/hover#springs-and-easing) since 1.5.67 (entrance effects already had
   them). 12c is complete.*
 - **12d · Particle engine.** Emitters, shapes and forces, with your own images as particles: vortex, halo, dandelion,
-  light filaments, an image storm.
+  light filaments, an image storm. *Built, in the next Animation Engine release: the new
+  [Particle Effects](/animation-engine/particle-effects) element, with those five effects plus embers and words.*
 - **12e · Shader backgrounds.** New WebGL Background presets: pixel-grid glow, black hole, clouds.
 - **12f · Mask transitions.** One reveal system for clip-path reveals, scan dissolve, cursor reveal and cloud cuts.
 - **12g · Scroll-driven theme.** The section or page colour follows the active slide or chapter.

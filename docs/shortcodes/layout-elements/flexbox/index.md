@@ -96,7 +96,9 @@ The Flexbox leads the **Layout Elements** palette tab. The classic Bootstrap con
 ([Section](/shortcodes/layout-elements/section), [Container](/shortcodes/layout-elements/container),
 [Bleed Section](/shortcodes/layout-elements/bleed-section),
 [Masonry Section](/shortcodes/layout-elements/masonry-section)) and the
-[column-width tiles](/page-builder/column-widths) now sit together in the **Classic Layout** tab.
+[column-width tiles](/page-builder/column-widths) sit together in the **Classic Layout** tab, which
+shows only on sites that use it. Elsewhere, activate it in the
+[Shortcodes Library](/page-builder/shortcodes-library#classic-layout).
 
 The same primitive also powers the Theme Builder's
 [Flexbox](/extensions/theme-builder/flexbox) (scoped to header/body/footer parts) and the

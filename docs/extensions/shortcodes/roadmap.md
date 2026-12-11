@@ -39,13 +39,10 @@ turned off there, and never enters the "known / enabled" set. Phase 0 teaches th
 install collision-check to scan the theme tree too, so what the settings screen shows matches what actually
 loads.
 
-### Phase 1 — Curate the picker
+### Phase 1 — Curate the picker *(shipped)*
 
-The picker shows a curated **essentials** set; everything else collapses behind an **Open Shortcodes Library**
-entry in the picker. Curation happens **at the tile layer**, so hidden elements stay registered and every page
-keeps rendering. Each element gains a small `essential` flag (applied in bulk through a filter, so the bundled
-elements do not each need editing), and the picker reads it when it builds the tiles. This is the milestone
-that delivers the lean-builder feeling, at the lowest risk.
+Done, along with activating several elements at once, inserting from the Library, and moving Classic Layout into it.
+See [Shortcodes Library in the page builder](/page-builder/shortcodes-library).
 
 ### Phase 2 — Fill and polish the Library
 
@@ -97,11 +94,3 @@ theme tree already survives updates, so this is deferred unless theme-independen
 
 That is roughly 45 elements in the picker and 29 in the Library — a visibly lighter picker, with every element
 still a click away.
-
-## See it in action: the demo link
-
-Each element's info panel in the Shortcodes Library (click an element to open it) ends with **See it in action on the
-demo site ↗**, which opens that element's page on demos.unysonplus.com in a new tab, so you can see what it does before
-adding it. The link shows only for elements that have a demo page. A theme or extension can add or change the links
-with the `upw_sc_picker_demo_paths` filter (an array of shortcode tag → path on the demo site, e.g.
-`'gallery_3d' => 'motion-gallery'`).

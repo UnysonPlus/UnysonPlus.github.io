@@ -7,6 +7,11 @@ description: Browse, install, and update optional shortcodes and design packs fr
 
 # Shortcode Library
 
+:::tip[Editing a page?]
+To add elements to the builder while you edit, see
+[Shortcodes Library in the page builder](/page-builder/shortcodes-library).
+:::
+
 The base plugin stays lean by shipping only the core elements. Everything else — optional
 shortcodes and design packs — lives in the **Shortcode Library**, where you install just the
 ones you want. Each one installs into your active theme and appears in the Page Builder; the

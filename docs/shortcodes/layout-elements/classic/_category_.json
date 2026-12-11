@@ -4,6 +4,6 @@
   "collapsible": true,
   "collapsed": true,
   "customProps": {
-    "description": "The original Bootstrap-grid containers — still fully supported, grouped here to match the builder's Classic Layout palette tab. New layouts use the modern Flexbox (Div)."
+    "description": "The original Bootstrap-grid containers — still fully supported, grouped here to match the builder's Classic Layout tab, which shows on sites that use it and can be activated in the Shortcodes Library. New layouts use the modern Flexbox (Div)."
   }
 }

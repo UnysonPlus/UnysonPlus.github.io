@@ -14,6 +14,9 @@ move things around. Nothing stays locked to the template.
 
 It is how a new site gets from an empty page to a finished-looking home page in a minute, and it is free.
 
+Looking for a **whole website**, with its header, menus and look? That is a [Starter Site](./starter-sites.md): one
+`.zip` you import, and can export from any site you made.
+
 ## Turn it on
 
 **Unyson+ → Extensions → Template Library → Activate.** It needs the page builder, which it switches on with it.

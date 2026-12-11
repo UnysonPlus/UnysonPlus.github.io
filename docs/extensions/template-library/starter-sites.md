@@ -1,0 +1,107 @@
+---
+sidebar_label: "Starter Sites"
+sidebar_position: 2
+title: "Starter Sites: import and export a whole site"
+description: "Put a whole Unyson+ website in one .zip (pages, look, header and footer, menus, forms and photos) and import it on another site, without overwriting anything. Every import can be undone."
+keywords: [wordpress starter site, import wordpress template, demo import, export wordpress site design, unyson demo content]
+---
+
+# Starter Sites: Import / Export
+
+A **Starter Site** is a whole website in one `.zip`: its pages, its look, the header and footer, menus, forms and
+photos. Import one to start a site from something finished, or export a site you made to use it again somewhere else.
+
+It is free and needs no key or account. What you import becomes ordinary pages, settings and photos on your site, yours
+to change.
+
+**Where:** Unyson+ → Template Library → **Starter Sites: Import / Export**. (The Template Library extension must be
+active.)
+
+## Import a Starter Site
+
+1. Open the screen and choose the `.zip`, or drop it on the box. Large files are fine: they are sent in small pieces,
+   so your host's upload limit does not apply.
+2. You see what is inside. **Nothing has changed yet.**
+3. Choose how to bring it in:
+
+   | | Add to this site | Start fresh |
+   |---|---|---|
+   | For | a site you already have | a new site |
+   | New pages | drafts, to look over first | live straight away |
+   | Home page | stays | the Starter Site's |
+   | Menus | added; they fill only an empty menu place | added, and put in their places |
+   | Look, header and footer | stay, unless you tick them | the Starter Site's |
+   | WordPress's "Hello world!" and "Sample Page" | stay | go to the Trash, if nobody edited them |
+
+4. Tick the pages and parts you want, and click **Import**. Keep the page open while it works; most take under a minute.
+
+<img src="/img/extensions/template-library/starter-sites-import.png" alt="Choosing what to import from a Starter Site" width="1108" />
+
+### What happens to what you already have
+
+- **Your pages are never overwritten.** If you already have an *About* page, the new one is added beside it with its own
+  address.
+- **Photos are added to your Media Library**, only the ones your choices use, with their alt text and captions.
+- **Links are put right.** Links between the imported pages, menu links, buttons and pictures all point to your site.
+- **The look and the header and footer change your whole site**, not only the new pages. That is why they are not ticked
+  when you add to a site.
+- **Contact forms send to you**: a form that had a recipient comes in without one, so it uses your site's admin email.
+- **Theme Builder layouts** come in switched off (unless you start fresh), so your header does not change by surprise.
+
+### If it needs an extension
+
+When a Starter Site uses an extension that is installed but off, the screen offers to turn it on. One that is not
+installed is named, with a link to the Extensions page. You can import without it; the elements it provides stay empty
+until you add it.
+
+## Undo an import
+
+Click **Undo this import** right after it, or **Undo** beside it under **Past imports** (the last 10 are kept).
+
+- The pages, menus, forms and photos it added are removed.
+- Your Theme Settings, home page and menu places go back to what they were.
+- **Anything you changed since is kept**: a page you edited goes to the Trash instead of being deleted, a setting you
+  changed stays, and a photo used somewhere else stays. The screen tells you what it kept.
+- Extensions it turned on stay on.
+
+## Export this site
+
+1. Give it a name and, if you like, a short description.
+2. Tick the pages. The look, header and footer, and menus are ticked already; tick **Sample posts** to add the newest 50
+   posts of each kind.
+3. Click **Export**. The `.zip` downloads, and the screen lists anything worth knowing.
+
+<img src="/img/extensions/template-library/starter-sites-export.png" alt="Choosing what to export" width="1108" />
+
+The forms and snippets your pages use, and every photo they show, come along by themselves.
+
+### What is never in the file
+
+- Analytics ids, custom scripts, performance and maintenance settings.
+- Form entries, who receives them, and the keys of services a form sends to.
+- Users, comments, orders and plugin settings.
+- **A child theme's own CSS and files**, and uploaded fonts. If your design lives in a child theme, move it to Theme
+  Settings → Custom CSS before you export.
+- Kinetic Scene, Lottie and Rive files. Upload those again on the new site.
+
+Want to move a whole site as it is, with everything? That is a
+[site migration](../site-migration.md), not a Starter Site.
+
+## Is a Starter Site safe to import?
+
+A Starter Site holds **data only**: lists of pages and settings, and photos. It cannot hold a plugin, a theme or a PHP
+file, and one that tries is refused before anything is read from it. SVG pictures are cleaned of scripts.
+
+A page can still contain custom code someone added to it (a Code Block, for example). The preview says so when it does:
+import that one only if you trust where it came from.
+
+## With the AI Assistant
+
+An assistant connected to your site can do the same: *"export this site as a starter site"*, *"import this starter site
+and show me what's in it first"*, *"undo that import"*. It always tells you what is inside, and waits for your yes,
+before it changes anything.
+
+## Requirements
+
+The Unyson+ plugin with the Template Library extension, and PHP's zip extension (nearly every host has it). The look,
+header and footer also need the Unyson+ theme or a child of it; without it, pages, menus, forms and photos still import.

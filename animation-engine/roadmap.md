@@ -183,8 +183,11 @@ tested **preset** of one of them, never as a one-off script.
   them). 12c is complete.*
 - **12d · Particle engine.** Emitters, shapes and forces, with your own images as particles: vortex, halo, dandelion,
   light filaments, an image storm. *Built, in the next Animation Engine release: the new
-  [Particle Effects](/animation-engine/particle-effects) element, with those five effects plus embers and words.*
+  [Particle Effects](/animation-engine/particle-effects) element, with those five effects plus embers and words.* Next for 12d: **particles that follow a path on scroll**, a stream
+  of light that leads the visitor down the page.
 - **12e · Shader backgrounds.** New WebGL Background presets: pixel-grid glow, black hole, clouds.
+  The same part then works on **any photo or video** as *image shaders*: **fluid** (the pointer stirs the picture),
+  **ripple** (rings push its pixels outward) and **halftone** (it is redrawn as dots).
 - **12f · Mask transitions.** One reveal system for clip-path reveals, scan dissolve, cursor reveal and cloud cuts.
 - **12g · Scroll-driven theme.** The section or page colour follows the active slide or chapter.
 - **12h · 3D model parts.** Exploded view (a GLB whose named parts separate on scroll) and a glass material in Model
@@ -195,11 +198,15 @@ tested **preset** of one of them, never as a one-off script.
 - **12j · The curated effects library.** A short, browsable list in the builder with live previews and a demo page each.
   An effect joins only if it works on a phone, has a reduced-motion version and stays within the
   [performance budget](/animation-engine/performance#guardrails).
+- **12k · Pointer pictures.** Two effects that bring pictures to the pointer: an **image trail** (moving the mouse drops a
+  trail of photos) and a **hover image preview** (pointing at a name in a list or menu slides in its picture). Both need
+  a touch version: the trail follows a finger or plays by itself, and the preview shows its picture beside the name.
 
 **Not planned:** drag-into-slots (a shop feature), live cloth simulation (a Blender frame sequence is lighter and looks
 better), and any effect with no settings to reuse.
 
-**Build order:** 12a, then 12b with 12i's frame export, 12c, 12d, then 12e–12g, then 12h; 12j grows with each step.
+**Build order:** 12a, then 12b with 12i's frame export, 12c, 12d, then 12k (small, and useful on most
+sites), 12e–12g, then 12h; 12j grows with each step.
 
 ## Order of work
 

@@ -127,13 +127,51 @@ So after switching it on, load a few different pages — a post, an archive, the
 the top of the screen as each one appears. If anything flashes, switch it back off.
 :::
 
-Requires **CSS delivery** set to *Linked file*, and works best with
-**[Remove unused CSS](./unused-css)** on, since it splits whatever stylesheet the page is already
+It applies whenever the page still links the stylesheet as a file. That is always the case with **CSS
+delivery** set to *Linked file*, and also with *Inline* when the stylesheet is over the inlining limit
+(it then stays a linked, render-blocking file, which is exactly what this option is for). It works best
+with **[Remove unused CSS](./unused-css)** on, since it splits whatever stylesheet the page is already
 serving.
+
+Fonts embedded in the stylesheet as data (an icon font pasted into the CSS, for instance) are left out
+of the part that goes into the page: on a measured page one such font was 148 KB of a 276 KB block,
+and a font is never needed before the first paint. It still arrives with the rest of the stylesheet a
+moment later.
 
 It does nothing at all on a short page — if the whole document is about as big as the first screen,
 there is no split worth making, and it leaves the page alone rather than adding a second request's
 worth of complexity for no gain.
+
+## Load web-font stylesheets without blocking
+
+A page that takes its fonts from a font service links a small stylesheet on that service's own
+address. The browser will not draw anything until it has it, and because it is on another address
+that means a new connection first: on a phone connection that one link held the first paint back by
+an estimated **800 ms** on a measured page, for a file of 1.5 KB.
+
+Switching this on loads those stylesheets without holding the page up. The text is drawn at once in
+the fallback font named in your CSS, and changes to the web font when it arrives, usually a fraction
+of a second later.
+
+- It covers the common font services: Google Fonts, Bunny Fonts, Adobe Fonts and CDN Fonts.
+- A `display=swap` is added to the address where the service supports it, so text never waits
+  invisibly for a font.
+- A copy inside `<noscript>` keeps the fonts for visitors with scripts off.
+- A link that is already loaded this way is left alone.
+
+What you may notice: for an instant the headings can appear in the fallback font and then change.
+If that swap is distracting on your design, pick a fallback font of similar width in Typography, or
+leave this option off.
+
+## Show text while fonts load
+
+Fonts declared inside your own stylesheets (an icon font, a self-hosted font) can keep text invisible
+until the font file has downloaded. With this on, every `@font-face` rule in the combined stylesheet
+that does not already say how to behave gets `font-display: swap`: the text is shown at once in a
+fallback font and changes when the font is ready. Rules that already set `font-display` are not
+touched.
+
+It needs **Combine CSS** on, since it works on the combined stylesheet.
 
 ## Inline small leftover stylesheets
 

@@ -95,6 +95,12 @@ page. It carries its own copy of the player, so no request leaves the site.
 - **Open in Kinetic Scenes** opens the element's scene in the Studio; **Save to page** sends it back. The two windows only
   talk to each other.
 - It writes the scene's words into the page's HTML for search engines and screen readers.
+  Headings in that text never skip a level: when an act plays before the scene's headline, its heading is written at
+  the headline's level instead of one below it, so the page's heading outline stays in order.
+- **The opening picture loads early.** When the first scene on a page starts by itself (on load or in view) and shows a
+  picture in its first half second, the element tells the browser to fetch that picture straight away, before the player
+  has started. On a page whose hero is a scene, that picture is usually the largest thing on the first screen, so this
+  shortens the wait for it (Largest Contentful Paint). At most two pictures, and only for the first scene on the page.
 - The element offers the same playback choices (on load, in view, as the page scrolls, with its own scroll length).
 - Breakpoints follow the **element's** width, not the screen's: in a half-width column a scene uses whichever layout fits.
 - A scene with photos, footage or music should go through **Export › For a web page** first: it sizes and trims the media

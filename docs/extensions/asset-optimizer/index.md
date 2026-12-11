@@ -113,6 +113,8 @@ Each option is a different trade. This is the whole list (the table above says w
 | [Record which script each line came from](/extensions/asset-optimizer/javascript#finding-out-which-script-a-report-is-blaming) | Off | Map bundle line numbers back to real files |
 | [Drop admin-only stylesheets](/extensions/asset-optimizer/css#drop-admin-only-stylesheets) | Off | Stop shipping dashboard CSS to visitors |
 | [Move late CSS into the head](/extensions/asset-optimizer/css#move-late-css-into-the-head) | Off | Stop elements jumping into place |
+| [Load web-font stylesheets without blocking](/extensions/asset-optimizer/css#load-web-font-stylesheets-without-blocking) | Off | Stop a font service's stylesheet holding up the first paint |
+| [Show text while fonts load](/extensions/asset-optimizer/css#show-text-while-fonts-load) | Off | No invisible text while a font file downloads |
 | [Preload the hero image](/extensions/asset-optimizer/images#preload-the-hero-image) | **On** | Tell the browser about the hero immediately |
 | [WebP quality](/extensions/asset-optimizer/images#webp-quality) | 80 | How hard the WebP copies are compressed |
 | [Image quality](/extensions/asset-optimizer/images#image-quality) | 82 | How hard the theme's own crops are compressed |

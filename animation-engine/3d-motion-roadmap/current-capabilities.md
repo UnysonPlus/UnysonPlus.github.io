@@ -123,7 +123,9 @@ which is exactly why the [focus areas](./focus-areas) are so specific.
 - **[Image Sequence](/animation-engine/image-sequence)** (frame-scrub "video from stills"),
   **[SVG Draw](/animation-engine/svg-draw)** (self-drawing line art, scroll-scrub) and
   **[SVG Morph](/animation-engine/svg-morph)** (a shape morphing into another),
-  **[Particle Effects](/animation-engine/particle-effects)** (vortex, halo, dandelion, light filaments, image storm, embers, words).
+  **[Particle Effects](/animation-engine/particle-effects)** (vortex, halo, dandelion, light filaments, image storm, embers, words),
+  **[Image Trail](/animation-engine/image-trail)** (pictures that follow the pointer) and
+  **[Hover Image List](/animation-engine/hover-image-list)** (a list whose names show their pictures).
 
 ## Extensible
 

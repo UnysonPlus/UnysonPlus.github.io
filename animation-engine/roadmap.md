@@ -200,7 +200,9 @@ tested **preset** of one of them, never as a one-off script.
   [performance budget](/animation-engine/performance#guardrails).
 - **12k · Pointer pictures.** Two effects that bring pictures to the pointer: an **image trail** (moving the mouse drops a
   trail of photos) and a **hover image preview** (pointing at a name in a list or menu slides in its picture). Both need
-  a touch version: the trail follows a finger or plays by itself, and the preview shows its picture beside the name.
+  a touch version: the trail follows a finger or plays by itself, and the preview shows its picture beside the name. *Built for Animation
+  Engine 1.5.79: the new [Image Trail](/animation-engine/image-trail) and
+  [Hover Image List](/animation-engine/hover-image-list) elements.*
 
 **Not planned:** drag-into-slots (a shop feature), live cloth simulation (a Blender frame sequence is lighter and looks
 better), and any effect with no settings to reuse.

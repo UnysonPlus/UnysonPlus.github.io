@@ -73,7 +73,8 @@ will hold more. Two things keep that bounded:
 - A hard ceiling of **256 MB** on the whole directory, oldest evicted first.
 
 Everything in there is regenerable, so if the cap ever evicts something still wanted, the next
-request rebuilds it. You can empty it any time with **Clear cache** on the settings page.
+request rebuilds it. You can empty it any time with **Clear cache** on the settings page
+(named **Clear all caches** while the [Cloudflare page cache](./cdn-page-cache.md#clear-it-yourself) is connected, since it then clears Cloudflare too).
 
 :::note[If you are on an older build]
 Before Asset Optimizer 1.1.82 the filename hashed the *inputs* rather than the output, and the input

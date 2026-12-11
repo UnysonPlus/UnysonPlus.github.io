@@ -260,7 +260,7 @@ One clear request is sent at the end of the request that made the change, when a
 | Comments | a comment approved, unapproved or deleted |
 | Code | a theme switch, a plugin or extension switched on or off, any update |
 | Shop | a product's stock changing |
-| The optimizer itself | **Clear cache** and **Re-scan frontend** |
+| The optimizer itself | **Clear all caches** and **Re-scan frontend** |
 
 Drafts do not clear anything: a draft changes nothing a visitor can see.
 
@@ -275,12 +275,22 @@ subdomain). They refill on the next visit. The status line says which of the two
 
 The automatic clear follows what WordPress can see change. It cannot see files uploaded by FTP, a
 database import, or a setting changed in Cloudflare. After one of those, press **Clear Cloudflare
-cache** at the bottom of the Asset Optimizer screen, beside **Clear cache** and **Re-scan frontend**.
+cache** at the bottom of the Asset Optimizer screen, beside **Clear all caches** and **Re-scan frontend**.
 
 It clears this site's pages at once and tells you on the next screen whether Cloudflare accepted it;
 if it did not, the reason is in the [status line](#the-status-line). The button is there only when
-the page cache is on and a valid zone ID and token are saved. (**Clear cache** also clears
-Cloudflare, along with the combined CSS and JavaScript files; this button leaves those alone.)
+the page cache is on and a valid zone ID and token are saved. 
+
+While the page cache is connected, the optimizer's **Clear cache** button is named **Clear all caches**,
+because it clears Cloudflare as well as the combined CSS and JavaScript files:
+
+| Button | Combined CSS / JS files | Cloudflare's page copies |
+|---|---|---|
+| **Clear all caches** | deleted (rebuilt on the next visit) | cleared |
+| **Clear Cloudflare cache** | kept | cleared |
+
+Neither button locks after a click: clearing twice does no harm, and you may need it again after a
+second upload.
 
 ## Keep pages for
 
@@ -312,9 +322,9 @@ Under the settings form, next to the cache figures:
 ## Limits and things to know
 
 - **A failed clear means stale pages** for up to the "Keep pages for" time. If you see FAILED, fix it, then
-  press **Clear cache** in the optimizer to send a clear by hand.
+  press **Clear Cloudflare cache** in the optimizer to send a clear by hand.
 - **Changes made outside WordPress are not seen**: a file replaced over FTP, a database edit, a deploy.
-  Press **Clear cache** afterwards, or purge in Cloudflare.
+  Press **Clear Cloudflare cache** afterwards, or purge in Cloudflare.
 - **Content that differs per visitor without a cookie** (by country, by time of day, an A/B test rendered
   in PHP) must not be cached. Put those paths in **Exclude URLs**, or use the `fw_ao_edge_cache_cacheable`
   filter.

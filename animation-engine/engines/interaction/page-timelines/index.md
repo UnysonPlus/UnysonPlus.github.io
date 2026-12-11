@@ -151,11 +151,12 @@ class track. Only people who may change the site's design (Theme Settings) see t
 - **No flash:** each element's first moment (faded out, moved down) is set in the page's head, so an element that rises
   in is never seen at rest first. If the runtime is blocked, the elements show normally after 4 seconds.
 - **No layout shift:** motion uses the CSS `translate`, `rotate` and `scale` properties, `opacity` and `filter`. An
-  element keeps its own transform, and nothing around it moves.
-- **Reduced motion:** visitors who ask their system for less motion see each timeline's last moment and no motion
-  (unless the engine's *Respect reduced motion* setting is off).
+  element keeps its own transform, and nothing around it moves. One that moves past the side of the screen is cut off
+  there, so the page never scrolls sideways on a phone.
+- **Reduced motion:** visitors who ask their system for less motion see nothing move. Timelines that play by themselves
+  (on load, in view) show their last moment; hover, click and scroll ones leave the page as you designed it (unless the engine's *Respect reduced motion* setting is off).
 - **Scroll:** a pinned timeline holds its element in place with CSS `position: sticky` inside a wrapper as tall as the
-  pin; nothing else on the page moves. Reduced motion shows the end state and pins nothing.
+  pin; nothing else on the page moves. Reduced motion pins nothing.
 - **Devices:** a timeline limited with **Runs on** plays only there, and starts or stops if the window is resized across
   a breakpoint.
 - **In the Live Editor**, Design holds timelines still (everything visible, like every other effect), Animate plays

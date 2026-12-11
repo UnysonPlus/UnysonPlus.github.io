@@ -271,6 +271,17 @@ The clear covers **this site's pages**. If Cloudflare refuses that narrower requ
 cleared instead, which also empties the cache of other sites on the same domain (a `shop.` or `blog.`
 subdomain). They refill on the next visit. The status line says which of the two happened.
 
+### Clearing it yourself {#clear-it-yourself}
+
+The automatic clear follows what WordPress can see change. It cannot see files uploaded by FTP, a
+database import, or a setting changed in Cloudflare. After one of those, press **Clear Cloudflare
+cache** at the bottom of the Asset Optimizer screen, beside **Clear cache** and **Re-scan frontend**.
+
+It clears this site's pages at once and tells you on the next screen whether Cloudflare accepted it;
+if it did not, the reason is in the [status line](#the-status-line). The button is there only when
+the page cache is on and a valid zone ID and token are saved. (**Clear cache** also clears
+Cloudflare, along with the combined CSS and JavaScript files; this button leaves those alone.)
+
 ## Keep pages for
 
 How long Cloudflare may answer with its copy before asking WordPress again: 30 minutes, 1 hour, **4 hours**

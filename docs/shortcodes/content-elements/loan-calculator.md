@@ -92,6 +92,7 @@ visitor's own rate, so the visitor is exploring and your site is not quoting.
 ## Limits
 
 - The inputs are a fixed set. A calculator with a different formula (tiered rates, fees by band)
-  needs the installed copy edited: the element lives in your theme after installing, so it can be.
+  needs your own copy of `views/view.php` and the script in a child theme, at
+  `framework-customizations/extensions/shortcodes/shortcodes/loan-calculator/`.
 - Numbers use a comma for thousands and a point for decimals.
 - The carried figures need a real page address as the button link; an `#anchor` is left as it is.

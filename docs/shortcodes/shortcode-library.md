@@ -14,7 +14,7 @@ To add elements to the builder while you edit, see
 
 The base plugin stays lean by shipping only the core elements. Everything else — optional
 shortcodes and design packs — lives in the **Shortcode Library**, where you install just the
-ones you want. Each one installs into your active theme and appears in the Page Builder; the
+ones you want. Each one installs into your uploads folder and appears in the Page Builder; the
 plugin itself never grows heavier than it needs to be.
 
 ## Where it is
@@ -26,12 +26,21 @@ search box and category dropdown to narrow the list.
 ## Installing
 
 Click **Install** on any card. The library downloads that shortcode's package, verifies it
-against a checksum, and extracts it into your theme at
-`framework-customizations/extensions/shortcodes/shortcodes/<slug>/`, where the framework
-auto-registers it. After it installs, **reload the Page Builder** to use the new element.
+against a checksum, and extracts it into
+`wp-content/uploads/unysonplus/shortcodes/<slug>/`, where the framework auto-registers it. After it installs, **reload the Page Builder** to use the new element.
 
 Click **Delete** to uninstall one. Its folder is erased, it disappears from the builder, and it stops showing on any page
 that uses it. You are asked to confirm first.
+
+### Safe from theme updates
+
+Downloaded elements stay put when you update or change your theme. Before Shortcodes 1.16.63 they were kept inside the
+active theme, where a theme update erased them. If your site has any, they are copied over the next time someone opens
+wp-admin, so do that **before** updating your theme. If an update has already removed one, install it again: your pages
+kept their settings.
+
+To change how one looks, put your own version of just that file in your child theme, at
+`framework-customizations/extensions/shortcodes/shortcodes/<slug>/`, such as `views/view.php`.
 
 ## Updating
 

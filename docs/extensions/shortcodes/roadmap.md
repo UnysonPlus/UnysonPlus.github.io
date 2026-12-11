@@ -26,7 +26,7 @@ want to install this?" dropdown:
   the **active theme's** customization tree (`framework-customizations/extensions/shortcodes/shortcodes/`), the
   way custom elements always have. It travels with the site's code and survives plugin updates.
 - **Official, reusable** — an add-on everyone can use — is installed through the **Shortcodes Library** from the
-  catalog.
+  catalog into `wp-content/uploads/unysonplus/shortcodes/`, so it survives plugin **and** theme updates.
 
 ## Phases
 

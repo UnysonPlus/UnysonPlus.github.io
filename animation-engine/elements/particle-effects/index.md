@@ -13,7 +13,7 @@ See all seven on the **[live demo page](https://demos.unysonplus.com/animation-e
 
 ## Where to find it
 
-Builder palette → **Animation Engine** → **Particle Effects**. It needs the Animation Engine extension, with a version newer than 1.5.70.
+Builder palette → **Animation Engine** → **Particle Effects**. It needs the Animation Engine extension, version 1.5.78 or later.
 
 ## The seven effects
 

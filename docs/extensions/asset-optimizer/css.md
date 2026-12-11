@@ -181,7 +181,7 @@ fourteen sections, switching this on cut the browser's layout time while loading
 (1.8 s to 0.9 s on a simulated mid-range phone) and its blocked time by about 40%.
 
 With this on, the browser may skip the layout and painting of each page-builder section below the
-first screen, and of the footer, until the visitor scrolls near it. A place is kept for every skipped
+first screen until the visitor scrolls near it. A place is kept for every skipped
 section, and once a section has been drawn its real height is remembered, so nothing jumps when
 scrolling back up. The text is still in the page: search engines, find-in-page and screen readers
 read it as before, and a printed page shows everything.
@@ -192,6 +192,9 @@ read it as before, and a printed page shows everything.
   Do that for a section that overlaps the one above or below it (a card that hangs over the edge, a
   negative margin), one that pins while the page scrolls, or one with a sticky part: a section drawn
   this way cuts off anything that pokes out of its own box.
+- **The footer is always drawn.** Accessibility checkers cannot read the background of a part whose
+  drawing is skipped; they assume white and report light footer text on a dark footer as a contrast
+  failure. If a checker reports the same for a dark section, give that section `no-lazy-render`.
 - **The scrollbar can change length** while a visitor scrolls a page for the first time, because the
   height of a section that has not been drawn yet is an estimate (800 px).
 

@@ -173,6 +173,34 @@ touched.
 
 It needs **Combine CSS** on, since it works on the combined stylesheet.
 
+## Render off-screen sections later
+
+A long page is laid out and painted from top to bottom before the visitor has seen any of it. On a
+phone that work is a large part of the wait before the page responds: on a measured home page of
+fourteen sections, switching this on cut the browser's layout time while loading by about half
+(1.8 s to 0.9 s on a simulated mid-range phone) and its blocked time by about 40%.
+
+With this on, the browser may skip the layout and painting of each page-builder section below the
+first screen, and of the footer, until the visitor scrolls near it. A place is kept for every skipped
+section, and once a section has been drawn its real height is remembered, so nothing jumps when
+scrolling back up. The text is still in the page: search engines, find-in-page and screen readers
+read it as before, and a printed page shows everything.
+
+- **The first two sections are always drawn.** They are the first screen, and the page's largest
+  picture is in one of them.
+- **Opt a section out** by giving it the CSS class `no-lazy-render` (Section › Advanced › CSS class).
+  Do that for a section that overlaps the one above or below it (a card that hangs over the edge, a
+  negative margin), one that pins while the page scrolls, or one with a sticky part: a section drawn
+  this way cuts off anything that pokes out of its own box.
+- **The scrollbar can change length** while a visitor scrolls a page for the first time, because the
+  height of a section that has not been drawn yet is an estimate (800 px).
+
+After switching it on, scroll a few long pages top to bottom on a phone and a desktop, and check
+that nothing is cut off where two sections meet.
+
+For developers: `fw_ao_lazy_render_selector` changes which elements are skipped, and
+`fw_ao_lazy_render_size` the height held for one that has not been drawn (in px).
+
 ## Inline small leftover stylesheets
 
 Combining cannot reach every stylesheet, and some of them it is deliberately left out of.

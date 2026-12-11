@@ -115,6 +115,7 @@ Each option is a different trade. This is the whole list (the table above says w
 | [Move late CSS into the head](/extensions/asset-optimizer/css#move-late-css-into-the-head) | Off | Stop elements jumping into place |
 | [Load web-font stylesheets without blocking](/extensions/asset-optimizer/css#load-web-font-stylesheets-without-blocking) | Off | Stop a font service's stylesheet holding up the first paint |
 | [Show text while fonts load](/extensions/asset-optimizer/css#show-text-while-fonts-load) | Off | No invisible text while a font file downloads |
+| [Render off-screen sections later](/extensions/asset-optimizer/css#render-off-screen-sections-later) | Off | Less work before a long page responds on a phone |
 | [Preload the hero image](/extensions/asset-optimizer/images#preload-the-hero-image) | **On** | Tell the browser about the hero immediately |
 | [WebP quality](/extensions/asset-optimizer/images#webp-quality) | 80 | How hard the WebP copies are compressed |
 | [Image quality](/extensions/asset-optimizer/images#image-quality) | 82 | How hard the theme's own crops are compressed |

@@ -40,12 +40,16 @@ The **Download more** group holds elements that are not on your site yet. Activa
 activate several, they download one after another, and the Library tells you if any failed. Save your page, then click
 **Reload** to see them in the element list.
 
-To update or delete a downloaded element, see [Shortcode Library](/shortcodes/shortcode-library).
+To remove a downloaded element for good, click its card and then **Delete**. This erases its files from your site, so it
+goes back to **Download more**. You can't delete an element a page is using; take it off the page first. To hide an
+element but keep its files, use **Deactivate** instead.
+
+To update a downloaded element, see [Shortcode Library](/shortcodes/shortcode-library).
 
 ## Elements already used on your site
 
 An element used on any page, draft or template always stays in the list. Its card has no tick box, and the panel says
-**In use on your site**. To deactivate it, take it off those pages first: once nothing uses it, the panel shows
+**In use on your site**. To deactivate or delete it, take it off those pages first: once nothing uses it, the panel shows
 **Deactivate**.
 
 ## Classic Layout

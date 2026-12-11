@@ -30,7 +30,8 @@ against a checksum, and extracts it into your theme at
 `framework-customizations/extensions/shortcodes/shortcodes/<slug>/`, where the framework
 auto-registers it. After it installs, **reload the Page Builder** to use the new element.
 
-Click **Remove** to uninstall one; its folder is deleted and it disappears from the builder.
+Click **Delete** to uninstall one. Its folder is erased, it disappears from the builder, and it stops showing on any page
+that uses it. You are asked to confirm first.
 
 ## Updating
 
@@ -44,8 +45,8 @@ When an update is available you'll see:
 
 - An amber **Update available** badge on the card (and an amber outline).
 - A version line reading **vYOUR‑VERSION → vNEW‑VERSION**, so you know exactly what changes.
-- An **Update** button — one click reinstalls the newer version in place (your **Remove**
-  option stays below it).
+- An **Update** button — one click reinstalls the newer version in place (the **Delete**
+  button stays below it).
 - A count in the toolbar (e.g. **2 Updates**) and an **Update all** button that updates every
   outdated shortcode in one go.
 

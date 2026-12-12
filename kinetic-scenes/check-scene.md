@@ -25,6 +25,9 @@ The AI follows the same rules when it builds a scene, so a scene it makes starts
 ## Layout
 
 - **Inside the safe area** on every layout, so trimming the stage never cuts it off.
+  Layers inside a group that pans (a group with Keyframes moving it, like a [line chart](./line-charts.md) following
+  its tip) are skipped here, because they are seen where the pan carries them; **Check the layout** measures them where
+  they really are.
 - **Text on text:** two text layers overlapping while both are on screen.
 
 ### Check the layout

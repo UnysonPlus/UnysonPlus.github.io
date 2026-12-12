@@ -152,6 +152,7 @@ You'll also find these features where you need them:
 | [Long videos](./long-videos.md) | **Loop** on a selected music clip; the AI Dev Kit's `join` for chapters. |
 | [Painted](./painted.md) | **Paint it** on a selected shape or line, and in the Ambient presets. |
 | [Build with cursors](./build-with-cursors.md) | In **Tools**. |
+| [Line charts that draw themselves](./line-charts.md) | In **Tools**. |
 | [Second listener](./second-listener.md) | Above **Render video** in **Export**, when the scene has a voice-over. Also on a selected voice clip, and in **Tools**. |
 | [Drop with physics](./sketch-and-physics.md#drop-with-physics) | In the Inspector when two or more layers are selected, and in **Tools**. |
 | [Hand-drawn](./sketch-and-physics.md#hand-drawn) | **Make it hand-drawn** on a selected shape, and in the Ambient presets. |

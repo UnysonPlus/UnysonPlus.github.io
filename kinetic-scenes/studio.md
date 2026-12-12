@@ -30,7 +30,7 @@ use the arrow keys and Enter inside; each entry shows its keyboard shortcut. On 
 | **Insert** | Every kind of layer (the same as the timeline's **+** buttons, plus **Free stock…** and **Lottie animation**), **Audio…**, **Music…**, a **Marker**, and **A piece…** |
 | **Scene** | Scene settings, Styles and brand kit, Check scene, Check the layout |
 | **AI** | AI assist, AI settings (style, voice, look and fix), Voice-over from a script, **Make one like this…**, **Make music…** |
-| **Tools** | [Add-ons](./addons.md), **Make music…**, [Videos from a spreadsheet…](./batch-videos.md), [Build with cursors…](./build-with-cursors.md), [Drop with physics…](./sketch-and-physics.md), [Second listener…](./second-listener.md), [Make a reel from a video…](./make-a-reel.md), Separate voice and music, Transcribe a voice-over (with footage or an audio clip selected) |
+| **Tools** | [Add-ons](./addons.md), **Make music…**, [Videos from a spreadsheet…](./batch-videos.md), [Build with cursors…](./build-with-cursors.md), [Line chart from numbers…](./line-charts.md), [Drop with physics…](./sketch-and-physics.md), [Second listener…](./second-listener.md), [Make a reel from a video…](./make-a-reel.md), Separate voice and music, Transcribe a voice-over (with footage or an audio clip selected) |
 | **Help** | **What's new** (the newest features), **The manual**, **Connect your AI agent**, **Your first scene (guide)**, **Keyboard shortcuts**, **What is new** (the roadmap) |
 
 On the right, **Undo**, **Redo** and **Export** (HTML, embed code, share link and video; see [Export](./export.md)) stay

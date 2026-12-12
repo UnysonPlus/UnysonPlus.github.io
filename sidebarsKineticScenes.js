@@ -16,7 +16,7 @@ const sidebars = {
     group('Getting started', ['studio', 'start-screen', 'templates', 'without-ai'], false),
     group('Build a scene', ['layers', 'presets', 'timeline', 'stage', 'check-scene']),
     group('Looks and styles', ['style-library', 'motion-styles', 'painted', 'paper-cut-out', 'sketch-and-physics',
-      'build-with-cursors', 'restyle-effects']),
+      'build-with-cursors', 'line-charts', 'restyle-effects']),
     group('Sound and voice', ['sound', 'word-pins', 'second-listener']),
     group('Pictures, footage and characters', ['stock-media', 'photo-cutouts', 'mascots', 'blender']),
     group('Videos', ['video', 'video-effects', 'long-videos', 'translate', 'batch-videos', 'video-checks']),

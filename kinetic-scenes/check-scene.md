@@ -129,6 +129,24 @@ measured, and AI assist's **Look and fix** fixes every item before looking at th
 - **Identical entrances:** three or more layers entering with the same preset and timing; vary them for a lead and a
   rhythm.
 
+### Sound effects tied to motion
+
+A sound effect works when it lands on the thing it goes with; a little off, it sounds like a mistake. A sound attached
+to a clip (the clip's **Sound** in the Inspector) follows the clip wherever it moves, so it is never off. A sound placed
+on the audio track by itself does not, and a timing change elsewhere leaves it behind. Check scene looks at each of those
+against the moves of the scene: a clip starting, a clip landing, a layer cutting in.
+
+- **Off its move:** within 1.2 s of a move but not on it (more than 0.15 s away). A hit (impact, thud, chime, riser and
+  the like) is lined up by its loudest moment, not its first sound. A whoosh, swish, slide or riser goes with the start
+  of a move; other sounds may also go with its end. Fix: **Move it to 2.6 s**, onto the move.
+- **Nothing moving:** no move within 1.2 s. Fix: **Remove the sound**, or put it on a move yourself.
+- **The wrong sound for the move:** an exit's whoosh (`whoosh-out`) on an entrance, or a landing hit on an exit that
+  does not play at its end. Fix: the preset's own suggested sound.
+
+Left alone on purpose: the landings that a physics drop adds (they follow the simulation), long or looping beds, two
+sounds started together to make one bigger hit, and quick runs of soft pops or ticks. These are notes (blue), not
+warnings: run on 188 finished scenes with sound, it reported nothing.
+
 ## Must be seen
 
 A scene changes many times, by hand and by AI, and an edit in one place can quietly push something else off its time.

@@ -58,6 +58,12 @@ picture is what a viewer can see of them, so it works over any photo, footage or
 - **Beats that all look alike** (videos of 15 seconds or more). When three or more beats show the same picture behind
   the words, and they fill most of the video, it reads as text on one background: a warning from three quarters of the
   time, a note from 60%. A hook card and an end card on the same wall around beats with their own pictures are fine.
+- **Letters cut off** (every scene). Where each word's letters really reach (from the font's own shapes) is compared
+  with the clip round them while the text is up: the word mask of a Rise reveal, which leaves 0.6em above a line but
+  only 0.14em below it, or a box that hides what overflows. The tails of g, p and y, the marks under letters (the dot
+  under the Vietnamese Ị, a cedilla) and accents on capitals are the usual victims, with a line height under about 0.9
+  and after a translation. A cut of 8% of the letter size or more is a warning, a smaller one a note. Give the text
+  more line height, set the Rise's mask off, or make the box taller.
 - **Fonts** (every scene). Each text and caption is checked against the font it asks for:
   - *A font that isn't loaded* (not in the scene's fonts and not on the computer) or *whose link failed*: a warning,
     because the text shows in a fallback font. Add the font with its stylesheet link, or fix the link.

@@ -74,13 +74,14 @@ feature the theme explicitly asked for unless the corresponding setting is off.
 
 ## Shop Behavior
 
-<img src="/img/extensions/woocommerce/settings-shop-behavior.png" alt="The Shop Behavior settings" width="1758" />
+<img src="/img/extensions/woocommerce/settings-shop-behavior.png" alt="The Shop Behavior settings" width="1672" />
 
 | Setting | Default | What it controls |
 | --- | --- | --- |
 | **Sale Badge Style** | `Text ("Sale")` | Whether the sale flash reads “Sale” or a percentage (“-25%”). |
 | **AJAX Add to Cart** | On | Add simple products to the cart from shop archives without a page reload. |
 | **Shop Breadcrumb** | On | Show the WooCommerce breadcrumb above shop / product content. |
+| **Load Shop Scripts Only Where Needed** | On | Leave WooCommerce's general scripts, and jQuery with them, off pages that show nothing from the shop. |
 
 ### Sticky Add to Cart
 
@@ -111,6 +112,47 @@ loop button. It has no effect on single product pages, which always post the for
 Off removes `woocommerce_breadcrumb` from `woocommerce_before_main_content`. If your theme renders
 its own breadcrumb (the UnysonPlus Theme does, via the
 **[Breadcrumbs](/extensions/breadcrumbs)** extension), turning this off avoids showing two.
+
+### Load Shop Scripts Only Where Needed
+
+WooCommerce loads its general scripts on every page of your site, including pages that have nothing
+from the shop on them: a home page, an about page, a blog post. With those scripts come jQuery,
+jQuery Migrate and two helper libraries. On such a page they do nothing, and jQuery in the page's
+head holds back the first paint. PageSpeed lists it under *Render-blocking requests*.
+
+With this on (the default), those scripts are left off pages that show no shop content. On a
+measured site, ten marketing pages went from eight script files (jQuery, jQuery Migrate, BlockUI,
+add-to-cart, js-cookie, WooCommerce, and the two below) to two, with no script errors.
+
+**A page keeps the scripts when any of these is true:**
+
+- It is a WooCommerce page: the shop, a product, a product category or tag, the cart, the checkout
+  or My Account.
+- It contains a product element from the page builder, a WooCommerce shortcode (`[products]`,
+  `[add_to_cart]` and the like) or a WooCommerce block.
+- The store notice is showing.
+- It is an archive, a search results page or a "not found" page. Their content cannot be read ahead
+  of time, so they are left as WooCommerce set them up.
+- Something else on the page asks for one of the scripts, such as the sticky add-to-cart bar or a
+  widget from another plugin.
+
+**What is never removed:**
+
+- **Order attribution.** The two scripts that record where a customer first came from keep running
+  on every page, so the *Origin* column on your orders stays accurate.
+- **The cart contents script** that a mini cart or cart link in your header uses.
+- **jQuery itself is not blocked.** It simply stops being loaded once nothing on the page needs it.
+  A theme or plugin that asks for jQuery still gets it.
+
+**Limits and when to turn it off:**
+
+- A plugin that prints an add-to-cart button on a page outside the shop without loading the script
+  itself (for example in a sidebar widget) will find the button no longer adds without a reload. It
+  still works as an ordinary link. If that matters, turn the setting off.
+- Custom code that uses jQuery without declaring it can stop working on non-shop pages. Declare
+  jQuery as a dependency of that script, or turn the setting off.
+- Developers can decide per request with the `upwc_page_needs_shop_scripts` filter: return `true`
+  to keep the scripts on a page, `false` to leave them off.
 
 ## Catalog Mode
 

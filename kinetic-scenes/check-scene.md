@@ -77,6 +77,20 @@ picture is what a viewer can see of them, so it works over any photo, footage or
     3D layers or effects on screen at once).
 
   A canvas outside every layer (the Painted look draws on one shared canvas off-screen) is named as such.
+- **Too heavy to play smoothly** (every scene, when the computer has a graphics card). The scene is played live and
+  every frame is timed against 60 frames a second (16.7 ms a frame). Each second of the scene whose frames take half
+  again as long or more is heavy; next-door heavy seconds are joined into a stretch, and the worst three are listed
+  with their frame rate. To find the cause, the worst stretch is played again with each layer on screen then taken
+  out in turn: the layer whose removal speeds it up most is named, or the message says it is everything together.
+  - *A web scene* plays live for its visitors, on phones slower than your computer: a stretch at half the frame rate
+    or less is a warning, a lighter one a note (a phone is likely to stutter there). The whole scene is played, up to
+    30 seconds.
+  - *A video* is rendered frame by frame, so the file never stutters: only a stretch at half the frame rate is
+    reported, as a note (the preview stutters and the export takes longer). Eight 2-second pieces spread over the
+    video are played.
+
+  Lighten the layer it names: smaller, fewer particles or effects, less blur, or keep it off screen at that moment.
+  Without a graphics card every frame is slow, so the check is skipped.
 - **Fonts** (every scene). Each text and caption is checked against the font it asks for:
   - *A font that isn't loaded* (not in the scene's fonts and not on the computer) or *whose link failed*: a warning,
     because the text shows in a fallback font. Add the font with its stylesheet link, or fix the link.

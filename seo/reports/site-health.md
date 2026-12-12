@@ -23,7 +23,7 @@ weeks, until traffic has already gone:
 
 ## What it checks
 
-The site fetches its own pages **the way a search engine would** and judges what comes back. What
+Most checks fetch the site's own pages **the way a search engine would** and judge what comes back. What
 matters is what is served: the settings can say one thing while a caching plugin, a maintenance
 plugin or a file on the server says another.
 
@@ -35,6 +35,14 @@ plugin or a file on the server says another.
 | **robots.txt file** | A real `robots.txt` file on the server replaces the one WordPress writes, so your [robots.txt rules](../robots-txt.md) and the sitemap line are not served. |
 | **Sitemap** | The [sitemap](../settings.md#sitemap) does not answer, or answers with nothing in it. |
 | **Search Console** | You connected [Search Console](./search-console.md) and the connection has stopped working. If it stopped about a week after connecting, it says why: the Google Cloud project was left in "Testing". |
+| **Authors shown by login** | An account with published posts has its **login** as its public name (WordPress's default). The [structured data](../structured-data.md#headline-and-author) already hides it, but the theme may print it, and a login in public is half of a password guess. Fix it under **Users → Profile**: fill in a name and pick it in *Display name publicly as*. |
+| **Linked profiles** | No social or company profile is set under **SEO → Structured data**, so the site identity has no `sameAs`: nothing tells search engines and AI answer engines which accounts are yours. |
+| **Identity description** | The [site identity](../structured-data.md#site-identity) has no description. AI answer engines quote it when asked who is behind the site. |
+| **Default share image** | No default share image is set under **SEO → Social**, so a page with no featured image of its own is shared with no picture. |
+
+The last four read only your settings and accounts, nothing is fetched. When all four are fine they
+show as one line, *The site identity is complete*. They are skipped while structured data is switched
+off.
 
 Each problem says **what is wrong, what to do, and where**, with a link to the screen that fixes it.
 **Check now** runs every check again straight away, for after you have fixed something.

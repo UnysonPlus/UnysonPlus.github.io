@@ -2,13 +2,14 @@
 sidebar_position: 6
 title: "Structured data"
 sidebar_label: "Structured data"
-description: "The schema.org graph Unyson+ SEO emits: site identity, what each content type is, author entities and FAQ data from the accordion element."
+description: "The schema.org graph Unyson+ SEO emits: site identity, the home page, breadcrumbs, what each content type is, authors, FAQs, products and software."
 ---
 # Structured data
 
 Meta tags describe a page. Structured data describes what the site and its contents **are** —
 which is what produces a knowledge panel, a proper site name in results, an author byline and
-the sitelinks search box.
+breadcrumbs instead of a bare address. It is also what AI answer engines read to know who is behind
+a page.
 
 <img src="/img/seo/seo-structured-data.png" alt="The Structured data settings: site identity and what each content type is" width="1644" />
 
@@ -19,7 +20,7 @@ pile of separate blocks, because the connections are the useful part:
 - Every author gets a stable `@id`, so the same writer across twenty posts is **one entity**
   rather than twenty unrelated names — which is what lets a search engine accumulate a
   reputation for them at all.
-- The page declares itself `isPartOf` the website.
+- The page declares itself `isPartOf` the website, and points at its [breadcrumb trail](#breadcrumbs).
 
 Everything in the graph is read from the same resolution chain as your meta tags. The
 headline is the resolved SEO title, the description is the resolved meta description, the
@@ -45,6 +46,45 @@ description of the organisation rather than the website, a logo, and contact det
 Your [social profiles](./settings.md#social) become `sameAs` here — the property that tells a search
 engine which accounts are genuinely yours. Only full URLs are published: a bare handle is
 dropped rather than emitted, because `sameAs` only means anything if every entry resolves.
+
+## The home page and the posts page
+
+When the site uses a page as its home page (Settings → Reading), that page gets its own **WebPage**
+record beside the WebSite one, with its title, description and share image, and `about` pointing at the
+[site identity](#site-identity): the home page is about you. The posts page (the blog index) is published
+as a **CollectionPage**, a page that lists other pages. Neither carries a byline.
+
+Anything set in the home page's own [Structured data box](#products-events-recipes-software-and-branches),
+and the questions of an FAQ accordion on it, join the home page's record too.
+
+## Breadcrumbs
+
+Every page and post publishes a **BreadcrumbList**: where it sits in the site, from the home page down
+to the page itself. Search engines can then show the path (*Home › Services › Web design*) in a result
+instead of the bare address.
+
+The trail is built from the content itself, so it works whether or not your design shows a breadcrumb
+trail:
+
+| The page is | Its trail |
+| --- | --- |
+| A page with parent pages | Home › each parent › the page |
+| A blog post | Home › the posts page › the post (the posts page only when the home page is a static page) |
+| An item of a custom content type with an archive | Home › the archive › the item |
+| Anything else | Home › the page |
+| The home page | No trail |
+
+Each name is the page's title; the home page is called *Home*. Unpublished parents are skipped.
+
+Switch it off under **Unyson+ → SEO → Structured data → Breadcrumbs**. Developers can change the
+trail with the `fw_seo_schema_breadcrumbs` filter (a list of `[name, url]` pairs, home first) and
+the home page's name with `fw_seo_schema_breadcrumb_home`.
+
+:::note With the Breadcrumbs element
+The [Breadcrumbs extension](/extensions/breadcrumbs) draws a visible trail and can mark it up too.
+While this setting is on, the element leaves the markup to the graph on single pages and posts, so a
+page never carries two trails that disagree. It still marks up archives, which have no trail here.
+:::
 
 ## What each content type is
 
@@ -75,6 +115,18 @@ content type has two settings for them, beside its type:
 Both defaults keep the output the extension has always had, so nothing changes until you switch
 one. Neither setting does anything while the type is *Web page* or *No structured data*.
 
+**Author names.** WordPress sets a new account's public name to its **login**, and many sites never
+change it. A login printed in the structured data gives readers a name they would not recognise and
+gives anyone guessing passwords half of what they need. So when an author's display name is their
+login, the graph uses their first and last name, then their nickname, and failing both the site's own
+name. [Site health](./reports/site-health.md) lists the accounts this affects: fill in a name under
+**Users → Profile** and choose it in *Display name publicly as*, since the theme may still print the
+login on the page.
+
+**Dates.** An article publishes the post's published and last-modified dates. A post written ahead and
+scheduled was last saved *before* it went out, so its modified date never reads earlier than its
+published date.
+
 If the site identity is replaced by a pasted business record ([Custom schema](./custom-schema.md),
 *It replaces the site identity*), "the site itself" points to that record: author and publisher
 both carry its `@id`.
@@ -86,9 +138,10 @@ is its featured image, and whose author and publisher are the villa's own record
 fill in per guide.
 
 :::note
-The **WebSite** node and its search box are emitted only on your home page. Google reads them
-from there, and repeating them on every URL does not make a search box more likely — it just
-makes every page claim to be the site.
+The **WebSite** node is emitted only on your home page and the posts page. Repeating it on every
+URL just makes every page claim to be the site. It carries no search box: Google retired the
+sitelinks search box in November 2024, and the markup only led crawlers to fetch fake search
+addresses.
 :::
 
 :::note The old "hentry" class
@@ -149,7 +202,7 @@ name, phone, email and logo come from **Site identity** above.
 The [Business Info element](/shortcodes/components/business-info) uses these details for any field
 left empty on the element itself, so the page and the structured data say the same thing.
 
-## Products, events, recipes and branches
+## Products, events, recipes, software and branches
 
 <img src="/img/seo/seo-structured-data-box.png" alt="The Structured data box on a post set to Recipe: preparation and cooking times, servings, course, cuisine, ingredients and steps" width="1372" />
 
@@ -161,6 +214,7 @@ the page **is** and fill in its fields:
 | **Product** | name, brand, SKU, price, currency, availability, average rating and number of reviews | a price, or a rating |
 | **Event** | name, start and end, in person / online / both, venue and address, online address, ticket price, status (on, postponed, rescheduled, cancelled) | a start date, and a venue or online address |
 | **Recipe** | name, preparation and cooking minutes (the total is worked out), servings, course, cuisine, calories, ingredients and steps (one per line), keywords | the ingredients and the steps |
+| **Software or app** | name, whether it is installed or runs in the browser, category, what it runs on, price (0 when free), currency, current version, download address, licence address, average rating and number of ratings | a price (0 for free software), or a rating |
 | **Business location** | kind of business, address, phone, map position, hours per day | an address |
 
 Until the required fields are filled, the box says what is missing and nothing is published: a
@@ -170,6 +224,9 @@ image are used unless a name is given.
 
 - **Ratings must be real reviews from customers.** Made-up ratings break search engines' guidelines and
   can cost the whole site its rich results. A rating with no review count is not published.
+- **Software or app** publishes a `SoftwareApplication` (a plugin, a desktop or phone app), or a
+  `WebApplication` when *It runs* is *In the browser*. Its publisher is your site identity. Use it on the
+  page that presents the program: often the home page, a download page or a pricing page.
 - **Business location** is how a business with several branches describes each one: a page per branch,
   each with its own address and hours, linked to the business as a whole (`parentOrganization`). Place a
   [Business Info element](/shortcodes/components/business-info) on the page to show the same details.

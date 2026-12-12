@@ -27,6 +27,7 @@ tells you nothing to do.
 | **Focus keyphrase missing** | The page's [focus keyphrase](../content-analysis.md) isn't in its title, description, first paragraph or text. |
 | **No focus keyphrase** | Optional; the checks need one to measure against. |
 | **Thin** | Fewer words than the thin-page threshold under [Going stale](./going-stale.md). |
+| **No share image** | The page has no featured image or social image of its own and the site has no default share image, so links to it are shared without a picture. Set a default under **SEO → Social** to cover every page at once. |
 
 Each group opens to the list of pages, each linking to its editor. The audit runs by itself every day,
 each page is re-checked when you save it, and **Check again now** runs it on demand. It works in the

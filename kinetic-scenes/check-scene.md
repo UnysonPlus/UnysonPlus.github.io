@@ -51,10 +51,17 @@ picture is what a viewer can see of them, so it works over any photo, footage or
   helps counts.
 - **Words hidden** behind another layer, wholly or partly.
 - **Promises that are not kept**, followed frame by frame (see [Must be seen](#must-be-seen)).
+- **A picture that stands still** (videos of 8 seconds to 3 minutes). With the words hidden, the picture is sampled
+  every half second. A still stretch of 6 seconds or more, where only the words change, is a note, and 9 seconds or
+  more is a warning: viewers of a short video expect something new every 3 to 5 seconds. A moving shot (footage, a
+  camera move) gets longer: a note from 9 seconds, a warning from 12.
+- **Beats that all look alike** (videos of 15 seconds or more). When three or more beats show the same picture behind
+  the words, and they fill most of the video, it reads as text on one background: a warning from three quarters of the
+  time, a note from 60%. A hook card and an end card on the same wall around beats with their own pictures are fine.
 
 <img src="/img/kinetic-scenes/check-picture.png" alt="Check scene listing a text too faint against its background and a price that arrives too late" width="338" />
 
-A short video takes about 5 to 30 seconds to look at. A video is checked in the shape it is made in; a web scene in its
+A short video takes about 10 to 50 seconds to look at. A video is checked in the shape it is made in; a web scene in its
 widest layout and on a phone. Words still arriving, leaving or being wiped on are left alone, so a clean scene shows
 nothing here. Without the kit, the Studio makes the other checks and says this one was skipped.
 

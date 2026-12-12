@@ -7,12 +7,23 @@ slug: /scroll-reveal
 # Scroll Reveal
 
 :::tip[Try it live]
-Play with the reveals in the **[Scroll Reveal playground](./playground.mdx)** — the basic clip-path
+Play with the reveals in the **[Scroll Reveal playground](./playground.mdx)**: the basic clip-path
 wipes and the Canvas **Pixelate In**, with live duration / delay / easing (and coarseness / steps /
 speed for Pixelate). Hit **Replay** to watch it un-mask again.
 :::
 
-**Un-mask an element as it scrolls into view** — one of **20 clip-path wipes** (directional wipes, diagonals, splits, shapes that grow from the centre, and strips), or one of two Canvas image reveals: **Pixelate In**, which resolves an image from chunky pixel blocks to sharp, and **Dissolve In**, which fills it in block by block in random order. **22 styles** in all. Per-element, no library.
+**Un-mask an element**, the engine's one reveal system. **26 styles** in four kinds, per element, no library:
+
+- **20 clip-path wipes**: directional wipes, diagonals, splits, shapes that grow from the centre, and strips.
+- **3 edge reveals** (new in Animation Engine 1.5.81): **Scan**, a band of dissolving pixels behind a glowing
+  line; **Cloud Cut**, a billowing cloud edge; and **Soft Edge**, a feathered wipe. Each travels up, down,
+  left or right.
+- **2 image reveals**: **Pixelate In** resolves an image from chunky pixel blocks to sharp, and
+  **Dissolve In** fills it in block by block in random order.
+- **Pointer Reveal** (1.5.81): only a soft circle around the pointer shows the element.
+
+Most styles can **play once** as the element scrolls into view, or **follow the scroll**, opening as you
+scroll down and closing again as you scroll back.
 
 ## Live demo
 
@@ -26,7 +37,7 @@ The module ships with the engine and loads its runtime **only** on pages that ac
 
 ## The styles
 
-**22 styles**, in three kinds:
+**26 styles**:
 
 | Style | What it does |
 | --- | --- |
@@ -40,10 +51,17 @@ The module ships with the engine and loads its runtime **only** on pages that ac
 | **Blinds (strips)** / **Bars (strips)** | The element opens as a set of strips: horizontal ones like venetian blinds, or vertical bars. |
 | **Pixelate In** *(images)* | Canvas 2D pixel-resolve — the image draws at a fraction of its size with smoothing off (blocks), then steps up to full resolution. Best on an element with an `<img>`. |
 | **Dissolve In** *(images)* | Canvas 2D random-block reveal — the image starts empty and its blocks fill in, in random order, until it is whole. Best on an element with an `<img>`. |
+| **Scan** | A scan line sweeps across with a strip of dissolving pixels behind it, and the element appears behind the strip. |
+| **Cloud Cut** | The element is uncovered by a billowing cloud edge, like clouds parting. |
+| **Soft Edge** | A wipe with a feathered edge instead of a hard line. |
+| **Pointer Reveal** | Hidden except for a soft circle that follows the pointer. |
 
 ## Options
 
-**The 20 clip wipes** share four options:
+**The 20 clip wipes** share these options:
+
+- **Play** *(all but Blinds and Bars)*: once when it scrolls into view (default), or
+  [follow the scroll](#follow-the-scroll).
 
 - **Duration (s)** — how long the wipe takes (0.2–2s). The default is **0.7s**, and that is
   deliberately brisk: a long wipe means a longer stretch where the element is still mostly
@@ -67,6 +85,68 @@ The module ships with the engine and loads its runtime **only** on pages that ac
 - **Batch speed (ms)** — the gap between each batch of blocks appearing: 10–120, default 40.
 - **Replay on scroll** — re-run the dissolve on re-entry.
 
+## Edge reveals: Scan, Cloud Cut, Soft Edge
+
+<img src="/img/animation-engine/scroll-reveal/scan.webp" alt="Scan reveal half way: a photo shown above a glowing cyan line, with a band of scattered pixels below it" width="800" />
+
+**Scan** sweeps a glowing line across the element. Behind the line a band of pixels dissolves in, thinning out
+toward the hidden side, so the picture seems to be read in by a scanner.
+
+<img src="/img/animation-engine/scroll-reveal/cloud-cut.webp" alt="Cloud Cut half way: the photo uncovered from the bottom up, its top edge shaped like soft clouds" width="800" />
+
+**Cloud Cut** uncovers the element with a soft, billowing cloud edge, a gentle way to bring in a photo or a
+whole section.
+
+<img src="/img/animation-engine/scroll-reveal/soft-edge.webp" alt="Soft Edge half way: the photo uncovered from the left with a wide feathered edge" width="800" />
+
+**Soft Edge** is a plain wipe with a feathered edge.
+
+All three share these options:
+
+- **Direction**: *Downward (from the top)*, *Upward (from the bottom)*, *To the right (from the left)* or
+  *To the left (from the right)*. Scan starts downward, Cloud Cut upward and Soft Edge to the right.
+- **Play**: *Once, when it scrolls into view* (default) or *Follow the scroll* (see below).
+- **Duration (s)**: 0.3 to 3. Defaults: Scan 1.2, Cloud Cut 1.4, Soft Edge 0.9.
+- **Delay (s)**, **Easing** and **Replay on scroll**, as for the wipes.
+
+And each has its own:
+
+- **Scan**: **Dissolve band (px)**, how deep the strip of dissolving pixels is (20 to 300, default 90);
+  **Pixel size (px)** (3 to 30, default 8); **Scan line colour** (default a light cyan; leave it empty for no
+  line).
+- **Cloud Cut**: **Cloud size (px)**, how tall the cloud edge is (40 to 400, default 200). Larger clouds suit
+  full-width sections; smaller ones suit cards.
+- **Soft Edge**: **Feather (px)**, how wide the fade is (10 to 400, default 120).
+
+<img src="/img/animation-engine/scroll-reveal/scan-left.webp" alt="Scan travelling to the left with a gold line and larger pixels" width="800" />
+
+*Scan travelling to the left, with a gold line, 12px pixels and a 160px band.*
+
+## Follow the scroll
+
+Every clip wipe (except the two strip styles, Blinds and Bars) and every edge reveal has a **Play** option. Set it
+to **Follow the scroll** and the reveal is tied to the scroll position instead of a timer: it starts as the
+element's top comes up from the bottom of the screen, is fully open once that top reaches about 40% from the
+top of the screen, and closes again when the visitor scrolls back. Duration, delay, easing and replay do nothing
+in this mode. It suits big pictures and section-wide reveals that you want the reader to "drive".
+
+## Pointer Reveal
+
+<img src="/img/animation-engine/scroll-reveal/pointer-reveal.webp" alt="Pointer Reveal: an empty area with a soft circle showing part of the photo where the pointer is" width="800" />
+
+The element is hidden except for a soft circle around the pointer, like a torch over a dark picture. Use it on
+something decorative, such as a picture laid over another picture or a hidden detail in a hero. Don't use it on
+text that people need to read.
+
+- **Circle size (px)**: the circle's radius, 40 to 400, default 140.
+- **Soft edge (%)**: 0 is a hard circle; 100 fades all the way from the centre. Default 40.
+- **Follow speed**: how quickly the circle catches up with the pointer, 0.05 to 1 (1 = at once). Default 0.2.
+- **When the pointer leaves**: *The circle closes* (default) or *The circle stays where it was*.
+- **On phones and tablets**: touch screens have no pointer to hover with, so by default they **show the element
+  whole**. Choose *The circle follows a finger* to keep the effect: a tap opens the circle where the finger
+  touched, and it stays there, even while the page scrolls, until the next tap (a tap outside the element
+  closes it). A dragging finger scrolls the page, so the circle cannot follow a drag far.
+
 ## How it works
 
 The clip wipes are pure **CSS `clip-path`**: the element starts clipped (per direction) and the runtime adds an `is-in` class when the layout box scrolls into view, transitioning the clip to full. (A plain IntersectionObserver can't be used — a zero-area clip reports ratio 0 — so a passive, rAF-throttled scroll check on the *layout* box is used instead.)
@@ -84,4 +164,10 @@ mouse-wheel scroll went from 1 blank and 5 half-open images to **none of either*
 
 One limit worth knowing: if you *fling* the page — scrolling several screens a second — no amount of
 head start can finish a wipe that takes well over a second, and some elements will still be caught
-opening. If that matters for your site, a shorter **Duration** is the fix, not a longer runway. **Pixelate In** draws the `<img>` onto a `<canvas>` with image-smoothing off and steps the resolution up; **Dissolve In** draws it onto a `<canvas>` that starts empty and fills its blocks in random order. Everything honours **reduce motion** (the element is shown instantly, fully revealed).
+opening. If that matters for your site, a shorter **Duration** is the fix, not a longer runway. **Pixelate In** draws the `<img>` onto a `<canvas>` with image-smoothing off and steps the resolution up; **Dissolve In** draws it onto a `<canvas>` that starts empty and fills its blocks in random order. The edge reveals draw two CSS mask layers, a texture strip (the pixels, the clouds or the feather, made once per
+element as a small SVG) and a solid block behind it, and move them together; once the reveal finishes the mask is
+removed, so a revealed element costs nothing more. **Follow the scroll** turns a wipe's start and end shapes
+into a paused animation whose time is the scroll position.
+
+Everything honours **reduce motion**: the element is shown at once, fully revealed. The one exception is
+**Pointer Reveal**, which keeps working because the visitor moves it themselves.

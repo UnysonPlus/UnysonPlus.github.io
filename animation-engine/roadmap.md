@@ -192,6 +192,9 @@ tested **preset** of one of them, never as a one-off script.
   styles; the image effects take a picture and an optional looping video
   ([demo](https://demos.unysonplus.com/animation-engine/shader-effects/)). 12e is complete.*
 - **12f · Mask transitions.** One reveal system for clip-path reveals, scan dissolve, cursor reveal and cloud cuts.
+  *Built in Animation Engine 1.5.81: [Scroll Reveal](/animation-engine/scroll-reveal) is now that system, with three
+  edge reveals (Scan, Cloud Cut, Soft Edge, in any direction), Pointer Reveal, and "Follow the scroll" for the wipes
+  and edges ([demo](https://demos.unysonplus.com/animation-engine/scroll-reveal/)). 12f is complete.*
 - **12g · Scroll-driven theme.** The section or page colour follows the active slide or chapter.
 - **12h · 3D model parts.** Exploded view (a GLB whose named parts separate on scroll) and a glass material in Model
   Viewer and WebGL Object.

@@ -7,7 +7,7 @@ description: "Fetch or fully render the next page before a visitor clicks it, us
 
 # Instant navigation
 
-<img src="/img/extensions/asset-optimizer/instant-nav.png" alt="Instant navigation, How early to start, and the two exclusion controls" width="1658" />
+<img src="/img/extensions/asset-optimizer/instant-nav.png" alt="Instant navigation, How early to start, Page transition, and the two exclusion controls" width="1658" />
 
 Click an internal link on most WordPress sites and you wait. The browser asks the server for the page,
 the server renders it (unless a page cache answers first), and then the browser throws away everything
@@ -63,14 +63,67 @@ Eagerness decides how keen the browser is:
 |---|---|---|
 | **Conservative** | On mouse-down over a link | Almost none — the click is already happening |
 | **Moderate** | After the pointer rests on a link for ~200ms | Low; usually ready before the click lands |
-| **Eager** | As soon as a link looks like a candidate | Highest — pages fetched and never visited |
+| **Eager** | A very short hover on a desktop; shortly after a link comes into view on a phone | Higher |
+| **In view** | Once the page has loaded: every link on screen, without any hover | Highest — pages fetched and never visited |
 
 Conservative sounds too late to help, but it is not: the gap between pressing and releasing a mouse
 button is enough to cover a good part of a fast page's load, and it wastes essentially nothing.
-Moderate is the sweet spot for most sites. Keep **Eager** for small sites with few outgoing links, and
+Moderate is the sweet spot for most sites, and **In view** (next section) is the fastest when a page
+cache answers the requests. Keep **Eager** for small sites with few outgoing links, and
 remember that every speculated page you do not visit is bandwidth your host paid for — doubly so with
 prerender, which also spends a full render on it. The browser caps how many speculations it runs at
 once whatever you ask for.
+
+## In view: the links on screen, before any hover
+
+Sites built with frameworks such as Astro, Next.js or Nuxt often feel instant because they fetch the
+pages a visitor can *see* links to, not only the one being pointed at. **In view** (from 1.1.99) does
+the same for an ordinary WordPress site.
+
+Once the page has finished loading and the browser is idle, the links are fetched in the order a
+visitor is likely to need them:
+
+1. the links in the header and navigation menus;
+2. the links on screen;
+3. the links within one screen below, so they are ready before they are scrolled to;
+4. more, as the visitor scrolls.
+
+What to know before choosing it:
+
+- **It fetches the HTML only**, however the mode above is set. Fully rendering dozens of hidden pages
+  would run every one of their scripts. The link the visitor then points at is handled as *Moderate*
+  in the mode you chose, so pick **Prerender** above to have that one page fully rendered.
+- **Up to 50 pages per page view**, which is as many as a browser keeps. To lower it, return a smaller
+  number from the `fw:ext:asset-optimizer:in_view_prefetch_limit` filter.
+- **Use it with a page cache or a CDN in front of the site.** Each fetch is a real request. Answered
+  from a cache it costs your server nothing; without one, a single visitor can ask your server to
+  build dozens of pages. See [CDN page cache](./cdn-page-cache).
+- **It is skipped** for visitors who have data saver on or are on a very slow connection, for
+  logged-in users, and for every path and link that is excluded below. Links with a query string and
+  links to files are never fetched.
+- **Why it is not simply "Eager".** Browsers changed what Eager means: on a desktop it now waits for a
+  hover and keeps two pages. Only a list of addresses handed to the browser directly is fetched at
+  once, so this choice adds a small script (about 2 KB, run after the page has loaded) that does that.
+
+To see it working, open a page in a logged-out Chrome window and look at **DevTools → Application →
+Speculative loads**: the menu links appear first, and more are added as you scroll.
+
+## Page transition
+
+**Page transition** makes the browser fade from one page to the next instead of showing a blank
+frame. With a page that is already fetched, this is the other half of what makes a click feel as if
+it stayed on the same page: the header, and anything else that is identical on both pages, appears
+not to move.
+
+- It is one CSS rule and no script, so nothing on your pages has to change or be re-started.
+- It works in current versions of Chrome, Edge, Safari and Firefox.
+- It is switched off for visitors who have asked their device for reduced motion.
+- The browser drops the fade when the next page takes more than four seconds to arrive, which is why
+  it belongs with the settings above.
+- The fade lasts 180 ms. Change it with the `fw:ext:asset-optimizer:page_transition_ms` filter.
+- Leave it off if the Animation Engine's Page Transitions module already animates your page changes.
+
+It is off by default, and it applies to every visitor, logged in or not.
 
 ## Keeping it away from the wrong pages
 

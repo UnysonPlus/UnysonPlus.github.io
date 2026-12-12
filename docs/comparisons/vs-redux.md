@@ -22,7 +22,7 @@ Extendify since 2021; check its current release state before making a long-term 
 
 ## Option types, side by side
 
-Unyson+ ships **72 option types in core** — 53 as their own folders under
+Unyson+ ships **75 option types in core** — 56 as their own folders under
 `framework/includes/option-types/`, plus 19 simple types — and **6 more contributed by extensions**
 (including the page builder and form builder). Redux ships roughly 40 field types, several of them
 delivered by its bundled extensions, all of which ship free with Redux Core.

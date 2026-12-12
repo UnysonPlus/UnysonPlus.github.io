@@ -59,6 +59,10 @@ page (where you activate and deactivate it yourself):
 | **AI Assistant** *(beta)* | Lets AI build and edit pages through safe, undoable actions; a builder chat panel, MCP setup and a Chat AI channel are on the roadmap. → [docs](./ai-assistant/index.md) | Yes — off by default |
 | **Gutenberg Blocks** | Exposes Unyson+ elements as native, server-rendered Gutenberg blocks. → [docs](/blocks/intro) | Yes |
 | **Elementor** | 64 Unyson+ elements as native Elementor widgets, edited in Elementor's side panel — including free replacements for Elementor Pro and WooCommerce widgets. → [docs](./elementor.md) | Yes |
+| **Events** | A dedicated Events post type with categories, tags, start/end date &amp; time ranges and a map location. → [docs](./events.md) | Yes |
+| **Feedback** | Star-rated visitor reviews on your posts (and any post type), built on native comments. → [docs](./feedback.md) | Yes |
+| **Sliders** | Build image sliders as reusable items — bxSlider, Nivo Slider and Owl Carousel engines. → [docs](./sliders.md) | Yes |
+| **Backups &amp; Demo Content** | Scheduled or on-demand full / content backups, one-click restore, and demo-content packaging (doubles as site migration). → [docs](./backups.md) | Yes |
 | **Shortcodes** *(hidden)* | The shortcodes framework that powers the page builder. → [docs](./shortcodes/index.md) | Auto |
 | **Blog** *(hidden)* | Relabels Posts as "Blog" across the admin and front end. → [docs](./blog.md) | Auto |
 | **Update** *(hidden)* | GitHub-based auto-updates for the plugin, theme and extensions. → [docs](./updates.md) | Auto |

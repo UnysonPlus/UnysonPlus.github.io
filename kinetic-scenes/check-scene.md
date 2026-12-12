@@ -58,6 +58,18 @@ picture is what a viewer can see of them, so it works over any photo, footage or
 - **Beats that all look alike** (videos of 15 seconds or more). When three or more beats show the same picture behind
   the words, and they fill most of the video, it reads as text on one background: a warning from three quarters of the
   time, a note from 60%. A hook card and an end card on the same wall around beats with their own pictures are fine.
+- **Fonts** (every scene). Each text and caption is checked against the font it asks for:
+  - *A font that isn't loaded* (not in the scene's fonts and not on the computer) or *whose link failed*: a warning,
+    because the text shows in a fallback font. Add the font with its stylesheet link, or fix the link.
+  - *A font that only this computer has*: a note. The video renders fine here, but on another computer or a web page
+    the text falls back. Common fonts such as Arial or Georgia are not reported.
+  - *A weight the link lacks* (you set 800, the link only has 700): a note saying the weight shown instead. When there
+    is no bold at all and the browser fakes one, the letters look smudged, so that is a warning.
+  - *An italic the link lacks*: a note (the browser slants the letters itself).
+  - *Letters the font has no glyph for*: a warning naming them. This is the usual trouble after translating a scene,
+    for example Vietnamese letters such as ế in a font made for Western languages: those letters come from another font
+    and stand out. Pick a font that covers the language. A sign the font lacks (an arrow, a tick) inside a sentence is
+    a note; a text that is only a sign, like a lone ✓, is treated as an icon and not reported.
 
 <img src="/img/kinetic-scenes/check-picture.png" alt="Check scene listing a text too faint against its background and a price that arrives too late" width="338" />
 

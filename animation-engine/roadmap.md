@@ -216,13 +216,24 @@ tested **preset** of one of them, never as a one-off script.
   smoothly on a phone). Phones get a lighter version, and reduced motion gets a still picture in place of the flights.
   The scene is one section of a normal page, never the whole site, so the page stays readable to search engines and
   screen readers. Booking (taken seats, payment, tickets) is not part of it; a shop or events feature could use its
-  click events later. *Added 12 December 2026.*
+  click events later. *Added 12 December 2026.* A second worked example, a **stadium**: the whole venue as a 3D
+  model, then a flat seat map with a label on each section as the pointer passes, then a click flies the camera down
+  into that section, and picking a seat shows the view of the pitch from it (venue, section, seat, view: three camera
+  stops and a seat map the same element draws from the model's named parts).
+- **12m · Product builder.** A visitor builds a product by clicking its parts, such as a burger: each ingredient drops
+  into an open box and stacks up, sauces squeeze on, sides fill a second compartment, an order list keeps a running
+  total, and a last button closes the box. Not 3D: each option is a cut-out picture (with a price and a stacking
+  height) layered in place, so it stays light on phones. A new element: option groups (pick one, or add several),
+  each option's picture, price and how it arrives (drops in, using the physics of the Physics element, slides,
+  pours), a live summary with the total, and a finish step. With WooCommerce the build goes into the cart as one
+  product carrying the chosen options; without it, the summary can be sent through a form. It suits food, cakes, gift
+  boxes, flowers and made-to-order goods. Reduced motion places each part without the drop. *Added 12 December 2026.*
 
-**Not planned:** drag-into-slots (a shop feature), live cloth simulation (a Blender frame sequence is lighter and looks
+**Not planned:** drag-and-drop into slots (12m covers building by clicking), live cloth simulation (a Blender frame sequence is lighter and looks
 better), and any effect with no settings to reuse.
 
 **Build order:** 12a, then 12b with 12i's frame export, 12c, 12d, then 12k (small, and useful on most
-sites), 12e–12g, then 12h, then 12l with the GLB part of 12i; 12j grows with each step.
+sites), 12e–12g, then 12h, then 12l with the GLB part of 12i, and 12m (it can come earlier, since it needs no 3D); 12j grows with each step.
 
 ## Order of work
 

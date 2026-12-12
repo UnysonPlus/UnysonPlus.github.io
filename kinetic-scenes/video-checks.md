@@ -18,6 +18,7 @@ video in a [project](./ai-agents.md#projects); you can run them yourself from th
 | Tool | What it answers | Command | Agent tool |
 |---|---|---|---|
 | Project notes | What was planned, decided and left to do? | `notes "<project>"` | `project_notes` |
+| Review in one go | How does the whole thing play, are the fast moves clean, and does it make every point of the brief? | `review <scene.json> --brief "…"` | `scene_review` |
 | Timeline at a glance | Do the words, the cuts and the subtitles line up? | `timeline <scene.json>` | `scene_timeline` |
 | Video check | Is the finished video right: every line heard, no black, loud enough, no clipping? | `cut-check <video>` (runs after every render) | `video_check` |
 | Voice check and best take | Does this voice line say the script, without odd pauses, and do its questions sound like questions? Which take is best? | `voice-check`, `voice-review`, `best-take` | `voice_best_take` |
@@ -37,6 +38,44 @@ approved, which take was chosen and why, which music, what was rendered.
 - **For agents:** read the notes before working on a project, and add a dated line when something is decided or done:
   `notes "Reel 1 - Live Editor" --add "Hook approved: take 3" --section Decided`. Agents are told to write only facts,
   never that something was published unless you said so.
+
+## Review in one go
+
+One command makes a review folder for a scene, before any render: what an editor would want in front of them to judge a
+cut.
+
+```
+node studio-cli.mjs review "E:/Documents/Kinetic Scenes/Y2K Bug/scene.json" --brief "300 billion dollars spent on one bug; a Navy website showed the year 19100; free shipping on every order"
+```
+
+The last point of that brief is not in the video, so the review reports it as missing; the other two each get a frame.
+
+- **A storyboard** (`storyboard.jpg`): 16 frames, one from the middle of each sixteenth of the scene, on one sheet with
+  their times. You see the whole video's flow, its pace and its colours at a glance.
+
+  <img src="/img/kinetic-scenes/review-storyboard.jpg" alt="A storyboard of 16 frames from a tall reel, each with its time" width="800" />
+
+- **Close-ups of the fastest moves** (`fast-1.jpg` …): the kit follows every layer through the scene, finds the moment
+  each moves fastest, and keeps the four fastest (one per moment). Each is the frame at that instant, cropped round the
+  layer and shown large. A still taken when everything has landed never shows a move; these do, so a smear, a blur that
+  hides the words, or text that flies past too fast to read shows here.
+
+  <img src="/img/kinetic-scenes/review-fast-move.jpg" alt="A close-up mid-move: the red &quot;= 1900 ?&quot; on the old computer's screen is still a blur as it comes in" width="500" />
+
+- **One frame for each point of the brief** (`point-1.jpg` …): give the points the video must make (`--brief`, separated
+  by `;` or one a line in `--brief-file`). The kit finds the moment each is on screen, its words up together (a label, a
+  headline and a number count as one), or else spoken in the voice-over, and takes that frame, measuring its layout too.
+  A point the scene **never shows or says** is a warning. One that is only said, with no captions, is a note: viewers
+  who watch without sound miss it. With captions on, what is said is on screen too.
+- **`review.md`** lists it all, with the Check scene findings.
+
+**How the brief is matched.** By words, not meaning: small words are dropped and endings ignored, a short point needs all
+its words but one, and a long one half. So a point worded very differently from the scene ("0.003 seconds" for "three
+milliseconds") can come up as missing: look at it, and reword the point or the scene. Tested on three finished videos:
+it found all 15 points they make and reported all 18 points they don't.
+
+Options: `--out` (the folder; default `review` beside the scene), `--width` (frame width, default 960, taken at double
+sharpness). A 4-minute video takes about 20 seconds. Your agent's tool `scene_review` returns the same pictures to it.
 
 ## A timeline at a glance
 

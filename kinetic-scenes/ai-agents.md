@@ -126,7 +126,8 @@ The tools the agent gets (46 in all), by what they are for:
   scene in the Studio).
 - **Making and checking a scene:** `scene_guide` (how to make a good scene), `scene_check`, `scene_inspect`,
   `scene_stills` (it looks at frames), `scene_timeline` (frames, sound wave, every spoken word at its time and the words
-  on screen in one picture, with pauses inside a phrase marked), `scene_render`, `scene_batch` ([one video per row of a
+  on screen in one picture, with pauses inside a phrase marked), `scene_review` ([a storyboard, the fast moves up close
+  and a frame for each point of the brief](./video-checks.md#review-in-one-go)), `scene_render`, `scene_batch` ([one video per row of a
   spreadsheet](./batch-videos.md)), `scene_from_beats` ([a reel from a few beats](./beats.md)), `scene_swarm`
   ([build with cursors](./build-with-cursors.md)), `scene_physics` ([drop with physics](./sketch-and-physics.md)),
   `scene_compose` (a score composed to the scene), `scene_breakdown` ([how a reel was made](./breakdown.md)) and

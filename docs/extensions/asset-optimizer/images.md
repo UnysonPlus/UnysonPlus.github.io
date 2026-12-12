@@ -295,11 +295,36 @@ version offers the same set of sizes.
 - Choosing by drawn width needs a browser that understands `sizes="auto"` (Chrome and Edge do). Other
   browsers read the fallback that follows it and take the full-size file, exactly as before, so nothing
   gets worse for them.
-- Give the image its `width` and `height` attributes. They are what lets the browser reserve the space
-  and pick a size before the file arrives.
+- An image without a `height` is given its proportions at the same time (an `aspect-ratio`, as in
+  [Reserve space for images without a size](#reserve-space-for-images-without-a-size)). A lazy image
+  that chooses by drawn width needs them: without, the browser lays it out from a placeholder size.
 - If your pages are cached, an already cached page shows the change after the cache is next cleared.
 - Pictures inside a Kinetic Scene are drawn by the scene's player, not as page images, so this does
   not reach them.
+
+## Reserve space for images without a size
+
+<img src="/img/extensions/asset-optimizer/image-dimensions.png" alt="The Reserve space for images without a size switch" width="1658" />
+
+An image written without its width and height takes up no room until its file arrives. When it does,
+everything below it is pushed down the page. PageSpeed reports this as *Image elements do not have
+explicit width and height*, and it counts towards the layout-shift score.
+
+With **Reserve space for images without a size** on (the default), each image that has no `height`,
+and whose file is on your own site, is given its real proportions. The browser then keeps the right
+space free from the start, and nothing moves when the picture loads.
+
+- It covers Media Library images and images in a theme folder alike: the proportions are read from
+  the file itself.
+- The proportions are added as a CSS `aspect-ratio` on the image, not as a `height` attribute. A
+  `height` can stretch a picture on a theme that sets a width without `height: auto`; an
+  `aspect-ratio` cannot.
+- Images that already have a `height` or an `aspect-ratio` are left as they are.
+- Images hosted on another site are skipped, because their size cannot be read. Give those a `width`
+  and `height` by hand.
+- The space is reserved wherever your CSS gives the image a width (the usual `width: 100%` or a
+  column). An image with no width from CSS and no `width` attribute still appears at its natural
+  size once loaded, as before.
 
 ## Preload the hero image
 

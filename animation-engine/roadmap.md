@@ -187,7 +187,10 @@ tested **preset** of one of them, never as a one-off script.
   of light that leads the visitor down the page.
 - **12e · Shader backgrounds.** New WebGL Background presets: pixel-grid glow, black hole, clouds.
   The same part then works on **any photo or video** as *image shaders*: **fluid** (the pointer stirs the picture),
-  **ripple** (rings push its pixels outward) and **halftone** (it is redrawn as dots).
+  **ripple** (rings push its pixels outward) and **halftone** (it is redrawn as dots). *Built in Animation Engine
+  1.5.80: all six are new [WebGL Object](/animation-engine/webgl-object#shader-backgrounds-pixel-grid-glow-black-hole-clouds)
+  styles; the image effects take a picture and an optional looping video
+  ([demo](https://demos.unysonplus.com/animation-engine/shader-effects/)). 12e is complete.*
 - **12f · Mask transitions.** One reveal system for clip-path reveals, scan dissolve, cursor reveal and cloud cuts.
 - **12g · Scroll-driven theme.** The section or page colour follows the active slide or chapter.
 - **12h · 3D model parts.** Exploded view (a GLB whose named parts separate on scroll) and a glass material in Model

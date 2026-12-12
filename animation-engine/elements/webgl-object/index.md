@@ -27,7 +27,10 @@ Pick a **Style** — two families:
 : Glass Blob · Liquid Metal · Distorted Sphere · Particle Field · Image Particles
 
 **Shaders (full-screen)**
-: Gradient Mesh · Plasma · Aurora · Fluid (pointer-reactive) · Dot Matrix / Halftone · Image Distortion · Image Transitions
+: Gradient Mesh · Plasma · Aurora · Fluid (pointer-reactive) · Dot Matrix / Halftone · Image Distortion · Image Transitions · Pixel Grid Glow · Black Hole · Clouds
+
+**Image effects (your photo or video)**
+: Fluid · Ripple · Halftone
 
 **3D Scenes (scroll-driven)**
 : Image Tunnel · Gallery Dolly · Product Orbit
@@ -68,6 +71,108 @@ scroll), **Camera tilt**, **Image size** and **Depth fog**.
 All three scenes share the same foundation — the element's Three.js renderer, the per-page WebGL budget, the
 mobile/low-power throttle and the poster/CSS fallback — so they degrade gracefully and respect reduced motion.
 
+## Shader backgrounds: Pixel Grid Glow, Black Hole, Clouds
+
+Three full-screen shaders added in Animation Engine 1.5.80. Like the other shaders, each one fills the
+element (or the whole section when **Placement** is *Section background*) and takes its colours from
+**Appearance → Primary / Secondary colour** (Colour A and Colour B below).
+
+<img src="/img/animation-engine/webgl-object/pixel-grid-glow.webp" alt="Pixel Grid Glow: a dark grid of square pixels with patches lit in violet" width="616" />
+
+**Pixel Grid Glow** is a grid of square pixels on a dark background. Soft patches of light drift across
+it and the pixels under them light up, so it reads like an LED wall.
+
+- **Pixel size (px)**: 8 to 60, default 22. The size of one cell on screen.
+- **Glow**: how brightly the pixels light up. Colour A is the dark grid, Colour B the glow.
+- **Speed**: how fast the light drifts.
+
+<img src="/img/animation-engine/webgl-object/black-hole.webp" alt="Black Hole: a black sphere ringed by a glowing orange disc of gas on a starfield" width="616" />
+
+**Black Hole** draws a black hole with a spinning, glowing disc of gas and a light ring bent over the
+top, on a field of stars. It works best as a dark section background with the heading placed above the
+hole (see the demo).
+
+- **Size**: 0.06 to 0.3, default 0.16. The size of the black centre, as a share of the element.
+- **Spin speed**: how fast the disc turns.
+- **Disc glow**: how bright the ring of gas is. Colour A is its hot inner edge, Colour B its outer edge.
+
+<img src="/img/animation-engine/webgl-object/clouds.webp" alt="Clouds: soft white clouds drifting across a blue sky" width="616" />
+
+**Clouds** is a blue sky with soft clouds drifting across it, a calm backdrop for a light section.
+
+- **Cloud cover**: from a few wisps to an overcast sky. Colour A is the sky, Colour B tints the cloud
+  shadows.
+- **Drift speed**: how fast the clouds move.
+- **Softness**: from crisp cloud edges to a hazy blur.
+
+## Image effects: Fluid, Ripple, Halftone
+
+Also added in 1.5.80. These three work on **your own photo or video** instead of drawing their own
+picture. Each has the same two media fields:
+
+- **Picture**: the photo the effect works on (JPG, PNG, WebP or GIF). The picture fills the element
+  like a cover image: it is cropped, never stretched.
+- **Video (optional)**: an MP4 or WebM that plays muted and looping in place of the picture. The
+  picture shows until the video starts, and for visitors who turn motion off, so set both. Keep the
+  video short and small (under about 8 MB): a 10 to 20 second loop at 1280 px wide is plenty.
+
+The picture's **alt text** from the Media Library is read out to screen readers for the element, so
+fill it in. When no **Fallback image** is set, the picture is used as the fallback too.
+
+<img src="/img/animation-engine/webgl-object/image-fluid.webp" alt="Fluid image effect: a photo of a narrow street by the sea, gently smeared where the pointer passed" width="616" />
+
+**Fluid** lets the pointer stir the picture like paint in water: moving across it drags the picture
+along, and the swirls slowly settle back.
+
+- **Strength**: how far the picture is pushed.
+- **Brush size**: how wide a stroke the pointer makes.
+- **Linger**: how long the swirls take to settle.
+- **Stir by itself**: on by default. When nobody is pointing (and on phones, where there is no
+  pointer), a slow stroke keeps the picture moving. Turn it off for a still picture until someone
+  points at it.
+
+<img src="/img/animation-engine/webgl-object/image-ripple.webp" alt="Ripple image effect: the same street photo with faint rings spreading across the sky and sea" width="616" />
+
+**Ripple** sends rings across the picture, like drops falling on water. The pointer leaves a trail of
+small drops as it moves, and a click or tap drops a bigger one.
+
+- **Strength**: how far each ring pushes the picture.
+- **Ring size**: how wide the rings spread.
+- **Speed**: how fast they travel outward.
+- **Drops by themselves**: *When nobody is pointing* (default), *Always*, or *Never (pointer and taps
+  only)*.
+
+<img src="/img/animation-engine/webgl-object/image-halftone.webp" alt="Halftone image effect: the street photo redrawn as round dots in its own colours on black" width="616" />
+
+**Halftone** redraws the picture as a grid of dots, bigger where the picture is bright, like a printed
+newspaper photo. Under the pointer a round lens shows the real photo.
+
+- **Dot size (px)**: 4 to 40, default 10. The spacing of the dot grid.
+- **Dots**: *In the picture's own colours, on black* (default), or *Ink: Colour A dots on Colour B
+  paper* for a two-colour print look (below).
+- **Photo lens (px)**: default 140. How wide the circle that shows the real photo is. 0 turns the lens
+  off.
+- **Dot pulse**: a slow wave that makes the dots breathe. 0 keeps them still.
+
+<img src="/img/animation-engine/webgl-object/image-halftone-ink.webp" alt="Halftone in ink mode: the street photo as dark ink dots on cream paper" width="616" />
+
+### Tips and limits
+
+- **Phones**: Fluid stirs by itself and Ripple drops by itself when nobody is pointing, so both still
+  move on a phone. A tap on Ripple drops a ring. On a phone the Halftone lens appears where a finger
+  touches and follows it while it moves.
+- **Reduced motion**: visitors who ask their device for less motion see a still frame of the effect
+  (the swirl, rings and pulse stop, and a video shows as its picture), not the Fallback image.
+- **Video size**: the video is decoded on the visitor's device every frame. A short, light loop keeps
+  the page fast; a long or 4K file will not look better and costs data.
+- **The page budget**: like every WebGL Object, these count toward the limit of 8 live WebGL elements on
+  one page. Any beyond that show their fallback picture.
+
+:::tip[See them live]
+All six, with the picture, the video and the ink look, are on the
+**[Shader Backgrounds & Image Effects demo](https://demos.unysonplus.com/animation-engine/shader-effects/)**.
+:::
+
 ## Options by tab
 
 | Tab | What you configure |
@@ -82,5 +187,7 @@ mobile/low-power throttle and the poster/CSS fallback — so they degrade gracef
 
 - **Loads only when used** — `three.min.js` is enqueued only on pages with a WebGL Object.
 - **Quality: Auto** lowers detail (and drops glass transmission) on weak or mobile GPUs.
-- **Reduced motion / no WebGL:** the **Fallback image** is shown instead.
+- **Reduced motion / no WebGL:** the **Fallback image** is shown instead. The image effects (Fluid,
+  Ripple, Halftone) are the exception under reduced motion: they show one still frame of your picture.
+- **At most 8 live WebGL elements per page**: any more show their Fallback image.
 - Colors accept theme palette presets (resolved to a hex, since WebGL can't read CSS variables).

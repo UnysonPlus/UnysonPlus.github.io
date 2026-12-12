@@ -252,6 +252,55 @@ instead, regenerate your thumbnails — `wp media regenerate` on the command lin
 regenerate-thumbnails plugins.
 :::
 
+## Responsive sizes for hand-written images
+
+<img src="/img/extensions/asset-optimizer/responsive-images.png" alt="The Responsive sizes for hand-written images switch" width="1658" />
+
+WordPress offers the browser a choice of sizes only for images it placed itself: the ones added with
+the image element or the editor. An image **typed as plain HTML** (in a Code Block, a template, or
+markup you pasted in) gets no such choice, so every visitor downloads the full-size original, however
+small the space it fills.
+
+With **Responsive sizes for hand-written images** on (the default), the Asset Optimizer finds those
+images on the finished page and gives each one the sizes WordPress already made for it. The browser
+then takes the file that fits the space.
+
+On a measured page, a 1600-pixel-wide screenshot shown 570 pixels wide:
+
+| Screen | Before | After |
+|---|---|---|
+| Ordinary desktop screen | full file, 68 KB | 600-pixel file, 14 KB |
+| High-density desktop or phone | full file, 68 KB | 1536-pixel file, 60 KB |
+
+Seven such screenshots on that page came to 388 KB before and 222 KB after on an ordinary screen.
+
+### Which images it changes
+
+An image is changed only when all of these are true:
+
+- It is lazy-loaded: the tag has `loading="lazy"`. The main image at the top of a page should not be
+  lazy, so it is left alone, and so is its preload.
+- It has no `srcset` of its own. One you wrote yourself is never replaced.
+- Its address is the **full-size original** of a Media Library image. An address that already points
+  at a resized copy (`photo-1024x683.jpg`) is left as it is, and so is an image in a theme folder.
+- WordPress has smaller sizes of it. If it does not, turn on
+  [Generate missing image sizes](#generate-missing-image-sizes).
+
+What it adds is a `srcset` listing the sizes and `sizes="auto, …"`, which tells the browser to choose
+by the width the image is really drawn at. With [Serve AVIF images](#serve-avif-images) on, the AVIF
+version offers the same set of sizes.
+
+### Limits
+
+- Choosing by drawn width needs a browser that understands `sizes="auto"` (Chrome and Edge do). Other
+  browsers read the fallback that follows it and take the full-size file, exactly as before, so nothing
+  gets worse for them.
+- Give the image its `width` and `height` attributes. They are what lets the browser reserve the space
+  and pick a size before the file arrives.
+- If your pages are cached, an already cached page shows the change after the cache is next cleared.
+- Pictures inside a Kinetic Scene are drawn by the scene's player, not as page images, so this does
+  not reach them.
+
 ## Preload the hero image
 
 <img src="/img/extensions/asset-optimizer/preload-hero.png" alt="Preload the hero image" width="1658" />

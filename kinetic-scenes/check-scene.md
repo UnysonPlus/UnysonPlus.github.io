@@ -63,7 +63,9 @@ picture is what a viewer can see of them, so it works over any photo, footage or
   only 0.14em below it, or a box that hides what overflows. The tails of g, p and y, the marks under letters (the dot
   under the Vietnamese Ị, a cedilla) and accents on capitals are the usual victims, with a line height under about 0.9
   and after a translation. A cut of 8% of the letter size or more is a warning, a smaller one a note. Give the text
-  more line height, set the Rise's mask off, or make the box taller.
+  more line height, set the Rise's mask off, or make the box taller. From player 0.0.93 the Rise lifts its mask once
+  the last word has landed, so this only affects scenes on an older player (a Kinetic Scene element on a site keeps
+  the player it was made with until you update it).
 - **Fonts** (every scene). Each text and caption is checked against the font it asks for:
   - *A font that isn't loaded* (not in the scene's fonts and not on the computer) or *whose link failed*: a warning,
     because the text shows in a fallback font. Add the font with its stylesheet link, or fix the link.

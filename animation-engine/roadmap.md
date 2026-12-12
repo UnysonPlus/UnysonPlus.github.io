@@ -204,11 +204,22 @@ tested **preset** of one of them, never as a one-off script.
   Engine 1.5.79: the new [Image Trail](/animation-engine/image-trail) and
   [Hover Image List](/animation-engine/hover-image-list) elements.*
 
+- **12l · Explorable 3D scenes.** A room or place modelled in Blender that visitors move through on the page, such as
+  a cinema where clicking a seat flies the camera into it and shows the view of the screen from there. A new element
+  built on 12i's GLB export: **camera stops** (named Blender cameras; a click or scroll flies between them),
+  **clickable parts** (a named object gets hover and click, and a click flies to a stop, opens a link, shows a card or
+  sends an event other elements can use), **video on a surface** (a video plays on a named mesh: a cinema screen, a TV,
+  a phone) and **baked lighting** (12i bakes the lights into textures and compresses the file, so a rich room runs
+  smoothly on a phone). Phones get a lighter version, and reduced motion gets a still picture in place of the flights.
+  The scene is one section of a normal page, never the whole site, so the page stays readable to search engines and
+  screen readers. Booking (taken seats, payment, tickets) is not part of it; a shop or events feature could use its
+  click events later. *Added 12 December 2026.*
+
 **Not planned:** drag-into-slots (a shop feature), live cloth simulation (a Blender frame sequence is lighter and looks
 better), and any effect with no settings to reuse.
 
 **Build order:** 12a, then 12b with 12i's frame export, 12c, 12d, then 12k (small, and useful on most
-sites), 12e–12g, then 12h; 12j grows with each step.
+sites), 12e–12g, then 12h, then 12l with the GLB part of 12i; 12j grows with each step.
 
 ## Order of work
 

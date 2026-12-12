@@ -66,6 +66,17 @@ picture is what a viewer can see of them, so it works over any photo, footage or
   more line height, set the Rise's mask off, or make the box taller. From player 0.0.93 the Rise lifts its mask once
   the last word has landed, so this only affects scenes on an older player (a Kinetic Scene element on a site keeps
   the player it was made with until you update it).
+- **Layers that draw nothing** (every scene). While the scene is played through, every WebGL shader that is compiled
+  is watched, along with the player's own warnings. Each of these is a warning on its layer, because the layer is
+  blank and nothing else says so:
+  - *A shader that does not compile or link* (usually in custom code an AI wrote): the message quotes the compiler's
+    first error line, such as `'vUv' : undeclared identifier`.
+  - *Custom code that stops with an error*, quoted (for example `ReferenceError: THREE is not defined`).
+  - *A 3D layer that could not be built* (a model file that would not load, for example).
+  - *WebGL refused* (the computer gave none: turn on hardware acceleration, or render elsewhere) or *lost* (too many
+    3D layers or effects on screen at once).
+
+  A canvas outside every layer (the Painted look draws on one shared canvas off-screen) is named as such.
 - **Fonts** (every scene). Each text and caption is checked against the font it asks for:
   - *A font that isn't loaded* (not in the scene's fonts and not on the computer) or *whose link failed*: a warning,
     because the text shows in a fallback font. Add the font with its stylesheet link, or fix the link.

@@ -128,7 +128,8 @@ element renews it automatically every week, so you don't need to paste a new one
 ## For developers
 
 - Shortcode tag: `instagram` (Media Elements), a Shortcodes Library element (v2.0.0) installed into
-  `wp-content/uploads/unysonplus/shortcodes/instagram/`.
+  the plugin's shortcodes folder (`framework/extensions/shortcodes/shortcodes/instagram/`), backed up and put
+  back after updates (see [Kept through updates](/shortcodes/shortcode-library#kept-through-updates)).
 - Filter `fw_instagram_feed_api_base` changes the API address (default `https://graph.instagram.com`),
   for example to pin an API version.
 - The background refresh is a one-off WP-Cron event, `fw_igf_refresh`. On a site with WP-Cron disabled,

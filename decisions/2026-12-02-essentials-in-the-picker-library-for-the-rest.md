@@ -14,6 +14,8 @@ downloadable via the library. Shortcodes like the Before / After are rarely used
 
 <!-- truncate -->
 
+**Update (2026-12-13):** the deferred part shipped. Installed shortcodes (Library downloads and uploads) now live in the plugin folder with a record, a backup and a restore check, and the uploads install path is retired. See [Installed shortcodes live in the plugin, kept by a backup and a check](/decisions/installed-shortcodes-live-in-the-plugin).
+
 ## Context
 
 The page builder registers **77 elements**. On disk that is a few hundred KB of mostly-idle PHP, and the front

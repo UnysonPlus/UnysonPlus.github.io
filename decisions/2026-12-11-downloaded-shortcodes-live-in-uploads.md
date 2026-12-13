@@ -11,6 +11,8 @@ Where should an element downloaded from the Shortcodes Library be kept?
 
 <!-- truncate -->
 
+**Status: Superseded** (2026-12-13) by [Installed shortcodes live in the plugin, kept by a backup and a check](/decisions/installed-shortcodes-live-in-the-plugin). Moving downloads into uploads went against the plan agreed on 2026-12-02, which was to stop keeping shortcode PHP in uploads.
+
 ## The question
 
 Downloaded elements were saved inside the active theme. While adding a Delete button for them, we noticed that nothing

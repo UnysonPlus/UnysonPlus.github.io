@@ -22,22 +22,20 @@ The *why* behind the shape of this work is in the Design Decision
 Every element is one of two kinds, and each has one correct home — chosen automatically, with no "where do you
 want to install this?" dropdown:
 
-- **Bespoke / site-specific** — a shortcode a developer wrote, or one generated for a single site — lives in
-  the **active theme's** customization tree (`framework-customizations/extensions/shortcodes/shortcodes/`), the
-  way custom elements always have. It travels with the site's code and survives plugin updates.
-- **Official, reusable** — an add-on everyone can use — is installed through the **Shortcodes Library** from the
-  catalog into `wp-content/uploads/unysonplus/shortcodes/`, so it survives plugin **and** theme updates.
+- **Bespoke / site-specific** — a shortcode a developer wrote by hand for one site — lives in the **active
+  theme's** customization tree (`framework-customizations/extensions/shortcodes/shortcodes/`), the way custom
+  elements always have. It travels with the site's code.
+- **Installed** — an add-on from the **Shortcodes Library**, or a shortcode uploaded as a .zip or from GitHub on
+  the Shortcodes page — goes into the plugin's own shortcodes folder, beside the built-in ones, and is backed up
+  and put back after every update. See
+  [Shortcode Library › Kept through updates](/shortcodes/shortcode-library#kept-through-updates).
 
 ## Phases
 
-### Phase 0 — Make the element list consistent *(correctness, first)*
+### Phase 0 — Make the element list consistent *(shipped)*
 
-The settings-page element list scans only the plugin's bundled elements and the uploads directory — it does
-**not** scan the active-theme tree, even though the runtime loader does. So an element installed through the
-Library (which lands in the theme tree) runs on the site but is invisible to the settings screen, can never be
-turned off there, and never enters the "known / enabled" set. Phase 0 teaches the settings list and the
-install collision-check to scan the theme tree too, so what the settings screen shows matches what actually
-loads.
+Done in Shortcodes 1.16.33: the settings list and the install name check also see the theme's shortcodes, so
+what the settings screen shows matches what loads.
 
 ### Phase 1 — Curate the picker *(shipped)*
 
@@ -50,20 +48,13 @@ The Library already installs, updates, removes and version-checks catalog items.
 with the "available on request" elements (the long tail below), and wires the picker's **Open Shortcodes
 Library** entry straight to it.
 
-### Phase 3 — Retire the uploads install path *(careful, late)*
+### Phase 3 and 4 — Installed shortcodes in the plugin folder *(shipped)*
 
-With bespoke elements routed to the theme and official ones to the Library, the uploads install target has no
-job left — and it is the one place that keeps executable PHP under `uploads/`, which security scanners and some
-hosts flag. Phase 3 removes it **behind a migration**: anything already installed in uploads is first copied
-into the theme tree so no page stops rendering, then the uploads scan is retired and a "installed on this site"
-listing is added so migrated bespoke elements stay visible and manageable.
-
-### Phase 4 — *(Optional, deferred)* add-on code in the plugin folder
-
-Installing official add-ons into the plugin's own folder would keep them in one place and independent of the
-active theme — but a plugin update wipes that folder, so it would need a version-stamped manifest and a
-reconciler (restore from a temporary stash during the update, re-download from the catalog otherwise). The
-theme tree already survives updates, so this is deferred unless theme-independence turns out to matter.
+Done in Shortcodes 1.16.64. Library downloads and uploaded shortcodes now install into the plugin's shortcodes
+folder, so no shortcode PHP is kept in `uploads/` or in a theme. Each is recorded (option `upw_sc_addons`) and
+backed up as a zip, and a check that runs before the elements load puts back any that a plugin or extension update,
+an FTP copy or a deploy removed. Ones already in uploads or in a theme are moved in once. See
+[Shortcode Library › Kept through updates](/shortcodes/shortcode-library#kept-through-updates).
 
 ## Proposed essentials vs library split
 

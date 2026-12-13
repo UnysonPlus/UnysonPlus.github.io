@@ -14,8 +14,8 @@ To add elements to the builder while you edit, see
 
 The base plugin stays lean by shipping only the core elements. Everything else — optional
 shortcodes and design packs — lives in the **Shortcode Library**, where you install just the
-ones you want. Each one installs into your uploads folder and appears in the Page Builder; the
-plugin itself never grows heavier than it needs to be.
+ones you want. Each one installs beside the built-in elements and appears in the Page Builder; the
+plugin download itself never grows heavier than it needs to be.
 
 ## Where it is
 
@@ -26,21 +26,61 @@ search box and category dropdown to narrow the list.
 ## Installing
 
 Click **Install** on any card. The library downloads that shortcode's package, verifies it
-against a checksum, and extracts it into
-`wp-content/uploads/unysonplus/shortcodes/<slug>/`, where the framework auto-registers it. After it installs, **reload the Page Builder** to use the new element.
+against a checksum, and extracts it into the plugin's shortcodes folder,
+`wp-content/plugins/unysonplus/framework/extensions/shortcodes/shortcodes/<slug>/`, beside the built-in elements. After it
+installs, **reload the Page Builder** to use the new element.
 
 Click **Delete** to uninstall one. Its folder is erased, it disappears from the builder, and it stops showing on any page
 that uses it. You are asked to confirm first.
 
-### Safe from theme updates
+## Your own shortcodes
 
-Downloaded elements stay put when you update or change your theme. Before Shortcodes 1.16.63 they were kept inside the
-active theme, where a theme update erased them. If your site has any, they are copied over the next time someone opens
-wp-admin, so do that **before** updating your theme. If an update has already removed one, install it again: your pages
-kept their settings.
+The **Shortcodes** tab of the same page has an **Add a shortcode or design pack** box: **Upload a .zip** or paste a
+public GitHub repository under **From GitHub**. A shortcode (a folder with `config.php` and `views/view.php`) installs
+into the same plugin folder as the Library's, and its card shows **ZIP** or **GITHUB** with a **Delete** button. A
+design pack (`manifest.json` and `view.php`) is different: it adds a design to an element and is kept in
+`wp-content/uploads/unysonplus/designs/`. See [Create a design pack](/developers/create-a-design-pack).
 
-To change how one looks, put your own version of just that file in your child theme, at
-`framework-customizations/extensions/shortcodes/shortcodes/<slug>/`, such as `views/view.php`.
+A shortcode can't take the name of one that already exists: delete the old one first to install a new version of your
+own.
+
+## Kept through updates
+
+Updating Unyson+ or the Shortcodes extension replaces the plugin's shortcodes folder, and that would erase the extra
+elements in it. So Unyson+ keeps track of them:
+
+- **Each extra element is marked.** A Library element carries a hidden `.upw-version` file (its version) and one you
+  uploaded carries `.fw-source` (`zip` or `github`). A folder without either is a built-in element, which is never
+  backed up or deleted.
+- **Each one is recorded and backed up.** On install, its name and version go into the `upw_sc_addons` option, and a
+  zip of its folder goes into `wp-content/uploads/unysonplus/shortcode-backups/`. The zip is never run by the web
+  server, and the folder refuses web access (on servers that read `.htaccess`; the file names also can't be guessed).
+- **Missing ones are put back.** Every time the site loads its elements, it checks that each recorded element is still
+  there, and puts back any that are missing from its backup, before the page is built. So after an update through
+  WordPress, a file copy by FTP or a deploy, the elements are back on the very next visit, and pages keep showing them.
+  The update request itself runs the same check.
+- **A Library element with no backup is downloaded again** from the Library the next time someone opens wp-admin.
+- **A built-in element of the same name wins.** If an update adds a built-in element with the name of one you
+  installed, the built-in one is used and your copy's record and backup are removed.
+
+If an element can't be put back (usually because the plugin folder can't be written to), wp-admin shows a notice
+naming it, and pages that use it show the raw shortcode until it is back. Make the plugin folder writable, or install
+it again: your pages keep their settings.
+
+Deleting an element (with **Delete** in the Library or on its card) also deletes its record and its backup.
+
+### Moving from older versions
+
+Before Shortcodes 1.16.64, extra elements were kept elsewhere: Library downloads in the active theme (where a theme
+update erased them) and, for a short time, in `wp-content/uploads/unysonplus/shortcodes/`, along with the ones you
+uploaded. The first time someone opens wp-admin after the update, they are moved into the plugin's shortcodes folder,
+recorded and backed up. Until then they keep loading from where they were. A copy left in a theme is no longer used.
+
+### Changing how an element looks
+
+To change one file of an element, put your own version of just that file in your child theme, at
+`framework-customizations/extensions/shortcodes/shortcodes/<slug>/`, such as `views/view.php`. A theme folder that holds
+a whole element of its own (with a `config.php`) is not used to override an extra element.
 
 ## Updating
 

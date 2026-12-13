@@ -134,6 +134,8 @@ Each option is a different trade. This is the whole list (the table above says w
 | [Cloudflare page cache](/extensions/asset-optimizer/cdn-page-cache) | Off | Let Cloudflare keep whole pages; cleared automatically on every save |
 | [Keep pages for](/extensions/asset-optimizer/cdn-page-cache#keep-pages-for) | **4 hours** | How long the CDN may keep a page |
 | [Cloudflare API token / zone ID](/extensions/asset-optimizer/cdn-page-cache#set-it-up) | Empty | What the automatic clear signs in with |
+| [Warm pages after a clear](/extensions/asset-optimizer/cdn-page-cache#warm-pages-after-a-clear) | Off | Fetch the home page and the menu pages again after each cache clear |
+| [Also warm](/extensions/asset-optimizer/cdn-page-cache#warm-pages-after-a-clear) | Empty | Extra pages for the warm-up, one per line |
 | [Only for logged-out visitors](/extensions/asset-optimizer/caching-and-scope#only-for-logged-out-visitors) | Off | Serve un-combined assets to editors |
 | [Exclude URLs](/extensions/asset-optimizer/caching-and-scope#exclude-urls) | Empty | Skip the combiner on particular pages |
 | [Stylesheets to combine](/extensions/asset-optimizer/css#choosing-which-stylesheets-to-merge) | All checked | The CSS tab's per-file list |

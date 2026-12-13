@@ -292,6 +292,77 @@ because it clears Cloudflare as well as the combined CSS and JavaScript files:
 Neither button locks after a click: clearing twice does no harm, and you may need it again after a
 second upload.
 
+## Warm pages after a clear {#warm-pages-after-a-clear}
+
+A cache clear empties every page at once. The next visitor to each page then waits for WordPress to
+build it, about a second on ordinary hosting, and the very first view after a clear is slower still,
+because the combined CSS and JavaScript files have to be rebuilt as well. **Warm pages after a clear**
+takes those slow views off your visitors: after each clear, the site fetches its own main pages in the
+background, so they are ready before anyone asks for them.
+
+It is off by default. Switch it on under **Caching › Cloudflare page cache**, below the zone ID, and save.
+
+<img src="/img/extensions/asset-optimizer/warm-pages.png" alt="Warm pages after a clear switched on, and the Also warm box with two extra paths" width="1658" />
+
+### Which pages it fetches
+
+1. The home page.
+2. Every page linked from a menu that is assigned to a menu location (header, footer and so on). Links
+   to other sites, and items such as `#`, `tel:` and `mailto:`, are skipped.
+3. The lines in **Also warm**: one page per line, as a path (`/pricing/`) or a full address on this
+   site. Use it for pages that matter but are not in a menu, such as a landing page for an advert.
+
+The list stops at **30 pages**. An address on another site, or one with a query string (`?utm=…`), is
+left out: Cloudflare never keeps those.
+
+### When it runs
+
+- About **half a minute** after a successful clear, whether the clear was automatic (you saved a page)
+  or you pressed **Clear Cloudflare cache** or **Clear all caches**.
+- **Once per burst.** Ten saves in a row cause one warm-up, half a minute after the last of them.
+- In the background, in WordPress's scheduler (WP-Cron), a few pages at a time. Each run spends up to
+  20 seconds and hands the rest of the list to the next run.
+- A page that answers with its first, still-learning copy (see [Step 5](#step-5-check-it)) is fetched a
+  second time, so what is left is the finished page.
+
+### What it does and does not do
+
+| | |
+|---|---|
+| The combined CSS and JavaScript files, and each page's own trimmed stylesheet | Rebuilt for everyone. No visitor sees the slower "first view after a clear". |
+| Cloudflare's stored copy of the page | Refilled at the Cloudflare location **nearest your web server**. Cloudflare keeps a separate copy at each of its locations, so a visitor far from the server may still get a page built by WordPress, once. |
+| With **Tiered Cache** on in Cloudflare (Caching › Tiered Cache; Smart Tiered Cache is on the free plan) | Cloudflare's other locations take the page from the one near your server instead of from WordPress, so the warm-up serves visitors everywhere. Recommended with this option. |
+
+So it shortens the wait after a clear; it does not remove it for every visitor in every country unless
+Tiered Cache is on.
+
+### The warm-up status line
+
+With the option on, a second line appears under the page cache [status line](#the-status-line):
+
+| It says | Meaning |
+| --- | --- |
+| *ready. It runs after the next cache clear.* | Switched on, nothing has been cleared since. |
+| *12 pages are waiting to be fetched…* | A clear has happened and the warm-up is queued. |
+| *12 of 12 pages fetched 3 mins ago.* | The last warm-up fetched every page. |
+| *10 of 12 pages fetched … 2 could not be fetched (last error: HTTP 404 …)* | Some pages failed. The error names the last one: a menu link to a page that no longer exists (404), or a server that is not allowed to request its own address (a timeout or connection error). |
+
+### Limits
+
+- **It needs WP-Cron.** WordPress's scheduler starts when somebody visits the site (any page, or the
+  admin). On a site with no visits at all, the warm-up waits for the first one. If `DISABLE_WP_CRON` is
+  set and a real cron job calls `wp-cron.php`, it runs on that job's schedule.
+- **The server must be able to request its own public address.** A few hosts block that; the status
+  line then shows the error and nothing else is affected.
+- **Only the pages on the list** are warmed. Blog posts, products and other pages not in a menu are
+  built on their first visit, as before, unless you add them to **Also warm**.
+- **Each warm-up is real work for the server**: up to 30 page builds (60 right after the combined files
+  were cleared). On a small site that is a few seconds; do not raise the limit on weak hosting.
+- **Server-side view counters** count the warm-up's requests as views. They identify themselves as
+  `UnysonPlus-Cache-Warmer` in the user agent, so a counter can leave them out. Visitor Insights counts
+  in the browser and is not affected.
+- It only runs with the Cloudflare page cache on and connected: a successful clear is what starts it.
+
 ## Keep pages for
 
 How long Cloudflare may answer with its copy before asking WordPress again: 30 minutes, 1 hour, **4 hours**
@@ -349,6 +420,10 @@ Under the settings form, next to the cache figures:
 | `fw_ao_edge_cache_purge` (action, `$why`) | `do_action( 'fw_ao_edge_cache_purge', 'prices imported' )` asks for a clear at the end of the request. |
 | `fw_ao_edge_cache_purge_request` (filter, `$request`, `$scope`, `$config`) | Change the outgoing request: `url` and `wp_remote_request` args. |
 | `fw_ao_edge_cache_pre_purge` (filter, null, `$why`) | Return `array( 'ok' => bool, 'message' => string )` to replace the call (another CDN, a host's own purge). |
+| `fw_ao_edge_cache_purged` (action, `$status`) | Fires after a successful clear. The warm-up starts from it. |
+| `fw_ao_warm_urls` (filter, string[]) | The addresses to warm, before they are checked (same site, no query string) and cut to the limit. |
+| `fw_ao_warm_max` (filter, int) | The most pages warmed after one clear. Default 30. |
+| `fw_ao_warm_request_args` (filter, `$args`, `$url`) | The `wp_remote_get` arguments of each warm-up request. |
 
 Marked pages are sent `Cache-Control: public, max-age=0, s-maxage=<seconds>` and
 `CDN-Cache-Control: max-age=<seconds>`; every other front-end page gets `Cache-Control: private, no-cache, max-age=0`.

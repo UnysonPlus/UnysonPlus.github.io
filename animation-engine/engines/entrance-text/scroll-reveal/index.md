@@ -151,20 +151,15 @@ text that people need to read.
 
 The clip wipes are pure **CSS `clip-path`**: the element starts clipped (per direction) and the runtime adds an `is-in` class when the layout box scrolls into view, transitioning the clip to full. (A plain IntersectionObserver can't be used — a zero-area clip reports ratio 0 — so a passive, rAF-throttled scroll check on the *layout* box is used instead.)
 
-The wipe **starts before the element reaches the screen**, and how far before depends on how long
-the wipe itself takes — a 1.3s wipe is given roughly twice the head start of a 0.6s one — so that by
-the time you are looking at it, it is well advanced or already finished. This is the
-difference between an effect and a defect: trigger it only once the element is fully in view and
-the reader arrives at a blank box and watches it open, which looks exactly like a broken image.
-Measured on a real page, moving the trigger from the old value to this one took samples that were
-still less than a quarter revealed on arrival from 9 (out of 46) to **none**, while still catching
-17 of 46 part-way through, so the effect is plainly visible on an unhurried scroll. Scaling the head
-start with the duration then cleared the remainder: on a page using 1.2–1.3s wipes, an ordinary
-mouse-wheel scroll went from 1 blank and 5 half-open images to **none of either**.
+The wipe **starts the moment the element's top edge comes up over the bottom of the screen**, so
+you watch it open as it scrolls into view, whichever way you are scrolling. (An earlier version
+started it well below the screen so it would be finished before the reader arrived; that ran most
+reveals off-screen when scrolling down, and they were only seen when scrolling back up.) With
+**Replay** on, an element is hidden again only once it is wholly off the screen, never while you
+can see it.
 
-One limit worth knowing: if you *fling* the page — scrolling several screens a second — no amount of
-head start can finish a wipe that takes well over a second, and some elements will still be caught
-opening. If that matters for your site, a shorter **Duration** is the fix, not a longer runway. **Pixelate In** draws the `<img>` onto a `<canvas>` with image-smoothing off and steps the resolution up; **Dissolve In** draws it onto a `<canvas>` that starts empty and fills its blocks in random order. The edge reveals draw two CSS mask layers, a texture strip (the pixels, the clouds or the feather, made once per
+If you scroll fast, an element can reach the middle of the screen still part-way open. A shorter
+**Duration** (0.6–0.9s) keeps up with brisk scrolling. **Pixelate In** draws the `<img>` onto a `<canvas>` with image-smoothing off and steps the resolution up; **Dissolve In** draws it onto a `<canvas>` that starts empty and fills its blocks in random order. The edge reveals draw two CSS mask layers, a texture strip (the pixels, the clouds or the feather, made once per
 element as a small SVG) and a solid block behind it, and move them together; once the reveal finishes the mask is
 removed, so a revealed element costs nothing more. **Follow the scroll** turns a wipe's start and end shapes
 into a paused animation whose time is the scroll position.

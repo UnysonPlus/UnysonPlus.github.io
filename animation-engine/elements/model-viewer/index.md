@@ -84,8 +84,8 @@ browser console (F12): it lists every part and material name.
 | **Show part names** | Lists the model's part and material names in the browser console, for signed-in visitors only. Turn it off when done. |
 
 **Example: the watch above.** Stack in layers, direction Up, Distance 45, and these rows:
-`caseback` −3 · `movement` −2 · `gear*` −1 · `dial, indices` 1 · `hour_hand` 1.6 · `minute_hand` 2.1 ·
-`second_hand` 2.6 · `bezel` 3.5 · `crystal` 4.4. The case, lugs, crown and straps are not listed, so they stay in
+`caseback` −3 · `movement` −2 · `gear*` −1 · `dial, indices` 1 · `hour_hand` 1.5 · `minute_hand` 2 ·
+`second_hand` 2.5 · `bezel` 3.5 · `crystal` 4.5. The case, lugs, crown and straps are not listed, so they stay in
 place while everything else opens up and down around them.
 
 Names are matched loosely: capitals, spaces, `_`, `.` and `-` don't matter, and a Blender copy suffix such as

@@ -196,6 +196,11 @@ tested **preset** of one of them, never as a one-off script.
   edge reveals (Scan, Cloud Cut, Soft Edge, in any direction), Pointer Reveal, and "Follow the scroll" for the wipes
   and edges ([demo](https://demos.unysonplus.com/animation-engine/scroll-reveal/)). 12f is complete.*
 - **12g · Scroll-driven theme.** The section or page colour follows the active slide or chapter.
+  *Built in Animation Engine 1.5.84: [Scroll Color Shift](/animation-engine/scroll-color-shift) has a new **Chapters**
+  style. One Section holds a list of colour sets (background, text, accent) that follow its Carousel slide, tab,
+  Scrollytelling step or scene, Horizontal Scroll panel, or the scroll through it, on the page or on the Section alone;
+  the accent re-tints the site's primary colour
+  ([demo](https://demos.unysonplus.com/animation-engine/scroll-color-shift/)). 12g is complete.*
 - **12h · 3D model parts.** Exploded view (a GLB whose named parts separate on scroll) and a glass material in Model
   Viewer and WebGL Object.
 - **12i · Blender tools.** From the Kinetic Scenes kit's Blender tools, three exports with a matching WordPress import:

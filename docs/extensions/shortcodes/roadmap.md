@@ -53,7 +53,9 @@ Library** entry straight to it.
 Done in Shortcodes 1.16.64. Library downloads and uploaded shortcodes now install into the plugin's shortcodes
 folder, so no shortcode PHP is kept in `uploads/` or in a theme. Each is recorded (option `upw_sc_addons`) and
 backed up as a zip, and a check that runs before the elements load puts back any that a plugin or extension update,
-an FTP copy or a deploy removed. Ones already in uploads or in a theme are moved in once. See
+an FTP copy or a deploy removed. Ones already in uploads or in a theme are moved in once. Since Shortcodes 1.16.65
+design packs are kept the same way, in the plugin's `design-packs/` folder; only the JSON design presets (values, no
+code) stay in uploads. See
 [Shortcode Library › Kept through updates](/shortcodes/shortcode-library#kept-through-updates).
 
 ## Proposed essentials vs library split

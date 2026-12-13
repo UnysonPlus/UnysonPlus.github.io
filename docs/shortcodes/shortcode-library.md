@@ -38,8 +38,9 @@ that uses it. You are asked to confirm first.
 The **Shortcodes** tab of the same page has an **Add a shortcode or design pack** box: **Upload a .zip** or paste a
 public GitHub repository under **From GitHub**. A shortcode (a folder with `config.php` and `views/view.php`) installs
 into the same plugin folder as the Library's, and its card shows **ZIP** or **GITHUB** with a **Delete** button. A
-design pack (`manifest.json` and `view.php`) is different: it adds a design to an element and is kept in
-`wp-content/uploads/unysonplus/designs/`. See [Create a design pack](/developers/create-a-design-pack).
+design pack (`manifest.json` and `view.php`) adds a design to an element instead. It is PHP too, so it also lives in
+the plugin, in `framework/extensions/shortcodes/design-packs/<shortcode>/<design_key>/`, and is kept through updates
+the same way (see [Design packs](#design-packs) below). See [Create a design pack](/developers/create-a-design-pack).
 
 A shortcode can't take the name of one that already exists: delete the old one first to install a new version of your
 own.
@@ -75,6 +76,18 @@ Before Shortcodes 1.16.64, extra elements were kept elsewhere: Library downloads
 update erased them) and, for a short time, in `wp-content/uploads/unysonplus/shortcodes/`, along with the ones you
 uploaded. The first time someone opens wp-admin after the update, they are moved into the plugin's shortcodes folder,
 recorded and backed up. Until then they keep loading from where they were. A copy left in a theme is no longer used.
+
+### Design packs
+
+Design packs get the same protection. Each installed pack is recorded in the `upw_sc_design_packs` option and backed
+up as a zip in the same `shortcode-backups/` folder (named `design-<shortcode>--<design_key>-….zip`). The check that
+runs before the elements load puts back any pack an update removed, and wp-admin names any that could not be put back.
+Until it is back, an element set to that design falls back to its default design. Deleting a pack (**Delete** in the
+**Design packs** tab) removes its record and backup too.
+
+Before Shortcodes 1.16.65, packs were kept in `wp-content/uploads/unysonplus/designs/<shortcode>/<design_key>/`. They
+are moved into the plugin the first time someone opens wp-admin after the update, and work from the old folder until
+then. That folder still holds the **JSON design presets** (saved option values, no code), which stay in uploads.
 
 ### Changing how an element looks
 

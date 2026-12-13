@@ -57,3 +57,12 @@ A built-in of the same name always wins. Ones already in uploads or a theme are 
 - **A built-in always wins**, so a shortcode that later ships with Unyson+ simply takes over.
 - **The limit is honest:** on a host where the plugin folder can't be written to, a shortcode can't be put back. Then
   wp-admin names it and pages show the raw shortcode until it is fixed.
+
+## Update: design packs follow (Shortcodes 1.16.65)
+
+Design packs were the other PHP kept in uploads (`uploads/unysonplus/designs/<shortcode>/<key>/`). The same reasoning
+applies, so they moved too: they install in `framework/extensions/shortcodes/design-packs/<shortcode>/<key>/`, are
+recorded in `upw_sc_design_packs`, backed up beside the shortcode backups and put back by
+`FW_Shortcodes_Design_Packs::reconcile()`. They are kept apart from `shortcodes/` because that folder is scanned for
+elements. The **JSON design presets** stay in uploads: they are saved option values with no code, which is exactly
+what uploads is for.

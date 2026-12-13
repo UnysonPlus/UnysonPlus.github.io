@@ -214,8 +214,11 @@ it read as a small preview of the layout:
 2. Go to **Unyson+ → Shortcodes → "Add a shortcode or design pack" → Upload a .zip**, or the
    **From GitHub** field. The installer **auto-detects** `type: "design"` and routes it to the design
    library — you don't pick a different button.
-3. It installs to `wp-content/uploads/unysonplus/designs/<shortcode>/<design_key>/` (update-safe,
-   outside the plugin).
+3. It installs in the plugin, at `wp-content/plugins/unysonplus/framework/extensions/shortcodes/design-packs/<shortcode>/<design_key>/`,
+   beside the shortcodes it dresses (a pack is PHP, so it is not kept in uploads). It is recorded and backed up, so
+   a plugin or Shortcodes update, an FTP copy or a deploy can't remove it: a missing pack is put back from its backup
+   before the elements load. See [Shortcode Library › Design packs](/shortcodes/shortcode-library#design-packs).
+   The plugin folder must be writable; if it isn't, the upload says so.
 4. Open the target element in the builder → **Design** tab → your tile is there. Select it to render.
 
 ## Manage installed packs

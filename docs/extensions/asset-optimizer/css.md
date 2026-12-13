@@ -256,6 +256,28 @@ It is off by default because "admin-only" is a judgement about intent: a theme i
 dashicon somewhere on the public site, and if yours does, those glyphs would disappear. Switching it
 on is how you confirm it does not — so after you do, glance at the front end logged out.
 
+## Drop the emoji script
+
+<img src="/img/extensions/asset-optimizer/drop-emoji.png" alt="The Drop the emoji script switch" width="1658" />
+
+WordPress adds a small script and a stylesheet to every page that redraw emoji as images. They exist
+for browsers too old to show emoji on their own. Every current browser and phone draws emoji by
+itself, so on a modern site the script is one more thing each visitor loads, and a speed report lists
+it among the scripts on the page.
+
+Switch **Drop the emoji script** on (CSS tab, off by default) and the Asset Optimizer removes:
+
+- the emoji detection script and its settings from the page,
+- the emoji stylesheet,
+- the conversion of emoji to images in feeds and in outgoing email,
+- the hint that tells the browser to look up the emoji image server.
+
+Emoji in your content are not touched. They are still shown, drawn by the visitor's own device, so
+their style follows the device (as it does in any app) instead of being the same image everywhere.
+
+The wp-admin screens are not changed. To check it, view a page's source while signed out and search
+for `wpemoji`: nothing should be found.
+
 ## Move late CSS into the head
 
 Some elements write their own CSS while the page is being built, and it ends up at the bottom of the

@@ -159,9 +159,28 @@ It also means **the HTML is the same for every visitor**, so the page stays safe
 page cache or a CDN. (The alternative — deciding from the request's `Accept` header — produces
 different HTML for different browsers, and a cache that does not know that will serve the wrong one.)
 
-An image that already sits inside a `<picture>` you wrote yourself is left alone, and an image whose
-srcset is only partly converted is left alone too, rather than being offered an incomplete set of
-widths.
+An image whose srcset is only partly converted is left alone, rather than being offered an incomplete
+set of widths.
+
+### A `<picture>` you wrote yourself
+
+A `<picture>` that is already in the page, for example one that shows a different picture on phones,
+keeps its sources and their order. Since 1.2.4 each source that names no `type`, and the `<img>`
+inside, gets an AVIF source placed just before it with the same `media` and `sizes`, when the AVIF
+copies exist:
+
+```html
+<picture>
+  <source type="image/avif" srcset="/uploads/hero-phone.avif" media="(max-width: 899px)">
+  <source media="(max-width: 899px)" srcset="/uploads/hero-phone.webp">
+  <source type="image/avif" srcset="/uploads/hero.avif 1800w, …" sizes="100vw">
+  <img src="/uploads/hero.webp" srcset="/uploads/hero.webp 1800w, …" sizes="100vw">
+</picture>
+```
+
+Your choice of picture for each screen stands; only the file format changes. A source that already
+names a type, and a `<picture>` that already offers AVIF, are left as they are. On the site this was
+built for, the phone version of a hero picture went from 139 KB to 89 KB.
 
 ### Background photos too
 

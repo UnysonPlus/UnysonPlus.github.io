@@ -105,9 +105,60 @@ page. It carries its own copy of the player, so no request leaves the site.
   stylesheet straight away. The player holds the first frame until its fonts are in, and without this the browser only
   learns about them after the player script has run.
 - The element offers the same playback choices (on load, in view, as the page scrolls, with its own scroll length).
+- **It can wait for the page, or skip phones** (Animation Engine 1.5.82+). See
+  [Loading after the page, and phones](#loading-after-the-page-and-phones) below.
 - Breakpoints follow the **element's** width, not the screen's: in a half-width column a scene uses whichever layout fits.
 - A scene with photos, footage or music should go through **Export › For a web page** first: it sizes and trims the media
   to what the scene uses and points the scene at your site. See [Web export](./web-export).
+
+### Loading after the page, and phones
+
+The player is the heaviest part of a page with a scene, and on a phone it is the slowest. A scene at the top of a page
+(a hero) starts at the same moment the page is still loading, so the two compete, and speed tests such as PageSpeed
+Insights count every second of it. Three options in the element's **Layout** tab deal with this:
+
+| Option | Choices | What it does |
+| --- | --- | --- |
+| **The animation loads** | With the page (default) · After the page has finished loading | *After the page has finished loading*: the page appears and can be used first; the player is fetched and started a moment later, once the browser is idle. Until then the still picture shows. |
+| **On phones** | Play the animation (default) · Show the still picture only | *Show the still picture only*: phones never load the player. The still picture takes the scene's place, and its buttons still work (below). Larger screens play the scene as set above. |
+| **Still picture** / **Still picture for phones** | Two pictures from the Media Library | The scene's still frame in its widest layout, and the same frame in its phone layout. With only one, it is used everywhere. |
+
+**What counts as a phone.** A screen narrower than the scene's second layout. A scene with a Desktop layout from 900 px
+and a Mobile layout below it treats anything under 900 px as a phone, so the phone picture and the phone layout always
+switch at the same width. A scene with one layout uses 767 px. (Developers can change it with the
+`fw_studio_scene_phone_width` filter.)
+
+**The still picture keeps the scene's links.** A picture of a button is still a button. The element works out where each
+linked layer of the scene sits at its still frame (its Poster time), in each layout, and lays a clickable area over the
+picture there. So "Download" and "See the builder" on a phone still go where they go in the animation. A link made only
+of words, with no shape behind it, gets no area of its own. It is still in the scene's text written into the page, like
+every link.
+
+**Making the pictures.** Take them at a moment when everything has finished arriving:
+
+- **With the AI Dev Kit** (easiest): ask your agent for the scene's stills at that time (`scene_stills`, or
+  `studio-cli stills`), once in the Desktop layout and once in the Mobile one.
+- **In the Studio:** set the scene's Poster time to that moment, then tick **Cover image** in Export › Video: it saves
+  that frame as a picture.
+
+The clickable areas follow the scene's Poster time. If the Poster time falls while something is still sliding in, take
+the pictures a moment later: the areas use where each layer ends up, which matches the later picture.
+
+**What you see.** With *After the page has finished loading*, the picture is there at once and the animation takes over
+a moment later. With *On phones: still picture*, a phone shows the picture and never downloads the player. The page
+still has the scene's words for search engines either way.
+
+**Measured.** One page with a hero scene, Lighthouse with its phone settings:
+
+| | Speed score | Time the page was blocked | Largest picture shown |
+| --- | --- | --- | --- |
+| The animation plays on phones (default) | 37 | 610 ms | 14.8 s |
+| Still picture on phones | 53 | 10 ms | 10.1 s |
+
+The slow times come from the test site's own theme; the difference is what the option saves. A scene further down a page
+needs none of this: it already waits until a visitor scrolls near it.
+
+**Not in the builder.** While you edit a page, the scene always plays, so you can see what you are changing.
 
 ## Video
 

@@ -119,7 +119,7 @@ Insights count every second of it. Three options in the element's **Layout** tab
 
 | Option | Choices | What it does |
 | --- | --- | --- |
-| **The animation loads** | With the page (default) · After the page has finished loading | *After the page has finished loading*: the page appears and can be used first; the player is fetched and started a moment later, once the browser is idle. Until then the still picture shows. |
+| **The animation loads** | With the page (default) · After the page has finished loading | *After the page has finished loading*: the page appears and can be used first. Once it has loaded and the browser is idle, the scene starts when it comes within about one screen of the visitor's view; a scene further down waits until the visitor scrolls near it. Until then the still picture shows (or nothing, without one). |
 | **On phones** | Play the animation (default) · Show the still picture only | *Show the still picture only*: phones never load the player. The still picture takes the scene's place, and its buttons still work (below). Larger screens play the scene as set above. |
 | **Still picture** / **Still picture for phones** | Two pictures from the Media Library | The scene's still frame in its widest layout, and the same frame in its phone layout. With only one, it is used everywhere. |
 
@@ -144,19 +144,33 @@ every link.
 The clickable areas follow the scene's Poster time. If the Poster time falls while something is still sliding in, take
 the pictures a moment later: the areas use where each layer ends up, which matches the later picture.
 
+- **Pinned layers are left out.** A layer pinned to the whole stage (a "Made with" badge in a corner, say) sits outside
+  the scene's own frame on a phone, so it gets no clickable area and should not be in the picture either. Hide it
+  before taking the stills.
+- **A see-through stage needs a see-through picture.** When the scene has no background of its own and the section's
+  colour or photo shows through it, take the stills with a transparent background (PNG or WebP), or the picture
+  shows as a dark box on the section. The kit's stills come out on black, so for such a scene take the frame from the
+  page itself with the page's background hidden (a browser screenshot with no background), or cut the black out.
+
 **What you see.** With *After the page has finished loading*, the picture is there at once and the animation takes over
 a moment later. With *On phones: still picture*, a phone shows the picture and never downloads the player. The page
 still has the scene's words for search engines either way.
 
-**Measured.** One page with a hero scene, Lighthouse with its phone settings:
+**Set it on every scene of the page.** With the hero alone on *After the page has finished loading*, a scene further
+down that loads *With the page* still fetches the player at once on a phone. Give the other scenes the same setting
+and the player is not fetched at all until a visitor scrolls near one of them.
+
+**Measured.** Lighthouse with its phone settings:
 
 | | Speed score | Time the page was blocked | Largest picture shown |
 | --- | --- | --- | --- |
-| The animation plays on phones (default) | 37 | 610 ms | 14.8 s |
-| Still picture on phones | 53 | 10 ms | 10.1 s |
+| A test page, the animation plays on phones (default) | 37 | 610 ms | 14.8 s |
+| The same page, still picture on phones | 53 | 10 ms | 10.1 s |
+| unysonplus.com home (seven scenes), all loading with the page | 32 | 12.4 s | n/a |
+| The same page, hero on still picture for phones, every scene *After the page* | 70 | 300 ms | 5.2 s |
 
-The slow times come from the test site's own theme; the difference is what the option saves. A scene further down a page
-needs none of this: it already waits until a visitor scrolls near it.
+On a computer the same home page went from 81 to 85: there the hero still plays, so the gain is the other scenes
+waiting their turn. The test page's slow times come from its own theme; the difference is what the option saves.
 
 **Not in the builder.** While you edit a page, the scene always plays, so you can see what you are changing.
 

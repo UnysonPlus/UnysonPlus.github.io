@@ -202,7 +202,10 @@ tested **preset** of one of them, never as a one-off script.
   the accent re-tints the site's primary colour
   ([demo](https://demos.unysonplus.com/animation-engine/scroll-color-shift/)). 12g is complete.*
 - **12h · 3D model parts.** Exploded view (a GLB whose named parts separate on scroll) and a glass material in Model
-  Viewer and WebGL Object.
+  Viewer and WebGL Object. *Built for Animation Engine 1.5.85 in [Model Viewer](/animation-engine/model-viewer#parts-exploded-view-and-glass)'s
+  new Parts tab: on scroll, with a button or always apart, in layers or spread out, plus glass parts. WebGL Object
+  needed nothing: it does not load models, and its Glass Blob already is glass. The demo watch was modelled in
+  Sculta, a small free 3D modeller for AI agents.*
 - **12i · Blender tools.** From the Kinetic Scenes kit's Blender tools, three exports with a matching WordPress import:
   a compressed GLB with named parts, a frame sequence (WebP, uploaded as a zip) for 12b, and a looping hero video.
   *The frame sequence is built (`blender frames`); the GLB and the video are next.*

@@ -125,3 +125,90 @@ when every subscribed animation runs. The actual costs were in four different mo
 the report named. Without a way to map lines back to files, that is a dead end; with one, it is a
 twenty-minute fix.
 :::
+
+## Delay scripts
+
+Some scripts are not needed to show or use the page: a visitor counter, an analytics tracker, a chat
+widget, an advertising tag, a social embed. Loaded with the page, they compete with it for the
+processor, and a slow one keeps the page unresponsive after it looks finished. Speed reports show this
+as a high *Total Blocking Time* and a long *Reduce the impact of third-party code* list.
+
+**Delay scripts** holds the scripts you choose out of the first load. They start on the visitor's
+first scroll, tap or key press, or after a set number of seconds, whichever comes first. The page
+itself is not changed: only when those scripts run.
+
+<img src="/img/extensions/asset-optimizer/delay-scripts.png" alt="The Delay scripts settings: the switch, the wait, and the list of scripts seen on the site" width="1658" />
+
+It is on the **JavaScript** tab and is **off by default**. Nothing is delayed until you switch it on
+and tick at least one script.
+
+### The list fills itself
+
+You do not type script addresses. As pages of the site are viewed, the Asset Optimizer notes every
+script it finds in the finished page and lists it under **Scripts to delay**, in three groups:
+
+| Group | What is in it | Typical choice |
+| --- | --- | --- |
+| **From other sites** | Script files loaded from another address: counters, trackers, chat, ads, embeds. | The usual candidates. |
+| **Inline snippets that load from another site** | Code pasted into the page that fetches a file from elsewhere, listed by the site it calls. This is how most analytics snippets work. | Tick the tracker's entry. |
+| **From this site** | The site's own scripts, including the combined file. | Leave unticked unless you know the page works without it. |
+
+Because the list is read from the finished page, it includes scripts from **every source**: code pasted
+into Theme Settings (Custom Scripts), scripts added by other plugins, the theme's own, and snippets in
+a page's content. A script appears after a page that carries it has been viewed once by a visitor (not
+in the editor); when a page is served from a cache, view it once after clearing the cache. The list
+keeps the 150 most recent scripts.
+
+### Options
+
+| Option | What it does |
+| --- | --- |
+| **Delay scripts** | The main switch. Off: every script loads as usual, whatever is ticked. |
+| **Start them after** | How long after the page has finished loading the delayed scripts start when the visitor does nothing: 2, 3, 4 (default), 5, 8 or 10 seconds, or **Only when the visitor interacts**. |
+| **Scripts to delay** | Tick the scripts to hold back. The filter box, **Check all**, **Uncheck all** and **Only unchecked** work as they do for the combine lists. |
+| **Also delay** | For a script that is not in the list yet. One per line: part of the script's address, or a word that appears in an inline snippet's code. Any script containing it is delayed. |
+
+### What to delay, and what not to
+
+Good candidates: visitor counters and analytics, heat maps and session recorders, chat widgets, ad
+and remarketing tags, social share and follow embeds, and video or map embeds further down the page.
+
+Do **not** delay:
+
+- a cookie-consent banner (it must be there before anything else runs),
+- a form's spam check, or the script of a form on the first screen,
+- anything the first screen needs to look or work right: the menu, a slider at the top, the site's
+  own combined script,
+- a script that others on the page depend on, unless you delay those too.
+
+### How it behaves
+
+- Delayed scripts run **one at a time, in the order they appear in the page**, so a snippet that needs
+  a file loaded before it still finds it.
+- A script that waits for the page's "ready" or "loaded" event still runs, even though those events
+  have already passed by the time it starts.
+- Module scripts, `async` and `defer` scripts, and scripts that write into the page are handled.
+- On a page loaded ahead of time by [Instant navigation](./instant-navigation.md), the wait starts
+  when the visitor actually opens the page, so a counter does not record a visit that never happened.
+- To keep one script out of this for good, add `data-no-delay` to its `<script>` tag.
+
+### Limits
+
+- **A visitor who leaves before the scripts start is not seen by them.** With a wait of a few seconds
+  a visitor counter reads slightly lower, mostly for visits that last under that time. A shorter wait
+  loses fewer; **Only when the visitor interacts** loses every visit with no scroll, tap or key press.
+- An inline snippet with no outside address in its code is not listed. Use **Also delay** with a word
+  from its code.
+- Scripts already merged into the combined file are not separate any more: delaying one of them means
+  unticking it under **Scripts to combine** first, then ticking it here.
+- Speed tests do not scroll or tap, so with a wait longer than the test, a delayed script does not
+  appear in the report at all. That is the intended effect, not a measuring trick: real visitors get
+  the same quiet first seconds.
+
+### Checking that it works
+
+Open a page signed out, and view its source. A delayed script reads
+`<script type="text/fw-ao-delayed" …>`, and a small script with the id `fw-ao-delay` sits just before
+`</body>`. In the browser's Network panel the delayed file is requested only after you scroll, or once
+the wait has passed. Then check the service itself (your counter's dashboard, the chat bubble) still
+receives the visit.

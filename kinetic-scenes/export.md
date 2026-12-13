@@ -147,6 +147,30 @@ blank frame in the finished video.
   devices takes about three times its own length to render on a mid-range card, against well under that for words,
   pictures and footage.
 
+**Rendering again renders only what changed** (AI Dev Kit 1.13.58+). The kit cuts each video into pieces of 3 seconds
+and keeps the last render of each scene. When you render the same scene again, at the same size and in the same format,
+only the pieces whose pictures changed are rendered; the rest are taken from the last render as they were, and the pieces
+are joined without encoding them again. The sound is mixed afresh every time, so a change to the music or a volume costs
+almost nothing. When it is done, the Export panel says how many pieces were reused.
+
+- **What counts as a change to a piece:** any change to a top-level layer that can be on screen during it (from its in
+  point to its out point, or the end of the scene if it has none), a layer it follows or points at, or a picture or
+  video it shows (a file replaced under the same name counts too). With captions, a mascot or word pins, a new
+  voice-over take counts as well, because they follow its words.
+- **What re-renders everything:** the stage (its background, fonts or layouts), the camera, the size, the frame rate,
+  motion blur, the graphics card's encoder, or a new version of the player.
+- **How much it saves:** a group counts as one layer, so a scene made of acts (a group for each, with its own in and
+  out points) saves the most. Across 251 of our own scenes, changing one top-level layer left about a fifth of the video
+  to render again (the median), and a quarter of the scenes needed 14% or less. In a test on a 20-second scene, the
+  second render with nothing changed took 4 s instead of 24 s, and with one act's text changed, 15 s. The video matched a
+  full render of the changed scene on every frame.
+- **Rendering it all again:** `studio-cli render scene.json --fresh`, or `fresh: true` on the `scene_render` tool,
+  renders every frame in one pass and leaves the saved pieces alone.
+
+The kit keeps the pieces of up to 12 scenes for 14 days, in `capture-out/studio-render-cache` beside where it runs. A
+scene is known by its title, so two scenes with the same title share one slot: rendering one after the other works, but
+reuses less.
+
 For a computer where the graphics card misbehaves, `STUDIO_RENDER_GPU=0` turns the card off for drawing and encoding,
 `STUDIO_RENDER_WORKERS=<n>` sets the number of tabs, and `STUDIO_RENDER_PROXY=0` skips the footage copies (environment
 variables for the kit, set before starting it).

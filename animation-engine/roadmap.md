@@ -172,7 +172,8 @@ tested **preset** of one of them, never as a one-off script.
   reduced motion (a plain fade).
   Second use: the **Motion Gallery handoff**, where galleries placed one after another share a stage and each image moves
   from its place in one design to its place in the next, on scroll or every few seconds. *Both built in Animation
-  Engine 1.5.58, waiting for release; next for 12a: the flying images keep their 3D tilt instead of flying flat.*
+  Engine 1.5.58. In 1.5.91 the flying images turn in 3D between the two designs' angles (and ease between their
+  perspectives) instead of flattening on the way. 12a is complete.*
 - **12b · Image-sequence player.** Frames on a canvas, played by scroll, hover or time: scroll film, a product turning,
   a garment swinging. Frames come best from Blender (12i). *Built in Animation Engine 1.5.62: the Image Sequence
   element gained **Autoplay loop** and **Drag to turn 360°** beside its two scroll modes; 1.5.63 takes the frames as one zip, which the AI Dev Kit's Blender tool can make from a model.*

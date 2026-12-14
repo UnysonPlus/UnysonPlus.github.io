@@ -779,8 +779,14 @@ Scroll-scrub + Pin by itself, so each design also moves with the scroll during i
 gallery is off screen, while the mouse is over it, and while the browser tab is hidden. Only the gallery on show can be
 reached with the keyboard or a screen reader.
 
-How the images are matched: every picture moves from its exact spot in the current design (its 3D tilt included) to
-its spot in the next design. Only the extras change in place: when the next design shows a picture more than once
+How the images move: every picture flies from its exact spot in the current design to its spot in the next one, and
+it **turns in 3D** on the way. A card tilted round the back of a ring swings round to face you as it lands in a flat
+grid, and a grid card tips over into the fan's angle. The flight also eases from one design's depth (its perspective)
+to the next one's, so nothing jumps where the real cards take over. (From Animation Engine 1.5.91. Before that, the
+pictures kept their start and end shapes but flattened in between.)
+
+How the images are matched: each picture is paired with the same picture in the next design, and only the extras
+change in place. When the next design shows a picture more than once
 (a grid or a marquee repeats your images to fill its slots), the extra copies fade in where they sit, and pictures the
 next design has no slot for fade out. So the more the designs show the same number of images (for a grid, Columns ×
 Rows = your number of images), the more of the change is movement rather than fading.

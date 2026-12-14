@@ -1,13 +1,13 @@
 ---
 sidebar_position: 18
 title: Blender tools
-description: Make 3D for your Unyson+ pages in Blender with your AI agent - a compressed GLB that keeps its named parts for Model Viewer, a seamless looping hero video for a Section background, and a frame set for Image Sequence.
-keywords: [blender, glb, draco, model viewer, exploded view, hero video, background video, loop, image sequence, ai agent]
+description: Make 3D for your Unyson+ pages in Blender with your AI agent - a compressed GLB that keeps its named parts for Model Viewer, a room with its lighting baked in for an Explorable Scene, a seamless looping hero video for a Section background, and a frame set for Image Sequence.
+keywords: [blender, glb, draco, model viewer, baked lighting, lightmap, explorable scene, 3d room, exploded view, hero video, background video, loop, image sequence, ai agent]
 ---
 
 # Blender tools for your pages
 
-The AI Dev Kit runs Blender in the background (no window, no add-on) and turns a model into the files three
+The AI Dev Kit runs Blender in the background (no window, no add-on) and turns a model into the files four
 Animation Engine features need. You ask your AI agent (Claude Code, Cursor and the like; each has its own plan), or
 run one command yourself. The model can come from a Blender script the agent writes, a `.blend` you saved, or a GLB,
 FBX, OBJ, STL, PLY or USD file.
@@ -15,10 +15,11 @@ FBX, OBJ, STL, PLY or USD file.
 | Export | What you get | Where it goes on the page |
 |---|---|---|
 | **Web GLB** (`blender glb`) | A compressed `.glb` that keeps every part's name | [Model Viewer](/animation-engine/model-viewer), and its [Parts tab](/animation-engine/model-viewer#parts-exploded-view-and-glass) to take the model apart |
+| **Baked scene** (`blender glb --bake`) | The same `.glb`, with every light painted into one picture and the cameras kept | [Explorable Scene](/animation-engine/explorable-scene): a room visitors fly through |
 | **Looping hero video** (`blender loop`) | An MP4, a WebM and a poster picture that loop with no jump | A Section's **Background > Video** |
 | **Frame set** (`blender frames`) | A zip of numbered see-through WebP pictures | [Image Sequence](/animation-engine/image-sequence) (drag to turn, scroll, autoplay) |
 
-All three need Blender 4.2 or later on your computer (the kit finds it) and FFmpeg (the kit installs it). The
+All of them need Blender 4.2 or later on your computer (the kit finds it) and FFmpeg (the kit installs it). The
 [live demo](https://demos.unysonplus.com/animation-engine/model-viewer/) shows the first two with one watch model.
 
 ## Web GLB for Model Viewer
@@ -122,6 +123,28 @@ can move it, as the demo does:
 }
 ```
 
+## Baked scene for an Explorable Scene
+
+Add `--bake` to `blender glb` for a room or a place that visitors move through on the page, the
+[Explorable Scene](/animation-engine/explorable-scene) element:
+
+```
+node studio-cli.mjs blender glb cinema.py --bake --no-bake "Screen"
+```
+
+- Every light in the scene (lamps, glowing materials, the sky, the light bouncing off the walls) is rendered once by
+  Blender's Cycles into **one picture** spread over all the solid objects. The page then draws the room with no lights
+  at all, so it runs smoothly on a phone.
+- The **cameras are kept** and become the element's stops, and every object keeps its name for the clickable objects.
+- `--no-bake` lists objects that keep their own material, such as a screen that will play a video. Glass is left out
+  on its own.
+- `--bake-size 1024` makes the lighter file for phones; the default picture is 2048 pixels a side.
+- The preview shows each camera's view the way the page will draw it.
+
+On a graphics card the bake takes seconds: the demo cinema, 102 objects with 48 named seats, takes about 50 seconds
+at full quality and ends up as a 267 KB file. The
+[element's page](/animation-engine/explorable-scene#make-the-scene-in-blender) explains how to set up the cameras and names.
+
 ## Frame set for Image Sequence
 
 `blender frames` turns the model full circle (or plays its own animation) and zips the pictures for the
@@ -140,6 +163,7 @@ node studio-cli.mjs blender frames watch.blend --frames 48 --width 1000 --height
   stays sharp at any size, but it needs WebGL and shows the model the way a browser lights it.
 - **It should look like a render (soft shadows, real reflections) and turn when dragged:** the frame set. Heavier
   (about 1 MB for 60 frames), and only the angles you rendered.
+- **It is a place to walk through (a venue, a showroom, a room):** the baked scene in an Explorable Scene.
 - **It is the backdrop of a section and nobody has to touch it:** the looping video. It plays on every device and
   costs about as much as a large photo.
 
@@ -149,4 +173,5 @@ node studio-cli.mjs blender frames watch.blend --frames 48 --width 1000 --height
   [`blender model` or `blender import`](/kinetic-scenes/blender).
 - Glass made with Blender's transmission shows as faint see-through glass in the video and in Model Viewer, not as
   refracting glass.
+- Baked light does not change on the page, and shiny reflections stay where they were baked.
 - Rendering uses Eevee: about 0.6 seconds a frame at 1920 x 1080 on a mid-range graphics card.

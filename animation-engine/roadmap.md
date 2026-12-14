@@ -234,7 +234,12 @@ tested **preset** of one of them, never as a one-off script.
   click events later. *Added 12 December 2026.* A second worked example, a **stadium**: the whole venue as a 3D
   model, then a flat seat map with a label on each section as the pointer passes, then a click flies the camera down
   into that section, and picking a seat shows the view of the pitch from it (venue, section, seat, view: three camera
-  stops and a seat map the same element draws from the model's named parts).
+  stops and a seat map the same element draws from the model's named parts). *Built in Animation Engine 1.5.88: the
+  new [Explorable Scene](/animation-engine/explorable-scene) element (stops from the model's cameras, by buttons, links
+  or the page's scroll; clickable objects that look from here, fly, show a card, open a link or send an event; videos
+  on surfaces; a lighter phone file) and the kit's `blender glb --bake`, which bakes every light into one picture in
+  seconds ([demo](https://demos.unysonplus.com/animation-engine/explorable-scene/)). The stadium is a recipe on the
+  element's page. 12l is complete.*
 - **12m · Product builder.** A visitor builds a product by clicking its parts, such as a burger: each ingredient drops
   into an open box and stacks up, sauces squeeze on, sides fill a second compartment, an order list keeps a running
   total, and a last button closes the box. Not 3D: each option is a cut-out picture (with a price and a stacking

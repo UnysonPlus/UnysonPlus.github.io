@@ -218,7 +218,12 @@ tested **preset** of one of them, never as a one-off script.
   motion). Baking lighting into textures moves to 12l, the one feature that needs it. 12i is complete.*
 - **12j · The curated effects library.** A short, browsable list in the builder with live previews and a demo page each.
   An effect joins only if it works on a phone, has a reduced-motion version and stays within the
-  [performance budget](/animation-engine/performance#guardrails).
+  [performance budget](/animation-engine/performance#guardrails). *Built in Animation Engine 1.5.93: the
+  [Effects library](/animation-engine/effects-library) opens from the page builder's toolbar with ten effects
+  (Light Path, Particle Vortex, Light Filaments, Particle Words, Black Hole, Drifting Clouds, Exploded View, 3D Flip
+  Cards, Image Trail, Hover Image List). Each card plays a short recording of its demo on hover, states its phone,
+  less-motion and weight checks, and adds its section to the page in one click; themes add more with the
+  `upw_effects_library` filter. 12j is complete, and grows as new effects pass the checks.*
 - **12k · Pointer pictures.** Two effects that bring pictures to the pointer: an **image trail** (moving the mouse drops a
   trail of photos) and a **hover image preview** (pointing at a name in a list or menu slides in its picture). Both need
   a touch version: the trail follows a finger or plays by itself, and the preview shows its picture beside the name. *Built for Animation
@@ -265,7 +270,7 @@ sites), 12e–12g, then 12h, then 12l with the GLB part of 12i, and 12m (it can 
 Decided 25 November 2026: **Phase 9 first, then Phase 7, then Phase 8, then Phase 10.** Phase 9 (the scroll core, in
 place of GSAP) shipped in Animation Engine 1.5.34: see [the scroll core](/animation-engine/scroll-core). Phase 11 (one
 motion core for every module) shipped in Animation Engine 1.5.35 and 1.5.36: see [the motion core](/animation-engine/motion-core).
-Phase 12 (added 9 December 2026) starts with 12a, the loader-to-header-logo handoff.
+Phase 12 (added 9 December 2026) started with 12a, the loader-to-header-logo handoff; **Phase 12 is complete** (14 December 2026, with 12j).
 
 ## Open ideas
 

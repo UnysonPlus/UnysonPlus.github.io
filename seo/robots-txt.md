@@ -91,3 +91,8 @@ The rules travel with the rest of the SEO settings in [Moving settings](./settin
 
 The same tab has a box for shop filter and sort addresses (`?orderby=`, `?filter_…`): keep them out of search
 results, and optionally out of crawling. See [Filtered and sorted pages](./filtered-pages.md).
+
+## Pages for AI agents
+
+The same tab has the switches for `llms.txt` and the Markdown copy of every page, and `robots.txt` gets
+a comment that points AI agents at `llms.txt`. See [Pages for AI agents](./ai-agents.md).

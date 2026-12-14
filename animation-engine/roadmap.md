@@ -247,7 +247,9 @@ tested **preset** of one of them, never as a one-off script.
   each option's picture, price and how it arrives (drops in, using the physics of the Physics element, slides,
   pours), a live summary with the total, and a finish step. With WooCommerce the build goes into the cart as one
   product carrying the chosen options; without it, the summary can be sent through a form. It suits food, cakes, gift
-  boxes, flowers and made-to-order goods. Reduced motion places each part without the drop. *Added 12 December 2026.*
+  boxes, flowers and made-to-order goods. Reduced motion places each part without the drop. *Added 12 December 2026. Built in Animation Engine 1.5.90: the
+  [Product Builder](/animation-engine/product-builder) element (drop with a squash and bounce, float, squeeze, pour,
+  slide or fade; prices signed on the server so the cart total cannot be changed in the browser).*
 
 **Not planned:** drag-and-drop into slots (12m covers building by clicking), live cloth simulation (a Blender frame sequence is lighter and looks
 better), and any effect with no settings to reuse.

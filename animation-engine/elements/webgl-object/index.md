@@ -66,7 +66,32 @@ distance**, **Curve** (bends the wall into a concave arc that hugs the path; 0 =
 Your images face outward on a **ring** and the **camera orbits the centre** as you scroll — a turntable
 reveal, one image swinging to the front after the next. Parameters: **Images**, **Ring radius**, **Camera
 distance** (how far outside the ring the camera sits), **Orbit sweep** (how far around it travels over the
-scroll), **Camera tilt**, **Image size** and **Depth fog**.
+scroll), **Camera tilt**, **Image size** and **Depth fog**. It can also circle a 3D model (below).
+
+### Product Orbit with a 3D model {#product-orbit-with-a-3d-model}
+
+Product Orbit can circle a **real 3D model** instead of, or as well as, the ring of images. Pick a `.glb` or `.gltf`
+file in **3D model** and it stands in the middle of the turntable, lit like a studio product shot: a soft room light
+that metal, glass and gloss reflect, a key light, and a rim light in your secondary colour. As the page scrolls, the
+camera circles it by the **Orbit sweep**, so the visitor sees the front, the side and the back in turn.
+
+<img src="/img/animation-engine/webgl-object/product-orbit-model.webp" alt="Product Orbit with a 3D model: a mint and gold alarm clock in studio light on a dark background, seen from three points around the orbit" width="825" />
+
+- **3D model** (optional): the file. Draco-compressed files work, so the web GLB the [Blender tools](/animation-engine/blender-tools)
+  make (`blender glb`) can go straight in. When a model is set, **Images** become optional: add some to ring them
+  around the model, or leave them out for the model alone.
+- **Model size**: the model's longest side, in the same units as the ring radius (default 1.8). Every model is
+  centred and scaled to this, whatever units it was made in.
+- **Model spin**: turns the model slowly on its own, on top of the scroll orbit (0 = still, the default).
+- **Ring radius**, **Camera distance**, **Orbit sweep**, **Camera tilt**, **Image size** and **Depth fog** work as
+  above. With a model alone, the camera sits at the ring radius plus the camera distance, so lower the distance to
+  come closer. A **Depth fog** of 0 keeps the model crisp.
+
+The model loader (about 50 KB) is fetched only when a Product Orbit has a model, and it uses the same copy of
+three.js as every other WebGL Object preset. For visitors who ask for less motion the element draws one still view
+of the model; set a **Poster** to show a picture instead. Phones get the lower resolution and the off-screen pause
+of every WebGL scene. To turn a model by dragging rather than by scrolling, or to take it apart into its parts, use
+[Model Viewer](/animation-engine/model-viewer).
 
 All three scenes share the same foundation — the element's Three.js renderer, the per-page WebGL budget, the
 mobile/low-power throttle and the poster/CSS fallback — so they degrade gracefully and respect reduced motion.

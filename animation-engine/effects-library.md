@@ -2,7 +2,7 @@
 sidebar_position: 2.5
 title: Effects library
 description: A short, curated list of ready-made WordPress animation effects in the Unyson+ page builder - each with a moving preview, a live demo and one-click Add to page, and each checked to work on a phone, respect reduced motion and stay within the performance budget.
-keywords: [effects library, wordpress animation effects, ready-made effects, page builder, particle effects, shader background, flip card, image trail, exploded view, reduced motion, performance budget]
+keywords: [effects library, product orbit 3d model, image ripple, painted highlight, wordpress animation effects, ready-made effects, page builder, particle effects, shader background, flip card, image trail, exploded view, reduced motion, performance budget]
 ---
 
 # Effects library
@@ -27,7 +27,7 @@ passes them:
 
 1. Edit a page with the page builder. The Animation Engine extension must be active.
 2. In the builder's toolbar, next to the other tools, click **Effects library**.
-3. Pick a category at the top (Scroll, Particles, Text, Backgrounds, Interactive, Pictures) or keep **All**.
+3. Pick a category at the top (Scroll, Particles, Text, Backgrounds, Interactive, Pictures, 3D) or keep **All**.
 4. Point at a card, or move to it with the keyboard, to play its preview.
 5. Press **Demo** to see it live on its demo page, or **Docs** for its full options.
 6. Press **Add to page**. The effect is added as a new section at the end of the page, with its colours and settings
@@ -35,8 +35,10 @@ passes them:
 7. Close the library (the × button, Esc, or a click outside it), move the new section where you want it, and change
    its text and options like any other element.
 
-Effects with an **Add your pictures** badge (Image Trail, Hover Image List) are added without pictures: open the
-element and choose your own. The library never copies the demo site's photos into your page.
+Effects with an **Add your pictures** badge (Image Trail, Hover Image List, Image Ripple, Liquid Image, Gallery
+Handoff) are added without pictures: open the element and choose your own. **Product Orbit 3D** carries an **Add your
+3D model** badge: open the WebGL Object and pick your `.glb` file in **3D model**. The library never copies the demo
+site's photos or models into your page.
 
 If an effect needs an element that is not active on your site, its card is dimmed and its **Add to page** button is
 turned off.
@@ -53,6 +55,13 @@ turned off.
 | [Drifting Clouds](/animation-engine/webgl-object) | Backgrounds | A band of slowly rolling clouds | Lower resolution, paused off screen | One still frame | Medium |
 | [Exploded View](/animation-engine/interactive-reveal) | Interactive | A product that comes apart into labelled layers on hover (uses the bundled demo gadget) | Opens with a tap | Shown already apart | Light |
 | [3D Flip Cards](/animation-engine/flip-card) | Interactive | Three cards that turn over on hover | Turns over with a tap | A quick fade | Light |
+| [Painted Highlight](/animation-engine/painted) | Text | A heading whose key words get a real marker stroke painted behind them as they come into view | The same stroke, sized to the words | The stroke shown already painted | Light |
+| [Watercolour Wash](/animation-engine/painted) | Text | A soft watercolour wash that spreads behind a whole block of text | The wash fits the smaller block | The wash shown already painted | Light |
+| [Letter Push](/animation-engine/physics) | Interactive | A heading whose letters lean and slide away from the pointer, then spring back | Follows a finger | The letters stay still | Light |
+| [Image Ripple](/animation-engine/webgl-object) | Pictures | A photo that ripples like water under the pointer | Ripples follow a finger; lower resolution | The photo, still | Medium |
+| [Liquid Image](/animation-engine/webgl-object) | Pictures | A photo that smears like liquid paint behind the pointer and settles back | Follows a finger; lower resolution | The photo, still | Medium |
+| [Gallery Handoff](/animation-engine/motion-gallery) | Pictures | One set of photos that flies from a 3D ring into a wave grid, then a fan, as the page scrolls | Each design fits the screen | Each design shown at rest, no flights | Light |
+| [Product Orbit 3D](/animation-engine/webgl-object#product-orbit-with-a-3d-model) | 3D | Your 3D model in studio light, with the camera circling it as the page scrolls | Lower resolution, paused off screen | One still view of the model | Medium |
 | [Image Trail](/animation-engine/image-trail) | Pictures | A pointer trail of your photos | Follows a finger, or plays by itself | A few still pictures | Light |
 | [Hover Image List](/animation-engine/hover-image-list) | Pictures | A list of names whose pictures slide in on hover | Each picture beside its name | Pictures appear without sliding | Light |
 
@@ -74,11 +83,11 @@ filter, so a theme or extension can add its own effects or remove some. Each ent
 |---|---|
 | `id` | A unique slug. The preview is looked up as `static/img/effects-library/<id>.webm` and `<id>.jpg` in the Animation Engine, unless you give `preview` / `poster` URLs yourself. |
 | `title`, `desc` | The card's name and one-line description. |
-| `cat` | One of `scroll`, `particles`, `text`, `backgrounds`, `interactive`, `pictures`. |
+| `cat` | One of `scroll`, `particles`, `text`, `backgrounds`, `interactive`, `pictures`, `3d`. |
 | `demo`, `docs` | Links for the Demo and Docs buttons. |
 | `phone`, `reduced` | What the effect does on a phone and for visitors who ask for less motion. Fill both: that is the rule for joining the list. |
 | `weight` | `light`, `medium` or `heavy`. |
-| `needs` | Optional. `images` shows the **Add your pictures** badge. |
+| `needs` | Optional. `images` shows the **Add your pictures** badge, `model` the **Add your 3D model** badge. |
 | `items` | The builder section to add: `{ type: 'section', _items: [ { type: 'column', width: '1_1', _items: [ { type: 'simple', shortcode, atts } ] } ] }`. Every element and layout item gets a fresh `unique_id` when added. |
 
 ```php

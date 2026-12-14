@@ -223,7 +223,9 @@ tested **preset** of one of them, never as a one-off script.
   (Light Path, Particle Vortex, Light Filaments, Particle Words, Black Hole, Drifting Clouds, Exploded View, 3D Flip
   Cards, Image Trail, Hover Image List). Each card plays a short recording of its demo on hover, states its phone,
   less-motion and weight checks, and adds its section to the page in one click; themes add more with the
-  `upw_effects_library` filter. 12j is complete, and grows as new effects pass the checks.*
+  `upw_effects_library` filter. 12j is complete, and grows as new effects pass the checks. Animation Engine 1.5.94
+  added seven more (Painted Highlight, Watercolour Wash, Letter Push, Image Ripple, Liquid Image, Gallery Handoff and
+  Product Orbit 3D), for seventeen, with a 3D category.*
 - **12k · Pointer pictures.** Two effects that bring pictures to the pointer: an **image trail** (moving the mouse drops a
   trail of photos) and a **hover image preview** (pointing at a name in a list or menu slides in its picture). Both need
   a touch version: the trail follows a finger or plays by itself, and the preview shows its picture beside the name. *Built for Animation
@@ -274,9 +276,10 @@ Phase 12 (added 9 December 2026) started with 12a, the loader-to-header-logo han
 
 ## Open ideas
 
-- **Product Orbit with a real 3D model.** The [WebGL Object](/animation-engine/webgl-object) Product Orbit scene orbits a
-  ring of images today. A variant could orbit a real glTF / GLB model through [Model Viewer](/animation-engine/model-viewer)
-  instead.
+No open ideas right now. The last one, **Product Orbit with a real 3D model**, is built in Animation Engine 1.5.94:
+the [WebGL Object](/animation-engine/webgl-object#product-orbit-with-a-3d-model) Product Orbit scene now takes a GLB
+or glTF model (Draco works), lights it like a studio product shot and orbits it as the page scrolls, with or without
+the ring of images around it.
 
 ## How a plan gets here
 

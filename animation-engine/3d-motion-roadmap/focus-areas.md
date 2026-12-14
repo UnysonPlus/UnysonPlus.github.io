@@ -92,9 +92,10 @@ planes — never a scene you travel *through*.
 **What shipped.** ✅ Rather than a separate element, the scenes ship as scroll-driven **presets of
 [WebGL Object](/animation-engine/webgl-object)**, reusing its Three.js renderer: **Image Tunnel** (fly
 through a tunnel of images), **Gallery Dolly** (glide past a curved gallery wall) and **Product Orbit**
-(orbit a ring of images). You drop in your own media, pick a scene and tune a few knobs; the camera is
-driven by scroll. Next: a WebGL design for the [Motion Gallery](/animation-engine/motion-gallery), for real
-lighting and reflections across its card layouts (🚧 in progress).
+(orbit a ring of images, or [a real 3D model](/animation-engine/webgl-object#product-orbit-with-a-3d-model)). You
+drop in your own media, pick a scene and tune a few knobs; the camera is driven by scroll. The
+[Motion Gallery](/animation-engine/motion-gallery) has WebGL designs too ✅: 33 of its layouts can draw with real
+lighting and reflections.
 
 :::warning[Performance is part of the design]
 Real WebGL is reserved for one hero moment per page, always with a static image fallback, reduced-

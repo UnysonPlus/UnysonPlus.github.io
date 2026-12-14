@@ -184,8 +184,10 @@ tested **preset** of one of them, never as a one-off script.
   them). 12c is complete.*
 - **12d · Particle engine.** Emitters, shapes and forces, with your own images as particles: vortex, halo, dandelion,
   light filaments, an image storm. *Built in Animation Engine 1.5.78: the new
-  [Particle Effects](/animation-engine/particle-effects) element, with those five effects plus embers and words.* Next for 12d: **particles that follow a path on scroll**, a stream
-  of light that leads the visitor down the page.
+  [Particle Effects](/animation-engine/particle-effects) element, with those five effects plus embers and words.* In 1.5.92 the
+  [Light Path](/animation-engine/particle-effects#light-path-a-stream-of-light-down-the-page) effect added
+  **particles that follow a path on scroll**: a stream of light whose head leads the visitor down the page. 12d is
+  complete.
 - **12e · Shader backgrounds.** New WebGL Background presets: pixel-grid glow, black hole, clouds.
   The same part then works on **any photo or video** as *image shaders*: **fluid** (the pointer stirs the picture),
   **ripple** (rings push its pixels outward) and **halftone** (it is redrawn as dots). *Built in Animation Engine

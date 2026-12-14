@@ -2,20 +2,20 @@
 sidebar_position: 11.3
 title: Particle Effects
 slug: /particle-effects
-description: Seven particle effects for WordPress — a vortex, a halo, a dandelion in the wind, light filaments, a storm of your own pictures, embers, or your words drawn in dots. They react to the pointer and the scroll.
+description: Eight particle effects for WordPress — a vortex, a halo, a dandelion in the wind, light filaments, a storm of your own pictures, embers, your words drawn in dots, or a path of light that leads visitors down the page as they scroll.
 ---
 
 # Particle Effects
 
-**Particle Effects** fills an area with hundreds of moving particles that react to the visitor: they step aside for the pointer and spring back, spin up as the page scrolls, or scatter as they leave the screen. There are seven effects, and any of them can stand **on its own** or sit **behind a Section's** text and buttons.
+**Particle Effects** fills an area with hundreds of moving particles that react to the visitor: they step aside for the pointer and spring back, spin up as the page scrolls, or scatter as they leave the screen. There are eight effects, and any of them can stand **on its own** or sit **behind a Section's** text and buttons.
 
-See all seven on the **[live demo page](https://demos.unysonplus.com/animation-engine/particle-effects/)**.
+See them all on the **[live demo page](https://demos.unysonplus.com/animation-engine/particle-effects/)**.
 
 ## Where to find it
 
 Builder palette → **Animation Engine** → **Particle Effects**. It needs the Animation Engine extension, version 1.5.78 or later.
 
-## The seven effects
+## The eight effects
 
 | Effect | What it looks like | Its own options |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ Builder palette → **Animation Engine** → **Particle Effects**. It needs the 
 | **Image Storm** | Your own pictures circling in depth. | **Pictures**, **Picture size**, **Rounded corners**. |
 | **Embers** | Glowing specks drifting across. | **They drift**: up, down, left or right. |
 | **Words** | Your words drawn in particles that fly in from every side. | **Words** (Enter for a new line), **Weight**. Uses the font of your headings. |
+| **Light Path** | A stream of light flowing along a path down the section; its bright head follows the scroll. | **Path**, **Bends**, **Swing**, **Your own path**, **Behind the head**, **Stream width**, **Show the way ahead**. See [Light Path](#light-path-a-stream-of-light-down-the-page). |
 
 <img src="/img/animation-engine/particle-effects/effect.png" alt="The Effect tab of the Particle Effects element" width="825" />
 
@@ -36,6 +37,35 @@ Every effect also has:
 | **Amount (%)** | 100 | 20–200. How many particles. |
 | **Particle size** | 1 | 0.4–3. |
 | **Speed** | 1 | 0–3. 0 stands still (the pointer still moves it). |
+
+## Light Path: a stream of light down the page
+
+**Light Path** (Animation Engine 1.5.92 or later) draws a path down the element and sends a stream of glowing
+particles along it. Its bright head **follows the scroll**: it always sits on the furthest point of the path that has
+reached the middle of the screen, so as the visitor scrolls, the light runs ahead of them down the page, from one
+heading to the next. Scrolling back up draws it back.
+
+Use it behind a tall Section (**Style › Placement › Behind the section**), with your content on top: a story told in
+steps, a timeline, a long landing page.
+
+<img src="/img/animation-engine/particle-effects/light-path-grow.webp" alt="A wave-shaped light path: the lit stream above, its bright head at the middle of the screen, a faint line where it has not been yet" width="825" />
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| **Path** | Wave | **Wave** (smooth bends from side to side), **Zigzag** (sharp turns), **Loops** (it curls into a loop at each bend), **Straight down**, or **Your own path**. |
+| **Bends** | 3 | 1–8. How many times it swings from side to side on the way down. |
+| **Swing (% of the width)** | 30 | 5–45. How far it swings from the middle. |
+| **Your own path** | empty | Only for **Your own path**: the `d` of an SVG path, drawn from the top down, in numbers from 0 to 100 across and down. It is stretched to fit the element. Example: `M50 0 C90 25 10 50 50 75 S90 100 50 100`. Only path characters are kept. |
+| **Behind the head** | The whole way lights up | **The whole way lights up** keeps the path lit from the top to the head. **A tail, like a comet** lights only a short tail behind it. |
+| **Stream width (px)** | 18 | 2–80. How wide the stream of particles is near the head. Phones use 70% of it. |
+| **Show the way ahead** | Yes | A faint line where the light has not been yet. |
+
+<img src="/img/animation-engine/particle-effects/light-path-comet.webp" alt="The comet version: only a short tail of light behind the head" width="825" />
+
+The head glides to its place, so it never jumps with the scroll wheel. **Amount**, **Particle size**, **Speed**, the
+colors, **Glow** and the **Pointer** reaction work as for the other effects. The Scroll reaction **It scatters as it
+leaves the top** fades the path as the section leaves. **Reduced motion:** the whole path is drawn lit, standing still.
+Draw your own path from the top down: the head follows the path in the order it was drawn.
 
 ## Reactions tab
 

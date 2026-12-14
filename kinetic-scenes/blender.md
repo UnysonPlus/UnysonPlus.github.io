@@ -17,6 +17,10 @@ brings the result into your scene in one of two ways:
 | **A 3D model** (`blender_model`) | A glTF model (GLB) in a 3D layer. It turns, lights and moves **live** on your page and in video, with the 3D presets (orbit, spin, camera push…). | Products, logos in 3D, objects, characters' props, anything you'd like to spin and light. |
 | **A rendered shot** (`blender_render`) | An animated shot rendered with a **transparent background** to a video, laid over your scene as footage. | Simulations, particles, smoke, liquids, cloth, a camera flying through a scene: anything a 3D model can't carry. |
 
+For a **WordPress page** rather than a scene, the same tools make a compressed GLB that keeps its named parts (for
+Model Viewer), a looping hero video for a Section background, and a frame set for Image Sequence: see
+[Blender tools for your pages](/animation-engine/blender-tools).
+
 ## How it works
 
 1. **The agent writes the Blender Python** (Blender's own scripting language) that builds the object or the shot:

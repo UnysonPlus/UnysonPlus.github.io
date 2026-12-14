@@ -208,7 +208,11 @@ tested **preset** of one of them, never as a one-off script.
   Sculta, a small free 3D modeller for AI agents.*
 - **12i · Blender tools.** From the Kinetic Scenes kit's Blender tools, three exports with a matching WordPress import:
   a compressed GLB with named parts, a frame sequence (WebP, uploaded as a zip) for 12b, and a looping hero video.
-  *The frame sequence is built (`blender frames`); the GLB and the video are next.*
+  *Built: the frame sequence (`blender frames`), and in Animation Engine 1.5.86 the
+  [web GLB and the looping hero video](/animation-engine/blender-tools) (`blender glb`: Draco + WebP, every part's name
+  kept for Model Viewer's Parts tab, decoded with a copy shipped in the plugin; `blender loop`: spin, sway or the model's
+  own animation, MP4 + WebM + poster for a Section background, which now shows the poster to visitors who ask for less
+  motion). Baking lighting into textures moves to 12l, the one feature that needs it. 12i is complete.*
 - **12j · The curated effects library.** A short, browsable list in the builder with live previews and a demo page each.
   An effect joins only if it works on a phone, has a reduced-motion version and stays within the
   [performance budget](/animation-engine/performance#guardrails).

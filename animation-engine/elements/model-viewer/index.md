@@ -69,6 +69,10 @@ several pieces (a strap with its buckle) moves as one if those pieces sit under 
 To see the names inside a model, turn on **Show part names**, open the page while signed in, and look in the
 browser console (F12): it lists every part and material name.
 
+The AI Dev Kit's [`blender glb`](/animation-engine/blender-tools#web-glb-for-model-viewer) exports a model this way
+from Blender: it keeps every name, compresses the file, lists the parts it found (the names to type in the rows below)
+and warns about parts still carrying Blender's default names.
+
 ### Exploded view
 
 | Option | What it does |
@@ -119,6 +123,10 @@ Hotspot positions (and normals) are the `x y z` values from the free model edito
 ## Performance & accessibility
 
 - **Loads only when used** — the model-viewer library (which bundles its own Three.js) is enqueued only on pages with a Model Viewer.
+- **Compressed models:** Draco-compressed GLBs (geometry often 5 to 10 times smaller) are decoded with a copy of the
+  decoder shipped with the Animation Engine (1.5.86+), downloaded only when a model needs it, so the page never calls a
+  third-party server for it. [`blender glb`](/animation-engine/blender-tools) makes them. A site can point it elsewhere
+  with the `fw_shortcode_model_viewer_draco_location` filter (a folder URL ending in `/`).
 - **Poster image** shows while the model streams, and as a fallback when 3D isn't supported or reduce-motion is on.
 - **Reduced motion:** auto-rotate is disabled automatically.
 - **AR** appears as a "View in your space" button on supporting phones (WebXR / Scene Viewer / Quick Look).

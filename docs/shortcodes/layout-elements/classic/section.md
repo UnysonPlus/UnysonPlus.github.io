@@ -217,7 +217,7 @@ Browsers and screen readers understand a page through **landmark** elements — 
 </table>
 
 - **Text Alignment** — sets the CSS `text-align` for all content in this section — headings, paragraphs and buttons inherit it together. *Inherit* forces nothing.
-- **Background** — a `background-pro` control with stacking color, gradient, image and video layers (overlay over image over gradient over color). Image attachment *Fixed* gives a parallax effect; video renders muted and looping with an optional poster/fallback.
+- **Background** — a `background-pro` control with stacking color, gradient, image and video layers (overlay over image over gradient over color). Image attachment *Fixed* gives a parallax effect; video renders muted and looping with an optional poster/fallback. Visitors whose device asks for reduced motion see the poster instead of the video (no video is downloaded for them), or the video's first frame, paused, when no poster is set; so always set a poster. A seamless looping video of a 3D model can be made in Blender with the AI Dev Kit: see [Blender tools](/animation-engine/blender-tools#looping-hero-video-for-a-section-background).
 - **Background Pattern** — an optional decorative pattern layer painted behind the content (from the Background Patterns library).
 - **Top / Bottom Shape Divider** — an SVG-shaped edge (tilt / curve / wave / triangle) at the section's top and/or bottom, each with its own color, height and horizontal flip.
 - **Top Spacing / Bottom Spacing** — vertical breathing room above / below the section content.

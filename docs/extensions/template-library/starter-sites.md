@@ -45,6 +45,9 @@ active.)
 - **Links are put right.** Links between the imported pages, menu links, buttons and pictures all point to your site.
 - **The look and the header and footer change your whole site**, not only the new pages. That is why they are not ticked
   when you add to a site.
+- **The logo and site icon come with the header.** When the Starter Site has them, they also become WordPress's own
+  Custom Logo and Site Icon (the picture in the browser tab), the same as saving them in Theme Settings. Undo puts
+  back what you had.
 - **Contact forms send to you**: a form that had a recipient comes in without one, so it uses your site's admin email.
 - **Theme Builder layouts** come in switched off (unless you start fresh), so your header does not change by surprise.
 

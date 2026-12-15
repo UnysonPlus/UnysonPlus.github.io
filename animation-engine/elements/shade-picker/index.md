@@ -12,6 +12,8 @@ keywords: [shade picker, product colour picker, product color swatches, wordpres
 
 You take **one photo**, not one for each colour, and you type the colours in.
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/shade-picker/)**: a sofa in two rooms and a lipstick.
+
 <img src="/img/animation-engine/shade-picker/spread.webp" alt="A living room photo with the sofa recoloured teal and the wall pale mint, the name of the shade and six colour buttons beside it" width="800" />
 
 ## Where to find it

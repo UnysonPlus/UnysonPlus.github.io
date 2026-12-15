@@ -753,8 +753,11 @@ Every design shares the same surrounding controls, so switching design keeps you
   design's options. **Stage Overflow** is **Clip to stage** (the default) or **Spill**, which shows fanned or
   oversized cards in full beyond the stage (it only changes what's visible, so leave room around the
   gallery). Leave **Stage Background** empty for a transparent stage.
-- **Use as Section Background** — fill the parent Section behind its content; the gallery then
-  auto-runs and stays non-interactive.
+- **Use as Section Background** — fill the parent Section, edge to edge, behind its content; the gallery then
+  auto-runs and stays non-interactive. Place the gallery in the same Section as your text, give the Section a
+  **Min Height** (Stage Height no longer applies), and lower **Brightness** on the gallery's **Effects** tab
+  (about 35%) so the text stays easy to read. A long **Loop Duration** keeps the movement calm.
+  Every [design demo page](https://demos.unysonplus.com/motion-gallery/) has a live example, such as [Mosaic Marquee as a background](https://demos.unysonplus.com/motion-gallery/mosaic-marquee/#as-background). Scroll Choreography only changes while a pinned gallery is scrolled, so as a background it stays still.
 
 ## Handoff: one gallery turning into the next
 

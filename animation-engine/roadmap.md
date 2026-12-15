@@ -281,6 +281,9 @@ the [WebGL Object](/animation-engine/webgl-object#product-orbit-with-a-3d-model)
 or glTF model (Draco works), lights it like a studio product shot and orbits it as the page scrolls, with or without
 the ring of images around it.
 
+Added after Phase 12: the [Shade Picker](/animation-engine/shade-picker) (Animation Engine 1.5.97), which shows one
+product photo in every colour the product comes in by recolouring the photo itself.
+
 ## How a plan gets here
 
 New work arrives from three places: a comparison like the one above, real use (an AI agent that meets a motion the

@@ -29,7 +29,8 @@ the **Short Links** card, press **Download**, then **Activate**, and open **Unys
 
 1. Go to **Unyson+ → Short Links → Add New**, or use **+ New → Short Link** in the admin bar, or the
    **Quick Add Short Link** box on the Dashboard.
-2. Paste the **Destination URL**. `mailto:`, `tel:` and `sms:` links work too.
+2. Paste the **Destination URL**. The box grows so a long address shows in full, and line breaks in a
+   pasted one are removed. `mailto:`, `tel:` and `sms:` links work too.
 3. Type a **Short link** slug, or press **Generate** for a random one. Availability is checked as you
    type, and a slug that is taken, reserved by WordPress, or already the address of one of your posts
    or pages is refused, so a short link can never hide your content.

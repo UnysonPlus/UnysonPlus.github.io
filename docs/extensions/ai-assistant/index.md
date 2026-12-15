@@ -472,6 +472,17 @@ the waiting one, so you never see "0.1.48 to 0.1.49" and "0.1.48 to 0.1.50" side
 wrong one. The same goes for a PHP file in the child theme: a newer change to the same file replaces the
 waiting one. Requests for different themes, plugins or files still wait side by side.
 
+**Install all** (since 1.0.73). When two or more changes are waiting, the notice also has an **Install all**
+button, so a change made of several files takes one click:
+
+- It installs exactly the changes listed on the page you are looking at. One that arrives after the page
+  opened is left waiting, so nothing goes in that you have not seen.
+- It works through them oldest first, with plugin packages last.
+- If one fails, it stops there, says which and why, and leaves the rest waiting. Fix or discard that one,
+  then press it again.
+
+To approve only some of them, use each item's own **Install** or **Discard**.
+
 **Kinetic Scenes.** Export the scene for the web (*Kinetic Scenes → Export → For a web page*) with the
 base address the tool gives, `https://<your site>/wp-content/uploads/unysonplus/scenes/<name>/`, so
 its links point to where it will live. Then send the export folder as a `.zip`. Only data and media files

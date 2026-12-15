@@ -42,6 +42,43 @@
       ]
     },
     {
+      "id": "cartoon-stories",
+      "title": "Cartoon story videos",
+      "goal": "Short stories told by simple cartoon characters: flat shapes with thick outlines that talk, change pose and use props while a voice tells the story. The voice, captions, talking mouths, blinking and pose changes are already in Kinetic Scenes (mascots); what is missing is the drawing, and a quick way to reuse it.",
+      "tasks": [
+        {
+          "id": "cartoon-trial",
+          "title": "A 10-second trial",
+          "detail": "One original character drawn in code (SVG) in three or four poses, talking on a voice-over, with a prop and a change of scene. It decides whether drawings made this way look good enough for a whole video, before anything else here is built.",
+          "status": "planned"
+        },
+        {
+          "id": "cartoon-first-story",
+          "title": "The first full cartoon story",
+          "detail": "A complete vertical video of 45 to 60 seconds made in this style. It shows which poses, faces and props a story really needs.",
+          "status": "planned"
+        },
+        {
+          "id": "cartoon-cast",
+          "title": "A small cast to reuse",
+          "detail": "Our own characters, each with the same set of poses and faces (sitting, standing, pointing, worried, cheering, side view), plus common props and furniture, saved so the next video starts from them instead of from a blank page.",
+          "status": "planned"
+        },
+        {
+          "id": "cartoon-joints",
+          "title": "Arms and legs that bend",
+          "detail": "Joints for a character: turn a part around a chosen point, and let one part carry another (the hand follows the arm). Until then every pose is its own picture. Built only if the trial and the first story show that changing pictures is not enough.",
+          "status": "planned"
+        },
+        {
+          "id": "cartoon-style",
+          "title": "A Cartoon story style in the Studio",
+          "detail": "The look as a ready style beside Stick figure and Whiteboard (plain background, handwritten captions, a timeline that slides along), for people and for AI agents, with its guide page.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
       "id": "motion-skills-ideas",
       "title": "Small additions from the motion-skills review",
       "goal": "Small, useful pieces found while comparing Kinetic Scenes with the agent skills and tools in a public list of motion-design tools (2026-11-27). Most of what that list offers Kinetic Scenes already has; these are the gaps.",

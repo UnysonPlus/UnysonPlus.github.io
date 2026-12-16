@@ -81,7 +81,8 @@ starts on one of that reel's moments, so the new video is paced the same way.
 ## Use it
 
 **In the Studio:** open the file with **File › Open…**, or paste it in the **Scene file** tab or under **File › From
-ChatGPT or Gemini…**. A picture named by its file name shows a stand-in: click it to choose the picture.
+ChatGPT or Gemini…**. A picture named by its file name shows a stand-in: select its
+row in the timeline and use **Replace image**. (Under **From ChatGPT or Gemini…** the app asks for your pictures.)
 
 **From the AI Dev Kit's command line**, which also takes pictures from your folder, a rhythm and music:
 

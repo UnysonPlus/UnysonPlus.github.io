@@ -76,7 +76,8 @@ Put `*asterisks*` round the one or two words of a `text` that matter most: they 
 ### Pictures
 
 `image` is an `https` address of a picture that really exists, or the file name of a picture the person has
-(`"coffee.jpg"`). A file name shows a stand-in, and the person clicks it to choose their picture. **Never make up a
+(`"coffee.jpg"`). For a file name,
+the app asks the person for that picture when they paste your answer, so ask which photos they have and use those names. **Never make up a
 picture's address.** Without pictures, use headline, list and proof beats: the app adds moving shapes in the brand's
 colours behind the words.
 

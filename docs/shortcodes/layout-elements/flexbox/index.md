@@ -70,7 +70,7 @@ smaller one).
 
 | Option | What it does |
 | --- | --- |
-| **Background** (`background`) | Colour, gradient, image and video layers (they stack: image over gradient over colour). Image "Fixed" gives parallax; video renders muted + looping with a poster fallback. |
+| **Background** (`background`) | Colour, gradient, image and video layers (they stack: image over gradient over colour). Image "Fixed" gives parallax; video renders muted + looping with a poster fallback. For a large video, **Loading** shows the poster first, then a progress ring, then plays it or offers a play button ([how it works](/animation-engine/cinematic-hero-video#the-hero-poster-progress-play)). |
 | **Border / Box Style** (`border_preset`) | A reusable box style — border, corners, shadow and an optional background fill with a hover state. Manage presets in Theme Settings → Styling → Borders. |
 | **Backdrop Blur (Glass)** (`backdrop_blur`) | Blur whatever shows through the box — the frosted-glass effect. |
 | **Min Height** (`min_height`) | A minimum height for the box. |

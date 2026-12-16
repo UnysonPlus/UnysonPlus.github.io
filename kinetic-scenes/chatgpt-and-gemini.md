@@ -13,6 +13,8 @@ plan.
 
 <img src="/img/kinetic-scenes/chat-ai-step.png" alt="The Make it with ChatGPT or Gemini step: what the video is about, its format and length, a Copy the request button, and a box for the AI's answer" width="660" />
 
+**See it done:** [Tutorial: a 30-second reel from one message](./tutorial-ai-reel.md).
+
 ## How to do it
 
 1. Open [Kinetic Scenes](https://kinetic-scenes.unysonplus.com/) and choose **An answer from ChatGPT or Gemini** in the
@@ -60,8 +62,10 @@ Stay in the same chat and say what you want: *"a stronger first line"*, *"make i
 
 ## Your pictures
 
-If the AI names a picture you have (`coffee.jpg`), the video shows a stand-in with that name. Click it and choose the
-picture from your computer. You can also give the AI the web address of a picture that is already online.
+Tell the AI the file names of your pictures (`coffee.jpg`). When you paste an answer that uses them, a third step, **Add
+your pictures**, asks for each one. You can select them all at once: they find their places by name. They stay in your
+browser. A picture you skip shows a stand-in with its name; to change it later, select its row in the timeline and use
+**Replace image**. You can also give the AI the web address of a picture that is already online.
 
 ## Limits
 

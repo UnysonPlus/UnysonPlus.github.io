@@ -188,6 +188,10 @@ There is no enable toggle for video, deliberately. PHP recomputes `enabled` from
 Blocks never reach that recompute, so this control derives the flag on every change. Without that, the block path would produce exactly the dishonest value the PHP goes out of its way to prevent.
 :::
 
+:::note[Video `loading` and `control_position`]
+`video.loading` is `auto` (default), `progress` or `click`; `video.control_position` is `bottom-right` (default), `bottom-left`, `bottom-center` or `center`. They apply to uploaded MP4 / WebM files: the poster shows first, the file downloads after the page with a progress ring, then it plays by itself or waits for a click. See [Cinematic 3D hero video](/animation-engine/cinematic-hero-video#the-hero-poster-progress-play).
+:::
+
 :::note[Every write spreads over the complete default shape]
 Element views read deep paths like `image/size/selected` directly, so a value missing a branch renders wrongly rather than erroring. The control merges over the full defaults on every change rather than patching in place.
 :::

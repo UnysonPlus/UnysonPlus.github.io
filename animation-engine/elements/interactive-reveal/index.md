@@ -58,6 +58,11 @@ Labelled pins over the reveal (e.g. *"Neodymium driver"*) that fade in once the 
 
 Plus **Aspect ratio** (Square 1:1 by default, Landscape 4:3, Wide 16:9, Portrait 3:4 or **Free height**; ignored for Section background), **Height** (520 px by default — used only with *Free height*), **Max width** (0 = full width), **Alignment** and **Background**.
 
+## Advanced tab
+
+*Needs Animation Engine 1.6.8 or later.* CSS ID, CSS class, Custom CSS (write `selector` for this element) and position, as on
+the other elements. The **Effects** tab (opacity, shadow, outline, transform, filters) applies to the whole element too.
+
 ## Reveal Packs
 
 Frames and layer sets can pile up fast, so Interactive Reveal can pull its layers from a **Reveal Pack** — a folder under `wp-content/uploads/unysonplus/reveal/` that **never touches the Media Library**.

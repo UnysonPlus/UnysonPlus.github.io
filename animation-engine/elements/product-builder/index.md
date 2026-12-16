@@ -133,6 +133,11 @@ The browser never decides what a build costs. The element prints its prices with
 | **Bounce** | How much a part squashes and bounces when it lands. 0 just lands. |
 | **Speed** | 1 is normal; 2 twice as fast. |
 
+## Advanced tab
+
+*Needs Animation Engine 1.6.8 or later.* CSS ID, CSS class, Custom CSS (write `selector` for this element) and position, as on
+the other elements. The **Effects** tab (opacity, shadow, outline, transform, filters) applies to the whole element too.
+
 ## Phones and reduced motion
 
 On a phone the panel goes below the stage, and the stage **stays at the top of the screen** while the visitor scrolls through the choices, so every part is seen landing. If your theme has a sticky header, set the CSS variable `--pb-top-narrow` (default 72px; `--pb-top` on wide screens, default 90px) on the element in its Custom CSS to leave room for it.

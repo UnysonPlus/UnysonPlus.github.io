@@ -6,7 +6,7 @@ slug: /image-sequence
 
 # Image Sequence
 
-Scrub through a sequence of frames as the visitor scrolls — the **product-reveal** effect (a 3D object or product spinning/assembling as you scroll). Frames are preloaded and drawn to a `<canvas>`.
+Scrub through a sequence of frames as the visitor scrolls — the **product-reveal** effect (a 3D object or product spinning/assembling as you scroll). Frames load as they are needed and are drawn to a `<canvas>`.
 
 :::tip[Try it live]
 Play with every option — frames, mode, scroll length, direction, fit and background — in the **[interactive playground ⚡](./playground.mdx)** (it scrubs a real preloaded frame set on a canvas, exactly like the runtime).
@@ -46,6 +46,16 @@ used; delete it and its frames go too.
 If something is wrong with the zip, the element says what in the page builder; visitors see nothing in its place. On a
 multisite network, the network admin may need to add `zip` to **Network Settings → Upload file types**.
 
+### Lighter frames for phones
+
+*Needs Animation Engine 1.6.8 or later.*
+
+A phone shows the sequence much smaller, so it does not need the full pictures. Make a second zip of the same sequence with
+smaller pictures, with fewer of them, or both, and upload it to **Lighter frames for phones**. Screens up to 767 px wide
+load that set and never download the big one. Leave it empty and phones use the main frames.
+
+As a guide, a 293-picture sequence of 8.4 MB became 3.0 MB for phones with every second picture at 540 px wide.
+
 ### Make the frames in Blender
 
 With the AI Dev Kit and [Blender](https://www.blender.org) 4.2 or later (free), one command turns a 3D model full circle
@@ -81,10 +91,15 @@ it also saves a preview picture.
 | | **Loop** | *Autoplay* only: Loop (back to frame 1) · Ping-pong (forwards, then backwards) |
 | | **Turn all the way round** | *Drag to turn* only: on, the last frame joins the first (a full 360° turn); off, it stops at both ends (a door opening, a lid lifting) |
 | | **Scroll length (screens)** | How much scrolling the pinned sequence spans — higher = slower scrub |
+| | **Smooth** | *Pin & scrub* and *Scrub while in view* only, off by default. The sequence glides to where the scroll is and each picture blends into the next. See [Smooth](#smooth). |
 | | **Direction** | Forward · Reverse |
+| | **Still picture** | Automatic · First · Middle · Last. What visitors see when their device asks for less motion, or when JavaScript is off. |
+| **Frames** | **Lighter frames for phones** | Optional second zip, used on screens up to 767 px wide |
 | **Style** | **Fit** | Cover (fill, crop) · Contain (letterbox) |
 | | **Height** | Element height in every mode except *Pin & scrub* (which is always full-screen) |
 | | **Background** | Shown behind letterboxed frames |
+| **Effects** | | Opacity, shadow, outline, transform and filters for the whole element |
+| **Advanced** | | CSS ID, CSS class, Custom CSS (write `selector` for this element) and position. *Needs Animation Engine 1.6.8 or later.* |
 
 ## Set it up
 
@@ -92,6 +107,17 @@ it also saves a preview picture.
 2. Add **Image Sequence** → point it at the frames (upload or URL pattern).
 3. **Pin & scrub**, set the **Scroll length**, and **Save**.
 4. Scroll the page — the frames play, pinned full-screen.
+
+## Smooth
+
+*Needs Animation Engine 1.6.8 or later.*
+
+Without it, each scroll step shows the nearest picture at once: exact, but a mouse wheel moves in jumps, so a few pictures
+are skipped each time. With **Smooth** on, the sequence glides to the new place and blends each picture into the next, so it
+looks like a film. When the scroll stops it always comes to rest on one whole, sharp picture.
+
+Turn it on for pours, spins and other movement with few pictures. Leave it off when every picture is a separate step that
+should not mix with the next, such as a set of diagrams.
 
 ## Autoplay and Drag to turn
 
@@ -107,7 +133,9 @@ movement with two ends (a box opening), turn it off.
 
 ## Performance & accessibility
 
-- **Preloaded** frames drawn to a canvas for flicker-free scrubbing; loads only on pages that use it.
-- **Reduced motion** shows a single static frame (no scrubbing, no autoplay). *Drag to turn* still answers the visitor's own drag, since they start it.
+- **Frames load step by step.** The picture in view comes first. The rest start when the element is within about two screens of the visitor: a few spread over the whole sequence, then the ones in between, so it can be scrubbed early and sharpens as it fills in. A sequence far down the page costs one picture until then.
+- **Reduced motion** shows a single picture (the one chosen in **Still picture**) and downloads only that one: no scrubbing, no autoplay.
+- **Without JavaScript**, the same still picture shows in place of the sequence.
+- *Drag to turn* still answers the visitor's own drag under reduced motion, since they start it.
 - *Drag to turn* is keyboard-reachable and announces itself as a 360° viewer to screen readers.
-- For long sequences prefer the **URL pattern** (no per-file uploads) and reasonably compressed frames.
+- For long sequences prefer the **URL pattern** (no per-file uploads) or a zip, reasonably compressed frames, and a lighter set for phones.

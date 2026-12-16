@@ -31,38 +31,38 @@ scratch under **Snippets** and set its **Template Kind** — see [Snippets](./sn
 
 ## Insert a Global Template
 
-Open the **Templates** menu (top-right of the builder) and pick **Sections** or **Columns**. Your
-global templates appear under **Load Template** with a violet bullet and a **(Global)** tag.
+Click **Library** above the builder, open the **Templates** tab and pick **My Templates**. Your global
+templates are listed first, with a violet **Global** label, followed by the copies you saved.
 
-<img src="/img/global-templates/templates-manager.png" alt="The Templates manager listing global Section templates with a (Global) tag" width="301" />
+<img src="/img/global-templates/library-my-templates.png" alt="The Library's My Templates list: two global templates with a violet Global label and Insert, Edit and Delete, then a saved copy with Export" width="1220" />
 
-Clicking one inserts a **synced reference**:
+**Insert** adds a **synced reference**:
 
-- A **Global Section** drops at the root of the page (just like a Section).
-- A **Global Column** drops into a Section as a real column, so it keeps its width and sits in a
-  row alongside other columns.
+- A **Global Section** goes to the end of the page (just like a Section).
+- A **Global Column** goes into the last Section as a real column, so it keeps its width and sits in a
+  row alongside other columns. If the page has no Section yet, one is made for it.
+
+:::note[Without the Template Library extension]
+The **Templates** tab comes from the [Template Library](./template-library/index.md) extension. Without it, open the
+builder's own **Templates** menu and pick **Sections** or **Columns**: global templates are there with a **(Global)** tag.
+:::
 
 On the canvas a reference is marked with a violet accent and a **GLOBAL** badge, and shows a
 preview of its content so you recognize it at a glance:
 
 <img src="/img/global-templates/global-section-canvas.png" alt="A Global Section on the canvas with a GLOBAL badge and a content preview" width="956" />
 
-:::note[With the Template Library active]
-The [Template Library](./template-library/index.md) extension replaces the **Templates** menu with the Library's
-**Templates** tab, which does not list global templates yet. To place one there, add the **Snippet** element and choose it.
-:::
-
 ## Edit a Global Template
 
 Editing the underlying Snippet updates **every** page that references it. Click the **pencil**
-(Edit Global Template) on a reference to open its Snippet in the builder, or edit it directly
-under **Snippets**.
+(Edit Global Template) on a reference to open its Snippet in the builder, click **Edit** on its card in
+**My Templates**, or edit it directly under **Snippets**.
 
 <img src="/img/global-templates/template-kind.png" alt="The Template Kind box on the Snippet editor" width="280" />
 
 ## Delete a Global Template
 
-In the **Templates** menu, hover a global entry and click the **✕**. It's moved to **Trash**
+In **My Templates**, click **Delete** on its card. It's moved to **Trash**
 (reversible) — pages that reference it simply stop showing it until you restore it.
 
 ## The Template Library
@@ -74,6 +74,6 @@ a large library at a glance.
 
 :::note
 Global Templates require the **Snippets** extension (it activates automatically). Section and
-Column kinds appear in the Templates manager; **Block** snippets are embedded inside a column with
+Column kinds appear in My Templates; **Block** snippets are embedded inside a column with
 the Snippet element instead.
 :::

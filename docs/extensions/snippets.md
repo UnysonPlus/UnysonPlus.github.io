@@ -36,8 +36,8 @@ editor):
 | Kind | Reuse it by… | Build it as… |
 | --- | --- | --- |
 | **Block** (default) | Dropping the **Snippet** element into a column, or `[snippet id="…"]` | Any content |
-| **Section** | **Templates → Sections → (Global)** in the Page Builder | A full **Section** |
-| **Column** | **Templates → Columns → (Global)** in the Page Builder | Just the column's contents (no Section wrapper) |
+| **Section** | **Library → Templates → My Templates** in the Page Builder | A full **Section** |
+| **Column** | **Library → Templates → My Templates** in the Page Builder | Just the column's contents (no Section wrapper) |
 
 Section- and Column-kind snippets are **Global Templates** — see the
 [Global Templates](./global-templates.md) page for the builder workflow.

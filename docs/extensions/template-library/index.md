@@ -34,7 +34,8 @@ Looking for a **whole website**, with its header, menus and look? That is a [Sta
 
 Click a thumbnail to see it larger. The **My Templates** filter lists the sections, columns and pages you saved
 yourself (*Save as Template* in the builder). From there you can insert, export or delete each one, or **Import** one you
-exported from another site.
+exported from another site. [Global Templates](/extensions/global-templates) are there too, with a **Global** label:
+inserting one adds a synced reference, not a copy.
 
 ## The starter pages
 

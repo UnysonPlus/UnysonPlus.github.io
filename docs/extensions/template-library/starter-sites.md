@@ -17,6 +17,23 @@ to change.
 **Where:** Unyson+ → Template Library → **Starter Sites: Import / Export**. (The Template Library extension must be
 active.)
 
+## Free Starter Sites to download
+
+Finished websites, free to download and use, are at **[templates.unysonplus.com](https://templates.unysonplus.com/)**.
+Each one has three buttons:
+
+- **Live preview** opens the whole site, every page, as a visitor sees it.
+- **See the editor** shows what you get behind it, before you install anything:
+  - **Live Editor**: a short silent clip. A word on the home page is double-clicked and retyped, then the page is shown
+    at phone size. The button in the corner pauses it.
+  - **Page builder**: the same home page open in WordPress. Scroll down to see every section and element.
+- **Download** gives you the `.zip` to import with the steps below.
+
+<img src="/img/extensions/template-library/see-the-editor.png" alt="The See the editor window: a template's home page open in the Live Editor, with one word of the headline retyped" width="1124" />
+
+Everything in the clip and the picture is the template itself, opened in the free plugin. Each template lists the
+Unyson+ version it needs.
+
 ## Import a Starter Site
 
 1. Open the screen and choose the `.zip`, or drop it on the box. Large files are fine: they are sent in small pieces,

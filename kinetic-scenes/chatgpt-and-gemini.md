@@ -11,7 +11,7 @@ If you already use ChatGPT, Gemini, Claude or another chat AI, it can write a vi
 what it writes into a finished animation. There is nothing to install. Kinetic Scenes is free; your AI runs on its own
 plan.
 
-<img src="/img/kinetic-scenes/chat-ai-step.png" alt="The Make it with ChatGPT or Gemini step: what the video is about, its format and length, a Copy the request button, and a box for the AI's answer" width="660" />
+<img src="/img/kinetic-scenes/chat-ai-step.png" alt="The Make it with ChatGPT or Gemini step: what the video is about, its format and length, a Copy the request button, an Upload its .json file button, and a box to paste the AI's answer" width="660" />
 
 **See it done:** [Tutorial: a 30-second reel from one message](./tutorial-ai-reel.md).
 
@@ -24,7 +24,9 @@ plan.
 3. Pick the **format** (a reel, a YouTube video or a square) and the **length**.
 4. Click **Copy the request** and paste it into your AI. The request explains the whole format, so it works even in an AI
    that cannot open web pages.
-5. Copy the AI's **whole answer**, paste it under **2. Paste its answer** and click **Open it**.
+5. Bring the answer back, under **2. Add its answer**:
+   - **It gave you a file:** click **Upload its .json file**, or drop the file on the box. The video opens at once.
+   - **It wrote the answer in the chat:** copy the **whole answer**, paste it and click **Open it**.
 
 The video opens as a new scene and plays. Click any words to change them, change colours and timing on the timeline, and
 save the video with **Export**. **Undo** brings back the scene you had before.
@@ -33,9 +35,9 @@ save the video with **Export**. **Undo** brings back the scene you had before.
 
 AIs make mistakes. If something can't be used, the scene you have stays as it is and you see what is wrong in plain words.
 
-<img src="/img/kinetic-scenes/chat-ai-problems.png" alt="An answer with two problems: an unknown kind of beat and a list with no items, and a button to copy them for your AI" width="650" />
+<img src="/img/kinetic-scenes/chat-ai-problems.png" alt="An answer with two problems: an unknown kind of beat and a list with no items, and a button to copy them for your AI" width="656" />
 
-Click **Copy the problems for your AI**, paste that into the same chat, and paste its new answer here. Small slips, such as
+Click **Copy the problems for your AI**, paste that into the same chat, and add its new answer here. Small slips, such as
 an extra comma, are fixed for you.
 
 | It says | What to do |
@@ -62,8 +64,9 @@ Stay in the same chat and say what you want: *"a stronger first line"*, *"make i
 
 ## Your pictures
 
-Tell the AI the file names of your pictures (`coffee.jpg`). When you paste an answer that uses them, a third step, **Add
-your pictures**, asks for each one. You can select them all at once: they find their places by name. They stay in your
+Tell the AI the file names of your pictures (`coffee.jpg`). When you add an answer that uses them, a third step, **Add
+your pictures**, asks for each one. You can select them all at once: they find their places by name. Or drop the
+`.json` file and the pictures on the box together. They stay in your
 browser. A picture you skip shows a stand-in with its name; to change it later, select its row in the timeline and use
 **Replace image**. You can also give the AI the web address of a picture that is already online.
 

@@ -89,11 +89,11 @@ colours behind the words.
 
 ## How to answer
 
-1. Give the whole outline as **one JSON code block**, with straight quotes, no comments and nothing left out.
+1. Give the whole outline as **one JSON code block**, or as a `.json` file if you can make files, with straight quotes, no comments and nothing left out.
 2. Tell the person what to do with it:
 
    > Open https://kinetic-scenes.unysonplus.com/ and choose **An answer from ChatGPT or Gemini**. Paste my whole answer
-   > and press **Open it**. The video plays, every word can be changed, and **Export** saves it.
+   > and press **Open it**, or click **Upload its .json file** if I gave you a file. The video plays, every word can be changed, and **Export** saves it.
 
 3. **If you can run code**, also give a link that opens the video in one click. Encode it with code, never by hand:
 
@@ -120,7 +120,7 @@ the same way as an outline (the link in step 3 takes outlines only).
 ## If you are working in the person's browser
 
 An AI that controls the browser can do it all in the page: **File › From ChatGPT or Gemini…**, put the JSON in the box
-under **2. Paste its answer**, and press **Open it**. In a browser with WebMCP, the open Studio also offers its own tools
+under **2. Add its answer**, and press **Open it**. In a browser with WebMCP, the open Studio also offers its own tools
 (`get_scene`, `set_text`, `add_clip`, `check_scene` and others) for changing the scene afterwards.
 
 ## Short version

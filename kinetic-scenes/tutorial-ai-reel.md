@@ -38,7 +38,7 @@ say, so give it:
 
 Leave out what you don't want on screen. The AI is told not to make anything up, so it can only use what you write.
 
-## 2. Copy its whole answer
+## 2. Copy its answer, or download its file
 
 The answer has a block of JSON, the format Kinetic Scenes opens. You don't need to understand it. This is the block we
 got:
@@ -60,14 +60,16 @@ got:
 }
 ```
 
-Copy the **whole answer**. The sentences around the block do no harm.
+Copy the **whole answer**. The sentences around the block do no harm. Some AIs (ChatGPT often does) give you a **`.json`
+file** to download instead. That works too: download it.
 
-## 3. Paste it into Kinetic Scenes
+## 3. Add it to Kinetic Scenes
 
 1. Open [Kinetic Scenes](https://kinetic-scenes.unysonplus.com/). If a welcome video shows, click **Start making**.
 2. In the start box, choose **An answer from ChatGPT or Gemini**.
-3. Skip step 1 there (it is for people without the message above). Paste the answer under **2. Paste its answer**.
-4. Click **Open it**.
+3. Skip step 1 there (it is for people without the message above). Go to **2. Add its answer**.
+4. Paste the answer and click **Open it**. With a file, click **Upload its .json file** instead (or drop the file there):
+   it opens by itself.
 
 The reel plays:
 
@@ -111,13 +113,13 @@ Give the **file names** of your photos. You don't upload them to the AI; it only
 
 ## 5. Add your photos
 
-In Kinetic Scenes choose **File › From ChatGPT or Gemini…** and paste the new answer. The AI used two file names, so the
+In Kinetic Scenes choose **File › From ChatGPT or Gemini…** and add the new answer. The AI used two file names, so the
 app asks for those pictures:
 
-<img src="/img/kinetic-scenes/chat-ai-pictures.png" alt="The pasted answer with a third step, Add your pictures: country-loaf.jpg and cinnamon-buns.jpg, each with its picture and a Change button" width="656" />
+<img src="/img/kinetic-scenes/chat-ai-pictures.png" alt="The answer, added as a file, with a third step, Add your pictures: country-loaf.jpg and cinnamon-buns.jpg, each with its picture and a Change button" width="656" />
 
 Click **Choose** beside each one. You can also select all your photos at once: they find their places by name. Then click
-**Open it**. The photos stay in your browser; nothing is uploaded.
+**Open it**. The photos stay in your browser: they are not sent anywhere.
 
 ## 6. Finish it
 

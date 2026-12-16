@@ -76,7 +76,7 @@ too. An administrator can also fix the folder with `KINETIC_WORKSPACE` when the 
 Kinetic Scenes works with ChatGPT in two ways.
 
 - **In the ChatGPT app or website (nothing to install):** choose **An answer from ChatGPT or Gemini** in the start box,
-  copy the request into ChatGPT and paste its answer back. The video is built and plays. Step by step:
+  copy the request into ChatGPT and paste its answer back, or upload the `.json` file it made. The video is built and plays. Step by step:
   [Make a video with ChatGPT or Gemini](./chatgpt-and-gemini.md). What the AI should write is on
   [the page for AIs](./for-ai.md). The chat cannot add a voice-over, music or footage, or check the result: those need
   the kit.

@@ -21,7 +21,7 @@ The scroll-story pattern of many product launch pages (and the classic "image pi
 
 ## Where to find it
 
-It's a **Section-only** control (a pinned-media narrative only makes sense on a full Section, not a column or leaf element): open a **Section** → **Animations** tab → **Add Animation** → **Scroll** → **Scrollytelling**, then pick a style from the tile grid (remove it with the card's **×**).
+It's a control of the **Section** and the **Flexbox** (a pinned story only makes sense on a whole band of the page, not on a single element): open the **Section** or **Flexbox** → **Animations** tab → **Add Animation** → **Scroll** → **Scrollytelling**, then pick a style from the tile grid (remove it with the card's **×**).
 
 It ships with the engine and loads its assets **only** on pages that use it.
 
@@ -101,6 +101,23 @@ apply to the Stage layout only:
 3. In the **steps column**, add **N step blocks** (a **Special Heading** per step, each with a CSS Class so it's one element).
 4. On the **Section** → **Animations** tab → **Add Animation** → **Scroll** → **Scrollytelling** → pick a **style**, set **Media side**, and (optionally) a **Direction** and **Progress** rail.
 5. **Save** and view the page — scroll: the media panel pins while the captions scroll, and the image transitions per step.
+
+## On a Flexbox
+
+Everything on this page also works on a **Flexbox** (and on a Grid or Block, which are the same element). Where a Section
+uses its columns, a Flexbox uses the **items placed directly inside it**:
+
+- **Media Panel + Steps:** put **two items** in the Flexbox: one Flexbox that holds the images, and one that holds the
+  steps. Give each a width (`1/2` and `1/2`), or leave both on Auto and they share the row evenly. The steps always run
+  down the page, whatever direction their Flexbox is set to.
+- **Full-screen Stage:** put **one item per scene**. A scene keeps its own background, direction and alignment, so a
+  scene can be a row with words beside a picture, a grid, or a single centred heading. The Flexbox's own gap, padding
+  and Content Width do not apply to the Stage, which always fills the screen.
+- The items may also sit one level down, when the Flexbox (or Section) holds nothing but one inner Flexbox.
+
+Put the effect on the **outer** Flexbox, not on the items.
+
+*Flexbox support: Animation Engine 1.5.99 and later.*
 
 ## Performance & accessibility
 

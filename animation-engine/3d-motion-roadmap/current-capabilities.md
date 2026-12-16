@@ -81,7 +81,7 @@ which is exactly why the [focus areas](./focus-areas) are so specific.
 ## Section-level orchestration
 
 - **[Scrollytelling](/animation-engine/scrollytelling)** — the flagship. Its Full-screen Stage is a pinned
-  full-screen stage where each column is a full-viewport scene played in order over a **scrubbed
+  full-screen stage where each column (or each item of a Flexbox) is a full-viewport scene played in order over a **scrubbed
   backdrop** (numbered frames, scrubbed video, or image), with beats, persistent layers, and a
   published scroll-progress value that child elements can scrub against. Includes the pan/dolly
   **camera-glide** over a still backdrop.
@@ -90,7 +90,7 @@ which is exactly why the [focus areas](./focus-areas) are so specific.
   **[Scroll Loop](/animation-engine/scroll-loop)** (Lenis smooth + snap),
   **[Scroll Color Shift](/animation-engine/scroll-color-shift)**, and animated
   **[Backgrounds](/animation-engine/backgrounds)** (35 Canvas/CSS effects, layered up to 12 deep, on any
-  Section, Bleed Section, Masonry Section or Row).
+  Section, Flexbox, Bleed Section, Masonry Section or Row). All of these work on a Section and on a Flexbox.
 - **[Motion Sequence](/animation-engine/motion-sequence)** — assembles a Section's children into a single
   timeline on one trigger (play-once, or scrub-and-pin), tuned by an "overlap" control. Visual
   timelines now exist too: the [Scroll Timeline](/animation-engine/scroll-timeline) for scroll motion and

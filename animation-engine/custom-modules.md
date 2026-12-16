@@ -124,13 +124,13 @@ That's it — your effect now shows in **Add Animation**, is searchable by name,
 
 ---
 
-## A Section-only module
+## A module for Sections and Flexboxes
 
-If your effect only makes sense on a **Section** (like a pinned scroll effect), don't use `sc_animation_fields` (which hits every element). Instead hook **`fw_shortcode_get_options`** for the `section` tag and inject your field **inside the inserter container** (`animation_stack`), exactly like the built-in Infinite Scroll Loop:
+If your effect only makes sense on a whole band of the page (like a pinned scroll effect), offer it on the **Section** and the **Flexbox** only. For that, don't use `sc_animation_fields` (which hits every element). Instead hook **`fw_shortcode_get_options`** for those tags and inject your field **inside the inserter container** (`animation_stack`), exactly like the built-in Infinite Scroll Loop:
 
 ```php
 add_filter( 'fw_shortcode_get_options', function ( $options, $tag = '' ) {
-    if ( $tag !== 'section' || ! isset( $options['tab_animation']['options'] ) ) {
+    if ( ! in_array( $tag, upw_anim_layout_tags(), true ) || ! isset( $options['tab_animation']['options'] ) ) {
         return $options;
     }
     $tab = &$options['tab_animation']['options'];
@@ -145,6 +145,11 @@ add_filter( 'fw_shortcode_get_options', function ( $options, $tag = '' ) {
     return $options;
 }, 10, 2 );
 ```
+
+`upw_anim_layout_tags()` returns `section` and `flexbox` (Animation Engine 1.5.99 and later; the filter of the same name
+changes the list). The two are built differently: a Section's columns sit in a `.fw-row`, a Flexbox's items sit directly
+inside it. In your script, `window.upwHostItems( host )` (from the `upw-raf` script) returns `{ box, items }` for a
+Flexbox and `null` for a classic Section with a row, where you look for `.fw-row` as usual.
 
 ---
 
@@ -167,7 +172,7 @@ foreach ( $atts as $k => $v ) {
 | Hook | Purpose |
 | --- | --- |
 | `sc_animation_fields` | Register a **per-element** effect (adds a tile to Add Animation) |
-| `fw_shortcode_get_options` (`section`) | Register a **Section-only** effect (inject into `animation_stack`) |
+| `fw_shortcode_get_options` (`section`, `flexbox`) | Register a **Section and Flexbox** effect (inject into `animation_stack`) |
 | `sc_build_wrapper_attr` | Emit classes / `data-*` / CSS vars onto the element wrapper |
 | `sc_needs_wrapper` | Force a wrapper on leaf elements so your attrs have somewhere to land |
 | `wp_enqueue_scripts` / `wp_footer` | Load your CSS/JS runtime |

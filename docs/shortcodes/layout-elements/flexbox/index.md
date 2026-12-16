@@ -87,6 +87,8 @@ Dividers** — documented on the **[Section](./section.md)** page.
 ### Animations & Advanced
 
 - **Animations** tab — entrance and scroll animations (the shared Animation Engine settings).
+  With Animation Engine 1.5.99 or later it also offers the effects of a whole band: Scrollytelling, Card Stack,
+  Horizontal Scroll, Scroll Color Shift, Infinite Scroll Loop, Motion Sequence and Background Effect.
 - **Advanced** tab — **CSS ID**, **CSS class**, **custom CSS**, **responsive visibility** (hide per
   device) and **dynamic-content** display conditions.
 

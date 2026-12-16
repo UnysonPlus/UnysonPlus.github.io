@@ -21,9 +21,18 @@ Pin a Section and move its cards **sideways as the visitor scrolls down** — a 
 
 ## Where to find it
 
-It's a **Section-level** control: build a Section with **2+ columns** as the panels, then open the Section → **Animations** tab → **Add Animation** → **Scroll** → **Horizontal Scroll**, and pick a style (remove it with the card's **×**).
+It's a control of the **Section** and the **Flexbox**: build a Section with **2+ columns** (or a Flexbox with **2+ items**) as the panels, then open that Section or Flexbox → **Animations** tab → **Add Animation** → **Scroll** → **Horizontal Scroll**, and pick a style (remove it with the card's **×**).
 
 The Section pins for as long as its horizontal travel lasts, then releases — the module loads its runtime **only** on pages that use it, and only the one chosen style's partial.
+
+### On a Flexbox
+
+The **items directly inside the Flexbox** are the panels, and they keep the width you gave them, the gap between them and
+the Flexbox's background. A wrapping Flexbox or a Grid is laid out as one long row while the effect runs. The last panel
+stops exactly at the content's right edge. If the items are so narrow that they all fit on the screen there is nothing to
+scroll, so give them a width (for example `1/2`) or set **Panel width**.
+
+*Flexbox support: Animation Engine 1.5.99 and later.*
 
 ## The styles
 

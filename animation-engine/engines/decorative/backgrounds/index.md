@@ -21,7 +21,7 @@ A living, animated background layered **behind a container's content** — auror
 
 ## Where to find it
 
-Animated Backgrounds live on the **Animations** tab: **Add Animation → Ambient → Background Effect**. The card only appears on **container** elements: **Section**, **Bleed Section**, **Masonry Section** and **Row**. Pick an effect from its popover; remove the card (×) to turn it off.
+Animated Backgrounds live on the **Animations** tab: **Add Animation → Ambient → Background Effect**. The card only appears on **container** elements: **Section**, **Flexbox** (from Animation Engine 1.5.99), **Bleed Section**, **Masonry Section** and **Row**. Pick an effect from its popover; remove the card (×) to turn it off.
 
 **Layer them:** add the **Background Effect** card again to stack another effect on top, up to **12 layers** per container (for example a gradient with particles over it).
 
@@ -39,7 +39,7 @@ Each effect exposes a few tasteful controls — typically **one to four colors**
 
 ## Set it up
 
-1. Add or open a **Section** (or Row / Bleed / Masonry Section) → **Animations** tab.
+1. Add or open a **Section** or **Flexbox** (or Row / Bleed / Masonry Section) → **Animations** tab.
 2. Click **Add Animation → Ambient → Background Effect** and pick an effect. (Add the card again to layer another effect.)
 3. Adjust the colors and **Speed**; add your content on top as usual.
 4. **Save** — the animation renders behind the section content.

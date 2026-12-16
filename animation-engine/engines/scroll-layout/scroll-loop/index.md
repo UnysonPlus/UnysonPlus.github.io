@@ -20,7 +20,7 @@ Loop a run of full-height **Sections** into a **seamless, never-ending scroll** 
 
 ## Where to find it
 
-It's a **Section-only** control (an infinite loop only makes sense on full-height sections, not columns or leaf elements): open a **Section** → **Animations** tab → **Add Animation** → **Scroll** → **Infinite Scroll Loop** → pick **Infinite Loop** (default **Off**).
+It's a control of the **Section** and the **Flexbox** (an infinite loop only makes sense on full-height bands, so use it on the Sections or Flexboxes placed directly on the page; Flexbox from Animation Engine 1.5.99): open one → **Animations** tab → **Add Animation** → **Scroll** → **Infinite Scroll Loop** → pick **Infinite Loop** (default **Off**).
 
 
 ## Options

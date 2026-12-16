@@ -25,7 +25,7 @@ It has two styles:
 
 ## Where to find it
 
-It's **Section-only**: open a **Section** → **Animations** tab → **Add Animation** → **Scroll** → **Scroll Color Shift**, and pick the **Color Shift** or **Chapters** tile.
+It's a control of the **Section** and the **Flexbox** (from Animation Engine 1.5.99; everywhere below, "Section" means either): open one → **Animations** tab → **Add Animation** → **Scroll** → **Scroll Color Shift**, and pick the **Color Shift** or **Chapters** tile.
 
 - **Color Shift**: set the section's page colour. Do the same on several sections down the page and the background glides between them as you scroll.
 - **Chapters**: add a colour set for each chapter (two are there to start with). Put a Carousel, Tabs, a Scrollytelling story or a Horizontal Scroll in the same Section, or just make the Section tall, and choose whether the colours go on the whole page or only on this Section.

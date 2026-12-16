@@ -11,7 +11,7 @@ Normally every element's [Scroll Motion](/animation-engine/scroll-motion) reveal
 
 ## Where to find it
 
-It is a **Section** setting: open the Section → **Animations** → **Add Animation** → **Scroll** → **Motion Sequence**, and set it to **On — play in sequence**.
+It is a setting of the **Section** and the **Flexbox** (from Animation Engine 1.5.99; everywhere below, "Section" means either): open one → **Animations** → **Add Animation** → **Scroll** → **Motion Sequence**, and set it to **On — play in sequence**.
 
 ## How to use it
 
@@ -45,6 +45,6 @@ A hero Section with an overline, a heading, a paragraph and two buttons: give ea
 
 ## Limits
 
-- Section only, and only Reveal and Stagger effects are sequenced.
+- Section and Flexbox only, and only Reveal and Stagger effects are sequenced.
 - Steps follow the page order (the order in the builder).
 - It uses the same Scroll Motion engine as the children, so a step looks the same whether it plays alone or in a sequence. **Reduce motion** is honoured.

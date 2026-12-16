@@ -20,9 +20,17 @@ The **"deck of cards" scroll effect** seen on many product pages — pin a Secti
 
 ## Where to find it
 
-It's a **Section-level** control: build a Section with **2+ full-width columns** as the cards, then open the Section → **Animations** tab → **Add Animation** → **Scroll** → **Card Stack**, and pick a style (remove it with the card's **×**).
+It's a control of the **Section** and the **Flexbox**: build a Section with **2+ full-width columns** (or a Flexbox with **2+ items**) as the cards, then open that Section or Flexbox → **Animations** tab → **Add Animation** → **Scroll** → **Card Stack**, and pick a style (remove it with the card's **×**).
 
 The module loads its runtime **only** on pages that use it, and only the one chosen style's tiny transform partial.
+
+### On a Flexbox
+
+The **items directly inside the Flexbox** are the cards. They are laid out one under the other, at full width, while the
+effect runs, so a row or a Grid of cards becomes a deck without changing its direction first. The Flexbox's gap stays
+as the space between cards. **First column is a heading** leaves out the first item.
+
+*Flexbox support: Animation Engine 1.5.99 and later.*
 
 ## The styles
 

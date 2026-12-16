@@ -14,12 +14,13 @@ content.
 
 The layouts it inserts are the modern **[Div](./the-div-element.md)** — a **Flexbox** section of
 Flexbox columns — so the output is clean, semantic HTML, not the classic Bootstrap grid. (The one
-exception is the **Masonry** tab, which inserts a classic **[Masonry Section](/shortcodes/layout-elements/masonry-section)**.)
+exception is the **Masonry** filter, which inserts a classic **[Masonry Section](/shortcodes/layout-elements/masonry-section)**.)
 
-You'll find the **Insert Section** link in the **builder header toolbar** (just before
-**Templates**). Click it to open the gallery.
+You'll find the **Insert Section** link in the **builder header toolbar**, beside **Library**. It opens
+the **Layouts** tab of [the Library](./library.md), the one window for layouts, templates, effects and
+extra elements.
 
-<img src="/img/page-builder/insert-section.png" alt="The Insert Section modal — the Equal Columns tab showing 1- to 12-column layouts" width="940" />
+<img src="/img/page-builder/insert-section.png" alt="The Library window on its Layouts tab, with the Equal Columns filter showing 1- to 12-column layouts" width="1220" />
 
 :::tip[💡 Web dev tip: a section is one idea, not a grab-bag]
 Treat each section of a page the way you'd treat a paragraph in an essay — one clear topic, usually
@@ -32,11 +33,12 @@ a table of contents. Reaching for a fresh section (and heading) per idea keeps b
 ## How it works
 
 1. Open a page in the builder (**Unyson Builder**) and click **Insert Section** in the header.
-2. Pick a **category** from the tabs across the top, then click the **layout** you want.
-3. A new **Flexbox section**, pre-filled with those columns, is **appended to the end of the page**.
+2. Pick a **category** from the filters across the top, then click the **layout** you want.
+3. A new **Flexbox section**, pre-filled with those columns, is **appended to the end of the page**, and the window
+   closes.
 4. Drag your content elements into the columns, and reorder or resize the section as usual.
 
-It uses the same insertion primitive as the **Templates → Add From Library** button, so an
+It is added the same way as a template from the **Templates** tab, so an
 inserted layout behaves exactly like one you built by hand from Div tiles — nothing is locked or
 special.
 
@@ -56,7 +58,7 @@ Grid Div instead of a Flex one — see **[The Div element](./the-div-element.md)
 
 ## The categories
 
-The tabs are the layout **categories**. Each one solves a different layout job.
+The filters are the layout **categories**. Each one solves a different layout job.
 
 ### Equal Columns
 
@@ -106,12 +108,12 @@ the builder keeps nesting shallow; see [How the Page Builder works](./how-it-wor
 
 Inserts a **[Masonry Section](/shortcodes/layout-elements/masonry-section)** — mixed-width columns
 that **flex-wrap into a staggered, Pinterest-style grid**, filling gaps left-to-right in source
-order. Each thumbnail previews the exact stagger you'll get. This tab only appears when the Masonry
+order. Each thumbnail previews the exact stagger you'll get. This filter only appears when the Masonry
 Section element is available.
 
 :::note The one Classic holdout
-Masonry is the only Insert Section tab that still inserts a **Classic** container (the
-`masonry_section` shortcode with classic columns). The other four tabs build modern Flexbox Divs.
+Masonry is the only Insert Section category that still inserts a **Classic** container (the
+`masonry_section` shortcode with classic columns). The other four build modern Flexbox Divs.
 :::
 
 ## After you insert
@@ -127,6 +129,7 @@ An inserted section is a normal Div layout — so you can:
 
 ## See also
 
+- [The Library](./library.md) — the window this opens, and its other tabs.
 - [The Div element](./the-div-element.md) — the Flex / Grid / Block primitive these layouts are
   built from, and its responsive Width control.
 - [Column widths &amp; the grid](./column-widths.md) — the fraction map every layout uses.

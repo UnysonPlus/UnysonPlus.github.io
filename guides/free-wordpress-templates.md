@@ -44,8 +44,8 @@ builder automatically).
 ## Option 1 — Insert a premade template
 
 1. Edit any page and open the **Page Builder**.
-2. Click the **Templates** menu (top-right of the builder).
-3. Browse **Sections** or **Pages**, pick one, and it drops onto the canvas **ready to edit**.
+2. Click **Library** (top-right of the builder), then the **Templates** tab.
+3. Browse **Sections** or **Full pages**, click **Install** and then **Insert**, and it drops onto the canvas **ready to edit**.
 4. Click any element to change its text, images, colors and layout — it's normal builder content now,
    not a frozen design.
 
@@ -58,7 +58,7 @@ Because a template is just page-builder content, it automatically picks up **you
 Built a section you love? Keep it:
 
 1. In the builder, hover a **Section** or **Column** and click **Save as Template**.
-2. Give it a name. It now appears under the **Templates** menu's **Load Template** list, ready to
+2. Give it a name. It now appears in the Library's **Templates** tab, under **My Templates**, ready to
    insert on any page — each insert is an independent copy you can tweak freely.
 
 ### Make it a *synced* template

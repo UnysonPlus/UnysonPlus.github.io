@@ -219,7 +219,7 @@ tested **preset** of one of them, never as a one-off script.
 - **12j · The curated effects library.** A short, browsable list in the builder with live previews and a demo page each.
   An effect joins only if it works on a phone, has a reduced-motion version and stays within the
   [performance budget](/animation-engine/performance#guardrails). *Built in Animation Engine 1.5.93: the
-  [Effects library](/animation-engine/effects-library) opens from the page builder's toolbar with ten effects
+  [Effects library](/animation-engine/effects-library) opens from the page builder (now the Effects tab of its [Library](/page-builder/library)) with ten effects
   (Light Path, Particle Vortex, Light Filaments, Particle Words, Black Hole, Drifting Clouds, Exploded View, 3D Flip
   Cards, Image Trail, Hover Image List). Each card plays a short recording of its demo on hover, states its phone,
   less-motion and weight checks, and adds its section to the page in one click; themes add more with the

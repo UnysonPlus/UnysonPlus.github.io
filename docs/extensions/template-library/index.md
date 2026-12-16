@@ -24,16 +24,17 @@ Looking for a **whole website**, with its header, menus and look? That is a [Sta
 ## Use a template
 
 1. Open a page with the page builder (**Pages → Add New**, or an existing page).
-2. Click **Template Library** in the builder's toolbar (next to *Insert Section*).
-3. Choose a tab: **All**, **Full pages**, **Sections** or **Columns**, or search and filter by category.
+2. Click **Library** in the builder's toolbar, then the **Templates** tab (see [the Library](/page-builder/library)).
+3. Choose a filter: **All**, **Full pages**, **Sections** or **Columns**, or search and filter by category.
 4. A template you have not used yet shows **Install**: click it. It downloads in a few seconds and the button becomes
    **Insert**.
 5. Click **Insert**. It is added to the end of the page; tick **Replace page instead of appending** first to start the
-   page over with it.
+   page over with it. The window closes so you can see it.
 6. **Publish** (or **Update**) the page.
 
-Click a thumbnail to see it larger. **My Templates** lists the sections and pages you saved yourself (*Save as Template*
-in the builder).
+Click a thumbnail to see it larger. The **My Templates** filter lists the sections, columns and pages you saved
+yourself (*Save as Template* in the builder). From there you can insert, export or delete each one, or **Import** one you
+exported from another site.
 
 ## The starter pages
 

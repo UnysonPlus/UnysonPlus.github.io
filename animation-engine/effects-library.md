@@ -7,8 +7,8 @@ keywords: [effects library, product orbit 3d model, image ripple, painted highli
 
 # Effects library
 
-The Effects library is a short list of ready-made effects you can drop onto a page in one click. Open it from the
-page builder, watch each effect move in its preview, look at it live on its demo page, then press **Add to page**.
+The Effects library is a short list of ready-made effects you can drop onto a page in one click. Open it from
+[the Library](/page-builder/library) in the page builder, watch each effect move in its preview, look at it live on its demo page, then press **Add to page**.
 
 It is deliberately short. An effect joins the library only if it passes three checks, and each card tells you how it
 passes them:
@@ -21,13 +21,14 @@ passes them:
   weight: **Light** (a canvas or CSS effect, cheap on any device) or **Medium** (a live WebGL shader, with a lower
   resolution on phones and paused off screen). Nothing **Heavy** is in the list today.
 
-<img src="/img/animation-engine/effects-library/effects-library-modal.webp" alt="The Effects library open over the page builder: category chips at the top, then cards with a moving preview, a short description, the phone, less-motion and weight checks, and Add to page, Demo and Docs buttons" width="825" />
+<img src="/img/animation-engine/effects-library/effects-library-modal.webp" alt="The Library window on its Effects tab: category filters at the top, then cards with a moving preview, a short description, the phone, less-motion and weight checks, and Add to page, Demo and Docs buttons" width="825" />
 
 ## How to use it
 
 1. Edit a page with the page builder. The Animation Engine extension must be active.
-2. In the builder's toolbar, next to the other tools, click **Effects library**.
-3. Pick a category at the top (Scroll, Particles, Text, Backgrounds, Interactive, Pictures, 3D) or keep **All**.
+2. In the builder's toolbar, click **Library**, then the **Effects** tab.
+3. Pick a category at the top (Scroll, Particles, Text, Backgrounds, Interactive, Pictures, 3D) or keep **All**. The
+   search box finds an effect by name.
 4. Point at a card, or move to it with the keyboard, to play its preview.
 5. Press **Demo** to see it live on its demo page, or **Docs** for its full options.
 6. Press **Add to page**. The effect is added as a new section at the end of the page, with its colours and settings
@@ -70,9 +71,9 @@ from its card.
 
 ## On a phone
 
-The library itself works on a small screen too: it fills the screen and the cards stack in one column.
+The Library works on a small screen too: it fills the screen and the cards stack in one column.
 
-<img src="/img/animation-engine/effects-library/effects-library-phone.webp" alt="The Effects library on a phone-sized screen, one card per row" width="390" />
+<img src="/img/animation-engine/effects-library/effects-library-phone.webp" alt="The Effects tab on a phone-sized screen, one card per row" width="390" />
 
 ## For developers: add or remove effects
 

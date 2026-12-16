@@ -55,7 +55,8 @@ the builder wraps it in a valid layout for you when the page renders. That wrapp
 :::tip[Start with a prebuilt layout]
 To skip building columns one by one, use **[Insert Section](./insert-section.md)** in the builder
 header — pick a ready-made layout (equal columns, offset & sidebar, multi-row, nested multi-column,
-or masonry) and it drops a fully-formed **Flexbox** layout onto the page.
+or masonry) and it drops a fully-formed **Flexbox** layout onto the page. Ready-made templates, effects and
+extra elements are one click further, in **[the Library](./library.md)**.
 :::
 
 ## The element palette

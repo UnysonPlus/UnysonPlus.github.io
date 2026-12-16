@@ -88,7 +88,8 @@ So the *feel* is the same — familiar fractions — while the *output* is clean
 | Converter → flex/grid | The **Site Converter** rebuilds a source's content rows as flex/grid **Div** rows instead of Bootstrap columns. | 🟡 In progress |
 | Div = default wrapper | Dropping an element on an empty canvas wraps it in a **Div** (tagged `section` at the root, `div` when nested) — not Section → Column. | 🟡 In progress |
 | Modern palette | **Section** (modern Div) / **Flexbox** / **Grid** lead the **Layout Elements** tab; the Bootstrap **Section / Container / Bleed Section / Masonry Section** move to a **Classic** tab that always sorts last. | 🟢 Shipped |
-| Insert Section → Flexbox | The header **Insert Section** picker now builds modern **Flexbox** layouts (Equal Columns, Offset & Sidebar, Multi-Row, Multi-Column); only its **Masonry** tab still inserts a classic `masonry_section`. | 🟢 Shipped |
+| Insert Section → Flexbox | The header **Insert Section** picker now builds modern **Flexbox** layouts (Equal Columns, Offset & Sidebar, Multi-Row, Multi-Column); only its **Masonry** category still inserts a classic `masonry_section`. | 🟢 Shipped |
+| One **[Library](./library.md)** window | Layouts, Templates, Effects and Shortcodes are tabs of one window with one search box, opened from a single **Library** link. **Insert Section** stays as the shortcut to Layouts. | 🟢 Shipped |
 | Columns as Grid | Drop cells into a Grid Div; fractions become grid spans (`1/3` → `span 4`). | 🟡 In progress |
 | Live Editor parity | The modern layout tiles + Div inserts now work in the front-end **Live Page Editor** too, matching the backend builder. | 🟡 In progress |
 | Sticky elements | A **Sticky** switch so an element stays in view while the content beside it scrolls. [Plan below](#sticky-elements). | ⚪ Planned |

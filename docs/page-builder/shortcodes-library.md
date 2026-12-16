@@ -8,9 +8,10 @@ description: Add the extra elements you want to the page builder's element list,
 # Shortcodes Library in the page builder
 
 The page builder starts with the elements most pages need. The rest wait in the **Shortcodes Library**, so the
-element list stays short. Open it with the **Shortcodes Library** button above your page.
+element list stays short. Click **Library** above your page, then the **Shortcodes** tab. (It is one tab of
+[the Library](./library.md), beside layouts, templates and effects.)
 
-<img src="/img/page-builder/shortcodes-library.png" alt="The Shortcodes Library window: element cards with tick boxes grouped by tab, a bar with Select all, Activate and Deactivate buttons, and a panel describing the chosen element" width="1080" />
+<img src="/img/page-builder/shortcodes-library.png" alt="The Library window on its Shortcodes tab: element cards with tick boxes grouped by tab, a bar with Select all, Activate and Deactivate buttons, and a panel describing the chosen element" width="1220" />
 
 Activating an element adds it to the element list for everyone who edits the site. It changes nothing on your pages,
 and neither does deactivating it.
@@ -33,6 +34,12 @@ Tick the box on each card you want, then click **Activate** in the bar at the bo
 
 Double-click a card, or click **Insert into page** in the panel. The element is activated if it needs to be, added to
 your page, and the Library closes.
+
+## Already active from the start
+
+With the [Animation Engine](/animation-engine) on, its **Motion Gallery** is in the element list from the start, and first
+in its tab: it has the most designs, so it is the one most people look for. Once you activate or deactivate any element,
+the list is yours and nothing is added to it.
 
 ## Elements you can download
 
@@ -71,5 +78,9 @@ Activating and deactivating elements needs an administrator account.
 
 - `upw_sc_picker_essentials`: the elements always shown, as an array of shortcode tag → `true`.
 - `upw_sc_picker_mode`: return `'all'` to show every element and turn the trimming off.
+- `upw_sc_picker_default_activated`: the extra elements that are active until someone changes the list, as an array of
+  shortcode tags. Default: `array( 'gallery_3d' )`.
+- `'first_in_tab' => true` in the `page_builder` array of an element's `config.php` puts it first in its tab, in the
+  element list and in the Library.
 - `upw_sc_picker_demo_paths`: the demo links, as an array of shortcode tag → path on the demo site, such as
   `'gallery_3d' => 'motion-gallery'`.

@@ -47,6 +47,11 @@ preview of its content so you recognize it at a glance:
 
 <img src="/img/global-templates/global-section-canvas.png" alt="A Global Section on the canvas with a GLOBAL badge and a content preview" width="956" />
 
+:::note[With the Template Library active]
+The [Template Library](./template-library/index.md) extension replaces the **Templates** menu with the Library's
+**Templates** tab, which does not list global templates yet. To place one there, add the **Snippet** element and choose it.
+:::
+
 ## Edit a Global Template
 
 Editing the underlying Snippet updates **every** page that references it. Click the **pencil**

@@ -22,7 +22,7 @@ const sidebars = {
     group('Videos', ['video', 'video-effects', 'long-videos', 'translate', 'batch-videos', 'video-checks']),
     group('Reels', ['make-a-reel', 'reference-rhythm', 'beats', 'breakdown']),
     group('Screencasts and product tours', ['screencasts', 'tours']),
-    group('AI', ['ai', 'ai-agents']),
+    group('AI', ['chatgpt-and-gemini', 'ai', 'ai-agents', 'for-ai']),
     group('Publish', ['export', 'web-export', 'on-your-pages']),
     group('Setup and help', ['addons', 'ffmpeg', 'limitations', 'how-it-works']),
     group('About the project', ['roadmap', 'research']),

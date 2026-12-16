@@ -1,0 +1,15 @@
+# Unyson+ documentation
+
+> Documentation for Unyson+ (a free WordPress framework and page builder) and Kinetic Scenes (a free motion-graphics and video maker in the browser).
+
+## If someone asked you to make a video with Kinetic Scenes
+
+- [For AIs: how to write a video](https://docs.unysonplus.com/kinetic-scenes/for-ai): answer with a short JSON outline; the app animates it
+- [The same in one text file](https://kinetic-scenes.unysonplus.com/llms.txt)
+
+## Documentation
+
+- [Kinetic Scenes](https://docs.unysonplus.com/kinetic-scenes/)
+- [AI Dev Kit: for AI agents that build Unyson+ sites and videos](https://docs.unysonplus.com/ai-dev-kit)
+- [Unyson+ for WordPress](https://docs.unysonplus.com/)
+- [All pages](https://docs.unysonplus.com/sitemap.xml)

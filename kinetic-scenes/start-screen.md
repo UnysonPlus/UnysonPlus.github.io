@@ -20,6 +20,7 @@ Open it at any time with **File › Start something new**.
 |---|---|---|
 | **Describe it** | Type your idea. The AI plans and builds it. | AI assist connected |
 | **A style** | Pick any of the 55 styles, then describe your idea or start with a title card. See [Start from a style](#start-from-a-style). | AI assist connected, or nothing for a title card |
+| **An answer from ChatGPT or Gemini** | Copy a request into any chat AI, paste its answer, and the video plays. See [Make a video with ChatGPT or Gemini](./chatgpt-and-gemini.md). | A chat AI you already use |
 | **A website** | A scene from the site's real words, colours, fonts and screenshots. | AI assist connected |
 | **A long video** | The best moments, cut into a reel. See [Make a reel](./make-a-reel.md). | The AI Dev Kit |
 | **A video you like** | Yours, made with the same structure and pacing, using your own words. Nothing from the video is copied. | The AI Dev Kit |
@@ -37,7 +38,7 @@ kit**. You can still choose it: AI assist shows how to connect, and your request
 On a small touch screen the start box opens with a note: you can look around and play scenes on a phone, but making
 and editing them needs a computer (the editor is made for a mouse and a big screen). Many people find Kinetic Scenes
 from an AI chat on their phone; the note tells them to come back on a computer. Making a scene from a chat app:
-[ChatGPT, Gemini and other chat apps](./ai-agents.md#chatgpt-gemini-and-other-chat-apps).
+[Make a video with ChatGPT or Gemini](./chatgpt-and-gemini.md).
 
 ## Start from a style
 
@@ -202,7 +203,7 @@ start box opens, under the done-for-you card, in place of the tour link:
 
 ## What Kinetic Scenes can do
 
-**Help › What Kinetic Scenes can do** lists everything you can make, by hand or by asking your AI (40 things, from a
+**Help › What Kinetic Scenes can do** lists everything you can make, by hand or by asking your AI (41 things, from a
 voice-over in your own voice to a 3D phone playing your screen recording), grouped as Let the AI make it; Voice, music
 and sound; People on camera; Pictures, footage and 3D; Looks and styles; Products and websites; Finish and share.
 

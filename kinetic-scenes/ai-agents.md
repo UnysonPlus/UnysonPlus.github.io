@@ -75,20 +75,18 @@ too. An administrator can also fix the folder with `KINETIC_WORKSPACE` when the 
 
 Kinetic Scenes works with ChatGPT in two ways.
 
-- **In the ChatGPT app or website (no setup):** ask it to make a Kinetic Scene. It reads the scene format from the
-  app's published skill (`kinetic-scenes.unysonplus.com/llms.txt` points it there) and answers with the scene as one
-  block of JSON. On a computer, open [Kinetic Scenes](https://kinetic-scenes.unysonplus.com/), close the start box,
-  open the **Scene file** tab on the right, select all its text and paste the scene over it: it applies as soon as it
-  is valid. If the tab lists problems, paste them back to ChatGPT and ask for the fixed file. (Or save the JSON as
-  `scene.json` and use **File › Open…**.) This route has no pictures you don't already host, no voice-over,
-  music, checks or video export from the chat: those need the kit.
+- **In the ChatGPT app or website (nothing to install):** choose **An answer from ChatGPT or Gemini** in the start box,
+  copy the request into ChatGPT and paste its answer back. The video is built and plays. Step by step:
+  [Make a video with ChatGPT or Gemini](./chatgpt-and-gemini.md). What the AI should write is on
+  [the page for AIs](./for-ai.md). The chat cannot add a voice-over, music or footage, or check the result: those need
+  the kit.
 - **Codex, ChatGPT's coding agent (the full set of tools):** with the [AI Dev Kit](/ai-dev-kit) running, Codex gets
   the same Kinetic Scenes tools as Claude Code (projects, voice-overs, stock footage, cut-outs, checks, stills,
   rendering). The kit connects it for you (step 2 below writes `~/.codex/config.toml`). Codex signs in with your
   ChatGPT plan. AI assist inside the Studio can use your ChatGPT plan too: pick **ChatGPT subscription** as the kit's
   AI (it runs through the `codex` command).
 
-The same goes for Gemini, Claude in a browser and any other chat app: the paste route works with any of them.
+The same goes for Gemini, Claude in a browser and any other chat app: copying the request and pasting the answer works with any of them.
 
 **On a phone** you can look around Kinetic Scenes and play scenes, and the start box says so, but making and editing
 scenes needs a computer: the editor is built for a mouse and a big screen. Someone who finds Kinetic Scenes from a chat

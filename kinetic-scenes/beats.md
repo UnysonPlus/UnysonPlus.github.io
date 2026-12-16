@@ -11,6 +11,10 @@ Most reels follow the same shape: a hook, a few things worth showing, some proof
 you. **Beats** lets you write that shape as a short list. Kinetic Scenes then builds every layer, entrance and
 transition in your brand. The result is an ordinary scene, so everything can still be changed in the Studio.
 
+This short format is also called the **outline**. It is what ChatGPT, Gemini and other chat AIs write when you
+[make a video with them](./chatgpt-and-gemini.md), and the Studio opens it directly. If you are an AI, read
+[For AIs](./for-ai.md).
+
 ```json
 {
   "title": "Spring menu",
@@ -51,7 +55,10 @@ transition in your brand. The result is an ordinary scene, so everything can sti
 | `close` | `text` and up to 4 `lines` | The closing frame: logo, name, details, and the credit. It must be the last beat. |
 
 Every beat takes an optional `seconds`. Otherwise each kind has a sensible length (a headline 2.6 s, a list 3.8 s,
-the close 4.5 s), and the whole reel can be stretched to a length you choose.
+the close 4.5 s), and the whole reel can be stretched to a length you choose. A beat too short to read is made longer,
+unless you fix the whole length.
+
+Put `*asterisks*` round the words of a `text` that matter most, and they take the accent colour.
 
 ## Made for social apps
 
@@ -60,6 +67,10 @@ the close 4.5 s), and the whole reel can be stretched to a length you choose.
   down and away from that strip.
 - **The credit stays.** The close beat puts "Made with / kinetic-scenes.unysonplus.com" at the foot of your own
   closing frame. Trimming it off would also cut off your address and handle.
+- **Sized to fit.** Words are sized and broken into even lines for the space they have, and coloured to read on what is
+  behind them: if your text colour is too faint on the accent, the reel uses your background colour or black or white.
+- **Never one flat wall.** A beat with no picture gets shapes in your accent colour moving at its edges, different from
+  one beat to the next.
 - **Checked.** Every built reel runs through Check scene, which reports reading time, held frames and layout.
 
 ## Paced like a reel that works
@@ -69,7 +80,10 @@ starts on one of that reel's moments, so the new video is paced the same way.
 
 ## Use it
 
-From the AI Dev Kit's command line:
+**In the Studio:** open the file with **File › Open…**, or paste it in the **Scene file** tab or under **File › From
+ChatGPT or Gemini…**. A picture named by its file name shows a stand-in: click it to choose the picture.
+
+**From the AI Dev Kit's command line**, which also takes pictures from your folder, a rhythm and music:
 
 ```sh
 node studio-cli.mjs from-beats spring.beats.json --duration 20 --rhythm reference.reference.json

@@ -114,6 +114,8 @@ uses its columns, a Flexbox uses the **items placed directly inside it**:
   scene can be a row with words beside a picture, a grid, or a single centred heading. The Flexbox's own gap, padding
   and Content Width do not apply to the Stage, which always fills the screen.
 - The items may also sit one level down, when the Flexbox (or Section) holds nothing but one inner Flexbox.
+- **A Stage with only one scene** needs one Flexbox around that scene: outer Flexbox, then a wrapper, then the scene.
+  Without the wrapper, each element of the scene would become a scene of its own. (Animation Engine 1.6.0 and later.)
 
 Put the effect on the **outer** Flexbox, not on the items.
 

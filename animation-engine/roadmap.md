@@ -283,7 +283,9 @@ the ring of images around it.
 
 Added after Phase 12: the [Shade Picker](/animation-engine/shade-picker) (Animation Engine 1.5.97), which shows one
 product photo in every colour the product comes in by recolouring the photo itself. [Strike to Headline](/animation-engine/strike-headline) (1.6.14)
-crosses out the words of a sentence as the visitor scrolls, until only the headline is left.
+crosses out the words of a sentence as the visitor scrolls, until only the headline is left. [Scroll Line](/animation-engine/scroll-line) (1.6.17)
+draws one line down the whole page, through the shapes placed on its way. [Hanging Badge and Passes on a Strap](/animation-engine/hanging-badge) (1.6.17)
+hang a two-sided pass, or a row of small cards, from a printed strap that swings.
 
 ## How a plan gets here
 

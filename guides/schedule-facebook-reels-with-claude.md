@@ -378,6 +378,41 @@ Authorization: Bearer ACCESS_JWT
 Our first reel, an 18 MB file, took under a minute to upload and process. We opened the post without signing in, and
 the video played, with its text and clickable hashtags.
 
+### Scheduled text and picture posts
+
+The same scheduled task can publish ordinary posts, not only reels. Ask Claude to keep a small queue file: each post has
+its time, its text and up to four pictures, and the task publishes it once the time has passed. You then just say what you
+want: *"Post this on Bluesky on Sunday at 8 in the evening, with this screenshot."*
+
+A picture is sent before the post, and the post points to it:
+
+```text
+POST https://YOUR_SERVER/xrpc/com.atproto.repo.uploadBlob
+Authorization: Bearer ACCESS_JWT
+Content-Type: image/jpeg
+
+     <the picture file>
+```
+
+The answer holds a `blob`. Put it in the post's `embed`:
+
+```text
+"embed": { "$type": "app.bsky.embed.images", "images": [
+    { "image": <the blob>, "alt": "What the picture shows",
+      "aspectRatio": { "width": 2000, "height": 1333 } } ] }
+```
+
+Ask Claude to build these in:
+
+- **Shrink each picture to under 1 MB**, and save the smaller copy with the queue. Then moving or deleting
+  the original does no harm.
+- **Save the copy without its hidden data.** A phone photo can carry the place where it was taken.
+- **Require a description (`alt`) for every picture**, for people who use a screen reader.
+- **Always write the time zone with the time.** A time without one can be hours wrong.
+- **Make the post's key when it is queued.** Bluesky refuses the same key twice, so a failed try can safely be repeated.
+
+The computer still has to be on at that time. Ours tries again every ten minutes and gives up after twelve hours.
+
 ## One schedule for every platform
 
 We treat YouTube as the master schedule. A small script reads the publish date of every private video on the channel,

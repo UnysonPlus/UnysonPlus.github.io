@@ -338,6 +338,9 @@ space free from the start, and nothing moves when the picture loads.
 - The proportions are added as a CSS `aspect-ratio` on the image, not as a `height` attribute. A
   `height` can stretch a picture on a theme that sets a width without `height: auto`; an
   `aspect-ratio` cannot.
+- They are only a default. Where your design gives a picture a shape of its own (a square thumbnail, a
+  3:4 crop), from an element's settings or your own CSS, the design's shape is used. (Before version
+  1.2.13 the file's own shape won, so such a picture could come out slightly too tall or too short.)
 - Images that already have a `height` or an `aspect-ratio` are left as they are.
 - Images hosted on another site are skipped, because their size cannot be read. Give those a `width`
   and `height` by hand.

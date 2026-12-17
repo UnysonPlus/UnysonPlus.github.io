@@ -93,7 +93,12 @@ Click **Undo this import** right after it, or **Undo** beside it under **Past im
 
 <img src="/img/extensions/template-library/starter-sites-export.png" alt="Choosing what to export" width="1108" />
 
-The forms and snippets your pages use, and every photo they show, come along by themselves.
+The forms and snippets your pages use, and every photo, video and sound they show, come along by themselves. So do the
+frames of an [Image Sequence](/animation-engine/image-sequence), both the main `.zip` and the one for phones, as long as every file in
+the `.zip` is a picture (up to 600 pictures, 8 MB each and 250 MB in all). This needs Template Library 1.1.15 or later,
+on the site you export from and on the one you import into; an older version refuses a file that holds frames.
+
+A file that cannot travel is never dropped in silence: the list after the export names it and says why.
 
 ### What is never in the file
 
@@ -103,14 +108,17 @@ The forms and snippets your pages use, and every photo they show, come along by 
 - **A child theme's own CSS and files**, and uploaded fonts. If your design lives in a child theme, move it to Theme
   Settings → Custom CSS before you export.
 - Kinetic Scene, Lottie and Rive files. Upload those again on the new site.
+- Other files your pages link to, such as a PDF or a `.zip` of anything but pictures. The export names each one: upload
+  it on the new site and set the link again.
 
 Want to move a whole site as it is, with everything? That is a
 [site migration](../site-migration.md), not a Starter Site.
 
 ## Is a Starter Site safe to import?
 
-A Starter Site holds **data only**: lists of pages and settings, and photos. It cannot hold a plugin, a theme or a PHP
-file, and one that tries is refused before anything is read from it. SVG pictures are cleaned of scripts.
+A Starter Site holds **data only**: lists of pages and settings, and photos, videos and sounds. It cannot hold a plugin, a theme or a PHP
+file, and one that tries is refused before anything is read from it. SVG pictures are cleaned of scripts. A `.zip` of
+animation frames is looked into first, and left out unless every file in it really is a picture.
 
 A page can still contain custom code someone added to it (a Code Block, for example). The preview says so when it does:
 import that one only if you trust where it came from.

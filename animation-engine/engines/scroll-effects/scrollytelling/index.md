@@ -74,7 +74,7 @@ A few are special: **Frame Sequence** and **Horizontal Track** are driven by con
 | **Activate at** | Where in the viewport a step becomes active — its trigger line (20–80%, default 50) |
 | **Transition** | Crossfade / transition duration between media states (0.2–1.2s, default 0.6) |
 | **Intensity** | Strength of the chosen style — zoom amount, parallax rate, blur radius, drift distance, etc. (0–1, default 0.5) |
-| **Progress indicator** | An optional step rail synced to the active step — **Dots** (default), **Bar**, or **None**. Click a dot to smooth-scroll to that step |
+| **Progress indicator** | An optional step rail synced to the active step — **Dots** (default), **Bar**, **Scene menu** (Stage only, see [below](#scene-menu)) or **None**. Click a dot to smooth-scroll to that step |
 | **Direction** *(directional styles only)* | For Slide / Push / Cover / Clip Wipe / Curtain — which way the transition travels: **Default**, **Up**, **Down**, **Left**, **Right** |
 
 ## Full-screen Stage
@@ -93,6 +93,44 @@ apply to the Stage layout only:
 | **Backdrop Motion** | Moves the backdrop as the story scrubs, like a camera gliding across it: **None (fixed)**, **Pan**, **Dolly (zoom in)** or **Pan + Dolly** |
 | **Pan direction** | Pan and Pan + Dolly only: Left, Right, Up or Down |
 | **Motion intensity** | How far the backdrop pans and how much it zooms: 0–100, default 50 |
+
+### Scene menu
+
+The **Scene menu** shows the visitor where they are in the story: a row of scene names along the bottom of the stage, with
+a line that fills as they scroll. The name of the current scene is highlighted, and clicking a name goes to that scene. Use it when
+the scenes have names worth reading, such as the hours of a day, the steps of a process or the parts of a product.
+
+<img src="/img/animation-engine/scrollytelling/scene-menu.jpg" alt="A full-screen mountain scene with a row of six scene names along the bottom; Trail is highlighted and the line above it is partly filled" width="1100" />
+
+To turn it on, set **Layout** to **Full-screen Stage (scenes)** and **Progress indicator** to **Scene menu (names, Stage only)**. It has
+two settings of its own:
+
+| Option | Notes |
+| --- | --- |
+| **Scene names** | One name per line, in the order of the scenes. An empty line uses that scene's own heading; a scene with neither is called "Scene 1", "Scene 2" and so on |
+| **Scene menu highlight colour** | The colour of the current name and the progress line. Empty = the text colour |
+
+For example, a hotel page with six scenes could use:
+
+```
+Dawn
+Breakfast
+Trail
+Sauna
+Supper
+Fire
+```
+
+- **Phones and long names:** on phones, or when the names do not all fit in the row, only the current name shows. The other scenes
+  keep their piece of the line, and a tap on it still goes there.
+- **When the scenes are stacked** instead of pinned (phones), the menu stays at the bottom of the screen on a background of its own and
+  follows the scene in the middle of the screen.
+- **Text colour:** white over a backdrop, otherwise the colour of the stage's text.
+- **Keyboard and screen readers:** the names are real buttons in reading order, and the current one is announced.
+- **Reduced motion:** the scenes are shown as a normal stack without the menu.
+- **In the Media Panel + Steps layout** there are no scenes to name, so the dots show instead.
+
+*Scene menu: Animation Engine 1.6.9 and later.*
 
 ## Set it up
 

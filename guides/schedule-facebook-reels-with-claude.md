@@ -14,6 +14,7 @@ keywords:
   - instagram reels api
   - threads api video post
   - post instagram reels with ai
+  - bluesky api video post
 ---
 
 # How to upload and schedule Facebook Reels with Claude
@@ -31,7 +32,8 @@ This is the companion to [Upload to YouTube with Claude](./upload-youtube-videos
 
 :::note Instagram and Threads
 The same Meta app also posts to Instagram: see [Instagram reels with the same app](#instagram-reels-with-the-same-app)
-and [Threads](#threads-with-the-same-app) below. This page only describes steps we have run ourselves.
+and [Threads](#threads-with-the-same-app) below. [Bluesky](#bluesky-no-app-to-create) has its own, simpler way in.
+This page only describes steps we have run ourselves.
 :::
 
 ## What you get
@@ -305,13 +307,84 @@ as the status is FINISHED: Threads has its own copy by then. Any public address 
 Like Instagram, Threads has **no scheduling**, so the same scheduled task on our computer publishes each reel at its
 time. The limit is 250 posts a day, and a video can be up to five minutes long.
 
+## Bluesky: no app to create
+
+Bluesky is not part of Meta, and it is the simplest of them all: there is no app to register, no permissions to ask
+for and no review. Claude signs in with your handle and an **app password**.
+
+1. **Confirm your email address** in Bluesky, under **Settings › Account**. Bluesky refuses videos until you do.
+2. Open **Settings › Privacy and security › App passwords** and create one. Use it instead of your normal password:
+   you can cancel it at any time without changing your login.
+3. Save your handle and the app password in a private file on your computer, and tell Claude where the file is.
+
+Then ask:
+
+> *"Post this reel to my Bluesky account. My sign-in is in that file; don't print it."*
+
+### The calls behind it
+
+**1. Sign in.** The answer has your account's id (`did`), a token (`accessJwt`), the address of the server that holds
+your account (in `didDoc`) and `emailConfirmed`:
+
+```text
+POST https://bsky.social/xrpc/com.atproto.server.createSession
+     { "identifier": "you.bsky.social", "password": "APP_PASSWORD" }
+```
+
+**2. Get a short-lived token for the upload.** `YOUR_SERVER` is the server address from step 1, and `aud` is the same
+server's name with `did:web:` in front:
+
+```text
+GET https://YOUR_SERVER/xrpc/com.atproto.server.getServiceAuth
+    ?aud=did:web:YOUR_SERVER&lxm=com.atproto.repo.uploadBlob&exp=<Unix time, up to 30 minutes ahead>
+Authorization: Bearer ACCESS_JWT
+```
+
+**3. Send the file** to Bluesky's video service, and wait until the job returns a `blob`:
+
+```text
+POST https://video.bsky.app/xrpc/app.bsky.video.uploadVideo?did=YOUR_DID&name=reel.mp4
+Authorization: Bearer UPLOAD_TOKEN
+Content-Type: video/mp4
+(the raw bytes of the MP4)
+
+GET https://video.bsky.app/xrpc/app.bsky.video.getJobStatus?jobId=JOB_ID
+     → repeat every few seconds until the answer has a "blob"
+```
+
+**4. Post it.** Nothing is public until this call:
+
+```text
+POST https://YOUR_SERVER/xrpc/com.atproto.repo.createRecord
+Authorization: Bearer ACCESS_JWT
+     { "repo": "YOUR_DID", "collection": "app.bsky.feed.post", "record": {
+         "$type": "app.bsky.feed.post", "text": "...", "createdAt": "2026-12-17T12:37:45.000Z",
+         "facets": [ ... ],
+         "embed": { "$type": "app.bsky.embed.video", "video": <the blob>,
+                    "alt": "...", "aspectRatio": { "width": 1080, "height": 1920 } } } }
+```
+
+### What to know
+
+- **The text limit is 300 characters**, shorter than the other platforms, so have Claude write a short version.
+- **Hashtags and links are not clickable by themselves.** Each one needs a `facet` giving where it starts and ends,
+  counted in **bytes**, not characters: an emoji or an accented letter before it shifts the count.
+- **A video can be up to 100 MB and three minutes long.**
+- **There is no scheduling**, so the scheduled task on our computer posts each reel at its time, as it does for
+  Instagram and Threads.
+- **Give the post its own key** (`rkey` in the last call) and save it first. If the answer gets lost, Claude can look
+  that key up instead of posting the reel twice.
+
+Our first reel, an 18 MB file, took under a minute to upload and process. We opened the post without signing in, and
+the video played, with its text and clickable hashtags.
+
 ## One schedule for every platform
 
 We treat YouTube as the master schedule. A small script reads the publish date of every private video on the channel,
 then:
 
 - schedules the same reel on the Facebook Page for the same moment (Facebook can schedule);
-- every ten minutes, checks whether a reel's time has come and publishes it on Instagram and Threads (they cannot).
+- every ten minutes, checks whether a reel's time has come and publishes it on Instagram, Threads and Bluesky (they cannot).
 
 It keeps one small file that records which reel went where, so nothing is ever posted twice, and it skips a reel that
 is more than twelve hours late (the computer was off) instead of posting it at the wrong time. If you already
@@ -329,6 +402,7 @@ scheduled reels on your Page by hand, their time can be changed in place:
 | No Instagram account showed up | None was linked to the Page | Link a Business or Creator Instagram account to the Page, then make a new token |
 | The scheduled time came back in a different format | Sent as a Unix number, returned as a date and time | Compare the moment, not the text |
 | The site answered a 50 MB upload with a memory error | The file was saved, but WordPress ran out of memory building its reply | Send Threads a lighter copy (we re-encode anything over 25 MB) and check the media library for a leftover |
+| Bluesky refused the video with `unconfirmed_email` | The account's email address had not been confirmed; signing in worked all the same | Confirm it under **Settings › Account**, then send the video again |
 | The first Instagram upload failed with no message | Unknown: the same call worked a minute later | Try once more before changing anything, and have the script print the full error |
 
 ## Limits, and one thing we have not confirmed

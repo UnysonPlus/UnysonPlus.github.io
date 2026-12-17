@@ -123,6 +123,10 @@ That approximation is right on the great majority of layouts and wrong on a part
 main content sits late in the HTML and is moved to the top visually by CSS. There, the top of the
 screen can appear unstyled for an instant before the rest of the stylesheet lands.
 
+A large menu is not a problem (since version 1.2.14): the header is always covered, and the content below
+it is counted separately. Before that, a menu with a couple of hundred links could use up the whole
+allowance, so the content was drawn without styles first and then jumped into place.
+
 So after switching it on, load a few different pages — a post, an archive, the home page — and watch
 the top of the screen as each one appears. If anything flashes, switch it back off.
 :::

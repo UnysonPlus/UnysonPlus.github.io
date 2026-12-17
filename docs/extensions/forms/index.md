@@ -844,6 +844,19 @@ Now the field will be displayed in frontend as a radio box and the validation wi
 
 You can [inspect the built-in form items](https://github.com/UnysonPlus/UnysonPlus-Forms-Extension/tree/master/includes/option-types/form-builder/items) to learn what possibilities for customization are available (for e.g. what methods from the extended class you can overwrite).
 
+## Form ids and stored settings
+
+Each form has an id. Its settings are stored under that id when the form is shown, and its entries, entry limit and
+"sent" message are matched to it. The page builder and the Live Editor give a form its id for you.
+
+A page written by a script or an import may have a form with no id, or the same id twice. Since Forms 2.1.1 (with Page
+Builder 1.7.32) such a form gets a steady id made from the page, such as `page-35-1`, and keeps it when you next save the
+page. Earlier versions made a new id, and a new row in the options table, on every page view.
+
+Rows left behind by earlier versions are removed on their own. A daily task looks for settings that no page, entry or
+saved draft uses, waits 30 days in case a cached copy of the page is still open somewhere, and then deletes them. There is
+nothing to set.
+
 ## With the AI Assistant
 
 When the [AI Assistant (Beta)](../ai-assistant/index.md) extension is active, the AI can add forms to pages:

@@ -69,6 +69,7 @@ Grey, white and black products work as well. The element recolours them by brigh
 |---|---|
 | **Photo** | The photo with the product in it. |
 | **What to recolour** | The cut-out or mask above. Without it, visitors see the plain photo and a list of the shades. |
+| **Starting picture** | Optional. A picture of the photo in the shade shown first, shown until the effect has started. See [Starting picture](#starting-picture). |
 | **Product colour in the photo**, **Backdrop colour in the photo** | Leave empty: they are measured from the photo. Set one only when every shade comes out too light or too dark. A darker value makes the shades lighter. |
 | **Layout** | **Full screen** puts the text on the photo. **Side by side** puts the photo next to the text, for a product page. |
 | **Edge to edge** | Full screen only. The photo fills the width of the window. |
@@ -129,6 +130,28 @@ The photo is a normal image in the page, so search engines see it. If the browse
 **Colour spread**, on the Advanced tab, sets how long a new colour takes to cross the photo (850 ms by default).
 
 Nothing is drawn while nothing changes. The second photo loads when the element comes on screen, and the clip only when the visitor first moves over, touches or tabs into the element.
+
+## Starting picture
+
+When the page opens, the browser first shows the plain photo. The effect needs a moment to start (a second or so on a slow phone), and only then does the photo take the colours of the shade shown first. If that shade changes the backdrop, the whole first screen changes colour a moment after the page appeared. Visitors see a flash of the wrong colour, and speed tests count the screen as unfinished until then, which lowers the Speed Index.
+
+A **Starting picture** removes that change. It is a picture of the photo as it looks once the effect has started: the same size and framing, already in the colours of the shade shown first. The element shows it over the plain photo from the first moment, and takes it away once the canvas shows the same view. From then on everything works as before.
+
+How to make one:
+
+1. Set up the element without a starting picture and open the page.
+2. Save a picture of the photo as the page draws it, at the photo's own size and shape, without the text, spots or buttons over it. A screenshot of the element in a window with the photo's own width-to-height ratio works; so does recolouring the photo in an image editor, if the result matches.
+3. Save it in the same format and about the same quality as the photo (WebP or JPEG), upload it under **Picture › Starting picture**, and reload: nothing should move or change colour when the effect starts.
+
+Good to know:
+
+- It is optional. Without it the element works as it always has.
+- Make it again whenever the photo, the mask, the shade shown first or that shade's colours change. An old one shows the old colours for a moment and then jumps to the new ones.
+- It costs one more picture download. The plain photo is still needed, because the effect draws from it.
+- When the effect cannot run (no WebGL), the starting picture is not shown: visitors get the plain photo and the list of shades.
+- With a backdrop colour set as a plain colour (a hex or `rgb()` value) on the shade shown first, the text and button over the photo also have their final colours from the first moment, with or without a starting picture. With a theme colour they are set when the effect starts.
+
+Needs Animation Engine 1.6.19 or later.
 
 ## Events and your own code
 

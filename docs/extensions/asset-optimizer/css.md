@@ -362,3 +362,10 @@ page twice before judging the result.
 
 The memory is per URL, lasts a week, and is cleared automatically whenever the bundles are — when you
 switch theme, activate or deactivate a plugin, run an update, or save these settings.
+
+### Animation Engine stylesheets
+
+The Animation Engine loads a small stylesheet for each effect a page uses, and only for those. With
+**Combine CSS** on, a page that uses two or more effects gets them as **one** cached file instead of
+one request each (Animation Engine 1.6.17 and later). A page that uses a single effect keeps that one
+file. Nothing to switch on, and the styles are the same either way: only the number of requests changes.

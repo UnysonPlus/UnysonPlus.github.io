@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 8
 title: "Caching and scope"
 sidebar_label: "Caching and scope"
 description: "Cache images, fonts and plugin assets in the browser for a year, understand how the generated files are cached, and limit the optimizer to particular visitors or exclude particular pages."

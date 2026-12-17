@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 6
 title: "Images — WebP, quality, sizes and the hero"
 sidebar_label: "Images"
 description: "Serve WebP copies, set JPEG and WebP quality properly, generate the sizes WordPress never made, preload the hero image, and warm lazy images before the reader scrolls to them."

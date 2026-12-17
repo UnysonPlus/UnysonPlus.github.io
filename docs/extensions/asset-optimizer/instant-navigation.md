@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 7
 title: "Instant navigation — prefetch and prerender"
 sidebar_label: "Instant navigation"
 description: "Fetch or fully render the next page before a visitor clicks it, using the browser's Speculation Rules API, and keep speculation away from cart, checkout and anything that acts when merely loaded."

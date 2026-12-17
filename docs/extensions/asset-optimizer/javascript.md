@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 5
 title: "Combining and deferring JavaScript"
 sidebar_label: "JavaScript"
 description: "Merge front-end scripts into one cached bundle, defer everything that can safely be deferred, and map a performance report's line number back to the script that actually caused it."

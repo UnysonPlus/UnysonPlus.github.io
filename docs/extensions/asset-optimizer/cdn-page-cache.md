@@ -1,5 +1,5 @@
 ---
-sidebar_position: 8
+sidebar_position: 9
 title: "Cloudflare page cache for WordPress — set it up step by step"
 sidebar_label: "Cloudflare page cache"
 description: "Step-by-step guide with screenshots: let Cloudflare keep whole WordPress pages and answer visitors in a fraction of a second, with the cache cleared automatically every time you save. Free plan, no page-cache plugin."

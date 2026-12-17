@@ -142,6 +142,14 @@ It does nothing at all on a short page — if the whole document is about as big
 there is no split worth making, and it leaves the page alone rather than adding a second request's
 worth of complexity for no gain.
 
+## Host web fonts on this site
+
+Keep a copy of the fonts your pages take from Google Fonts or Bunny Fonts on your own site and serve
+that copy: no stylesheet on another server, no second connection for the files, and the first fonts
+requested before anything else. It has its own page:
+[Hosting web fonts locally](/extensions/asset-optimizer/local-fonts). With it on, the option below has
+nothing left to do for those two services.
+
 ## Load web-font stylesheets without blocking
 
 A page that takes its fonts from a font service links a small stylesheet on that service's own

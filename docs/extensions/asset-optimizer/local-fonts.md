@@ -109,6 +109,37 @@ Good to know:
 - A typeface drawn for one script only (an Arabic face with no Latin letters, say) is kept whole,
   since trimming it would leave nothing.
 
+## Fonts embedded in a stylesheet
+
+Some themes and templates carry their fonts inside the stylesheet itself, as a long `url(data:font/woff2;base64,…)`
+address. The page cannot be drawn until that stylesheet has arrived, so every visitor downloads the whole font before
+the first paint, on every page, whether the page uses it or not.
+
+Since 1.2.16, when **Combine CSS** is on, the Asset Optimizer moves each embedded font out of the combined stylesheet:
+
+- The font is saved as a file of its own in `uploads/unysonplus/asset-optimizer/fonts/` (its name starts with `emb-`).
+- Its `@font-face` rule points at that file. Nothing else in the rule changes: the family, weights, `font-stretch`,
+  `font-display` and `unicode-range` stay as written.
+- The fonts the page still names are preloaded, upright faces first, within the same limit of two as the local fonts.
+
+This needs no switch and does not depend on **Host web fonts on this site**. Your theme's own stylesheet and settings
+are not changed: only the optimizer's combined copy is.
+
+On one measured page with two embedded variable fonts, the stylesheet the page waits for went from 142 KB to 81 KB.
+
+**What it leaves alone**
+
+- An embedded font under 4 KB: a request of its own would cost more than it saves.
+- Formats other than WOFF2 and WOFF, and embedded pictures.
+- Stylesheets that are not combined, and `<style>` blocks in the page.
+
+**What to check:** an embedded font is there at the first paint. As a file, it can arrive a moment after the text on a
+slow connection, and a rule with `font-display: swap` then shows the fallback font first. The preload makes that
+unlikely for the first two fonts. If a page uses more than two embedded fonts above the fold, raise the preload limit
+or turn the move off (both filters are below).
+
+The files are removed with the rest of the cache by **Clear cache**, and written again when the next page is built.
+
 ## Check it after switching it on
 
 - **Look at the first screen** on a phone and a desktop. It should look the same, with the headings
@@ -137,6 +168,8 @@ test page it stayed the same, while the requests to the font service went from f
 | `fw_ao_local_fonts_preload_max` | How many font files are preloaded. Default `2`; `0` turns preloading off. |
 | `fw_ao_local_fonts_keep_subsets` | The alphabets kept in the copy, as the service names them: `array( 'latin', 'latin-ext' )` plus the site language's script by default. Add `'greek'`, `'vietnamese'`… to keep more, or return `array( '*' )` to keep every file. Since 1.2.15. |
 | `fw_ao_local_fonts_subset` | The script whose files are preloaded (`latin`, `cyrillic`, `greek`, …). Default: from the site language. |
+| `fw_ao_unembed_fonts` | Whether fonts embedded in the combined stylesheet are moved to files. Default `true`; return `false` to leave them embedded. Since 1.2.16. |
+| `fw_ao_unembed_fonts_min` | The smallest embedded font, in bytes, that is moved. Default `4096`. Since 1.2.16. |
 
 Only `.woff2`, `.woff`, `.ttf` and `.otf` files from the service's own hosts are stored, each under
 3 MB, and a `.woff2` file is checked to be one before it is saved.

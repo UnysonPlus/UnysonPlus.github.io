@@ -80,6 +80,35 @@ The files are kept in `wp-content/uploads/unysonplus/asset-optimizer/fonts/`.
 The page is not touched in the dashboard, in the page builder and Live Editor, or on addresses in
 **Exclude URLs**.
 
+## Only the alphabets your site uses
+
+A font service lists one file for every alphabet a typeface can write: Latin, Cyrillic, Greek,
+Vietnamese and more. A typeface drawn for Japanese, Chinese or Korean comes in over a hundred
+numbered pieces. A browser only downloads the pieces a page needs, but a copy of the whole list
+would still be long (well over 100 KB for such a face) and every file would be stored on your site.
+
+So the copy keeps only what the site can use:
+
+| Site Language (*Settings › General*) | Kept |
+| --- | --- |
+| Most languages (English, Spanish, German, French, Polish, Turkish…) | Latin and extended Latin |
+| Russian, Ukrainian, Bulgarian, Serbian, Greek, Vietnamese, Hebrew, Arabic, Persian, Thai, Hindi, Bengali, Tamil, Georgian, Armenian, Khmer | Latin, extended Latin and that language's own script |
+| Japanese, Chinese, Korean | Everything the service lists |
+
+For the Japanese display face in our test, the font list went from 127 KB and about 120 files to
+2 KB and 2 files, and the preloaded file is the Latin one the headline uses.
+
+Good to know:
+
+- **Text in another alphabet falls back to the next font** in your font stack. If an English site
+  also shows Greek or Vietnamese text in the web font, keep that alphabet with the
+  `fw_ao_local_fonts_keep_subsets` filter (below).
+- **Copies made before 1.2.15 are remade by themselves** on the next page view, in the background,
+  and font files no list names any more are deleted. The same happens after you change the Site
+  Language or the filter.
+- A typeface drawn for one script only (an Arabic face with no Latin letters, say) is kept whole,
+  since trimming it would leave nothing.
+
 ## Check it after switching it on
 
 - **Look at the first screen** on a phone and a desktop. It should look the same, with the headings
@@ -106,6 +135,7 @@ test page it stayed the same, while the requests to the font service went from f
 | --- | --- |
 | `fw_ao_local_font_services` | The services that may be copied: stylesheet host → hosts its font files come from. Default: Google Fonts and Bunny Fonts. |
 | `fw_ao_local_fonts_preload_max` | How many font files are preloaded. Default `2`; `0` turns preloading off. |
+| `fw_ao_local_fonts_keep_subsets` | The alphabets kept in the copy, as the service names them: `array( 'latin', 'latin-ext' )` plus the site language's script by default. Add `'greek'`, `'vietnamese'`… to keep more, or return `array( '*' )` to keep every file. Since 1.2.15. |
 | `fw_ao_local_fonts_subset` | The script whose files are preloaded (`latin`, `cyrillic`, `greek`, …). Default: from the site language. |
 
 Only `.woff2`, `.woff`, `.ttf` and `.otf` files from the service's own hosts are stored, each under

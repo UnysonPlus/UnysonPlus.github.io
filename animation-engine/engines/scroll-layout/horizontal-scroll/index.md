@@ -32,6 +32,9 @@ the Flexbox's background. A wrapping Flexbox or a Grid is laid out as one long r
 stops exactly at the content's right edge. If the items are so narrow that they all fit on the screen there is nothing to
 scroll, so give them a width (for example `1/2`) or set **Panel width**.
 
+With **Panel width** set to Full-screen, each panel fills the screen from edge to edge (Animation Engine 1.6.22 and later;
+before that they started at the Flexbox's side padding). Give the panels their own padding to keep their words off the edges.
+
 *Flexbox support: Animation Engine 1.5.99 and later.*
 
 ## The styles

@@ -269,9 +269,10 @@ sites), 12e–12g, then 12h, then 12l with the GLB part of 12i, and 12m (it can 
 
 ## Phase 13: Scenes that tell the story {#phase-13}
 
-*Added 18 December 2026. Planned; nothing here is released yet.* The opening screens people remember use one effect
-that belongs to the subject: ink for a calligraphy school, light through water for an iceberg. This phase adds five
-such effects. Each must have settings worth reusing, keep words as real text, work on phones, and have a calm version for
+*Added 18 December 2026. 13d and 13e are released: the [Travelling Picture](/animation-engine/travelling-picture) and
+[Loose Pieces](/animation-engine/loose-pieces). The rest is planned.* The opening screens people remember use one effect
+that belongs to the subject: ink for a calligraphy school, light through water for an iceberg. This phase adds such
+effects. Each must have settings worth reusing, keep words as real text, work on phones, and have a calm version for
 visitors who ask for less motion.
 
 - **13a · Brush Stroke.** A picture of a brush travels along a path and leaves real ink behind it: a circle, an
@@ -287,23 +288,12 @@ visitors who ask for less motion.
 - **13c · Words between the layers of a [Parallax Scene](/animation-engine/parallax-scene).** A headline that stands
   behind a person and in front of the wall, moving at its own depth. An addition to an existing element, whose layers
   can only be pictures today. The words stay real text for search engines and screen readers.
-- **13d · Travelling Picture.** One see-through picture sequence that stays on screen down the whole page and moves,
-  grows and turns from section to section: a cup that is full at the top of a coffee shop's page and empty at the
-  bottom. A new element. *Settings:* the pictures (a lighter set for phones), a list of stops (which section, when,
-  which picture, where, how large, with its own place on phones), an optional entrance and optional steam. Content can
-  stand behind it or in front of it. *Less motion:* it stands at each stop without gliding. Beyond
-  [Image Sequence](/animation-engine/image-sequence), which plays inside one box.
-- **13e · Loose Pieces.** Beans, petals or crisps that burst outwards when the page opens, then drift slowly and fade
-  wherever there are words to read. A new element. *Settings:* one sheet of turning pieces, how many, how large and how
-  fast, sharp ones behind the content and blurred ones in front, stronger or weaker per section. It starts together
-  with a Travelling Picture on the same page. *Less motion:* no burst, a few still pieces.
 
 **On phones** there is no mouse, so anything that leans with the pointer follows the scroll or drifts by itself instead.
 
 **Left for later:** ribbed glass and curling paper, which decorate more than they explain.
 
-**Suggested order:** 13d and 13e first (a coffee shop template needs them, and a first draft of both is written but
-not tested), then 13a, 13b and 13c.
+**Suggested order:** 13a, 13b, 13c.
 
 ## Order of work
 
@@ -311,7 +301,7 @@ Decided 25 November 2026: **Phase 9 first, then Phase 7, then Phase 8, then Phas
 place of GSAP) shipped in Animation Engine 1.5.34: see [the scroll core](/animation-engine/scroll-core). Phase 11 (one
 motion core for every module) shipped in Animation Engine 1.5.35 and 1.5.36: see [the motion core](/animation-engine/motion-core).
 Phase 12 (added 9 December 2026) started with 12a, the loader-to-header-logo handoff; **Phase 12 is complete** (14 December 2026, with 12j).
-[Phase 13](#phase-13) (added 18 December 2026) is planned and comes next.
+[Phase 13](#phase-13) (added 18 December 2026) is under way: 13d and 13e shipped in Animation Engine 1.6.22.
 
 ## Open ideas
 
@@ -325,7 +315,7 @@ product photo in every colour the product comes in by recolouring the photo itse
 crosses out the words of a sentence as the visitor scrolls, until only the headline is left. [Scroll Line](/animation-engine/scroll-line) (1.6.17)
 draws one line down the whole page, through the shapes placed on its way. [Hanging Badge and Passes on a Strap](/animation-engine/hanging-badge) (1.6.17)
 hang a two-sided pass, or a row of small cards, from a printed strap that swings. [Photo Prints](/animation-engine/photo-prints) (1.6.20)
-scatters photos over the page as paper prints that turn over, and can open the page with the first one. [Image Sequence](/animation-engine/image-sequence#play-on-arrival-then-scroll) (1.6.20) can play by itself on arrival and then follow the scroll, and a product you drag to turn can turn with the scroll too. [Scroll Counter](/animation-engine/scroll-counter) (1.6.20) is a number or a clock that counts with a film, a story or the page.
+scatters photos over the page as paper prints that turn over, and can open the page with the first one. [Image Sequence](/animation-engine/image-sequence#play-on-arrival-then-scroll) (1.6.20) can play by itself on arrival and then follow the scroll, and a product you drag to turn can turn with the scroll too. [Scroll Counter](/animation-engine/scroll-counter) (1.6.20) is a number or a clock that counts with a film, a story or the page. [Travelling Picture](/animation-engine/travelling-picture) (1.6.22) keeps one object on screen down the whole page, and [Loose Pieces](/animation-engine/loose-pieces) (1.6.22) burst open with the page and drift around its content.
 
 ## How a plan gets here
 

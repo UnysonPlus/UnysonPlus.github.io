@@ -62,6 +62,7 @@ A name is kept if **any** of these hold, so animations started from JavaScript s
 - a surviving declaration names it (`animation`, `animation-name`, or the shorthand);
 - the name appears anywhere in the page as a class, id or tag — so `fa-beat` survives the moment a
   `.fa-beat` element exists, which is exactly how a script animates one;
+- the page's own code starts it, in a `style` attribute or a `<style>` block (since 1.2.17);
 - the safelist matches it.
 
 What gets dropped is a name that appears in neither the stylesheet nor the page. Starting one would

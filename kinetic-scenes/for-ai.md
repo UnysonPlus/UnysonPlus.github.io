@@ -17,7 +17,7 @@ animates and plays the video. You never have to make a video file. (If you are a
 | You are | Write |
 |---|---|
 | A chat with no tools (ChatGPT, Gemini, Claude, Copilot…) | **An outline**, as described on this page. |
-| A chat, and the person wants something an outline can't do: a web animation, 3D, a chart, their own exact layout | **A whole scene file**. See [The whole scene file](#the-whole-scene-file). |
+| A chat, and the person wants something an outline can't do: a web animation, 3D, their own exact layout | **A whole scene file**. See [The whole scene file](#the-whole-scene-file). |
 | An agent on their computer (Claude Code, Codex, Cursor) | The tools of the [AI Dev Kit](./ai-agents.md): voice-overs, footage, checks, rendering. |
 
 Do not answer with a storyboard in words, HTML, or code that makes a video. Kinetic Scenes cannot open those.
@@ -61,6 +61,9 @@ These are the only kinds. Any other word is refused.
 | `headline` | `text` (2 to 8 words) | `sub` (up to 12 words) |
 | `list` | `items` (2 to 6, each up to 5 words) | `text` as its title |
 | `proof` | `text`: a number, a rating or a very short claim | `sub` |
+| `number` | `text` with one number in it (`12,500+`, `$4.2M`, `87%`) | `sub`: what it is |
+| `chart` | `values` and `labels`, one label for each value | `text` as its title, `chart`, `unit`, `prefix`, `highlight`, `sub` for the source |
+| `timeline` | `steps` (2 to 6) | `text` as its title |
 | `photo` | `image` | `text`, `sub` |
 | `split` | `images` (two) | `text` |
 | `logo` | `image`, or the brand's `logo` | `text` |
@@ -68,17 +71,46 @@ These are the only kinds. Any other word is refused.
 
 Use `close` once at most, as the last beat.
 
-Every beat may also have `seconds`. **2.5 to 5 is right**; a list may take 5 to 7. The lengths add up to the length of the
+Every beat may also have `seconds`. **2.5 to 5 is right**; a list, a chart or a timeline may take 5 to 8. The lengths add up to the length of the
 video, so 60 seconds needs about 14 to 18 beats, not 6 long ones. A beat that is too short to read is made longer.
 
 Put `*asterisks*` round the one or two words of a `text` that matter most: they take the accent colour.
+
+### Numbers, charts and timelines
+
+These three beats draw and animate themselves from plain data:
+
+<img src="/img/kinetic-scenes/outline-data-beats.png" alt="A percentage filling a ring, a bar chart with its highest bar picked out, a line chart and a timeline, all made from an outline" width="825" />
+
+```json
+{ "kind": "number", "text": "87%", "sub": "of visitors leave a slow page" },
+{ "kind": "chart", "text": "Cups sold *each day*", "labels": ["Mon", "Tue", "Wed", "Thu", "Fri"], "values": [80, 95, 140, 120, 190], "sub": "Source: our till" },
+{ "kind": "chart", "chart": "line", "text": "Orders *doubled* in a year", "prefix": "$", "labels": ["Jan", "Apr", "Aug", "Dec"], "values": [1200, 1380, 1900, 2500] },
+{ "kind": "timeline", "text": "How we got here", "steps": [
+  { "label": "2019", "text": "First coffee cart" },
+  { "label": "2021", "text": "Our own café opens" },
+  { "label": "2026", "text": "Three cafés in town" } ] }
+```
+
+- **`number`** counts up from zero to the number in `text`, keeping its signs and commas. A percentage from 1% to 100% also
+  fills a ring.
+- **`chart`** grows bars, or draws a line when `"chart": "line"`. Bars take 2 to 8 values, none below zero, and always
+  start at zero. A line takes 2 to 24 values and suits a change over time; when all its values are high, its scale starts
+  above zero so the change shows. Write `values` as plain numbers and put the sign in `unit` (`%`, `k`, `hours`) or
+  `prefix` (`$`). The highest value is picked out in the accent colour; `highlight` names another label instead. With long
+  labels the bars lie on their side by themselves.
+- **`timeline`** draws from one step to the next. `label` is a date, a time or "Step 1"; `text` says what happened in up
+  to 5 words. It runs across a 16:9 video and down the others.
+
+**The values must be the person's own, or from a source you can name** (put it in `sub`). A chart of made-up numbers is a
+false claim: if they gave you none, ask, or use a list.
 
 ### Pictures
 
 `image` is an `https` address of a picture that really exists, or the file name of a picture the person has
 (`"coffee.jpg"`). For a file name,
 the app asks the person for that picture when they paste your answer, so ask which photos they have and use those names. **Never make up a
-picture's address.** Without pictures, use headline, list and proof beats: the app adds moving shapes in the brand's
+picture's address.** Without pictures, use headline, list, proof, number, chart and timeline beats: the app adds moving shapes in the brand's
 colours behind the words.
 
 ## Make it good

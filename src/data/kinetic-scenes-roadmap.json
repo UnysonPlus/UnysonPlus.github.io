@@ -123,6 +123,31 @@
       ]
     },
     {
+      "id": "chat-ai-stage",
+      "title": "The stage inside ChatGPT and other chat AIs",
+      "goal": "Ask for a video in a chat AI and watch it play right there in the chat, with an Open in the Studio button for editing and exporting, so there is no file or link to copy. Chat AIs can already write the outline of a video; this shows the result in the same place. Not urgent.",
+      "tasks": [
+        {
+          "id": "chat-stage-trial",
+          "title": "A private trial in ChatGPT",
+          "detail": "A small public server (MCP) with one tool that takes the outline, and the scene player shown in the chat panel ChatGPT gives to apps. Tried privately in ChatGPT's Developer Mode first, to find out whether the player runs well inside that panel and where the server should be hosted. Kinetic Scenes itself stays a static site.",
+          "status": "planned"
+        },
+        {
+          "id": "chat-stage-others",
+          "title": "The same panel in other AI apps",
+          "detail": "The panel uses MCP Apps, an open standard that Claude and other apps support too, so the server from the trial is tried there as well.",
+          "status": "planned"
+        },
+        {
+          "id": "chat-stage-directory",
+          "title": "Open it to everyone",
+          "detail": "If the trial works well: a privacy policy, test instructions and a submission to OpenAI's app directory, which reviews each app before people can add it.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
       "id": "open-earlier",
       "title": "Still open from earlier phases",
       "goal": "The few tasks left from phases 1-29. Everything else from those phases is built and described on the guide pages.",
@@ -161,7 +186,7 @@
       ]
     }
   ],
-  "extensionVersion": "0.2.12",
+  "extensionVersion": "0.2.16",
   "versionLabel": "Studio 0.2.0",
   "versionUrl": "https://kinetic-scenes.unysonplus.com/version.json"
 }

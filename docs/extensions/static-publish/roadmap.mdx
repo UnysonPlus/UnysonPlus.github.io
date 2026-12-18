@@ -1,0 +1,37 @@
+---
+sidebar_position: 20
+title: Roadmap
+description: What is planned for Static Publish, in order, and its progress, checked automatically against the extension's code.
+---
+
+import Roadmap, {RoadmapSummary} from '@site/src/components/Roadmap';
+import data from '@site/src/data/static-publish-roadmap.json';
+
+# Roadmap
+
+Five phases, built in order. Phase 1 alone is useful: the whole site as a ZIP of static files. Phase 2
+publishes it to GitHub on every save, Phase 3 makes that possible for people who have never used GitHub,
+Phase 4 keeps forms and search working, and Phase 5 adds other hosts.
+
+<RoadmapSummary data={data} />
+
+<Roadmap data={data} />
+
+## How this page stays current
+
+Status is not ticked by hand. `src/data/static-publish-roadmap.json` lists every task with the files that
+make it real, and `scripts/gen-roadmap.mjs` checks them against the extension:
+
+```bash
+node scripts/gen-roadmap.mjs src/data/static-publish-roadmap.json            # scan and rewrite the JSON
+node scripts/gen-roadmap.mjs src/data/static-publish-roadmap.json --check    # exit 1 if stale
+```
+
+## Not on the roadmap
+
+- **Running a shop, memberships or bookings on a static copy.** They need a server; keep those sites on
+  normal hosting.
+- **Taking new comments on a static copy.**
+- **Hosting the sites ourselves.** The files go to the user's own account at the host they choose.
+- **An app that installs WordPress on your computer.** Static Publish works with WordPress wherever it
+  already runs, including the free local WordPress apps.

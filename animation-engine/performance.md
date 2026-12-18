@@ -36,6 +36,16 @@ A page with no animations ships none of the engine's CSS or JavaScript. The site
 style you picked.
 :::
 
+## Scroll films wait for the visitor
+
+A [Scrollytelling](/animation-engine/3d-motion-roadmap/current-capabilities) stage can play a film made of many pictures behind its scenes. Since Animation Engine 1.6.20
+only the first picture loads with the page. Two seconds later a few more follow, spread over the whole film, and the rest
+load once the visitor scrolls, taps or presses a key. Someone who leaves straight away never downloads the film.
+
+Under **Scrollytelling, Backdrop**, the option **Lighter frames for phones** takes a second, smaller set: save the same film
+in pictures about 800 px wide, put them in a .zip file and upload it. Phones (up to 767 px wide) then load only that set.
+The [Image Sequence](/animation-engine/image-sequence) element has the same option.
+
 ## Background tabs cost nothing
 
 Continuous animations — a drifting background, a following cursor, a floating element — all run on a

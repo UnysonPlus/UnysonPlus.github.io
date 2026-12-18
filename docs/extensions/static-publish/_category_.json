@@ -1,0 +1,7 @@
+{
+  "label": "Static Publish",
+  "position": 28,
+  "collapsible": true,
+  "collapsed": true,
+  "link": { "type": "doc", "id": "extensions/static-publish/index" }
+}

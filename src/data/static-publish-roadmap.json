@@ -1,0 +1,379 @@
+{
+  "_comment": "SOURCE OF TRUTH for the Static Publish roadmap rendered at /extensions/static-publish/roadmap. Task `status` is maintained AUTOMATICALLY by `node scripts/gen-roadmap.mjs src/data/static-publish-roadmap.json`, which flips a task to `done` when everything in its `detect` block exists in the extension. The detect paths are the extension's agreed file layout. Tasks with `pin: true` keep the status written here.",
+  "extension": "static-publish",
+  "cloneDir": "UnysonPlus-Static-Publish-Extension",
+  "repo": "https://github.com/UnysonPlus/UnysonPlus-Static-Publish-Extension",
+  "milestones": [
+    {
+      "id": "p1-export",
+      "title": "Phase 1 · Turn the site into files",
+      "goal": "Every public page saved as a plain HTML file, with its pictures, stylesheets, scripts and fonts, at the same address it has on WordPress. Nothing is published yet: the result can be downloaded as a ZIP and opened anywhere.",
+      "tasks": [
+        {
+          "id": "p1-scaffold",
+          "title": "Extension scaffold",
+          "detail": "`manifest.php`, the extension class and a screen under **Unyson+ → Static Publish**. Ships inactive by default.",
+          "detect": {
+            "files": [
+              "manifest.php",
+              "class-fw-extension-static-publish.php",
+              "settings-options.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/3"
+        },
+        {
+          "id": "p1-urls",
+          "title": "List every public address",
+          "detail": "Pages, posts, archives, categories, tags, the home page, pagination, the 404 page, `sitemap.xml`, `robots.txt`, feeds. Drafts, private posts and the admin never go out.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-urls.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p1-render",
+          "title": "Render each page and save it",
+          "detail": "Each address is fetched from the site itself as a logged-out visitor would see it, after the Asset Optimizer has done its work, and saved as `<path>/index.html` so the addresses stay exactly as on WordPress.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-export.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p1-assets",
+          "title": "Collect what the pages use",
+          "detail": "Pictures (with every size in their `srcset`), stylesheets, scripts, fonts, Lottie and Rive files and Kinetic Scenes, found in the finished HTML and the CSS. Files nothing uses are left behind.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-assets.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p1-rewrite",
+          "title": "Rewrite addresses to the public domain",
+          "detail": "`http://localhost/mysite/...` becomes `https://www.example.com/...` everywhere, including JSON-LD, Open Graph tags and the sitemap, so no local address ever leaks.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-rewrite.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p1-check",
+          "title": "Check before publishing",
+          "detail": "Each page is checked for things a static copy cannot do (a form, search, comments, a cart, a members-only area, a booking calendar) and the screen lists them by page, with what will happen to each, before anything is published.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-check.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p1-zip",
+          "title": "Download as a ZIP",
+          "detail": "The whole static site as one ZIP, folder at the root, for any host that takes uploaded files.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-zip.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        }
+      ]
+    },
+    {
+      "id": "p2-github",
+      "title": "Phase 2 · Publish to GitHub",
+      "goal": "The static site pushed to a GitHub repository, and kept up to date as pages change.",
+      "tasks": [
+        {
+          "id": "p2-connect",
+          "title": "Connect a repository",
+          "detail": "Repository, branch and a token that can write to that one repository only. The token is stored encrypted and never shown again.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-github.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p2-commit",
+          "title": "One commit per publish, changed files only",
+          "detail": "Files are compared with what the repository already has, and only the changed ones are sent, together, as one commit. Pages that were deleted or unpublished are removed from the repository too.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-github.php"
+            ],
+            "symbols": [
+              {
+                "file": "includes/class-fw-sp-github.php",
+                "pattern": "function commit"
+              }
+            ]
+          },
+          "status": "planned",
+          "progress": "0/2"
+        },
+        {
+          "id": "p2-queue",
+          "title": "Publish on save",
+          "detail": "Saving, publishing, trashing or editing a menu queues the pages it affects (a menu change means every page). A background job publishes the queue a minute later, so ten quick edits make one commit.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-queue.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p2-pages",
+          "title": "Ready for GitHub Pages",
+          "detail": "Adds what GitHub Pages needs: `.nojekyll`, a `CNAME` file for a custom domain and a `404.html`.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-github.php"
+            ],
+            "symbols": [
+              {
+                "file": "includes/class-fw-sp-github.php",
+                "pattern": "CNAME"
+              }
+            ]
+          },
+          "status": "planned",
+          "progress": "0/2"
+        },
+        {
+          "id": "p2-log",
+          "title": "Publish log",
+          "detail": "Each publish with its time, the pages in it, the commit link and any error, in plain words. A failed publish is retried and keeps its queue.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-log.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p2-import-export",
+          "title": "Import / Export of the settings",
+          "detail": "The connection settings (never the token) and the publish rules on one Import / Export screen, to set up a second site the same way.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-import-export.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        }
+      ]
+    },
+    {
+      "id": "p3-easy",
+      "title": "Phase 3 · Easy for people who are not developers",
+      "goal": "Publishing a site without knowing what a repository or a token is.",
+      "tasks": [
+        {
+          "id": "p3-device",
+          "title": "Connect with GitHub",
+          "detail": "A button that shows a short code to type on github.com, the way a TV app signs in. No token to create or paste.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-github-connect.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p3-create",
+          "title": "Create the repository and turn on Pages",
+          "detail": "Picks a name, creates the repository, turns on GitHub Pages and shows the address the site will have, all from the Static Publish screen.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-github-connect.php"
+            ],
+            "symbols": [
+              {
+                "file": "includes/class-fw-sp-github-connect.php",
+                "pattern": "function create_repository"
+              }
+            ]
+          },
+          "status": "planned",
+          "progress": "0/2"
+        },
+        {
+          "id": "p3-domain",
+          "title": "Use your own domain",
+          "detail": "Says exactly which DNS records to add at the domain's registrar, checks them, and switches on HTTPS once GitHub has the certificate.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-domain.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p3-wizard",
+          "title": "First-publish walkthrough",
+          "detail": "Connect, check, publish, view the live site: four steps on one screen, each saying what it does.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-wizard.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p3-guide",
+          "title": "Guide and video",
+          "detail": "A step-by-step guide on the docs site and a tutorial video, from a fresh site to a published one.",
+          "pin": true,
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "p4-dynamic",
+      "title": "Phase 4 · Keep forms and search working",
+      "goal": "The common moving parts of a small site, kept alive on a static copy.",
+      "tasks": [
+        {
+          "id": "p4-forms",
+          "title": "Forms",
+          "detail": "When the WordPress site can be reached from the internet, forms keep posting to it, and submissions arrive in Forms as before. When it cannot (a site on a laptop), the check says so and suggests a form service.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-forms.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p4-search",
+          "title": "Search",
+          "detail": "A small search index written at publish time, so the search box works with no server.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-search.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p4-comments",
+          "title": "Comments",
+          "detail": "Shown as they were at the last publish, with the form hidden. Taking new comments needs a server and is out of scope.",
+          "detect": {
+            "files": [
+              "includes/class-fw-sp-check.php"
+            ],
+            "symbols": [
+              {
+                "file": "includes/class-fw-sp-check.php",
+                "pattern": "comments"
+              }
+            ]
+          },
+          "status": "planned",
+          "progress": "0/2"
+        }
+      ]
+    },
+    {
+      "id": "p5-targets",
+      "title": "Phase 5 · More places to publish",
+      "goal": "The same publish, sent to other static hosts. Cloudflare Pages, Netlify and Vercel can already build from a GitHub repository, so Phase 2 reaches them too; these send to them directly.",
+      "tasks": [
+        {
+          "id": "p5-seam",
+          "title": "One interface for every host",
+          "detail": "GitHub becomes the first of several targets behind one interface, chosen on the settings screen.",
+          "detect": {
+            "files": [
+              "includes/targets/class-fw-sp-target.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p5-cloudflare",
+          "title": "Cloudflare Pages",
+          "detail": "Direct upload. Suited to business sites, which GitHub Pages does not allow.",
+          "detect": {
+            "files": [
+              "includes/targets/class-fw-sp-target-cloudflare.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p5-netlify",
+          "title": "Netlify",
+          "detail": "Direct deploy of the changed files.",
+          "detect": {
+            "files": [
+              "includes/targets/class-fw-sp-target-netlify.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p5-vercel",
+          "title": "Vercel",
+          "detail": "Direct deploy of the changed files.",
+          "detect": {
+            "files": [
+              "includes/targets/class-fw-sp-target-vercel.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        },
+        {
+          "id": "p5-ftp",
+          "title": "Any host by FTP / SFTP",
+          "detail": "For ordinary shared hosting.",
+          "detect": {
+            "files": [
+              "includes/targets/class-fw-sp-target-ftp.php"
+            ]
+          },
+          "status": "planned",
+          "progress": "0/1"
+        }
+      ]
+    }
+  ],
+  "detected": false,
+  "extensionVersion": null,
+  "generatedAt": "2026-12-18T05:59:55.215Z"
+}

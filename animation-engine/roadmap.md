@@ -285,7 +285,8 @@ Added after Phase 12: the [Shade Picker](/animation-engine/shade-picker) (Animat
 product photo in every colour the product comes in by recolouring the photo itself. [Strike to Headline](/animation-engine/strike-headline) (1.6.14)
 crosses out the words of a sentence as the visitor scrolls, until only the headline is left. [Scroll Line](/animation-engine/scroll-line) (1.6.17)
 draws one line down the whole page, through the shapes placed on its way. [Hanging Badge and Passes on a Strap](/animation-engine/hanging-badge) (1.6.17)
-hang a two-sided pass, or a row of small cards, from a printed strap that swings.
+hang a two-sided pass, or a row of small cards, from a printed strap that swings. [Photo Prints](/animation-engine/photo-prints) (1.6.20)
+scatters photos over the page as paper prints that turn over, and can open the page with the first one. [Image Sequence](/animation-engine/image-sequence#play-on-arrival-then-scroll) (1.6.20) can play by itself on arrival and then follow the scroll, and a product you drag to turn can turn with the scroll too. [Scroll Counter](/animation-engine/scroll-counter) (1.6.20) is a number or a clock that counts with a film, a story or the page.
 
 ## How a plan gets here
 

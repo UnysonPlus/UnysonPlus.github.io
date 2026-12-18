@@ -267,12 +267,51 @@ better), and any effect with no settings to reuse.
 **Build order:** 12a, then 12b with 12i's frame export, 12c, 12d, then 12k (small, and useful on most
 sites), 12e–12g, then 12h, then 12l with the GLB part of 12i, and 12m (it can come earlier, since it needs no 3D); 12j grows with each step.
 
+## Phase 13: Scenes that tell the story {#phase-13}
+
+*Added 18 December 2026. Planned; nothing here is released yet.* The opening screens people remember use one effect
+that belongs to the subject: ink for a calligraphy school, light through water for an iceberg. This phase adds five
+such effects. Each must have settings worth reusing, keep words as real text, work on phones, and have a calm version for
+visitors who ask for less motion.
+
+- **13a · Brush Stroke.** A picture of a brush travels along a path and leaves real ink behind it: a circle, an
+  underline, a signature or a shape of your own. A new element. *Settings:* the brush picture and where its tip is, the
+  path (ready-made, or drawn in the [Vector Shape](/shortcodes/media-elements/vector-shape) editor), ink colour,
+  thickness and dryness, and whether it paints on arrival or with the scroll. It builds on the paint engine behind
+  [Painted](/animation-engine/painted), which can already draw an ink circle round an element, but without a brush to follow.
+  *Less motion:* the finished stroke. *Suits:* calligraphy, beauty, food, art.
+- **13b · Light on a picture.** Moving water light or sun rays over a photo, only where you want them: below a
+  waterline, through a window, across a wall. *Settings:* the kind of light, its colour, strength, direction and speed,
+  and the area (a side, a shape or a mask picture). *Less motion:* the light stands still. *Suits:* travel, spas, pools,
+  diving, drinks.
+- **13c · Words between the layers of a [Parallax Scene](/animation-engine/parallax-scene).** A headline that stands
+  behind a person and in front of the wall, moving at its own depth. An addition to an existing element, whose layers
+  can only be pictures today. The words stay real text for search engines and screen readers.
+- **13d · Travelling Picture.** One see-through picture sequence that stays on screen down the whole page and moves,
+  grows and turns from section to section: a cup that is full at the top of a coffee shop's page and empty at the
+  bottom. A new element. *Settings:* the pictures (a lighter set for phones), a list of stops (which section, when,
+  which picture, where, how large, with its own place on phones), an optional entrance and optional steam. Content can
+  stand behind it or in front of it. *Less motion:* it stands at each stop without gliding. Beyond
+  [Image Sequence](/animation-engine/image-sequence), which plays inside one box.
+- **13e · Loose Pieces.** Beans, petals or crisps that burst outwards when the page opens, then drift slowly and fade
+  wherever there are words to read. A new element. *Settings:* one sheet of turning pieces, how many, how large and how
+  fast, sharp ones behind the content and blurred ones in front, stronger or weaker per section. It starts together
+  with a Travelling Picture on the same page. *Less motion:* no burst, a few still pieces.
+
+**On phones** there is no mouse, so anything that leans with the pointer follows the scroll or drifts by itself instead.
+
+**Left for later:** ribbed glass and curling paper, which decorate more than they explain.
+
+**Suggested order:** 13d and 13e first (a coffee shop template needs them, and a first draft of both is written but
+not tested), then 13a, 13b and 13c.
+
 ## Order of work
 
 Decided 25 November 2026: **Phase 9 first, then Phase 7, then Phase 8, then Phase 10.** Phase 9 (the scroll core, in
 place of GSAP) shipped in Animation Engine 1.5.34: see [the scroll core](/animation-engine/scroll-core). Phase 11 (one
 motion core for every module) shipped in Animation Engine 1.5.35 and 1.5.36: see [the motion core](/animation-engine/motion-core).
 Phase 12 (added 9 December 2026) started with 12a, the loader-to-header-logo handoff; **Phase 12 is complete** (14 December 2026, with 12j).
+[Phase 13](#phase-13) (added 18 December 2026) is planned and comes next.
 
 ## Open ideas
 

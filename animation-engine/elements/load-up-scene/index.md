@@ -79,6 +79,8 @@ The wording for an empty trailer, a few things or a full load is in the **Words*
 
 - A link or button to `#load-all` takes everything, and one to `#load-none` puts it all back.
 - The CSS class `upw-when-picked` shows an element only once something is picked; `upw-when-empty` only before that.
+- In the page builder and the Live Editor these words show as a visitor first reads them. Open the text to see and
+  change its braces. In the Live Editor, what needs a pick first is faint until you point at it. (Load-up Scene 1.0.1)
 
 ## Look
 

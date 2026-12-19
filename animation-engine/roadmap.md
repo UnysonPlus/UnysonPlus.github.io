@@ -289,11 +289,27 @@ visitors who ask for less motion.
   behind a person and in front of the wall, moving at its own depth. An addition to an existing element, whose layers
   can only be pictures today. The words stay real text for search engines and screen readers.
 
+- **13f · X-ray hover.** A round or soft-edged window follows the pointer over a picture and shows a second picture
+  lined up underneath: the inside of a machine, the frame behind a wall, the sketch under the finished work. *Settings:*
+  the two pictures, the size, shape and edge of the window, and how closely it follows. *On phones:* the window follows
+  the finger and drifts by itself until touched. *Less motion:* both pictures side by side, or one with a switch.
+  *Suits:* engineering, building, medicine, restoration.
+- **13g · Logo in particles.** An addition to [Particle Effects](/animation-engine/particle-effects): the particles
+  gather into your own logo or picture, scatter when the pointer passes and come together again. *Less motion:* the
+  finished logo, still.
+- **13h · Elastic text.** Letters that stretch towards the pointer or with the speed of the scroll, then spring back.
+  It belongs in [Text Effects](/animation-engine/text-effects). The words stay real text. *Less motion:* plain text.
+- **13i · Load-up Scene.** A 3D driveway: visitors pick things up, throw them into a trailer and watch the price add up.
+  As the page scrolls the trailer fills, drives down a street past the towns you serve, and returns to an empty
+  driveway. *Settings:* the things with their prices and models, the sections it follows, the towns, the words painted
+  on the ground, colours and the sign on the truck. *Less motion:* no opening and nothing flies. Without 3D: a still
+  picture. *Suits:* junk removal, moving, storage, hire. **In progress.**
+
 **On phones** there is no mouse, so anything that leans with the pointer follows the scroll or drifts by itself instead.
 
 **Left for later:** ribbed glass and curling paper, which decorate more than they explain.
 
-**Suggested order:** 13a, 13b, 13c.
+**Suggested order:** 13i, 13a, 13b, 13c, then 13f, 13g and 13h (added 19 December 2026).
 
 ## Order of work
 

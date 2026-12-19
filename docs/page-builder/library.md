@@ -18,16 +18,15 @@ templates, animation effects and extra elements. Open it with the **Library** li
 |---|---|---|
 | **Layouts** | Empty column layouts: equal, offset, multi-row, nested and masonry. See [Insert Section](./insert-section.md). | It is added to the end of the page and the window closes. |
 | **Templates** | Ready-made sections, columns and full pages, plus the ones you saved. See [Template Library](/extensions/template-library). | **Insert** adds it to the end of the page and the window closes. |
-| **Effects** | Ready-made animation effects with moving previews. See [Effects library](/animation-engine/effects-library). | **Add to page** adds it and the window stays open, so you can add more. |
-| **Shortcodes** | Extra elements to switch on for your element list. See [Shortcodes Library](./shortcodes-library.md). | **Activate** adds it to the list. **Insert into page** puts it on the page and closes the window. |
+| **Shortcodes** | Every element, including extra ones to switch on or download, and the [ready-made effects](/animation-engine/effects-library) they make. See [Shortcodes Library](./shortcodes-library.md). | **Activate** adds it to your element list. **Insert into page** puts it on the page and closes the window. **Add to page** on a ready-made effect adds it and the window stays open. |
 
-<img src="/img/page-builder/library-templates.png" alt="The Library window on its Templates tab: the four tabs and a search box at the top, filters below them, then template cards with Install and Insert buttons" width="1220" />
+<img src="/img/page-builder/library-templates.png" alt="The Library window on its Templates tab: the three tabs and a search box at the top, filters below them, then template cards with Install and Insert buttons" width="1220" />
 
 ## Find something
 
 - The **search box** at the top searches the tab you are on, and keeps your words when you change tabs. Layouts has no
   search box, because the pictures show everything.
-- The **filters** under the tabs narrow the list, for example **Full pages** in Templates or **Text** in Effects.
+- The **filters** under the tabs narrow the list, for example **Full pages** in Templates.
 
 The window opens on Layouts the first time. After that it opens on the tab you used last.
 
@@ -49,7 +48,9 @@ Each tab comes from an extension, and shows only while that extension is active 
 |---|---|
 | Layouts, Shortcodes | The page builder itself |
 | Templates | [Template Library](/extensions/template-library) |
-| Effects | [Animation Engine](/animation-engine) |
+
+The ready-made effects in the Shortcodes tab come from the [Animation Engine](/animation-engine). In older versions they
+had an Effects tab of their own.
 
 If an extension is active and its old button still sits beside Library, update your extensions. They work together
 either way, but each one needs its newest version to move into the window.
@@ -75,7 +76,7 @@ jQuery( document.body ).on( 'fw:option-type:builder:init', function ( e, data ) 
 
 | Field | What it does |
 |---|---|
-| `id`, `label`, `order` | The tab's name in code, its text, and its place. The built-in tabs use 10, 20, 30 and 40. |
+| `id`, `label`, `order` | The tab's name in code, its text, and its place. The built-in tabs use 10, 20 and 40. |
 | `hint` | The line of help at the top of the tab. |
 | `mount( $pane, api )` | Draws the tab. Runs once, the first time the tab is shown. `api.close()` closes the window and `api.open( id )` opens a tab. |
 | `show( fresh )`, `hide()`, `close()` | Run when the tab is shown, when it is left, and when the window closes. `fresh` is true the first time since the window opened. |

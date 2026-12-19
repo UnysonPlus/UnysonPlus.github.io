@@ -7,6 +7,11 @@ description: A two-sided pass on a printed strap that swings as visitors scroll,
 
 # Hanging Badge and Passes on a Strap
 
+:::info[This element is a download]
+Open **Library** above your page, then **Shortcodes**, and click **Download** on Hanging Badge or Passes on a Strap in the **Animation Engine** group.
+Sites that already use them keep them. See [Elements you can download](/page-builder/shortcodes-library#elements-you-can-download).
+:::
+
 Two elements that share one idea: cards that hang, and swing.
 
 - **Hanging Badge** is a pass on a printed strap, with a photo and a name on the front and your details on the back. It

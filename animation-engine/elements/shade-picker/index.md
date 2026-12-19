@@ -8,6 +8,11 @@ keywords: [shade picker, product colour picker, product color swatches, wordpres
 
 # Shade Picker
 
+:::info[This element is a download]
+Open **Library** above your page, then **Shortcodes**, and click **Download** on Shade Picker in the **Animation Engine** group.
+Sites that already use it keep it. See [Elements you can download](/page-builder/shortcodes-library#elements-you-can-download).
+:::
+
 **Shade Picker** shows one product photo in **every colour the product comes in**. A visitor clicks a shade and the new colour spreads across the product from the point they clicked. The photo itself is recoloured, so folds, shadows and shine stay where they were. The wall or backdrop behind the product can change with it, and so can the text and the button beside it.
 
 You take **one photo**, not one for each colour, and you type the colours in.

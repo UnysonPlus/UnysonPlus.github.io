@@ -7,6 +7,11 @@ description: Beans, petals or crisps that burst outwards when the page opens, th
 
 # Loose Pieces
 
+:::info[This element is a download]
+Open **Library** above your page, then **Shortcodes**, and click **Download** on Loose Pieces in the **Animation Engine** group.
+Sites that already use them keep them. See [Elements you can download](/page-builder/shortcodes-library#elements-you-can-download).
+:::
+
 A wall of small things covers the screen as the page opens, shakes and bursts outwards. After that a few keep drifting
 down the page: small and sharp behind the content, large and blurred in front of it.
 

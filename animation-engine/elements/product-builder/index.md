@@ -8,6 +8,11 @@ keywords: [product builder, product configurator, build your own, wordpress prod
 
 # Product Builder
 
+:::info[This element is a download]
+Open **Library** above your page, then **Shortcodes**, and click **Download** on Product Builder in the **Animation Engine** group.
+Sites that already use it keep it. See [Elements you can download](/page-builder/shortcodes-library#elements-you-can-download).
+:::
+
 **Product Builder** lets visitors put a product together by clicking its parts, and watch it come together. Each part is a picture that **drops into place**: a burger patty falls onto the bun and bounces, a cheese slice floats down, a sauce squeezes on, and the fries slide in beside it. Parts keep their order on the stack whatever order they were clicked in, so adding a patty later lifts the top bun out of the way and drops the patty underneath. An **order list** keeps a running total, and a last button **closes the box** and sends the build on: to the **WooCommerce cart** as one product carrying every chosen part, to a **form** on the page, or to a **link**.
 
 It is not 3D. Every part is a cut-out picture, so it stays light and quick on any phone.

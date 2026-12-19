@@ -18,7 +18,8 @@ it.
 It takes two elements, both in the builder palette under **Animation Engine**:
 
 - **Scroll Line**, once per page, anywhere on it. It sets the colour, the thickness and the motion, and takes no room.
-- **Line Stop**, one for every place the line should pass.
+- **Line Stop**, one for every place the line should pass. It is a
+  [download](/page-builder/shortcodes-library#elements-you-can-download); sites that already use it keep it.
 
 ## Add it
 

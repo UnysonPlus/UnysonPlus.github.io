@@ -38,4 +38,7 @@ Layouts the first time.
 - **The window closes when the next step is on the page.** Inserting a layout or a template closes it, because the next
   step is to fill it in. Adding an effect leaves it open, because people try several.
 
+**Update, 19 December 2026.** The Effects tab has since been merged into Shortcodes: see
+[why the Library has no Effects tab any more](/decisions/effects-inside-shortcodes).
+
 See [the Library](/page-builder/library).

@@ -9,9 +9,9 @@ description: Add the extra elements you want to the page builder's element list,
 
 The page builder starts with the elements most pages need. The rest wait in the **Shortcodes Library**, so the
 element list stays short. Click **Library** above your page, then the **Shortcodes** tab. (It is one tab of
-[the Library](./library.md), beside layouts, templates and effects.)
+[the Library](./library.md), beside layouts and templates.)
 
-<img src="/img/page-builder/shortcodes-library.png" alt="The Library window on its Shortcodes tab: element cards with tick boxes grouped by tab, a bar with Select all, Activate and Deactivate buttons, and a panel describing the chosen element" width="1220" />
+<img src="/img/page-builder/shortcodes-library.png" alt="The Library window on its Shortcodes tab: element cards with tick boxes grouped by tab, a bar with Select all, Activate and Deactivate buttons, and a panel with a preview and the ready-made versions of the chosen element" width="1220" />
 
 Activating an element adds it to the element list for everyone who edits the site. It changes nothing on your pages,
 and neither does deactivating it.
@@ -19,6 +19,7 @@ and neither does deactivating it.
 ## Add one element
 
 1. Click a card. The panel on the right says what the element does, and links to its demo when there is one.
+   Elements that move also play a short preview there.
 2. Click **Activate**. The element appears in its tab straight away. A green tick marks the active ones.
 
 ## Add several at once
@@ -29,6 +30,17 @@ Tick the box on each card you want, then click **Activate** in the bar at the bo
 - **Select all** in the bottom bar ticks every card showing. Search first and it ticks only the results.
 
 **Deactivate** takes the ticked elements back out of the list. **Reset to essentials** deactivates every extra you activated.
+
+## Ready-made effects
+
+Some elements come with **ready-made versions**: finished effects such as a black hole background or a marker stroke behind a
+heading. They are listed in the panel under the element that makes them.
+
+1. Click the element, or search for the effect by name, such as "black hole".
+2. Click a version to see its preview and how it behaves on a phone.
+3. Click **Add to page**. It is added at the end of your page, and the Library stays open.
+
+They need the Animation Engine. See [the full list](/animation-engine/effects-library).
 
 ## Insert an element without leaving the Library
 
@@ -43,12 +55,22 @@ the list is yours and nothing is added to it.
 
 ## Elements you can download
 
-The **Download more** group holds elements that are not on your site yet. Activating one downloads it first. If you
-activate several, they download one after another, and the Library tells you if any failed. Save your page, then click
-**Reload** to see them in the element list.
+Cards with a small **download sign** in the corner are not on your site yet. They sit in the same group as the elements they
+belong with, so a new animation is found under **Animation Engine**, whether it came with the plugin or not.
 
-To remove a downloaded element for good, click its card and then **Delete**. This erases its files from your site, so it
-goes back to **Download more**. You can't delete an element a page is using; take it off the page first. To hide an
+1. Click the card. The panel says **To download**, and shows the size when it is over 1 MB. Most have a link to a
+   sample site, where you can see the element working first.
+2. Click **Download**. If you tick several and click **Activate**, they download one after another, and the Library tells
+   you if any failed.
+3. Save your page, then click **Reload** to see them in the element list.
+
+<img src="/img/page-builder/shortcodes-library-download.png" alt="The Library window with Burn Reveal chosen in the Animation Engine group: its icon with a download sign in the corner of the card, a moving preview, a To download label, a link to a sample site in the panel and a Download button" width="1220" />
+
+Some elements are part of an extension. Until that extension is on, and new enough, the panel says what is needed and the
+button waits. An element built on another one brings it along: Passes on a Strap also downloads Hanging Badge.
+
+To remove a downloaded element for good, click its card and then **Delete**. This erases its files from your site, so its
+card shows the download sign again. You can't delete an element a page is using; take it off the page first. To hide an
 element but keep its files, use **Deactivate** instead.
 
 To update a downloaded element, see [Shortcode Library](/shortcodes/shortcode-library).

@@ -7,6 +7,11 @@ description: One see-through picture that stays on screen down the whole page an
 
 # Travelling Picture
 
+:::info[This element is a download]
+Open **Library** above your page, then **Shortcodes**, and click **Download** on Travelling Picture in the **Animation Engine** group.
+Sites that already use it keep it. See [Elements you can download](/page-builder/shortcodes-library#elements-you-can-download).
+:::
+
 One picture stays on screen from the top of the page to the bottom. As visitors scroll, it moves, grows and turns from
 section to section: a coffee cup that is full at the top and empty by the time the address appears.
 

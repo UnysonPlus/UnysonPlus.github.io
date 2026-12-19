@@ -7,6 +7,11 @@ description: A dense passage is struck out word by word as visitors scroll, and 
 
 # Strike to Headline
 
+:::info[This element is a download]
+Open **Library** above your page, then **Shortcodes**, and click **Download** on Strike to Headline in the **Animation Engine** group.
+Sites that already use it keep it. See [Elements you can download](/page-builder/shortcodes-library#elements-you-can-download).
+:::
+
 A dense passage fills the screen. As the visitor scrolls, a pen line runs through it word by word and the struck words
 fade. The few words you keep stay, then move together and grow into the heading. Scrolling back undoes it.
 

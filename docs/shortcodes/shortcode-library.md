@@ -30,6 +30,9 @@ against a checksum, and extracts it into the plugin's shortcodes folder,
 `wp-content/plugins/unysonplus/framework/extensions/shortcodes/shortcodes/<slug>/`, beside the built-in elements. After it
 installs, **reload the Page Builder** to use the new element.
 
+An element that belongs to an extension, such as the Animation Engine, says so on its card and can be installed once that
+extension is on and new enough. If it is built on another element, that one is installed first.
+
 Click **Delete** to uninstall one. Its folder is erased, it disappears from the builder, and it stops showing on any page
 that uses it. You are asked to confirm first.
 
@@ -76,6 +79,22 @@ Before Shortcodes 1.16.64, extra elements were kept elsewhere: Library downloads
 update erased them) and, for a short time, in `wp-content/uploads/unysonplus/shortcodes/`, along with the ones you
 uploaded. The first time someone opens wp-admin after the update, they are moved into the plugin's shortcodes folder,
 recorded and backed up. Until then they keep loading from where they were. A copy left in a theme is no longer used.
+
+### Elements that moved out of the Animation Engine
+
+Until Animation Engine 1.6.23 these came with the extension. From 1.6.24 they are downloads, because most sites use one or
+two of them, or none: Burn Reveal, Explorable Scene, Hanging Badge, Passes on a Strap, Line Stop, Loose Pieces, Photo
+Prints, Product Builder, Scroll Counter, Shade Picker, Strike to Headline and Travelling Picture.
+
+**If your site uses one, it stays.** The first visit after the update finds the ones used on your pages, templates, menus
+and settings, and turns them into ordinary downloads before that page is shown. They come from inside the update itself,
+so it works without a connection, and however you updated. Your pages and their settings don't change. The ones you don't
+use leave your element list, and wait in the Library.
+
+### When a Starter Site needs them
+
+Importing a [Starter Site](/extensions/template-library/starter-sites) downloads the elements its pages use. See
+[If it needs an element](/extensions/template-library/starter-sites#if-it-needs-an-element).
 
 ### Design packs
 

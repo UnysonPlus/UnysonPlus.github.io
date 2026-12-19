@@ -7,6 +7,11 @@ description: An explorable 3D scene for WordPress. A room or place made in Blend
 
 # Explorable Scene
 
+:::info[This element is a download]
+Open **Library** above your page, then **Shortcodes**, and click **Download** on Explorable Scene in the **Animation Engine** group.
+Sites that already use it keep it. See [Elements you can download](/page-builder/shortcodes-library#elements-you-can-download).
+:::
+
 **Explorable Scene** puts a room or a place on the page that visitors move through. You make it in Blender, with one camera for each place worth a stop. On the page, buttons, links or the page's own scroll **fly the camera** from stop to stop. Objects you name light up under the pointer and **do something when clicked**: the camera sits in the clicked seat and looks at the screen, or a card opens, or a link, or a message goes out to other elements. A **video can play on a surface** in the room, such as a cinema screen or a TV.
 
 The scene's lighting is **baked in Blender**: lamps, wall lights, the glow of the screen and the light bouncing off the walls are painted into one picture. The page then draws the room without any lights, so a detailed room runs smoothly on a phone.

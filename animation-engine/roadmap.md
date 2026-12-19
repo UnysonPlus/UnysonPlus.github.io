@@ -219,7 +219,7 @@ tested **preset** of one of them, never as a one-off script.
 - **12j · The curated effects library.** A short, browsable list in the builder with live previews and a demo page each.
   An effect joins only if it works on a phone, has a reduced-motion version and stays within the
   [performance budget](/animation-engine/performance#guardrails). *Built in Animation Engine 1.5.93: the
-  [Effects library](/animation-engine/effects-library) opens from the page builder (now the Effects tab of its [Library](/page-builder/library)) with ten effects
+  [Effects library](/animation-engine/effects-library) opens from the page builder (since Shortcodes 1.16.75 in the Shortcodes tab of its [Library](/page-builder/library), under the element that makes each effect) with ten effects
   (Light Path, Particle Vortex, Light Filaments, Particle Words, Black Hole, Drifting Clouds, Exploded View, 3D Flip
   Cards, Image Trail, Hover Image List). Each card plays a short recording of its demo on hover, states its phone,
   less-motion and weight checks, and adds its section to the page in one click; themes add more with the
@@ -303,13 +303,19 @@ visitors who ask for less motion.
   As the page scrolls the trailer fills, drives down a street past the towns you serve, and returns to an empty
   driveway. *Settings:* the things with their prices and models, the sections it follows, the towns, the words painted
   on the ground, colours and the sign on the truck. *Less motion:* no opening and nothing flies. Without 3D: a still
-  picture. *Suits:* junk removal, moving, storage, hire. **In progress.**
+  picture. *Suits:* junk removal, moving, storage, hire. *Built: the [Load-up Scene](/animation-engine/load-up-scene),
+  the first element made as a download.*
 
 **On phones** there is no mouse, so anything that leans with the pointer follows the scroll or drifts by itself instead.
 
 **Left for later:** ribbed glass and curling paper, which decorate more than they explain.
 
 **Suggested order:** 13i, 13a, 13b, 13c, then 13f, 13g and 13h (added 19 December 2026).
+
+**New one-off elements are downloads** (decided 19 December 2026). An element most sites would use once, or never, is
+published in the [Shortcodes Library](/page-builder/shortcodes-library#elements-you-can-download) instead of with the
+extension, in the same **Animation Engine** group. Twelve earlier ones moved there in Animation Engine 1.6.24; sites that use
+them keep them. 13a Brush Stroke will be one too.
 
 ## Order of work
 

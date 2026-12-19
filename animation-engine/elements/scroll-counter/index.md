@@ -7,6 +7,11 @@ description: A number or a clock that counts as visitors scroll, in step with an
 
 # Scroll Counter
 
+:::info[This element is a download]
+Open **Library** above your page, then **Shortcodes**, and click **Download** on Scroll Counter in the **Animation Engine** group.
+Sites that already use it keep it. See [Elements you can download](/page-builder/shortcodes-library#elements-you-can-download).
+:::
+
 A number that counts while the visitor scrolls: "12 of 57 facets" while a stone is being cut in an Image Sequence, or a
 clock that moves from 05:50 to 22:40 while a story walks through a day. It follows the pictures as they are shown, so the
 number and the picture always agree.

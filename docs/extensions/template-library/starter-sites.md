@@ -74,6 +74,14 @@ When a Starter Site uses an extension that is installed but off, the screen offe
 installed is named, with a link to the Extensions page. You can import without it; the elements it provides stay empty
 until you add it.
 
+### If it needs an element
+
+Some elements are [downloads](/page-builder/shortcodes-library#elements-you-can-download). When the pages use one your
+site doesn't have, the screen names it with its size, and the import downloads it from the Shortcodes Library before it
+adds the pages. This works with every Starter Site, also ones exported earlier, because the pages themselves are read. If
+a download fails, the import goes on and names the element, so you can install it from the Library afterwards: the page
+shows it as soon as it is there.
+
 ## Undo an import
 
 Click **Undo this import** right after it, or **Undo** beside it under **Past imports** (the last 10 are kept).
@@ -82,7 +90,7 @@ Click **Undo this import** right after it, or **Undo** beside it under **Past im
 - Your Theme Settings, home page and menu places go back to what they were.
 - **Anything you changed since is kept**: a page you edited goes to the Trash instead of being deleted, a setting you
   changed stays, and a photo used somewhere else stays. The screen tells you what it kept.
-- Extensions it turned on stay on.
+- Extensions it turned on stay on, and elements it downloaded stay.
 
 ## Export this site
 

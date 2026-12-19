@@ -7,6 +7,11 @@ description: Photos as paper prints scattered over the page, with a list of name
 
 # Photo Prints
 
+:::info[This element is a download]
+Open **Library** above your page, then **Shortcodes**, and click **Download** on Photo Prints in the **Animation Engine** group.
+Sites that already use them keep them. See [Elements you can download](/page-builder/shortcodes-library#elements-you-can-download).
+:::
+
 Photos lie scattered over the page like prints on a table, with their names beside them. Pointing at a name lifts its
 print and fades the others. A click brings the print to the middle and turns it over: a handwritten note, two short lines
 and a link are on the back.

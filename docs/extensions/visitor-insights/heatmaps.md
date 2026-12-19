@@ -86,19 +86,9 @@ that included that page.
 
 ## Keep your own clicks out
 
-Your visits are not counted while you are logged in as someone who can edit content (the default under
-**Settings → Logged-in users**). Opening a heatmap or the Live Editor never counts either.
-
-You are counted as a visitor when you are **not** logged in: on your phone, in another browser, in a private
-window, or after logging out. To leave those out too:
-
-- **Settings → Excluded IPs**: add your home or office internet address. It covers every device on that
-  connection, logged in or not.
-- **The opt-out**: put `[visitor_insights_optout]` on a page and click it once in each browser you use. The
-  browser remembers it, even when you are logged out.
-
-If your page cache serves cached pages to logged-in users as well, it can hand you a page with the tracker
-in it. Most caches skip logged-in users; if yours does not, add your address under **Excluded IPs**.
+Your visits are not counted in a browser you have used to log in as someone who can edit content, even after
+you log out. Opening a heatmap or the Live Editor never counts either. See
+[Your own visits](./settings.md#your-own-visits) to leave out your phone or another computer too.
 
 ## Limits
 

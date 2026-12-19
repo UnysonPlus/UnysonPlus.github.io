@@ -18,13 +18,41 @@ active, and whether session recording is waiting for consent. Its buttons are:
 - **Send me a test of the weekly email**
 - **Check yesterday for alerts now**
 
+## Your own visits
+
+Your own checks of the site would spoil small numbers, so they are left out by default. Any browser used to
+log in as someone who can edit content is remembered, and its visits are not counted from then on, **logged
+in or not**. That covers page views, clicks, recordings, sent forms, orders, searches and missing pages.
+
+<img src="/img/extensions/visitor-insights/own-visits.png" alt="The Your own visits card, saying that visits from this browser are not counted" width="904" />
+
+The card shows the state of the browser you are using now. Its button, **Count visits from this browser** or
+**Do not count this browser**, changes it, and your choice is kept the next time you log in.
+
+| To leave out | Do this |
+| --- | --- |
+| This computer | Nothing. Logging in is enough. |
+| Your phone, or another browser | Log in there once |
+| Everyone in your home or office | Add its internet address under **Excluded IPs** |
+| Someone without a login | Have them press the `[visitor_insights_optout]` button once in their browser |
+| Every logged-in customer or member | Set **Logged-in users** to *Track nobody who is logged in* |
+
+Good to know:
+
+- A private window is always counted. Use one to test the statistics.
+- It is remembered in a cookie named `upvi_own`, for 400 days from when it was set. Clearing the browser's
+  cookies forgets it until you log in again.
+- Only people who can edit content get the cookie. Visitors, customers and members never do.
+- Visits already counted stay in the reports.
+- Nobody is left out when **Logged-in users** is set to *Track everyone, editors included*.
+
 ## Tracking
 
 | Option | What it does | Default |
 | --- | --- | --- |
 | **Collect visitor data** | Off pauses collection without deleting anything. | On |
 | **Sample** | Share of page views tracked: all, 1 in 2, 1 in 4 or 1 in 10. Lower it on very busy sites to save database writes. Reports then show the sampled numbers. | Every page view |
-| **Logged-in users** | Whose visits count while logged in. See [Getting started](./getting-started.md#decide-who-is-counted). | All but editors |
+| **Logged-in users** | Whose visits count while logged in. See [Getting started](./getting-started.md#decide-who-is-counted). | All but editors and [their browsers](#your-own-visits) |
 | **Pages not to track** | One path per line, `*` as a wildcard. Cart, checkout and account pages are never tracked. | Empty |
 
 ## Modules

@@ -18,8 +18,8 @@ own.
 
 ## See your first page view
 
-Your own visits do not count while you are logged in as an editor, so the reports stay empty if you
-only browse the site yourself. To check that it works:
+Visits from the browser you log in with do not count, even after you log out, so the reports stay empty
+if you only browse the site yourself. To check that it works:
 
 1. Open your site in a private window.
 2. Visit a page or two.
@@ -57,13 +57,16 @@ calendar. See [Choose the period](./traffic.md#choose-the-period).
 | Track nobody who is logged in | Only logged-out visitors |
 | Track everyone, editors included | Everyone |
 
+With the first two choices, the browser an editor logs in with is remembered and stays left out after
+they log out. See [Your own visits](./settings.md#your-own-visits).
+
 Some pages are never tracked: cart, checkout and account pages, previews, and the Live Editor. Add your
 own under **Settings → Pages not to track**, one path per line, with `*` as a wildcard
 (`/members/*`). Visits from an address you list under **Excluded IPs** are never counted either.
 
 ## Decide about consent
 
-Visitor Insights uses no cookies and keeps no IP addresses, but whether you may track without asking
+Visitor Insights sets no cookies for your visitors and keeps no IP addresses, but whether you may track without asking
 depends on where your visitors are. Read [Privacy and consent](./privacy.md) before going live, and
 put `[visitor_insights_optout]` on your privacy page.
 

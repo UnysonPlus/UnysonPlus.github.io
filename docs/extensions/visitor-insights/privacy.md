@@ -29,6 +29,10 @@ requests are ones you start: the Search Console connection and the city database
 Unique visitors are counted with a hash of the day's salt, the address and the browser. The salt is
 destroyed every night, and the hash goes with it, so yesterday's visitor cannot be recognised today.
 
+The one cookie Visitor Insights sets, `upvi_own`, is for your own team: it keeps
+[the browsers of people who can edit the site](./settings.md#your-own-visits) out of the statistics.
+Visitors never get it.
+
 The address is used for that hash and any location lookup, then dropped with the request.
 
 Two features do need more, so both wait for consent:
@@ -41,7 +45,7 @@ Two features do need more, so both wait for consent:
 
 Tracking is decided in the visitor's browser, so it works with page caches.
 
-1. A visitor who opted out is never tracked.
+1. A visitor who opted out is never tracked, and neither is a browser of [your own team](./settings.md#your-own-visits).
 2. A browser sending **Global Privacy Control** is not tracked, while that setting is on.
 3. With a **consent plugin** that supports the WordPress Consent API, tracking waits for *anonymous
    statistics* consent and starts or stops the moment the visitor changes their choice.

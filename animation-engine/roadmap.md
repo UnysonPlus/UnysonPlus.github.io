@@ -306,11 +306,33 @@ visitors who ask for less motion.
   picture. *Suits:* junk removal, moving, storage, hire. *Built: the [Load-up Scene](/animation-engine/load-up-scene),
   the first element made as a download.*
 
+- **13j · Pixel Wipe.** Small squares sweep across the screen in a ragged wave, then clear to show what comes next. An
+  addition to [Scrollytelling](/animation-engine/scrollytelling), as a new change between scenes, and to ordinary
+  sections. [Page Transitions](/animation-engine/page-transitions) already has a pixel change, but only between pages.
+  *Settings:* the size and colour of the squares, the direction, how ragged the edge is and how long it takes. *Less
+  motion:* a plain fade. *Suits:* almost any site.
+- **13k · Particles that change shape.** The particle cloud of the [WebGL Object](/animation-engine/webgl-object) turns
+  from one shape into another as the page scrolls: a ball bursts and becomes a spiral galaxy. The element has both
+  shapes today, but shows only the one you pick. *Settings:* the shapes in order, where on the page each change happens,
+  and how far the particles scatter on the way. *Less motion:* the first shape, still. *Suits:* technology, AI, science.
+- **13l · A gust on click.** An addition to the Dandelion in [Particle Effects](/animation-engine/particle-effects): a
+  click or a tap blows the seeds off, away from where you pressed, and they grow back. Today they leave only by
+  themselves. *Settings:* on or off, and the strength. *Less motion:* the dandelion stands still.
+- **13m · Smear a picture or video.** The pointer drags the picture behind it into a soft motion blur that settles
+  again. The Fluid Smear [cursor](/animation-engine/cursor) paints colour over the page; this one moves the picture
+  itself. *Settings:* the strength, the width and how fast it settles. *On phones:* it follows the finger. *Less
+  motion:* the plain picture or video. *Suits:* sport, fashion, cars.
+- **13n · Living grass.** A field of 3D grass that bends under the pointer and springs back, behind a headline or round
+  a product. *Settings:* the height, colour and thickness of the grass, the wind and the shape of the ground. *On
+  phones:* far fewer blades, or a still picture. *Less motion:* a still field. *Suits:* few sites (gardens, farms,
+  outdoor brands), and it is heavy to draw, so it comes last and would be a download.
+
 **On phones** there is no mouse, so anything that leans with the pointer follows the scroll or drifts by itself instead.
 
 **Left for later:** ribbed glass and curling paper, which decorate more than they explain.
 
-**Suggested order:** 13i, 13a, 13b, 13c, then 13f, 13g and 13h (added 19 December 2026).
+**Suggested order:** 13i, 13a, 13b, 13c, then 13f, 13g and 13h (added 19 December 2026). 13j to 13n were
+added the same day and go in that order among themselves: 13j, 13k, 13l, 13m, and 13n last.
 
 **New one-off elements are downloads** (decided 19 December 2026). An element most sites would use once, or never, is
 published in the [Shortcodes Library](/page-builder/shortcodes-library#elements-you-can-download) instead of with the

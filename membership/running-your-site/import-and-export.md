@@ -14,7 +14,7 @@ or user field. Going the other way, you can download your members as a CSV file 
 importer reads, and your whole **set-up** (plans, prices, access rules and settings) as one JSON file. So moving
 a members site from one Unyson+ site to another is two downloads and two imports.
 
-:::info Module
+:::info[Module]
 This is the **Import / Export** module ("Export members (CSV) and the whole set-up (a JSON file) and bring them
 in on another site; import members and live subscriptions from a CSV file (such as an export from another
 plugin), or give plans to everyone with a WordPress role or user field."). Switch it on under
@@ -76,7 +76,7 @@ Good to know about the file:
   mark (common from Excel) reads fine.
 - Dates can be written in any common way (`2025-03-01`, `1 March 2025`, `2025-03-01 09:30`) or as a Unix timestamp.
 
-:::tip Example
+:::tip[Example]
 The Larkspur Garden Club's old spreadsheet:
 
 ```

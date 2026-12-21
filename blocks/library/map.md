@@ -22,7 +22,7 @@ Select the block and open the **Settings** (block) tab; the whole sidebar is gen
 
 The block also opts into WordPress **Margin / Padding** (and, where it makes sense, alignment), which inherit the site's design system from `theme.json`.
 
-:::note OpenStreetMap needs no key
+:::note[OpenStreetMap needs no key]
 Choose the **OpenStreetMap** engine and the map works immediately — no account, no API key, no billing. Google Maps needs an API key with billing enabled in Google Cloud.
 :::
 

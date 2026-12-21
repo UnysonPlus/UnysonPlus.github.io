@@ -41,7 +41,7 @@ mention keep their current value — importing never resets anything to a defaul
 A file from a **newer** version of the extension is refused rather than half-read. Update the site
 first, then import.
 
-:::tip Round trip
+:::tip[Round trip]
 Exporting a site and importing that same file back changes nothing — the preview says every
 setting is already the same. That is the quickest way to confirm an export is complete before you
 rely on it.

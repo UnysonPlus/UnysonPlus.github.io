@@ -97,7 +97,7 @@ The gift code works **once**. Opening the link again shows "This gift has alread
 gift (or one whose payment has not gone through yet) shows "This gift is not ready yet, or was cancelled.", and a
 wrong code shows "That gift code is not valid."
 
-:::tip Redeeming with just the code
+:::tip[Redeeming with just the code]
 Someone who only has the code (copied from the email, or written in a card) can open your checkout page, type
 it into the **Have a code?** box and click **Apply**: a gift code opens that gift's redeem page, ready for
 **Start my membership**. The box is on the checkout whenever the Gift memberships module is on, even if you do

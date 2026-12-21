@@ -98,7 +98,7 @@ or a grid that steps from halves to thirds down the section.
 columns (one level of nesting). Useful when one side of the page needs its own internal grid,
 e.g. a narrow `1/4` sidebar beside a `3/4` column that contains a two-up row over a full row.
 
-:::note One level deep
+:::note[One level deep]
 Multi-Column nests **one** level — a column can hold rows of columns, but those inner columns
 don't nest further. WordPress's shortcode parser is non-recursive for the same tag, which is why
 the builder keeps nesting shallow; see [How the Page Builder works](./how-it-works.md).
@@ -111,7 +111,7 @@ that **flex-wrap into a staggered, Pinterest-style grid**, filling gaps left-to-
 order. Each thumbnail previews the exact stagger you'll get. This filter only appears when the Masonry
 Section element is available.
 
-:::note The one Classic holdout
+:::note[The one Classic holdout]
 Masonry is the only Insert Section category that still inserts a **Classic** container (the
 `masonry_section` shortcode with classic columns). The other four build modern Flexbox Divs.
 :::

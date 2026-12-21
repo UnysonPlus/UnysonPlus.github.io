@@ -53,7 +53,7 @@ It cannot be undone. Export your settings first with [Moving settings](./setting
 there is any chance you will want them back. On a multisite network the setting is read site by site,
 so only sites that switched it on lose their data.
 
-:::note For extension developers
+:::note[For extension developers]
 This uses a framework feature any extension can use: an `uninstall.php` in the extension's folder runs
 just before the **Extensions** screen deletes it, even when the extension is inactive. See
 [Extension uninstall.php](/developers/extension-uninstall).

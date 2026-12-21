@@ -58,7 +58,7 @@ What comes back:
 
 The result is kept for twelve hours, so you can come back to it while you work through the list.
 
-:::warning You need an API key for this in practice
+:::warning[You need an API key for this in practice]
 Google allows keyless requests, but **every keyless caller on the internet shares one daily
 allowance**, and it is usually used up — the test then stops with *"Google is limiting requests
 without a key"*. Use the same key as the field data above: in the Google Cloud project that owns it,

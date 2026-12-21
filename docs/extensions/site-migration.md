@@ -27,7 +27,7 @@ to their new equivalents so visitors and search engines land in the right place 
 and keep the redirects in place for a good while after the move. [Google: Site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
 :::
 
-:::info Backups extension vs. Site Migration
+:::info[Backups extension vs. Site Migration]
 The [Backups extension](./backups.md) can also move a site — back up here, restore there — and that
 is the right tool when you want a **file** you can keep, inspect or restore later. Site Migration is
 for when you just want the site *over there*: nothing is written to disk as an archive, so there is
@@ -60,7 +60,7 @@ On the site you are migrating **to**, open **Unyson+ → Site Migration** and sw
 The grey line is the whole connection: the site's address and its key, separated by a space. Copy
 the entire line.
 
-:::warning Treat it as a password
+:::warning[Treat it as a password]
 Anyone holding that line can write to this site's database. Send it the way you would send a
 password — not in a public channel, not in a ticket. **Reset key** invalidates it and issues a new
 one, which is worth doing after a migration you do not intend to repeat.
@@ -91,7 +91,7 @@ Before you press anything, the panel tells you the four things worth knowing:
 **Migrate** starts it. The migration then runs in the background: you can close the tab, and the
 progress screen picks it up again when you come back.
 
-:::danger A completed migration cannot be undone
+:::danger[A completed migration cannot be undone]
 The destination's database is replaced by the source's. Anything the destination recorded since
 your last copy — orders, comments, form entries, new users — is replaced, not merged. Take a
 [backup](./backups.md) of the destination first if any of that matters.
@@ -133,7 +133,7 @@ prove it does not need to send it — on a real site that is thousands of files 
 nothing changed. Unchecking the plugins you are not working on skips the work rather than
 optimising it.
 
-:::tip Selection belongs to Quick migration
+:::tip[Selection belongs to Quick migration]
 The folder lists only appear when **Quick migration** is ticked. A plain migration moves the whole
 site — that is what makes it a migration rather than a partial copy — so the selection is part of
 the "pushing an update" mode, not the "moving a site" one.

@@ -15,12 +15,12 @@ a draft, and undoable.
 This guide is the setup for each tool. The technical details (methods, errors, limits) are in the
 [MCP server reference](/extensions/ai-assistant/mcp-server).
 
-:::note Just want to chat inside WordPress?
+:::note[Just want to chat inside WordPress?]
 You do not need any of this for the **✦ AI Assistant** chat panel inside WordPress; it finds its AI a
 different way. See [Set up AI for Unyson+](./set-up-ai-for-unysonplus.md).
 :::
 
-:::tip Does your tool offer a browser sign-in for MCP servers?
+:::tip[Does your tool offer a browser sign-in for MCP servers?]
 Then skip the password: add the server URL
 `https://example.com/wp-json/unysonplus-ai/v1/mcp` as a remote MCP server, and the tool opens a page on
 your site asking **"Allow … to use this site?"**. Choose *Read and write* or *Read only* and press

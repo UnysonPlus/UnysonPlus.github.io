@@ -148,7 +148,7 @@ So if a member copies the download link and posts it somewhere, it is useless to
 visitor is sent to the login page, and a logged-in person without the right plan gets "This download is part
 of a membership plan you do not hold." The member's own monthly limit still applies to them.
 
-:::note Nginx servers
+:::note[Nginx servers]
 Nginx does not read `.htaccess` files. The random folder and file names already keep files hidden, but if
 your host uses Nginx you can ask them to deny web access to `wp-content/uploads/unysonplus/membership-files-*`
 for complete peace of mind.

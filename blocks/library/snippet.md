@@ -19,7 +19,7 @@ Select the block and open the **Settings** (block) tab; the whole sidebar is gen
 
 The block also opts into WordPress **Margin / Padding** (and, where it makes sense, alignment), which inherit the site's design system from `theme.json`.
 
-:::note Needs the Snippets extension
+:::note[Needs the Snippets extension]
 This block embeds a **Snippet** — a reusable content item the **[Snippets](/extensions/snippets)** extension adds. Create a snippet first, then reference it here.
 :::
 

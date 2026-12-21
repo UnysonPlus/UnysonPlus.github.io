@@ -78,7 +78,7 @@ The tool signs in to YouTube as **your own** small app, so Google needs to know 
 
 <img src="/img/guides/youtube-claude-test-users.png" alt="Google Cloud, Audience: the Add users panel with two email addresses entered as test users, and the Save button" width="949" />
 
-:::warning Do not skip the test user
+:::warning[Do not skip the test user]
 Without step 6 the sign-in stops at **"Access blocked: … has not completed the Google verification process"**
 (error 403, `access_denied`). Add the account under **Test users** and open the sign-in link again.
 
@@ -117,7 +117,7 @@ Ask Claude: *"Connect my YouTube channel."* It gives you a Google link. Then:
 The address carries a one-time code that Claude exchanges for the sign-in. It lasts a few minutes, so paste it
 straight away.
 
-:::tip Do you run a web server on your computer?
+:::tip[Do you run a web server on your computer?]
 If something already answers at `http://localhost` (a local WordPress, XAMPP, a dev server), the last page may
 load that site and lose the code. Ask Claude to use another port for the sign-in, for example
 `http://localhost:8765`. A Desktop app client accepts any port on localhost.
@@ -164,7 +164,7 @@ Then say what you want in plain words:
 Claude reads the text file, uploads the video, sets the thumbnail, and reads the result back from YouTube to
 confirm it.
 
-:::tip Upload as private first
+:::tip[Upload as private first]
 Ask for **private** or **scheduled** uploads and publish after a look. A public upload goes to your subscribers at
 once, and a mistake in a title is easier to fix before anyone sees it.
 :::

@@ -8,7 +8,7 @@ description: "The Unyson+ Membership extension: plans, one access engine for eve
 
 # Membership
 
-:::info Released
+:::info[Released]
 Everything on this page is released and in the current version of Membership (1.0.29, which needs the
 Unyson+ framework 3.0.55 or later): the Membership app, plans, members,
 access rules with the one access engine behind them, sign-up forms with email confirmation and approval, the

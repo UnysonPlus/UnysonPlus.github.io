@@ -91,7 +91,7 @@ A stale absolute count was applied. This should be impossible — absolute count
 applied count are `skipped` — so it points at either clock skew on the till (check the skew warning
 on the connection) or a POS sending `occurred_at` in local time with no offset.
 
-:::warning Always send an explicit offset
+:::warning[Always send an explicit offset]
 `"occurred_at": "2026-09-01T14:32:11"` with no `Z` or `+01:00` is ambiguous, and ambiguity in the
 ordering key is what causes rewinds. Every timestamp must carry an offset.
 :::

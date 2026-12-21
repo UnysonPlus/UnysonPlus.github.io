@@ -11,7 +11,7 @@ keywords: [wordpress online store, wordpress cart and checkout, wordpress produc
 Shop is the store built into Unyson+. You add your products once, and they appear on a shop page, on category
 pages, on a page of their own, and anywhere you place the **Products** element.
 
-:::note Two ways to run it
+:::note[Two ways to run it]
 A shop starts in **catalog mode**: it shows your products and takes enquiries about them, with no cart.
 Click **Start selling online** in **Shop → Settings** when you are ready, and it gets a cart, a checkout and
 orders. You can switch back at any time; nothing you added is lost. [Selling →](/extensions/shop/selling)

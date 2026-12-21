@@ -72,7 +72,7 @@ pages cannot be swept on a page load, so:
   limit so a sweep cannot eat the quota that on-demand checks need;
 - a result is re-checked after about a month, because index state changes slowly.
 
-:::note Why not a "check everything now" button
+:::note[Why not a "check everything now" button]
 There is no honest version of that button. It would either exhaust a day's quota on one click, or
 queue work and pretend it had finished. **Re-check** on a single row is immediate, because one
 check is a thing the budget can always afford.

@@ -7,7 +7,7 @@ description: The Unyson+ Account WooCommerce block — a compact account widget 
 
 A compact **account widget** for a header or menu — an account icon that opens a login / register panel when logged out, and links to the customer's dashboard when logged in. It's part of the **[WooCommerce integration](/extensions/woocommerce)** — like every block in the library it's a second *authoring* surface, rendered server-side by the same code as the page builder, so the store output is identical either way.
 
-:::note Requires WooCommerce
+:::note[Requires WooCommerce]
 This block renders live store data, so it only appears (and only works) when the **WooCommerce** plugin is active.
 :::
 

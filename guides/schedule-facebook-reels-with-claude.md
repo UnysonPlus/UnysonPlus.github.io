@@ -30,7 +30,7 @@ day we did it for the Unyson+ Page, with every wrong turn.
 
 This is the companion to [Upload to YouTube with Claude](./upload-youtube-videos-with-claude.md).
 
-:::note Instagram and Threads
+:::note[Instagram and Threads]
 The same Meta app also posts to Instagram: see [Instagram reels with the same app](#instagram-reels-with-the-same-app)
 and [Threads](#threads-with-the-same-app) below. [Bluesky](#bluesky-no-app-to-create) has its own, simpler way in.
 This page only describes steps we have run ourselves.
@@ -64,7 +64,7 @@ Instagram and Threads use cases, because we want those next:
 
 <img src="/img/guides/meta-reels-use-cases.png" alt="Meta's Create an app screen, Use cases step, with three ticked: Access the Threads API, Manage messaging and content on Instagram, and Manage everything on your Page" width="508" />
 
-:::warning Do not tick everything
+:::warning[Do not tick everything]
 Our first try had eight use cases ticked, including ads and WhatsApp. Each one adds permissions the app does not
 need, and some add requirements later (WhatsApp says "Business portfolio required" on the tile itself). Fewer use
 cases means an app with nothing to verify: ours came out with "No requirements identified".
@@ -102,7 +102,7 @@ Open **Customize the Manage everything on your Page use case** and add these thr
 
 You also need the app's **App ID** and **App secret**, from **App settings › Basic** (click **Show** for the secret).
 
-:::warning Keep these three out of chats and repositories
+:::warning[Keep these three out of chats and repositories]
 The token and the app secret control your Page. Save them in a private file on your computer and have Claude read
 them from there. If you use an AI browser assistant to click through Meta's screens, let it navigate and copy the
 secrets yourself: ours declined to handle them, which is the right instinct.

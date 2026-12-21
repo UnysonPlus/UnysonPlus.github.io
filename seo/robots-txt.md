@@ -14,7 +14,7 @@ own rules without writing code.
 
 <img src="/img/seo/seo-robots.png" alt="The robots.txt view: a switch to block internal search, checkboxes for AI training and AI search crawlers, a list of custom rules, and a preview of the finished file" width="1644" />
 
-:::note robots.txt controls crawling, not indexing
+:::note[robots.txt controls crawling, not indexing]
 A blocked address can still appear in search results if other pages link to it. Because the page was
 never fetched, its `noindex` was never seen either. To keep a page **out of results**, use its noindex
 switch and leave it crawlable.

@@ -18,7 +18,7 @@ It is **read-only**, and the site talks to Google directly. There is no account 
 subscription, and nothing about your site passes through our servers. The credentials are yours,
 created in your own Google Cloud project, and they stay on your site.
 
-:::note What this is not
+:::note[What this is not]
 Search Console reports an **average position across everyone who saw the result**, which varies by
 location, device and personalisation. It is a useful trend; it is not a rank tracker. It also only
 covers searches you have **already appeared for** — a keyword you have never shown up for produces
@@ -46,7 +46,7 @@ with the redirect URI ready to copy.
 6. Paste the client ID and secret into the two fields, and press **Save Changes**.
 7. Press **Connect**, and choose the Google account that can see this site in Search Console.
 
-:::danger Do not leave the app on "Testing"
+:::danger[Do not leave the app on "Testing"]
 This is the one step that costs people a week. Google **cancels access from an app left on
 "Testing" after exactly seven days**. The connection here works perfectly, and then stops a week
 later for a reason that has nothing to do with your site.
@@ -56,7 +56,7 @@ this way, the settings screen recognises the signature and says so — publish t
 again, and it will not expire after that.
 :::
 
-:::info Google will warn that the app is unverified
+:::info[Google will warn that the app is unverified]
 That is expected. The app is yours, you made it minutes ago, and you are the only person who will
 ever use it. Choose **Advanced**, then continue.
 
@@ -73,7 +73,7 @@ app that only ever reads your own property.
 The last 28 days, against the 28 before them, so the number comes with a direction rather than
 sitting there on its own.
 
-:::note Why the dates are not today
+:::note[Why the dates are not today]
 Search Console data lags by about three days, so the window ends three days ago rather than this
 morning. That is Google's lag, not a delay here — the dates the report is built from are printed
 above the figures so you always know what you are looking at.

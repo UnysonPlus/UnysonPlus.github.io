@@ -17,7 +17,7 @@ members only come back if logging in is easy. The Account security module helps 
 - **A log** of logins, failed logins and pages a member was turned away from, on each member's page, with a hint
   when an account looks shared.
 
-:::info Module
+:::info[Module]
 This is the **Account security** module. Switch it on under **Membership → Modules** (off by default). It adds
 a field to each [plan](../basics/plans.md#options), two buttons to every [login form](../member-area/login-and-account.md),
 two sections to the account page and a panel to each [member's page](../basics/members.md#a-members-page). There is nothing else to configure.

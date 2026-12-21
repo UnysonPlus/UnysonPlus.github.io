@@ -13,7 +13,7 @@ Unyson+ is a WordPress product today. This section looks at what lies past it: h
 put together with tools like Astro and Sanity, how a WordPress developer can learn them, and how Unyson+
 could reach those platforms.
 
-:::caution Exploratory
+:::caution[Exploratory]
 Nothing in the [roadmap](./roadmap.md) is built yet, and none of it is a promise. The learning guides work
 today. For what already works, see [Headless WordPress](/headless).
 :::

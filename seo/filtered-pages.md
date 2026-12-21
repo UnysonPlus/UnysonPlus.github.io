@@ -34,7 +34,7 @@ filters: each keeps its own canonical and stays indexable.
 two per parameter (one for `?orderby=` at the start of the query string, one for `&orderby=` after another
 parameter). On a large shop this saves a lot of crawling.
 
-:::tip Turn the second switch on later, not first
+:::tip[Turn the second switch on later, not first]
 A crawler that is kept out of an address cannot see its `noindex`. If filtered addresses are already in Google,
 leave the robots.txt switch off until they have dropped out (a few weeks), then turn it on.
 :::

@@ -7,7 +7,7 @@ description: "Static Publish (planned) turns a Unyson+ WordPress site into plain
 
 # Static Publish
 
-:::info Status: planned
+:::info[Status: planned]
 Static Publish is not built yet. This page describes what it will do; the [roadmap](./roadmap.mdx) shows
 the order of the work and its progress, checked against the extension's code.
 :::
@@ -65,7 +65,7 @@ separately. The check before publishing lists these:
 - **Directly** to Cloudflare Pages, Netlify, Vercel and any FTP or SFTP host later (Phase 5).
 - **A ZIP download** for any other host (Phase 1).
 
-:::caution GitHub Pages is not for business sites
+:::caution[GitHub Pages is not for business sites]
 GitHub's own rules say GitHub Pages is not meant for running an online business, a shop or a commercial
 service. It suits personal sites, portfolios, documentation and showcases. For a business site, publish
 to GitHub and let Cloudflare Pages, Netlify or Vercel serve it, or use their direct publishing in Phase 5.

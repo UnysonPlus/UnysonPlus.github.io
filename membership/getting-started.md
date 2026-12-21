@@ -16,7 +16,7 @@ This page takes you from nothing to a working members area. As an example we wil
 **Larkspur Garden Club**: a free plan for newsletter readers and a paid **Member** plan that opens the
 members-only gardening articles. Plan on about half an hour.
 
-:::tip New to memberships?
+:::tip[New to memberships?]
 Three words cover nearly everything:
 
 - A **plan** is what someone joins: "Free", "Member", "Pro". It can have prices and an end date.

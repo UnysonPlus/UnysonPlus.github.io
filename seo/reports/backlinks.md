@@ -61,7 +61,7 @@ one on a page nobody visits. A subdomain uses its domain's rank, and a site the 
 
 Treat it as a rough signal, not a target. No search engine uses this number.
 
-:::caution Free keys and server addresses
+:::caution[Free keys and server addresses]
 From 1 November 2026 free Open PageRank keys are tied to one IPv4 address, and calls from any other address
 are refused. A site on shared hosting, or one whose address changes, may lose the column. The rest of the
 report does not depend on it, and ranks already fetched are kept.

@@ -15,7 +15,7 @@ It runs on whichever AI backend the kit is set to, so the conversation stays on 
 model through Ollama) or goes to your own Claude subscription or API key. Nothing is sent anywhere
 you have not configured yourself.
 
-:::note Not a general coding agent
+:::note[Not a general coding agent]
 The assistant has **seven tools** and no ability to edit files, run commands or change your site. It
 reads things and answers. Anything that changes something waits for your Confirm — see
 [What it can do](#what-it-can-do) below.

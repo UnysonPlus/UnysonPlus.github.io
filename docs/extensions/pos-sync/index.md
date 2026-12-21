@@ -23,7 +23,7 @@ follows from keeping them apart:
 - **Which till?** Square, Clover, Zettle, Lightspeed, or a shop's own bespoke software.
 - **Which store?** WooCommerce, FluentCart, SureCart, Easy Digital Downloads, Ecwid.
 
-:::info Status — 1.1.0, roadmap complete
+:::info[Status — 1.1.0, roadmap complete]
 The **ledger** is built (schema, idempotency, the event-time-ordered queue, retries, the audit log),
 so is the **store driver seam** with WooCommerce on the end of it, and so is the
 **[signed webhook API](./webhook-api.md)** — which means a real till can feed the ledger today. Any

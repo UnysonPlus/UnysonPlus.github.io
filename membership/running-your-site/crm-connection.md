@@ -16,7 +16,7 @@ or see at a glance that the person who just phoned is a member since 2024.
 This page is the practical how-to. For the reasoning behind the design, see
 [Membership and the CRM](../crm.md).
 
-:::info Module
+:::info[Module]
 This is the **CRM** module. There is nothing to switch on: it is **on by itself while the CRM extension is
 active**, and its row in **Membership → Modules** reads **On**. You choose what it does in **Membership →
 Settings → CRM connection**.
@@ -107,7 +107,7 @@ Like every other choice in **Who can see it**, passing **any one** is enough: a 
 of these CRM conditions. The person must be logged in, because a visitor has no contact. If you have no CRM tags,
 lists or segments yet, the section says *"No CRM tags, lists or segments yet."*
 
-:::note View as
+:::note[View as]
 A **View as** preview of a rule never passes a CRM condition, because there is no real person behind the
 preview. To test a CRM condition, log in as a test member who has the tag.
 :::
@@ -158,7 +158,7 @@ Each trigger and action has a **Plan** choice. The **Give a membership plan** ac
 WordPress account (it is found by email). For reminders before or after a date, use the managed date fields
 (**Membership renews on**, **Membership ends on**) with the CRM's date trigger.
 
-:::info Coming with the CRM's Automations module
+:::info[Coming with the CRM's Automations module]
 The CRM's Automations module is still on the CRM roadmap. Membership's triggers and actions are already
 registered, so they appear and work as soon as it arrives, with nothing for you to change. Until then, use
 tags, segments and campaigns.

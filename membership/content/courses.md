@@ -96,7 +96,7 @@ Default: **Members of these plans** (with nothing ticked, until you tick a plan)
 course page itself is always visible (it is where people join). To also sell it on its own, use "Sell on its
 own" below."
 
-:::info The course's access rule
+:::info[The course's access rule]
 Behind the scenes, every course keeps one [access rule](../basics/access-rules.md) named **Course:** followed by the course title. It
 protects the course's lessons (as **Pages under a page**, on the course) and is updated each time you save
 the course. You can see it under **Membership → Access rules**, but change who can take the course in

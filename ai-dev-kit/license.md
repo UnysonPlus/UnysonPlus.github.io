@@ -54,7 +54,7 @@ long series of real-site training sessions, and the non-commercial licenses keep
 and usable by everyone while reserving resale to the author. The reasoning is recorded in the
 [Design Decisions](/decisions/ai-dev-kit-licensing) log.
 
-:::note Earlier versions
+:::note[Earlier versions]
 Versions of the kit published before this change were released under GPL-2.0-or-later, and those
 already-released versions remain available under that license. The licenses above apply from the
 first version that ships these `LICENSE` files.

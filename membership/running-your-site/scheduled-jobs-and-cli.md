@@ -13,7 +13,7 @@ end date must end, a drip page opens on day 7, a renewal reminder goes out a wee
 **scheduled jobs** (WP-Cron). This page shows how to check they run on time, how to fix them when they don't, and
 how to manage memberships from the command line with WP-CLI.
 
-:::info Module
+:::info[Module]
 Both are part of the core and always available. The **Scheduled jobs** card lists extra jobs while the [Drip
 content](../content/drip-content.md), [Retention](../insights/retention.md) and Webhooks modules are on.
 :::

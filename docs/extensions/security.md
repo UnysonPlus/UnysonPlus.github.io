@@ -54,7 +54,7 @@ wait doubles each time within a day, up to a maximum you set, and is never perma
 - Current lockouts are listed on the **Status** tab, with an **Unlock** button. Addresses are shown
   with the last part hidden; the full address is never stored.
 
-:::caution Behind a proxy or CDN?
+:::caution[Behind a proxy or CDN?]
 Then every visitor reaches WordPress from the same address — the proxy's — and one attacker would
 lock everyone out. Security detects this and **refuses to switch throttling on** until you tell it
 where the real visitor address comes from (**Visitor addresses behind a proxy or CDN**). A header is

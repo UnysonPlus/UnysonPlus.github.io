@@ -12,7 +12,7 @@ The Unyson+ CRM runs inside your own WordPress site: no outside service to sign 
 fees. This page takes you from a fresh install to a working CRM: turning it on, picking the parts you need,
 adding your team and getting your first contacts in.
 
-:::tip Building a new site for one industry?
+:::tip[Building a new site for one industry?]
 The free [Site Creator](https://create.unysonplus.com/crm/) writes the whole build (pages, lead forms, pipeline and CRM) as a prompt
 for your AI agent, with ready-made starting points such as a [real estate CRM for realtors](https://create.unysonplus.com/crm/real-estate/)
 and a [salon and spa CRM](https://create.unysonplus.com/crm/salon-spa/). See all the industries in the

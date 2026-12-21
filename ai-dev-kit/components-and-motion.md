@@ -14,7 +14,7 @@ had.
 
 This page is the inventory, and the one rule attached to it.
 
-:::info The rule
+:::info[The rule]
 A band that carries **no** component — no pattern, no divider, no preset beyond the defaults, no motion —
 **needs a reason**. "I didn't know the library was there" is not one, and neither is a restrained style:
 Swiss and Monochrome are *spare*, not *undecorated*.
@@ -34,7 +34,7 @@ stays contained to your site width. That is what almost every band wants: a colo
 Turn it off only for a band genuinely meant to float as a card. If you cannot say why this one
 floats, it should be full-bleed.
 
-:::caution Full-bleed is the background, not the text
+:::caution[Full-bleed is the background, not the text]
 Edge-to-edge background, contained content. Text running the whole width of a desktop window is
 unreadable — the container width is what keeps the measure sane underneath the bleed.
 :::
@@ -51,7 +51,7 @@ ship with the entire motion library turned off.
 Activate it in **Unyson+ → Extensions** before building, or have your agent do it as part of applying the
 design system.
 
-:::caution Verify it in a fresh page load
+:::caution[Verify it in a fresh page load]
 The request that activates the extension still reports it inactive. Check after a reload, or you will
 believe a false negative.
 :::

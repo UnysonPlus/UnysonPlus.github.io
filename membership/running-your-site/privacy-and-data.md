@@ -12,7 +12,7 @@ Running a membership site means keeping personal data: who your members are, wha
 Privacy laws such as the GDPR give people the right to see that data and to have it erased. Membership plugs into
 the tools WordPress already has for this, so you handle a request in a few clicks.
 
-:::info Module
+:::info[Module]
 All of this is part of the core and always on. Nothing to switch on.
 :::
 
@@ -53,7 +53,7 @@ Membership then:
 The WordPress **account itself** is not deleted by the erase tool; that is WordPress's job. To remove the account
 too, delete the user under **Users**. Deleting a WordPress user also deletes their memberships and history.
 
-:::caution Cancel subscriptions first
+:::caution[Cancel subscriptions first]
 Erasing does not cancel a subscription at Stripe or PayPal. If the person still has a live subscription, cancel it
 first (on their member page, or at the payment service), or they may go on being charged.
 :::
@@ -133,7 +133,7 @@ fields, which a personal-data erasure removes), your pages and posts, and anythi
 or PayPal is changed, so cancel any live subscriptions there first. Every field on the Settings screen is
 explained in [Settings](../member-area/settings.md#remove-all-data).
 
-:::danger There is no undo
+:::danger[There is no undo]
 Take a database backup first. If you typed anything other than `DELETE`, nothing happens: *"Type DELETE to confirm.
 Nothing was removed."*
 :::

@@ -88,7 +88,7 @@ The extension is a practical way to move a site between hosts:
 
 After restoring, open a couple of pages and confirm nothing still points at the old domain.
 
-:::tip Restore without uploading
+:::tip[Restore without uploading]
 The extension lists **any** `.zip` placed in `wp-content/fw-backup/`. If a backup is too large for
 your host's upload limit, copy it there with SFTP or cPanel File Manager and it appears under
 **Archives**, ready to Restore — no browser upload involved.

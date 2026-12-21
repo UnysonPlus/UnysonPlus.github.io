@@ -12,7 +12,7 @@ command-line coding agent, an IDE assistant, a desktop app) can read and build y
 same checked, undoable abilities the chat panel uses. The AI program brings its own model: no AI key is
 stored in WordPress.
 
-:::tip Setting up a specific AI program?
+:::tip[Setting up a specific AI program?]
 The step-by-step setup for each popular program is in the guide
 [Connect an AI coding tool to your WordPress site](/guides/connect-ai-tools-to-wordpress).
 This page is the reference.

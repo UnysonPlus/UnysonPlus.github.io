@@ -9,7 +9,7 @@ description: The FW_POS_Store interface, the WooCommerce implementation, and how
 A store driver translates ledger events into one e-commerce plugin's API. It is the only part of
 POS Sync that knows WooCommerce (or FluentCart, or SureCart) exists.
 
-:::info Shipped in 1.0.1
+:::info[Shipped in 1.0.1]
 The seam and the WooCommerce driver are built. Exactly one driver is active at a time — with a
 single cart installed it is chosen for you; with several, you pick on the Settings tab, because
 guessing which cart owns a shop's stock is not a decision code should make silently.
@@ -71,7 +71,7 @@ Everything crossing this boundary is a **primitive or an array** — a SKU strin
 quantity, an opaque `store_ref`. No `WC_Product` objects, no cart-specific types. That constraint
 is what keeps the ledger portable.
 
-:::info Two implementations, from day one
+:::info[Two implementations, from day one]
 This interface was written while sketching **both** WooCommerce and FluentCart. An interface
 designed against one implementation always encodes that implementation's assumptions — and you find
 out at the second one, when it is expensive to fix. Sketching the second driver on paper costs an
@@ -90,7 +90,7 @@ Sketching is not shipping. Only WooCommerce ships in v1.
 | **Easy Digital Downloads** | **Shipped, limited** | EDD has **no core inventory** — digital goods have no finite quantity. The driver honours the `_edd_stock` meta that inventory add-ons use and otherwise reports `stock_not_managed`. |
 | **Ecwid** | Not planned | See below. |
 
-:::warning What "experimental" means here
+:::warning[What "experimental" means here]
 FluentCart, SureCart and Clover were written against documented APIs with no live install to check
 against. Each one **refuses to activate unless every function it calls is actually present** — so a
 wrong assumption disables the driver rather than writing wrong numbers into a shop. Events keep

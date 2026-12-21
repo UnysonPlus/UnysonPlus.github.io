@@ -13,7 +13,7 @@ middleware platform like Zapier / Make / n8n, or a shop's own till software.
 
 Base URL: `https://example.com/wp-json/unysonplus-pos/v1`
 
-:::info Shipped in 1.0.2
+:::info[Shipped in 1.0.2]
 The endpoints, signing, connections and schema validation described here are all built and tested.
 :::
 
@@ -123,7 +123,7 @@ signature = "sha256=" + hmac.new(
 
 </details>
 
-:::note How the secret is stored — a correction
+:::note[How the secret is stored — a correction]
 An earlier version of this page said the secret was stored **hashed**. That was wrong, and it could
 not have worked: verifying an HMAC means *recomputing* it, which needs the original bytes, so a
 hashed secret would make every request fail.
@@ -146,7 +146,7 @@ Server-side, two things are checked, in order:
 2. **Signature** — compared with `hash_equals()`, which is constant-time; a naive `===` leaks
    information through response timing.
 
-:::note There is no nonce cache, on purpose
+:::note[There is no nonce cache, on purpose]
 An earlier version of this page described a third check: the exact signature cached for the window's
 length, so a request could not be replayed even inside its own five minutes. That has been removed.
 
@@ -205,7 +205,7 @@ A completed transaction at the till.
 A replay returns `200 OK` with `"duplicate": true` — a success, not an error, so a retrying till
 stops retrying.
 
-:::warning Money is always an integer
+:::warning[Money is always an integer]
 `total` and `unit_price` are in **minor units**. `47.50` as a float is not exactly representable and
 accumulates error across a day's takings; `4750` is exact. Every amount in this API is an integer.
 :::
@@ -315,7 +315,7 @@ The general recipe for any till with outbound webhooks:
 5. Set the connection to **test mode** and push a real sale through. Confirm in the log.
 6. Switch to **live**.
 
-:::tip Middleware is not a workaround
+:::tip[Middleware is not a workaround]
 For a shop with an unusual till, a twenty-line reshaper they control beats waiting for a
 first-party driver that must then be maintained against someone else's API forever. That is the
 point of publishing a spec rather than shipping N integrations.

@@ -40,7 +40,7 @@ The choice is **per user** — yours does not change what your client sees. The 
 lives in the extension's settings, and you can turn per-user choice off entirely there if you would
 rather everyone saw the same thing.
 
-:::note Some panels stay light on purpose
+:::note[Some panels stay light on purpose]
 In dark mode a few panels keep a light surface: the classic editor's writing area, the Box Style and
 Table Style pickers, and the Box Shadow preview. Those are not chrome — they are **previews of your
 front end**, and your front end is a light surface. Darkening them would show you a shadow, a border
@@ -96,7 +96,7 @@ Two sliders sit under them:
   panels use it. Blur is redrawn on every scroll, so lower it if the admin feels heavy on an older
   machine; 0 leaves the panels simply translucent.
 
-:::tip Pick a calm picture
+:::tip[Pick a calm picture]
 This sits behind screens people read all day. A photograph with a lot of contrast and detail —
 especially one that is bright in some places and dark in others — is the one thing that can make an
 admin genuinely hard to use. Something soft and evenly lit, plus a scrim, is what works.
@@ -156,7 +156,7 @@ Plugins the skin has never heard of land in **Plugins** and keep working normall
 Each role keeps its own layout, which is what makes this useful on a client site: they sign in to
 Pages, Posts and Media, and you keep the full menu.
 
-:::warning Hiding is not access control
+:::warning[Hiding is not access control]
 A hidden item is removed from the menu, and its top-level URL redirects to the dashboard — but
 someone who still holds the capability can reach a subpage by typing its address. Use **roles and
 capabilities** to control what a person may *do*; use this to control what they *see*.

@@ -61,7 +61,7 @@ Most elements are wrapped in a `<div>` that applies the two shared controls:
 
 (Footer elements use `footer-element footer-element--{type}` instead.)
 
-:::note Clean DOM — self-wrapped elements
+:::note[Clean DOM — self-wrapped elements]
 To keep the markup lean, **Heading**, **Text**, and **List Item** elements skip the extra wrapper `<div>`
 altogether — their own tag (the `<h4>`, the text `<div>`, or the list `<li>`) carries the shared classes
 directly. Those classes are added **only when a control is actually used**: with no *Hide On* and no *CSS

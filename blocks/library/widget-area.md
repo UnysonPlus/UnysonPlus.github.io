@@ -21,7 +21,7 @@ Select the block and open the **Settings** (block) tab; the whole sidebar is gen
 
 The block also opts into WordPress **Margin / Padding** (and, where it makes sense, alignment), which inherit the site's design system from `theme.json`.
 
-:::note Needs a widget area with widgets
+:::note[Needs a widget area with widgets]
 This block renders a **registered sidebar**, so it shows only when that sidebar has widgets in it (an empty sidebar is inactive and renders nothing). Add widgets under **Appearance → Widgets** first.
 :::
 

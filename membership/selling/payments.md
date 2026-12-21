@@ -174,7 +174,7 @@ then).
 When you go live, repeat the same steps with the Dashboard in live mode: copy the live secret key, add a live
 endpoint with the same address and events, paste both into the **Live** fields, and set **Mode** to **Live**.
 
-:::tip Testing on your own computer
+:::tip[Testing on your own computer]
 Stripe cannot reach a site that only runs on your computer (such as `localhost`), so webhooks will not arrive
 there. The first payment still completes when you come back to the checkout. To test renewals and refunds
 locally, use the Stripe CLI to forward events to your local address, or test on a staging site that is on
@@ -242,7 +242,7 @@ instructions, the membership waits (**pending**), and it starts when you mark th
 The panel is **Ready** once **Payment instructions** has text. At the checkout the buyer reads "You get the
 payment details after this step. Your membership starts when the payment arrives."
 
-:::warning Bank transfer is for one-off prices only
+:::warning[Bank transfer is for one-off prices only]
 Bank transfer works for **One payment** and **Lifetime** prices. Nothing renews by itself with a bank
 transfer, so a **repeating** price (**Every day**, **Every week**, **Every month**, **Every year**) needs
 **Card (Stripe)** or **PayPal**. If bank transfer is the only way to pay you have switched on, the checkout for
@@ -488,7 +488,7 @@ What changes and what does not:
   memberships or to named plans. When both lists have the same code, Membership's own is used.
 - For a member nothing looks different.
 
-:::caution Test first
+:::caution[Test first]
 Switch the provider to test mode in **Payments → Settings** and buy a plan with a test card before using the
 shared system for real payments.
 :::

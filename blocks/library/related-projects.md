@@ -20,7 +20,7 @@ Select the block and open the **Settings** (block) tab; the whole sidebar is gen
 
 The block also opts into WordPress **Margin / Padding** (and, where it makes sense, alignment), which inherit the site's design system from `theme.json`.
 
-:::note Reads the current project
+:::note[Reads the current project]
 This block relates to the **project in context**, so it renders on a single-project page (or a project template). It matches by portfolio category, so give your projects categories for the best results.
 :::
 

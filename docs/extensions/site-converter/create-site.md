@@ -12,7 +12,7 @@ It does two things: it opens the **[Site Creator](https://create.unysonplus.com/
 describe the business, and it receives what the Site Creator produces so you can hand it to the Kit
 Assistant or to your own AI agent.
 
-:::note It briefs the build; it does not build
+:::note[It briefs the build; it does not build]
 The site is built by an **AI agent** with file access — Claude Code, Cursor, or whatever you use —
 following the kit's `create-site` skill. This panel produces the brief. Nothing here writes to
 WordPress.

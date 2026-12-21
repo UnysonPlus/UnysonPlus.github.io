@@ -123,7 +123,7 @@ This is why absolute stock counts carry `occurred_at` and are rejected when olde
 applied count for that item — while *relative* adjustments (`-1 sold`) commute and can be applied in
 any order.
 
-:::warning Clock skew
+:::warning[Clock skew]
 `occurred_at` comes from the till, and tills drift. The ingest layer records the observed skew per
 connection and warns above ±2 minutes; consistently large skew is surfaced on the health dashboard
 rather than silently corrupting ordering.
@@ -146,7 +146,7 @@ A per-product override exists for the awkward cases — an online-only bundle or
 whose stock the POS shouldn't touch. Refusing one line does **not** fail the event: it is a
 configuration choice, not an error, and the rest of the sale still applies.
 
-:::note Declared versus enforced
+:::note[Declared versus enforced]
 Only rules with an actual code path are enforced. POS Sync writes **stock** and nothing else, so
 stock authority is live and the rest of the table is a statement of intent for when a content sync
 exists. The Health screen labels which is which — a policy UI that implies it is protecting your

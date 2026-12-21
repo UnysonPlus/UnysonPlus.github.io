@@ -99,7 +99,7 @@ Examples:
 - **A trial**: Trial days `14` on the monthly price: two weeks free, then GBP 8.00 a month.
 - **A one-off workshop pass**: Billing **One payment**, with **How long it lasts** set to **For a set time**, 3 months.
 
-:::note Changing a price later
+:::note[Changing a price later]
 When you change a price's amount, currency, billing, interval, trial or setup fee, Membership saves it as a
 new price and retires the old one. Subscriptions already running at the payment service keep what they were
 sold at. Changing only the label keeps the same price.

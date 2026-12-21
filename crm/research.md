@@ -11,7 +11,7 @@ right from the start and the [roadmap](./roadmap.mdx) isn't missing anything peo
 the summary: what they have, how they cope with ordinary hosting, what our plan lacks, and the lessons
 worth taking.
 
-:::note What was studied (October 2026)
+:::note[What was studied (October 2026)]
 - **An email-automation and sales CRM** (hosted): email designer and templates, visual automations,
   deals and pipelines, scoring, site tracking.
 - **A cloud CRM with cases, calls and invoices** (hosted): contacts, companies, deals, cases, calls,

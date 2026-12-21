@@ -21,7 +21,7 @@ concern and not something this extension touches.
 
 **Unyson+ → POS Sync → Virtual Terminal.**
 
-:::info Shipped in 1.0.3
+:::info[Shipped in 1.0.3]
 :::
 
 A screen that composes a correctly-signed event and posts it to your own endpoint, exactly as a till
@@ -84,7 +84,7 @@ each, and **each one checks its own expectation** rather than leaving you to squ
 | **Malformed payload** | `400` naming the exact field. Not retryable. |
 | **Timestamp with no offset** | `400` — the schema requires an explicit UTC offset. |
 
-:::note Byte-identical re-delivery is accepted, and that is deliberate
+:::note[Byte-identical re-delivery is accepted, and that is deliberate]
 An earlier design cached each accepted signature and rejected a repeat as `replayed_request`. That
 has been removed.
 
@@ -98,7 +98,7 @@ of thing that makes a POS stop retrying, or pages someone at 6am about a shop th
 The Virtual Terminal's own duplicate scenario is what surfaced this.
 :::
 
-:::tip Clock skew is measured on the *signing* timestamp
+:::tip[Clock skew is measured on the *signing* timestamp]
 Not on `occurred_at`. The two are different clocks doing different jobs: `occurred_at` orders
 events, `X-UPOS-Timestamp` bounds the request's lifetime. A till whose clock drifts corrupts the
 first and trips the second, which is why the drift is recorded against the connection rather than
@@ -158,7 +158,7 @@ The endpoint the vendor should call becomes:
 https://random-words-1234.trycloudflare.com/testsite/wp-json/unysonplus-pos/v1/sale
 ```
 
-:::warning A tunnel exposes your dev site to the internet
+:::warning[A tunnel exposes your dev site to the internet]
 Quick-tunnel URLs are unguessable but public. Keep connections in **test** mode, do not point one at
 a site holding real customer data, and stop the tunnel when you finish. A named Cloudflare tunnel
 with Access in front is the better option if you need one running for days.
@@ -218,7 +218,7 @@ done
   proves they cannot do harm while unproven, which is the property that actually protects a shop.
   It also asserts the diagnostic report leaks no secrets, by value.
 
-:::tip Run all seven
+:::tip[Run all seven]
 This keeps paying. Milestone 3's suite caught a `class_exists()` guard in Milestone 2's applier that
 wrapped only half a branch; Milestone 4's duplicate scenario caught the nonce cache rejecting
 legitimate re-deliveries. Cross-milestone runs are where that kind of thing surfaces.

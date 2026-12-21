@@ -7,7 +7,7 @@ description: The Unyson+ Checkout WooCommerce block — the full checkout form w
 
 The **checkout form** — billing and shipping details, an order review, and payment — so you can place the checkout anywhere, not just on the default WooCommerce page. It's part of the **[WooCommerce integration](/extensions/woocommerce)** — like every block in the library it's a second *authoring* surface, rendered server-side by the same code as the page builder, so the store output is identical either way.
 
-:::note Requires WooCommerce
+:::note[Requires WooCommerce]
 This block renders live store data, so it only appears (and only works) when the **WooCommerce** plugin is active. With an empty cart it shows a "your cart is empty" notice instead of the form.
 :::
 

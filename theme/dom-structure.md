@@ -293,7 +293,7 @@ Other notes:
   `<section>` itself — no extra layer div (an image/gradient overlay is folded into the
   `background-image` stack; only a *video* background needs the `.fs-background-overlay` element).
 
-:::note Legacy grid
+:::note[Legacy grid]
 Older content — and current **Site Converter** output — may still render the Bootstrap-style grid
 (`.fw-container` → `.fw-row` → `.fw-col-12 .fw-col-lg-6 …`), and an explicit **Container** element
 emits `.fw-container.fw-container-el`. That path is fully supported and still renders, but new builds

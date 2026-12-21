@@ -16,7 +16,7 @@ You do not have to set anything up or add tracking code. Every number is worked 
 already keeps: the memberships, their history (joined, renewed, changed plan, ended…) and the payments. That
 also means the numbers are right for the past, not only from the day you switched the screen on.
 
-:::info Module
+:::info[Module]
 Reports is the **Reports** module. Switch it on under **Membership → Modules** (it is off by default). Until
 then, the **Reports** item under **Insights** in the sidebar carries an **Off** badge, and opening it shows
 "Reports is switched off", what the screen does, "Switch on the Reports module to use it." and an **Open
@@ -63,7 +63,7 @@ If the terms are new to you, here is what they mean in plain words.
 | **Trial conversion** | How often a free trial becomes a paid membership. | Trials started in the last 180 days. Of the ones that are over, the share that has a paid payment. Trials still running are left out, so a trial that started yesterday does not drag the rate down. |
 | **Failed payments recovered** | How many failed renewals you got back. | Over the 12 months in the table: recovered payments ÷ failed payments. Retention's [failed-payment recovery](./retention.md#when-a-renewal-payment-fails) is what moves this number. |
 
-:::tip Example
+:::tip[Example]
 The Larkspur Garden Club has 40 members on **Member** monthly at 8.00 and 10 on **Member** yearly at 80.00.
 MRR is 40 × 8.00 + 10 × (80.00 ÷ 12) = 320.00 + 66.67 = **386.67** per month. Members on the **Free** plan add
 nothing to MRR, but they do count as members for churn.

@@ -21,7 +21,7 @@ Select the block and open the **Settings** (block) tab; the whole sidebar is gen
 
 The block also opts into WordPress **Margin / Padding** (and, where it makes sense, alignment), which inherit the site's design system from `theme.json`.
 
-:::note Needs the Portfolio extension
+:::note[Needs the Portfolio extension]
 This block reads **Projects** — the custom post type the **Portfolio** extension registers. Activate it, add a project or two, and fill in their details.
 :::
 

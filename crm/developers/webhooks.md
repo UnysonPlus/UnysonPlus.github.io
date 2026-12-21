@@ -15,7 +15,7 @@ really came from your site.
 Use webhooks to keep another system in step with the CRM: an automation service such as n8n, Zapier or Make,
 your booking or accounting software, a data warehouse, or your own code.
 
-:::tip Webhooks go out; the REST API is for asking
+:::tip[Webhooks go out; the REST API is for asking]
 A webhook **pushes** events out as they happen. To **read or change** CRM records from another app, use the
 [REST API](./rest-api.md). Most integrations use both: a webhook says "this contact changed", the API fetches
 or updates whatever else is needed.

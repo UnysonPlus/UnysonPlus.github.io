@@ -16,7 +16,7 @@ plausible style is the wrong one.
 A style is not a coat of paint. It is a claim about what kind of organisation you are, made before anyone
 reads a word.
 
-:::tip Pick it before the build, not after
+:::tip[Pick it before the build, not after]
 Styles differ in which section shapes they use, not only in colour and type. Changing one after the pages
 exist means rebuilding the pages. Settle it with the spec.
 :::
@@ -67,7 +67,7 @@ and as unserious to a procurement committee.
 
 Quiet, Measured or Full — see [the design standard](/ai-dev-kit/design-standard). **Measured is the default.**
 
-:::warning Measured is not undecorated
+:::warning[Measured is not undecorated]
 The level governs *how many* ideas your site spends, never *whether* it uses the framework at all. At
 Measured a site still gets its surfaces chosen rather than defaulted, one band with real texture, one
 considered edge where two very different bands meet, presets edited rather than accepted, and exactly one

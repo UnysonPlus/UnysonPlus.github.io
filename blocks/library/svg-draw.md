@@ -25,7 +25,7 @@ Select the block and open the **Settings** (block) tab; the whole sidebar is gen
 
 The block also opts into WordPress **Margin / Padding** (and, where it makes sense, alignment), which inherit the site's design system from `theme.json`.
 
-:::note Part of the Animation Engine
+:::note[Part of the Animation Engine]
 SVG Draw is an **Animation Engine** element. Activate the Animation Engine extension to use it.
 :::
 

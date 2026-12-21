@@ -84,7 +84,7 @@ The editor tweaks the *live* keyframes; to make your edits permanent, copy them 
 
 From then on the element renders those **exact keyframes**, **overriding the Recipe and the per-layer Appear / Hold / Exit settings**. Clear the field to fall back to the settings again.
 
-:::tip Explore first, commit later
+:::tip[Explore first, commit later]
 A fast workflow: pick a **Recipe** (or set Appear/Hold/Exit) to get close, then open the editor, retime and tweak by eye, **Copy keys**, and paste into **Custom keyframes** to lock it in. The JSON is also a clean, versionable snapshot of a composition you can reuse on another element.
 :::
 

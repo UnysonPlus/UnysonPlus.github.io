@@ -38,7 +38,7 @@ Enable it under **Unyson+ → Extensions → Sliders**, then create sliders unde
 Build a slider, then add it to your homepage or any page through the slider the extension provides. The
 slider renders with its chosen engine's front-end script.
 
-:::tip Building a new site?
+:::tip[Building a new site?]
 For most new pages, the page builder's own **Carousel** element (see
 [Content Elements](/shortcodes/content-elements)) is the modern, builder-native way to show a rotating
 set of slides, styled with your theme's presets. Reach for the **Sliders** extension when you

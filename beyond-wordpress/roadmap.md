@@ -8,7 +8,7 @@ keywords: [unyson+ roadmap, astro page builder, sanity page builder, shopify pag
 
 # Roadmap: Unyson+ beyond WordPress
 
-:::caution Exploratory
+:::caution[Exploratory]
 Everything here is under consideration. There are no dates: the order is a rough intent, and any item may change
 or be dropped. For work already under way, see the [Headless WordPress extension](/extensions/headless-wordpress).
 :::

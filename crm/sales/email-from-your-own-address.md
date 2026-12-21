@@ -122,7 +122,7 @@ Open **CRM → Settings** and scroll to **Sending**.
 
 Open the test email and check who it is from. In Gmail, **Show original** should say `SPF: PASS` and `DKIM: PASS`.
 
-:::tip Only want one address for everything?
+:::tip[Only want one address for everything?]
 If the Mailer's **From Address** is already your address and you will not run campaigns from another address, you
 can skip the sender. With no sender, CRM email uses the Mailer's From address. A sender is still the way to send
 campaigns from one address (`news@`) and personal email from another (`john.doe@`).

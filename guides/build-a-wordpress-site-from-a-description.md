@@ -79,7 +79,7 @@ That is deliberate, and it is why the last thing the build tells you is the list
 A page with five honest sections is finished; a page with eight, three of them invented, is a
 liability with a nice screenshot.
 
-:::tip The single highest-value thing you can do
+:::tip[The single highest-value thing you can do]
 Spend ten minutes gathering **two or three real testimonials, any real numbers, and your contact
 details** before you start. Supplying them is the difference between six pages and six pages with the
 sections that actually persuade someone.

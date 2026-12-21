@@ -9,7 +9,7 @@ description: Connecting Square to WordPress — sandbox setup with no hardware, 
 Square is the first-party provider driver: the best free sandbox of any POS vendor, a clean API, and
 the largest share of the small-retail market POS Sync is aimed at.
 
-:::info Shipped in 1.0.4
+:::info[Shipped in 1.0.4]
 OAuth, webhook verification, catalog import, location mapping and a seven-day backfill are all
 built. Set it up at **Unyson+ → POS Sync → Connections**, choosing **Square** as the connection type.
 :::
@@ -84,7 +84,7 @@ Square panel prints:
 Square then shows you a **signature key**. Paste it into the panel's *Webhook signature key* field;
 without it every delivery fails verification.
 
-:::danger Copy the webhook URL exactly
+:::danger[Copy the webhook URL exactly]
 Square includes the notification URL **in the signature it computes**. A trailing slash, `http`
 instead of `https`, or a proxy-rewritten host makes every single delivery fail — and it fails
 looking exactly like a wrong signature key, which is a genuinely miserable hour. Copy the URL the
@@ -104,7 +104,7 @@ The import is what builds the **variation → SKU map** that webhooks read. Orde
 counts reference Square *variation* ids, not SKUs, so a sale arriving before the catalog has been
 imported cannot resolve its lines and is skipped as unmatched. Import first.
 
-:::tip Fix SKUs first, not later
+:::tip[Fix SKUs first, not later]
 Most first-run mismatches are missing or inconsistent SKUs on the WordPress side. Sorting them out
 before wiring up sales removes almost all the confusing behaviour that follows. Both systems must
 agree on `HOODIE-BLU-M` down to the character.

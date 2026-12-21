@@ -11,7 +11,7 @@ keywords: [wordpress payments, stripe wordpress, paypal wordpress, gcash wordpre
 Payments is the part of Unyson+ that takes money. It is built once and shared, so the shop, memberships, paid
 forms and bookings do not each carry their own copy of Stripe, PayPal and refunds.
 
-:::note Where this stands
+:::note[Where this stands]
 Payments takes **one-off payments and subscriptions**, with **coupons, tax by country and numbered invoices**,
 through **nine providers**. The [Shop](/extensions/shop/selling) takes all its payments through it.
 **Membership**, **Forms** and **Bookings** can all take their payments through it

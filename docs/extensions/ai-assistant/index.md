@@ -18,7 +18,7 @@ schema-checked actions. The same actions power three front-ends: a chat panel in
 builder, external AI agents connected over MCP, and an AI channel in the
 [Chat](../chat/index.md) button that answers your visitors.
 
-:::warning Beta — trial stage
+:::warning[Beta — trial stage]
 The AI Assistant is in **beta**. It appears in *Unyson+ → Extensions* as **AI Assistant (Beta)** and
 ships inactive. **All six roadmap phases have shipped** (extension 1.0.6): the abilities layer below
 — read the site, create pages, insert / update / move / remove items, and undo — a built-in **MCP
@@ -635,7 +635,7 @@ In testing with the recommended 8B model on a mid-range laptop GPU (6 GB), a FAQ
 action about two, and a three-card feature section about six (it added the icons after the page check
 asked for them) — each finishing with a clean page check. A faster graphics card cuts that considerably.
 
-:::note Beta testing status
+:::note[Beta testing status]
 1.0.2 was verified end to end with the **local agent command**, in both the backend builder and the
 Live Page Editor. The **WordPress AI Client** path uses the same sandbox and tools but has not yet been
 run against a live provider key — reports welcome.

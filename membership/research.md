@@ -10,7 +10,7 @@ Before designing Membership, we studied how the market's membership products are
 data model is right from the start and the [roadmap](./roadmap.mdx) is not missing anything members sites
 rely on. This page is the summary.
 
-:::note What was studied (October 2026)
+:::note[What was studied (October 2026)]
 - **Six WordPress membership and access plugins, read at source level**: a roles-and-capabilities manager,
   a rule-based access-level plugin, a classic levels-plus-payment-buttons plugin, a community and profiles
   plugin, a form-builder-turned-membership suite, and a long-running login-and-restriction plugin.

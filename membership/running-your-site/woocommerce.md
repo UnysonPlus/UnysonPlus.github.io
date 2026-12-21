@@ -21,7 +21,7 @@ This is an alternative to Membership's own checkout (the [Payments](../selling/p
 memberships in the same cart as physical goods, or you already bill through WooCommerce. Use the Payments
 module for a simpler membership-only checkout. You can use both.
 
-:::info Module
+:::info[Module]
 This is the **WooCommerce** module. It needs the WooCommerce plugin to be active. Switch it on under
 **Membership → Modules** (off by default; greyed out with *"Needs WooCommerce."* until WooCommerce is active).
 It adds a **Membership** tab to every product and store fields to every plan.

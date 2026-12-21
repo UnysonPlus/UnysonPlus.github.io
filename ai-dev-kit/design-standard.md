@@ -8,7 +8,7 @@ description: How good a created site has to be before it ships — the four-part
 
 # The design standard
 
-:::tip What a site is built from
+:::tip[What a site is built from]
 This page is the bar. [Components and motion](/ai-dev-kit/components-and-motion) is the inventory — the
 patterns, dividers, presets and motion modules a build is supposed to reach for, and the extension that
 ships switched off and silently removes half of them.
@@ -39,7 +39,7 @@ It is scored out of ten in each category, weighted, and **a site below 7.0 — o
 category — is not finished**. That is not a note attached to a delivered site; it is the build not
 being done yet.
 
-:::note Usability is the one that catches people out
+:::note[Usability is the one that catches people out]
 At 30%, it outweighs creativity on its own. A beautiful site that loads slowly or breaks on a phone
 scores *below* a plain one that works. This is why the creator treats speed and mobile layout as part
 of designing a page rather than as a test run afterwards.

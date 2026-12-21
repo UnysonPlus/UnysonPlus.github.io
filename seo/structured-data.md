@@ -28,7 +28,7 @@ image is the one your share card uses. They cannot drift apart — and structure
 contradicts the tags beside it is worse than none, because it is the machine-readable copy
 and it is the one that gets believed.
 
-:::tip Already have JSON-LD?
+:::tip[Already have JSON-LD?]
 Structured data written elsewhere (by an SEO specialist or a schema generator) can be pasted in,
 site-wide or for one page, and is merged into this graph: see [Custom schema](./custom-schema.md).
 :::
@@ -80,7 +80,7 @@ Switch it off under **Unyson+ → SEO → Structured data → Breadcrumbs**. Dev
 trail with the `fw_seo_schema_breadcrumbs` filter (a list of `[name, url]` pairs, home first) and
 the home page's name with `fw_seo_schema_breadcrumb_home`.
 
-:::note With the Breadcrumbs element
+:::note[With the Breadcrumbs element]
 The [Breadcrumbs extension](/extensions/breadcrumbs) draws a visible trail and can mark it up too.
 While this setting is on, the element leaves the markup to the graph on single pages and posts, so a
 page never carries two trails that disagree. It still marks up archives, which have no trail here.
@@ -144,7 +144,7 @@ sitelinks search box in November 2024, and the markup only led crawlers to fetch
 addresses.
 :::
 
-:::note The old "hentry" class
+:::note[The old "hentry" class]
 WordPress adds the class `hentry` (from hAtom, an older tagging scheme) to every post and page. A
 structured-data validator reads it as a second item and reports *"hentry is not a type defined by
 schema.org"*. While structured data is on, the extension removes that class from the page, since the

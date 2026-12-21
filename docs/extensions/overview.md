@@ -68,7 +68,7 @@ page (where you activate and deactivate it yourself):
 | **Update** *(hidden)* | GitHub-based auto-updates for the plugin, theme and extensions. → [docs](./updates.md) | Auto |
 | **Builder** *(hidden)* | The base builder option type to build custom builders on. → [docs](./builder/index.md) | Dependency |
 
-:::note Theme Builder
+:::note[Theme Builder]
 Divi-style global headers, bodies and footers (with conditional assignment) aren't a
 separate toggle — they're part of the **Page Builder** + **Snippets** extensions.
 → [Theme Builder docs](./theme-builder/index.md)

@@ -22,7 +22,7 @@ Select the block and open the **Settings** (block) tab; the whole sidebar is gen
 
 The block also opts into WordPress **Margin / Padding** (and, where it makes sense, alignment), which inherit the site's design system from `theme.json`.
 
-:::note Needs a featured image
+:::note[Needs a featured image]
 This block outputs the **current entry's** featured image, so it renders only where a post is in context (a single post, or a post inside a query loop) and that post has a featured image set.
 :::
 

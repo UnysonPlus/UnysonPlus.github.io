@@ -73,7 +73,7 @@ A sequence is several rules, one per item, with rising day counts. For a four-we
 Give all four rules the same plans under **Who can see it**. Each member then moves through the series at
 their own pace, counted from their own joining date.
 
-:::tip Courses have their own drip
+:::tip[Courses have their own drip]
 If what you are building is really a course (lessons in order, progress, a quiz), use the
 [Courses module](./courses.md) instead. Each lesson there has its own **Opens after (days)** field, counted
 from the day the student starts the course.

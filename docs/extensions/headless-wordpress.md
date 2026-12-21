@@ -13,7 +13,7 @@ into an `<img>` tag, the site's menus and basic settings, and a screen that show
 returns. Everything it adds is **read-only and public**, like the rest of the WordPress REST API's public
 data.
 
-:::info Status: version 0.1, in testing
+:::info[Status: version 0.1, in testing]
 The extension is built and being tested; it is not in the Extensions manager yet. This page documents
 what it does. Until it is published, the [Headless WordPress guides](/headless) work without it: Post
 Types puts your content types in the REST API and Custom Fields adds their values.

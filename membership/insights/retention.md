@@ -20,7 +20,7 @@ using it. The Retention module works on both:
   runs out, and a **win-back** email with a discount code goes to people whose membership ended.
 - **Membership → Retention** shows why people leave and what kept them.
 
-:::info Module
+:::info[Module]
 This is the **Retention** module. Switch it on under **Membership → Modules** (off by default). It adds
 **Retention** under **Insights** in the sidebar and a **Keeping members** panel to **Membership → Settings**.
 Failed-payment recovery, pausing a subscription and the discount offer work with members who pay through the

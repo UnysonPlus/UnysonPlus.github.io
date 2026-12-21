@@ -13,7 +13,7 @@ options in the page builder.
 It is in the AI Dev Kit dashboard at **`http://localhost:4600/#pen`**. (It was called *Pen → Shortcode*
 until kit 1.13.9.)
 
-:::note Alpha
+:::note[Alpha]
 Still in active development. It handles typical snippets well; very unusual CSS, or markup that depends
 on being at the root of its own document, may need a hand afterwards.
 :::

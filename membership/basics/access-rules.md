@@ -86,7 +86,7 @@ The item search lists published, private, draft and scheduled items, 20 at a tim
 **except** the home page and the join page". An Except line takes the item out of this rule only; another rule
 can still lock it.
 
-:::warning Protecting the entire site?
+:::warning[Protecting the entire site?]
 Add **Except** lines for the pages people need before they are members: your login page, sign-up page, pricing
 page and checkout page. Otherwise visitors are asked to log in on the very page they log in or join on.
 :::

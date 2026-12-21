@@ -6,7 +6,7 @@ description: How the Unyson+ Membership extension connects to the Unyson+ CRM �
 
 # Membership and the CRM
 
-:::tip Built
+:::tip[Built]
 The connection described here is built (Membership 1.0.9): it switches itself on while the CRM is active, with
 its options under **Membership → Settings → CRM connection**, including **Bring every member up to date in the
 CRM now**, a button that brings every existing member into the CRM at once. For a step-by-step guide to setting it up and every option, see

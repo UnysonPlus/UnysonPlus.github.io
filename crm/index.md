@@ -9,7 +9,7 @@ description: "A self-hosted CRM for WordPress: contacts, companies, a sales pipe
 
 # CRM
 
-:::info Every phase is built
+:::info[Every phase is built]
 Contacts and companies, the sales pipeline, support cases, email marketing, automations, lead scoring and the
 integrations with other extensions are all built. The [roadmap](./roadmap.mdx) tracks each phase against the
 code.

@@ -7,7 +7,7 @@ description: The Unyson+ Product Page WooCommerce block — A full single-produc
 
 A full single-product layout — gallery, summary, add-to-cart, tabs and related products — for a product you pick, anywhere on the site. It's part of the **[WooCommerce integration](/extensions/woocommerce)** — like every block in the library it's a second *authoring* surface, rendered server-side by the same code as the page builder, so the store output is identical either way.
 
-:::note Requires WooCommerce
+:::note[Requires WooCommerce]
 This block renders live store data, so it only appears (and only works) when the **WooCommerce** plugin is active.
 :::
 

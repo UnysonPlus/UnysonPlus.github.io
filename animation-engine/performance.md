@@ -46,6 +46,22 @@ Under **Scrollytelling, Backdrop**, the option **Lighter frames for phones** tak
 in pictures about 800 px wide, put them in a .zip file and upload it. Phones (up to 767 px wide) then load only that set.
 The [Image Sequence](/animation-engine/image-sequence) element has the same option.
 
+## A Scrollytelling Stage is in place before the first paint
+
+The Stage layout pins a full-screen scene and plays the others over it. Its script loads after the page, like every
+effect script. Until it ran, the scenes were ordinary columns, and moving them into the pinned stage made the browser
+draw the first scene a second time. Speed tests count that second drawing as the page's largest paint, so a page whose
+headline was on screen at 0.9 s was measured at 2.9 s on a phone.
+
+Since 1.6.25 a small script printed right after the Stage section sets the layout up while the page is still being
+read: the stage wrapper, the scene classes, the first scene shown and the section's height. The first paint is already
+the stage, and the main script carries on from there. Nothing about how the Stage looks or moves changes.
+
+- It follows the same rules as the main script: with reduced motion, or on phones when **Disable on mobile** is on, the
+  scenes stay plain columns.
+- It is about 2.8 KB and is printed only on pages that have a Stage.
+- To turn it off, return `false` from the filter `upw_scrollytelling_early_stage`.
+
 ## Background tabs cost nothing
 
 Continuous animations — a drifting background, a following cursor, a floating element — all run on a

@@ -14,7 +14,8 @@ keywords:
 
 Every template on [templates.unysonplus.com](https://templates.unysonplus.com/) is a finished site. Your AI app can
 import it into your WordPress, then replace the sample business with yours: the words, prices, contact details, menu,
-footer and form. You copy one prompt from the template's page and answer its questions.
+footer and form. You copy one prompt from the template's page and answer its questions. The
+prompt is on the [Ashby Wren page](https://templates.unysonplus.com/free-real-estate-wordpress-template/#ai) first; the other templates are getting theirs.
 
 This page gets your site ready for that prompt. You do it once per site.
 
@@ -29,7 +30,7 @@ This page gets your site ready for that prompt. You do it once per site.
 - **Your details:** business name, what you do, phone, email, address, opening hours, what you sell and the prices you
   want to show. A logo and photos help, but you can add them later.
 
-:::note WordPress on your own computer
+:::note[WordPress on your own computer]
 Claude Code, Cursor and other programs on the same computer can work on it. Web apps such as claude.ai cannot, because
 they connect from the internet.
 :::
@@ -71,7 +72,7 @@ On the same screen:
 The exact steps for each program are in
 [Connect an AI coding tool to your WordPress site](./connect-ai-tools-to-wordpress.md).
 
-:::caution Keep the connection password private
+:::caution[Keep the connection password private]
 Anyone who has it can change your site as you. Give it only to your own AI app. The template pages never ask for it.
 :::
 
@@ -81,7 +82,7 @@ Anyone who has it can change your site as you. Give it only to your own AI app. 
 2. Paste it into your AI app, with the connection to your site switched on.
 3. The AI looks at your site, then asks about your business in one message. **Your answer is the go-ahead**, so read what
    it says it will change first.
-4. It imports the template and changes each page. Allow about 10 to 15 minutes.
+4. It imports the template and changes each page. Allow about 15 to 25 minutes.
 
 The prompt tells the AI to use only facts you gave it. When something is missing, it removes that part or writes a plain
 sentence, and lists it for you at the end.

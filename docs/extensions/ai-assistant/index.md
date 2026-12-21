@@ -142,7 +142,7 @@ WordPress capabilities of the user the AI acts as. *(The Chat AI channel uses no
 | --- | --- | --- | --- | --- |
 | `unysonplus/create-page` | title, status (draft default), post type, slug, optional items | Creates a new builder page | publish capability for publish/private, else edit | — |
 | `unysonplus/insert-items` | post ID, items, optional parent path + position | Inserts validated items at the page root or inside a layout item | `edit_post` | — |
-| `unysonplus/update-element` | post ID, path, atts (merged; `null` resets one), column width | Changes options on one item | `edit_post` | idempotent |
+| `unysonplus/update-element` | post ID, path, atts (merged; `null` resets one), column width, form_fields | Changes options on one item. For a contact form, `form_fields` changes single fields (label, choices, required, placeholder) or removes one | `edit_post` | idempotent |
 | `unysonplus/move-element` | post ID, path, destination parent, position | Moves an item with its children | `edit_post` | — |
 | `unysonplus/remove-element` | post ID, path | Deletes an item and everything inside it | `edit_post` | **destructive** |
 | `unysonplus/apply-template` | post ID, template ID, optional parent path + position, `replace` | Inserts a template (installing a library template first if needed), or replaces the page with a full-page template | `edit_post` (installing: administrator) | — |
@@ -151,9 +151,9 @@ WordPress capabilities of the user the AI acts as. *(The Chat AI channel uses no
 
 | Ability | Input | Effect | Permission | Hints |
 | --- | --- | --- | --- | --- |
-| `unysonplus/update-theme-settings` | `values` { setting id: value }, `merge` | Changes Theme Settings — colours, typography, layout, header, footer. Validated against the settings schema; object values are merged into the current value | `edit_theme_options` | idempotent |
+| `unysonplus/update-theme-settings` | `values` { setting id: value }, `merge` | Changes Theme Settings — colours, typography, layout, header, footer. Validated against the settings schema; object values are merged into the current value, and the answer lists what really changed (`changed`, `unchanged`, `ignored`) | `edit_theme_options` | idempotent |
 | `unysonplus/save-preset` | preset type, name, values | Creates or updates one named preset (a button, box, section, colour or typography style); every element wearing it changes together | `edit_theme_options` | idempotent |
-| `unysonplus/update-site-identity` | `title`, `tagline`, `icon_id` | WordPress's own site identity (*Settings → General*): the site title, tagline, and site icon (a square image already in the Media Library; `0` removes it). Only what is passed changes; undo with `undo-change` | `manage_options` | — |
+| `unysonplus/update-site-identity` | `title`, `tagline`, `logo_id`, `icon_id` | The site title, tagline, logo and site icon (images already in the Media Library). `logo_id: 0` removes the logo everywhere, and the header shows the site title as text; `icon_id: 0` removes the icon. Only what is passed changes; undo with `undo-change` | `manage_options` | — |
 | `unysonplus/convert-url` | URL, `confirm`, `dry_run` | Runs the [Site Converter](../site-converter/index.md) on a URL: a new child theme (activated), Theme Settings and pages. Refuses to run until the user has explicitly agreed (`confirm`); `dry_run` tests without changing the site | administrator | **destructive** |
 
 ### Safety and verification
@@ -170,8 +170,8 @@ WordPress capabilities of the user the AI acts as. *(The Chat AI channel uses no
 | `unysonplus/install-theme` | url (.zip) or data in pieces (upload_id, chunk_index, chunk_count), activate, confirm | Installs or updates a theme through WordPress's own installer — previews the version it replaces, acts on `confirm` | `install_themes` |
 | `unysonplus/install-plugin` | url (.zip) or data in pieces (upload_id, chunk_index, chunk_count), confirm | Installs or updates a plugin through WordPress's own installer, replacing the installed plugin of the same folder — previews the version it replaces, keeps an active plugin active, waits for wp-admin approval on hosts that require it — see [Deploy a plugin, a theme or a Kinetic Scene](#deploy-a-plugin-a-theme-or-a-kinetic-scene) | `install_plugins` |
 | `unysonplus/upload-scene` | name, url (.zip) or data in pieces, confirm | Puts a Kinetic Scene's web export into `uploads/unysonplus/scenes/<name>/` (data and media files only), keeping the previous folder as a backup; returns the `scene.json` address | `upload_files` |
-| `unysonplus/reading-settings` | front_page, posts_page, posts_per_page, permalink_structure | Reads, or sets, the home page, posts page and permalink structure; undoable | `manage_options` |
-| `unysonplus/content-upsert` | items (≤ 50): type, slug, title, status, date, menu_order, excerpt, content, author, terms, featured_image, meta, fw_options | Creates or updates posts of any public type, matched by slug; one undo for the batch | `edit_others_posts` |
+| `unysonplus/reading-settings` | front_page, posts_page, posts_per_page, permalink_structure | Reads, or sets, the home page, posts page and permalink structure (and writes `.htaccess`, with a `warning` when it cannot); undoable | `manage_options` |
+| `unysonplus/content-upsert` | items (≤ 50): id, type, slug, title, status, date, menu_order, excerpt, content, author, terms, featured_image, meta, fw_options | Creates or updates posts of any public type, matched by slug; pass a page's `id` with a new `slug` or `title` to give it a new address or name; one undo for the batch | `edit_others_posts` |
 | `unysonplus/user-upsert` | users (≤ 50): login, email, names, url, description, role, meta, photo | Creates or updates users by login; never a role that can manage the site; photo → `wp_metronet_image_id` | `create_users` |
 | `unysonplus/menu-set` | name, locations, items (id, parent, title, url) | Creates a menu or replaces its items, and assigns theme locations | `edit_theme_options` |
 | `unysonplus/short-links-import` | rows (≤ 50), import_counts | Imports short links through the Short Links importer; existing slugs are skipped (needs Short Links) | `manage_options` |
@@ -521,7 +521,7 @@ key is stored in WordPress: the program brings its own model.
 - **Tools:** every ability, named without the prefix and with underscores (`site_info`, `create_page`,
   `insert_items`, `render_check`, `undo` …), each with read-only / destructive / idempotent hints. The
   server also sends the program short working instructions.
-- **Access:** *Unyson+ → AI Assistant → Advanced → Outside AI programs*: **Off** (default), **Read only**
+- **Access:** *Unyson+ → AI Assistant → Connect an outside AI app* (or *Advanced → Outside AI programs*; the address ending in `#upw-ai-outside` opens it): **Off** (default), **Read only**
   or **Read and write**. The program signs in through a **web sign-in page** on your site (OAuth 2.1:
   you press *Allow* and pick Read and write or Read only; added in 1.0.19) or with an Application
   Password created on that screen, and acts as that user, limited by the user's role.

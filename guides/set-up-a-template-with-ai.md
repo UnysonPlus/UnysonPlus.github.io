@@ -14,8 +14,7 @@ keywords:
 
 Every template on [templates.unysonplus.com](https://templates.unysonplus.com/) is a finished site. Your AI app can
 import it into your WordPress, then replace the sample business with yours: the words, prices, contact details, menu,
-footer and form. You copy one prompt from the template's page and answer its questions. The
-prompt is on the [Ashby Wren page](https://templates.unysonplus.com/free-real-estate-wordpress-template/#ai) first; the other templates are getting theirs.
+footer and form. You copy one prompt from the template's page and answer its questions.
 
 This page gets your site ready for that prompt. You do it once per site.
 

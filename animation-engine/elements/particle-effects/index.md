@@ -2,12 +2,12 @@
 sidebar_position: 11.3
 title: Particle Effects
 slug: /particle-effects
-description: Eight particle effects for WordPress — a vortex, a halo, a dandelion in the wind, light filaments, a storm of your own pictures, embers, your words drawn in dots, or a path of light that leads visitors down the page as they scroll.
+description: Nine particle effects for WordPress — a vortex, a halo, a dandelion in the wind, light filaments, a storm of your own pictures, embers, your words or your logo drawn in dots, or a path of light that leads visitors down the page as they scroll.
 ---
 
 # Particle Effects
 
-**Particle Effects** fills an area with hundreds of moving particles that react to the visitor: they step aside for the pointer and spring back, spin up as the page scrolls, or scatter as they leave the screen. There are eight effects, and any of them can stand **on its own** or sit **behind a Section's** text and buttons.
+**Particle Effects** fills an area with hundreds of moving particles that react to the visitor: they step aside for the pointer and spring back, spin up as the page scrolls, or scatter as they leave the screen. There are nine effects, and any of them can stand **on its own** or sit **behind a Section's** text and buttons.
 
 See them all on the **[live demo page](https://demos.unysonplus.com/animation-engine/particle-effects/)**.
 
@@ -15,7 +15,7 @@ See them all on the **[live demo page](https://demos.unysonplus.com/animation-en
 
 Builder palette → **Animation Engine** → **Particle Effects**. It needs the Animation Engine extension, version 1.5.78 or later.
 
-## The eight effects
+## The nine effects
 
 | Effect | What it looks like | Its own options |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ Builder palette → **Animation Engine** → **Particle Effects**. It needs the 
 | **Image Storm** | Your own pictures circling in depth. | **Pictures**, **Picture size**, **Rounded corners**. |
 | **Embers** | Glowing specks drifting across. | **They drift**: up, down, left or right. |
 | **Words** | Your words drawn in particles that fly in from every side. | **Words** (Enter for a new line), **Weight**. Uses the font of your headings. |
+| **Your Logo** | Your logo or any picture drawn in particles: they fly in, step aside for the pointer and come together again. | **Logo or picture**, **Its alt text**, **Size (%)**, **Colours**. See [Your Logo](#your-logo-a-logo-made-of-particles). |
 | **Light Path** | A stream of light flowing along a path down the section; its bright head follows the scroll. | **Path**, **Bends**, **Swing**, **Your own path**, **Behind the head**, **Stream width**, **Show the way ahead**. See [Light Path](#light-path-a-stream-of-light-down-the-page). |
 
 <img src="/img/animation-engine/particle-effects/effect.png" alt="The Effect tab of the Particle Effects element" width="825" />
@@ -37,6 +38,27 @@ Every effect also has:
 | **Amount (%)** | 100 | 20–200. How many particles. |
 | **Particle size** | 1 | 0.4–3. |
 | **Speed** | 1 | 0–3. 0 stands still (the pointer still moves it). |
+
+## Your Logo: a logo made of particles
+
+*Needs Animation Engine 1.6.31 or later.*
+
+The particles fly in from every side and settle into your logo. When the pointer passes they step aside (or come
+closer, or swirl: the **Reactions** tab), and once it has gone they come together again.
+
+<img src="/img/animation-engine/particle-effects/your-logo.webp" alt="Two frames of a three-ring logo drawn in green, teal and yellow particles: the finished logo, and the same logo with the pointer pushing part of one ring aside." width="740" />
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| **Logo or picture** | | A logo on a see-through background (PNG or SVG) works best. On a plain background, such as a JPG on white, the colour of its corners is left out and only the rest is drawn. |
+| **Its alt text** | | Read by screen readers. Empty = the alt text from the Media Library. |
+| **Size (%)** | 70 | 30–95. How much of the area it fills. |
+| **Colours** | The picture's own colours | Or **Colors 1 to 3** from the Style tab, blended from left to right. |
+
+- Use a picture from **your own Media Library**. A picture from another site cannot be read by the browser, so the
+  element shows the picture as it is instead.
+- A white logo needs a dark background, and a dark logo a light one with **Glow** off (Style tab).
+- Without JavaScript, and until the particles are drawn, the logo shows as an ordinary picture.
 
 ## Light Path: a stream of light down the page
 
@@ -95,17 +117,18 @@ The usual **Animations** and **Advanced** tabs are there too.
 - **A hero background:** put the element in the hero Section, choose **Light Filaments**, and set Placement to **Behind the section**. Your heading and buttons sit on top.
 - **A portfolio opener:** **Image Storm** with ten pictures of your work, Pointer **Move away**, Reach 200.
 - **A closing line:** **Words** with two short words, Scroll **It scatters as it leaves the top**.
+- **A brand opener:** **Your Logo** with your logo on a see-through background, Pointer **Move away**.
 
 ## Phones, speed and accessibility
 
 - **Phones** get about half as many particles, and a shorter area. A device that can't keep up gets fewer still.
 - It **stops drawing while it is off screen**, and uses no outside library.
-- **Reduced motion:** visitors who ask for less motion see one still frame.
-- The canvas is hidden from screen readers. **Words** keeps its text on the page for them and for search engines.
+- **Reduced motion:** visitors who ask for less motion see one still frame (**Your Logo**: the finished logo).
+- The canvas is hidden from screen readers. **Words** keeps its text on the page for them and for search engines, and **Your Logo** keeps its picture with its alt text.
 - Image Storm loads the **medium** size of each picture, not the original.
 
 ## Good to know
 
 - One or two on a page is plenty: each draws on its own canvas.
 - A thin font or a long sentence is hard to read as particles. Use one to three words.
-- For a 3D particle sphere, or one picture rebuilt out of dots, use [WebGL Object](/animation-engine/webgl-object).
+- For a 3D particle sphere, or one picture rebuilt out of dots in 3D, use [WebGL Object](/animation-engine/webgl-object).

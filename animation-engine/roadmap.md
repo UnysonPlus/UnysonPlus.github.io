@@ -304,6 +304,8 @@ visitors who ask for less motion.
 - **13g · Logo in particles.** An addition to [Particle Effects](/animation-engine/particle-effects): the particles
   gather into your own logo or picture, scatter when the pointer passes and come together again. *Less motion:* the
   finished logo, still.
+  *Built in Animation Engine 1.6.31: the [Your Logo](/animation-engine/particle-effects#your-logo-a-logo-made-of-particles)
+  effect, in the picture's own colours or the theme's.*
 - **13h · Elastic text.** Letters that stretch towards the pointer or with the speed of the scroll, then spring back.
   It belongs in [Text Effects](/animation-engine/text-effects). The words stay real text. *Less motion:* plain text.
 - **13i · Load-up Scene.** A 3D driveway: visitors pick things up, throw them into a trailer and watch the price add up.

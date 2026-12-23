@@ -70,6 +70,9 @@ Unyson+ version it needs.
 - **Booking forms bring what they book.** When a page's form takes bookings, the rooms, courts or services it offers
   come with it, with their opening hours, slot lengths, prices, extras and rules, and the form offers the new ones. See
   [Booking forms](#booking-forms) below.
+- **A shop comes with its products.** When the site you export from has a [Shop](/extensions/shop), its products,
+  categories, add-ons and shop settings come along, and the shop pages on the new site show them. See [A shop](#a-shop)
+  below.
 
 ### If it needs an extension
 
@@ -100,6 +103,46 @@ so the form takes bookings at once.
 This needs Template Library 1.1.17 and Bookings 1.0.6 or later, on the site you export from and on the one you import
 into. A Starter Site exported before then holds no bookables, so export it again.
 
+### A shop
+
+A Starter Site exported from a site with the [Shop](/extensions/shop) extension carries the whole catalog, so a bakery
+or takeaway template arrives ready to sell:
+
+- **Every product**, with its variants, prices, sale prices, stock, pictures, extra fields and downloads.
+- **The categories.** A Products element that shows one category (say "Buns") shows the same category on the new site:
+  it is matched by its name in the address (`buns`), not by its number, which is different on every site.
+- **The [add-ons](/extensions/shop/add-ons)**, with their pictures and their stock links: a "Box of 6" still draws its
+  flavours from the single buns' stock.
+- **The shop settings**: the currency, the button, units, the low-stock level, how long a cart holds stock, and the
+  template's own Cart and Checkout pages (they are among the pages you import, so keep them ticked).
+- **The delivery zones**, when your site has none yet. Zones you already set are kept as they are.
+- **The order the products show in**, the same as on the site they came from.
+
+What happens on your site:
+
+- **Shop is turned on for you**, and **Payments** too when the template was selling. A selling shop then needs a way to
+  take payments: the import ends with a reminder to set one up under Payments before the first order.
+- **The shop's emails stay behind.** The addresses that received orders, enquiries and low-stock notices are not in the
+  file, so those notices go to your admin email until you set your own in Shop → Settings.
+- **Orders never travel**, only what is for sale. To move products alone between sites, use
+  [Shop → Import / Export](/extensions/shop/import-export).
+- **Products are added**, next to any you already have, never over them. A product whose address (`classic-bun`) is
+  already taken on your site comes in as `classic-bun-2`, and the template's add-ons draw on its own copy's stock.
+- **A site that already has products keeps its shop settings** (its currency, pages and rules): only the products,
+  categories and add-ons come in. The template's settings are used on a site with no products yet.
+- **Undo removes them**: the products and categories it added go, and the shop settings go back to what they were,
+  unless you have changed them since.
+
+This needs Template Library 1.1.18 and Shop 1.0.5 or later, on the site you export from and on the one you import into.
+
+### For developers: add your extension's data
+
+Any extension can carry its own data in a Starter Site, the way the Shop does, with the `fw_starter_site_parts` filter.
+Its export callback returns what to pack (page ids become keys through `$ctx['page']`, and media URLs and term ids travel
+as tokens), its import callback creates it after the pages and returns what it added, so Undo can remove it. The full
+contract is in the kit's `docs/extensions/template-library.md` and in the docblock of
+`FW_Template_Library_Package::data_parts()`.
+
 ### If it needs an element
 
 Some elements are [downloads](/page-builder/shortcodes-library#elements-you-can-download). When the pages use one your
@@ -127,7 +170,7 @@ Click **Undo this import** right after it, or **Undo** beside it under **Past im
 
 <img src="/img/extensions/template-library/starter-sites-export.png" alt="Choosing what to export" width="1108" />
 
-The forms and snippets your pages use, the bookables their booking forms offer, and every photo, video and sound they
+The forms and snippets your pages use, the bookables their booking forms offer, the shop's products (when the site has a [Shop](#a-shop)), and every photo, video and sound they
 show, come along by themselves. So do the
 frames of an [Image Sequence](/animation-engine/image-sequence), both the main `.zip` and the one for phones, as long as every file in
 the `.zip` is a picture (up to 600 pictures, 8 MB each and 250 MB in all). This needs Template Library 1.1.15 or later,

@@ -252,6 +252,22 @@ of `{prefix}fw_shop_order_items` (database version 3). `FW_Shop_Addons::stock_ne
 set of items takes from each variant, items and add-ons together; holds and stock use it.
 `FW_Shop_Addons::html( $addons, $currency )` is the list shown under a line's name.
 
+## Starter Sites
+
+`FW_Shop_Starter_Site` (Shop 1.0.5) adds a `shop` part to the Template Library's `fw_starter_site_parts` filter. Its
+export is the Shop JSON file (`FW_Shop_Import_Export::export()`, the same as Shop → Import / Export) with the three
+email settings (`order_email`, `enquiry_email`, `low_stock_email`) removed, the Cart and Checkout page ids turned into
+page keys, each product's `order` set to its place in the shop's own sort (menu order, then newest), plus `selling` and
+the delivery zones. It is exported only when the site has products and the Starter Site includes pages.
+
+On import it first renames any product whose handle is taken on the site (`classic-bun` → `classic-bun-2`, add-on
+stock links follow), because `FW_Shop_Import_Export::import()` updates a product with the same handle and a Starter
+Site only adds; it drops the settings when the site already has products. Then it runs the import with the page keys
+mapped to the new page ids, saves the delivery zones when the site has none, starts selling when the template was,
+and returns the new product and category ids and
+the two options it changed (`fw_ext_shop`, `fw_ext_shop_shipping`) so Undo can put them back. The Products element's
+`categories` attribute travels as `{{upk:term:fw_product_cat.<slug>}}` tokens.
+
 ## Hooks
 
 | Action | When |

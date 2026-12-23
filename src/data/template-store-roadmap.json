@@ -150,6 +150,18 @@
           },
           "status": "done",
           "progress": "1/1"
+        },
+        {
+          "id": "ts2-parts",
+          "title": "Extensions' own data: bookables and shop products",
+          "detail": "A Starter Site carries what its pages need from other extensions: the bookables a booking form offers (records), and a whole shop with its products, categories, add-ons and settings (the fw_starter_site_parts filter). Undo removes them.",
+          "detect": {
+            "files": [
+              "includes/class-fw-template-library-package.php"
+            ]
+          },
+          "status": "done",
+          "progress": "1/1"
         }
       ]
     },

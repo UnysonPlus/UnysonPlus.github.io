@@ -122,6 +122,13 @@ A physical product's **weight** and **size** are shown the same way, under **Shi
   that also runs WooCommerce they start as `catalog`, `catalog-item` and `catalog-category`, because
   WooCommerce uses the usual ones.
 
+## In a Starter Site
+
+A [Starter Site](/extensions/template-library/starter-sites#a-shop) exported from a site with a shop carries its
+products, categories, add-ons, delivery zones and settings, with its own Cart and Checkout pages, and turns Shop (and
+Payments, when it was selling) on where it is imported. The Products elements on its pages then show the new products
+straight away. The shop's notification emails stay behind, and no orders travel.
+
 ## Limits of this version
 
 - **No customer account page with past orders yet**, no abandoned-cart emails and no reports. See the

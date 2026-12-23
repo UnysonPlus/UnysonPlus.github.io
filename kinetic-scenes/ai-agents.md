@@ -126,7 +126,7 @@ The tools the agent gets (46 in all), by what they are for:
   `scene_stills` (it looks at frames), `scene_timeline` (frames, sound wave, every spoken word at its time and the words
   on screen in one picture, with pauses inside a phrase marked), `scene_review` ([a storyboard, the fast moves up close
   and a frame for each point of the brief](./video-checks.md#review-in-one-go)), `scene_render`, `scene_batch` ([one video per row of a
-  spreadsheet](./batch-videos.md)), `scene_from_beats` ([a reel from a few beats](./beats.md)), `scene_swarm`
+  spreadsheet](./batch-videos.md)), `scene_from_beats` ([a reel from a few beats](./beats.md)), `scene_from_website` ([a video from a website](./website-video.md)), `scene_swarm`
   ([build with cursors](./build-with-cursors.md)), `scene_line_chart` ([line charts](./line-charts.md)), `scene_physics` ([drop with physics](./sketch-and-physics.md)),
   `scene_compose` (a score composed to the scene), `scene_breakdown` ([how a reel was made](./breakdown.md)) and
   `scene_interchange` (the cut for another video editor), `scene_translate` (a copy of the project in another language,

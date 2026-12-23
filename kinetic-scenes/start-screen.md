@@ -79,6 +79,9 @@ These two take one more step before anything is made.
 5. **Choose sound.** With an AI agent available, tick **Add a voice-over** and **Add music** for a video.
 6. **Click Create.**
 
+Working with an AI agent in Claude Code, Codex or Cursor instead? Give it the address: it can start the same kind of
+video itself, see [A video from a website, for AI agents](./website-video.md).
+
 Nothing is rendered. You preview the scene in the Studio and export it when you're ready.
 
 ### With your AI agent

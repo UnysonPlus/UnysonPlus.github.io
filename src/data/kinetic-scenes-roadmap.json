@@ -94,12 +94,6 @@
           "title": "Ask before building when the request is missing something",
           "detail": "When a request leaves out the shape, the length or the voice, the AI asks up to three short questions before it plans the scene, and offers a few of the 55 styles to pick from, instead of guessing. Nothing is asked when the request already says it.",
           "status": "planned"
-        },
-        {
-          "id": "website-tool",
-          "title": "A video from a website, for AI agents too",
-          "detail": "The start screen’s “A website” (the site’s real words, colours, fonts and screenshots) runs only from AI assist in the Studio. Give agents in Claude Code, Codex or Cursor the same step as a kit tool, so they start a scene from an address without capturing the site themselves.",
-          "status": "planned"
         }
       ]
     },

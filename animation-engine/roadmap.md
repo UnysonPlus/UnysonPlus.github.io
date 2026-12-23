@@ -292,6 +292,7 @@ visitors who ask for less motion.
 - **13c · Words between the layers of a [Parallax Scene](/animation-engine/parallax-scene).** A headline that stands
   behind a person and in front of the wall, moving at its own depth. An addition to an existing element, whose layers
   can only be pictures today. The words stay real text for search engines and screen readers.
+  *Built in Animation Engine 1.6.28: a layer's Kind can be [Words](/animation-engine/parallax-scene#words-between-the-layers).*
 
 - **13f · X-ray hover.** A round or soft-edged window follows the pointer over a picture and shows a second picture
   lined up underneath: the inside of a machine, the frame behind a wall, the sketch under the finished work. *Settings:*

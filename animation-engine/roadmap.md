@@ -299,6 +299,8 @@ visitors who ask for less motion.
   the two pictures, the size, shape and edge of the window, and how closely it follows. *On phones:* the window follows
   the finger and drifts by itself until touched. *Less motion:* both pictures side by side, or one with a switch.
   *Suits:* engineering, building, medicine, restoration.
+  *Built: [X-ray Hover](/animation-engine/xray-hover), a download. It also moves with the arrow keys, and shows its
+  window where it waits when JavaScript is off.*
 - **13g · Logo in particles.** An addition to [Particle Effects](/animation-engine/particle-effects): the particles
   gather into your own logo or picture, scatter when the pointer passes and come together again. *Less motion:* the
   finished logo, still.

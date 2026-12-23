@@ -99,4 +99,10 @@ such as "Breakfast × 8, Airport pickup").
 included) as a Bookings file for another site, and brings bookings in from a spreadsheet, a Bookings file or another
 booking plugin. See [Import and export](./import.md).
 
+## In a Starter Site
+
+A [Starter Site](/extensions/template-library/starter-sites#booking-forms) exported from a site with a booking form
+carries the bookables that form offers, with their settings, and turns Bookings on where it is imported. The form then
+books the new ones straight away. The notice email and the calendar feeds stay behind, and no bookings travel.
+
 See the [roadmap](/extensions/bookings/roadmap) for what is built and what comes next.

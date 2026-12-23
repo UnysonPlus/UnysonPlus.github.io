@@ -67,12 +67,38 @@ Unyson+ version it needs.
   back what you had.
 - **Contact forms send to you**: a form that had a recipient comes in without one, so it uses your site's admin email.
 - **Theme Builder layouts** come in switched off (unless you start fresh), so your header does not change by surprise.
+- **Booking forms bring what they book.** When a page's form takes bookings, the rooms, courts or services it offers
+  come with it, with their opening hours, slot lengths, prices, extras and rules, and the form offers the new ones. See
+  [Booking forms](#booking-forms) below.
 
 ### If it needs an extension
 
 When a Starter Site uses an extension that is installed but off, the screen offers to turn it on. One that is not
 installed is named, with a link to the Extensions page. You can import without it; the elements it provides stay empty
 until you add it.
+
+### Booking forms
+
+A Starter Site made with the [Bookings](/extensions/bookings) extension carries the things its forms book (Bookings →
+Bookables): a padel and a tennis court, three rooms, a therapist. Each comes in with its settings: how it is booked (by
+the night or by time slot), how many can be booked at once, the opening hours and slot length, the prices, seasons and
+extras, the reminder notes and the cancellation rules. The booking field on the imported page then offers the new ones,
+so the form takes bookings at once.
+
+- **Bookings is turned on for you.** The Starter Site lists Bookings among the extensions it needs, so the screen offers
+  to turn it on (ticked). Leave it ticked: without Bookings the bookables are left out and the booking field shows nothing.
+- **Two things stay with the site they came from:** the email address booking notices went to (they go to your admin
+  email until you set one), and the calendars imported from other booking sites (add your own under the bookable's
+  **Sync with other booking sites**).
+- **The currency is your site's own**, set in Forms → Settings → Payments. A Starter Site made in pounds shows dollars on
+  a site set to dollars: change it there if needed.
+- **Only what the forms offer comes along.** A bookable no form on the exported pages uses stays behind.
+- **Bookings themselves never travel**, only what can be booked. To move bookings between sites, use
+  [Bookings → Import / Export](/extensions/bookings/import).
+- **Undo removes them** with the pages.
+
+This needs Template Library 1.1.17 and Bookings 1.0.6 or later, on the site you export from and on the one you import
+into. A Starter Site exported before then holds no bookables, so export it again.
 
 ### If it needs an element
 
@@ -86,7 +112,7 @@ shows it as soon as it is there.
 
 Click **Undo this import** right after it, or **Undo** beside it under **Past imports** (the last 10 are kept).
 
-- The pages, menus, forms and photos it added are removed.
+- The pages, menus, forms, bookables and photos it added are removed.
 - Your Theme Settings, home page and menu places go back to what they were.
 - **Anything you changed since is kept**: a page you edited goes to the Trash instead of being deleted, a setting you
   changed stays, and a photo used somewhere else stays. The screen tells you what it kept.
@@ -101,7 +127,8 @@ Click **Undo this import** right after it, or **Undo** beside it under **Past im
 
 <img src="/img/extensions/template-library/starter-sites-export.png" alt="Choosing what to export" width="1108" />
 
-The forms and snippets your pages use, and every photo, video and sound they show, come along by themselves. So do the
+The forms and snippets your pages use, the bookables their booking forms offer, and every photo, video and sound they
+show, come along by themselves. So do the
 frames of an [Image Sequence](/animation-engine/image-sequence), both the main `.zip` and the one for phones, as long as every file in
 the `.zip` is a picture (up to 600 pictures, 8 MB each and 250 MB in all). This needs Template Library 1.1.15 or later,
 on the site you export from and on the one you import into; an older version refuses a file that holds frames.
@@ -112,7 +139,7 @@ A file that cannot travel is never dropped in silence: the list after the export
 
 - Analytics ids, custom scripts, performance and maintenance settings.
 - Form entries, who receives them, and the keys of services a form sends to.
-- Users, comments, orders and plugin settings.
+- Users, comments, orders, bookings and plugin settings.
 - **A child theme's own CSS and files**, and uploaded fonts. If your design lives in a child theme, move it to Theme
   Settings → Custom CSS before you export.
 - Kinetic Scene, Lottie and Rive files. Upload those again on the new site.

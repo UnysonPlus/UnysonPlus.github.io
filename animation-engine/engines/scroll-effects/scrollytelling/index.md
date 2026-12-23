@@ -94,6 +94,21 @@ apply to the Stage layout only:
 | **Pan direction** | Pan and Pan + Dolly only: Left, Right, Up or Down |
 | **Motion intensity** | How far the backdrop pans and how much it zooms: 0–100, default 50 |
 
+### Drawing over the film
+
+Since Animation Engine 1.6.34 a Stage with an image-sequence or image backdrop tells the elements inside it where the
+film is, so an element can draw over the film's last picture. [Hold to spray](/animation-engine/hold-spray) uses this. For your own code:
+
+- The Section gets `__storyFilm`: `{ wrap, fit, count, restFrom, index, size, atEnd, hold, repaint() }`. `wrap` is the
+  backdrop element (put your canvas in it, and it moves with Backdrop Motion), `size` is the shown picture's own
+  `[width, height]`, and `atEnd` is true while the last picture shows.
+- **A film that rests on its last picture:** to keep the last picture on screen for a while, end the frames with copies of
+  it (the same picture added again in the uploaded frames, or copies of the file in a phone .zip). The rest starts at the
+  first copy: that is `restFrom`, and `atEnd` is true through all of it.
+- The Section sends **`upw:story-frame`** (`index`, `count`, `atEnd`) each time a different picture is drawn.
+- Set `hold` to `true` to keep the film on its last picture while the visitor scrolls back (until something you draw is
+  finished), then set it to `false` and call `repaint()`.
+
 ### Scene menu
 
 The **Scene menu** shows the visitor where they are in the story: a row of scene names along the bottom of the stage, with

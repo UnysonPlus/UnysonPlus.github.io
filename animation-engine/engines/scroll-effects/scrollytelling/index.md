@@ -51,7 +51,7 @@ So the steps line up 1-to-1 with the media, make **each step a single element**.
 
 ## Styles
 
-**29 transition styles** — how the pinned panel changes between steps:
+**30 transition styles** — how the pinned panel changes between steps:
 
 | Group | Styles |
 | --- | --- |
@@ -60,9 +60,9 @@ So the steps line up 1-to-1 with the media, make **each step a single element**.
 | **3D** | Flip (3D), Cube (tumble), Tilt 3D, Page Turn |
 | **Reveal / mask** | Clip Wipe, Iris, Barn Doors, Blinds |
 | **FX** | Glitch, Flash, Scan (CRT), Color Shift |
-| **Advanced** | Parallax Depth, Pixelate Resolve, Frame Sequence, Liquid (WebGL) |
+| **Advanced** | Parallax Depth, Pixelate Resolve, Frame Sequence, Liquid (WebGL), Mist (WebGL) |
 
-A few are special: **Frame Sequence** and **Horizontal Track** are driven by continuous scroll *progress* (a flipbook / filmstrip); **Liquid** is a real-time WebGL displacement warp (falls back to a plain crossfade where WebGL isn't available); **Color Shift** hue-shifts the whole panel per step; **Pixelate Resolve** re-uses the Canvas pixel-in reveal.
+A few are special: **Frame Sequence** and **Horizontal Track** are driven by continuous scroll *progress* (a flipbook / filmstrip); **Liquid** is a real-time WebGL displacement warp (falls back to a plain crossfade where WebGL isn't available); **Mist** changes full-screen pictures through a cloud (see [below](#mist)); **Color Shift** hue-shifts the whole panel per step; **Pixelate Resolve** re-uses the Canvas pixel-in reveal.
 
 ## Options
 
@@ -109,6 +109,7 @@ two settings of its own:
 | --- | --- |
 | **Scene names** | One name per line, in the order of the scenes. An empty line uses that scene's own heading; a scene with neither is called "Scene 1", "Scene 2" and so on |
 | **Scene menu highlight colour** | The colour of the current name and the progress line. Empty = the text colour |
+| **Show every name on phones** | On phones the menu normally shows only the current name. Switch this on to show every name as a row of buttons; a long name wraps onto a second line instead of being cut |
 
 For example, a hotel page with six scenes could use:
 
@@ -122,7 +123,7 @@ Fire
 ```
 
 - **Phones and long names:** on phones, or when the names do not all fit in the row, only the current name shows. The other scenes
-  keep their piece of the line, and a tap on it still goes there.
+  keep their piece of the line, and a tap on it still goes there. With **Show every name on phones** every name stays (1.6.33+).
 - **When the scenes are stacked** instead of pinned (phones), the menu stays at the bottom of the screen on a background of its own and
   follows the scene in the middle of the screen.
 - **Text colour:** white over a backdrop, otherwise the colour of the stage's text.
@@ -131,6 +132,35 @@ Fire
 - **In the Media Panel + Steps layout** there are no scenes to name, so the dots show instead.
 
 *Scene menu: Animation Engine 1.6.9 and later.*
+
+### Mist
+
+**Mist (WebGL)** is made for a Stage of full-screen pictures, such as the places a product belongs or the rooms of a house. When the
+scene changes, a cloud bursts from a point of the picture, covers the old picture and clears on the new one. It plays at its own
+pace (1.7 seconds by default) as soon as the scene changes; it does not follow the scroll, so it never stops half-way.
+
+<img src="/img/animation-engine/scrollytelling/mist.webp" alt="Left, a full-screen picture of a red perfume spray among figs half covered by a white and peach cloud that is clearing, with the word Fig and a line of text in the middle and the scene names Salt, Fig and Cedar along the bottom. Right, the same on a phone: a green spray in a wet forest, the cloud still clearing at the bottom, with the word Cedar." width="930" />
+
+Pick **Mist (WebGL)** in the Scrollytelling picker and set **Layout** to **Full-screen Stage (scenes)**. Each scene holds only its
+words; the pictures come from the style's own list:
+
+| Option | Notes |
+| --- | --- |
+| **Pictures, one per scene** | In the order of the scenes. They fill the screen behind the scenes. Empty = each scene's own first picture (shown at the largest size it offers, so set that element to a large size) |
+| **Pictures for phones** | Optional, in the same order: taller or lighter pictures for screens up to 767 px wide |
+| **The cloud starts at: across / down (%)** | A point in the picture, such as a spray's nozzle or a chimney. It stays on that spot of the picture at every screen size, however much of the picture the screen shows |
+| **On the phone pictures: across / down (%)** | The same point on the phone pictures |
+| **Cloud colour** | Empty = a warm white |
+| **How long the change takes (s)** | 0.6 to 3 |
+
+- **Words over the pictures** are white with a soft shadow, as over a backdrop.
+- **The pictures load** when the story is within two and a half screens, not with the page.
+- **On phones** the scenes may stack instead of pinning; the pictures then stay in view behind them and the cloud still plays at each change.
+- **No WebGL, or a picture from another site** that the browser will not let the page draw: the pictures change without the cloud.
+- **Reduced motion:** the scenes are shown one under the other, each on its own picture.
+- It also works in the **Media Panel + Steps** layout, where it changes the panel's pictures.
+
+*Mist: Animation Engine 1.6.33 and later.*
 
 ## Set it up
 

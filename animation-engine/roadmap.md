@@ -280,7 +280,9 @@ visitors who ask for less motion.
   path (ready-made, or drawn in the [Vector Shape](/shortcodes/media-elements/vector-shape) editor), ink colour,
   thickness and dryness, and whether it paints on arrival or with the scroll. It builds on the paint engine behind
   [Painted](/animation-engine/painted), which can already draw an ink circle round an element, but without a brush to follow.
-  *Less motion:* the finished stroke. *Suits:* calligraphy, beauty, food, art.
+  *Less motion:* the finished stroke. *Suits:* calligraphy, beauty, food, art. *Built: the
+  [Brush Stroke](/animation-engine/brush-stroke), a download. It got its own bristle ink in place of the Painted engine,
+  which is much heavier to load.*
 - **13b · Light on a picture.** Moving water light or sun rays over a photo, only where you want them: below a
   waterline, through a window, across a wall. *Settings:* the kind of light, its colour, strength, direction and speed,
   and the area (a side, a shape or a mask picture). *Less motion:* the light stands still. *Suits:* travel, spas, pools,
@@ -337,7 +339,7 @@ added the same day and go in that order among themselves: 13j, 13k, 13l, 13m, an
 **New one-off elements are downloads** (decided 19 December 2026). An element most sites would use once, or never, is
 published in the [Shortcodes Library](/page-builder/shortcodes-library#elements-you-can-download) instead of with the
 extension, in the same **Animation Engine** group. Twelve earlier ones moved there in Animation Engine 1.6.24; sites that use
-them keep them. 13a Brush Stroke will be one too.
+them keep them. 13a Brush Stroke is one too.
 
 ## Order of work
 

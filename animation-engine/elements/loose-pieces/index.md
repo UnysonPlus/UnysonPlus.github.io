@@ -75,6 +75,7 @@ recolours the page.
 - With reduced motion there is no burst and no drift, only a few still pieces.
 - The burst plays only for someone who opens the page at its top.
 - Without a burst, the sheet loads after the rest of the page.
+- Where the browser can, the burst is drawn off the page's main thread, so the page stays quick to respond while it plays.
 - Clicks go through the pieces. Screen readers do not meet them.
 - Together with a [Travelling Picture](/animation-engine/travelling-picture) on one page, both openings start at the same
   moment.

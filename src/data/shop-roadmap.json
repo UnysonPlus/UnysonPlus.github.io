@@ -368,6 +368,18 @@
           "progress": "0/1"
         },
         {
+          "id": "s6-addons",
+          "title": "Product add-ons",
+          "detail": "Groups of extras picked with a product and sold as one cart line: toppings for a bowl, flavours for a box of six. Each group has its own rule (exactly N, at least, up to, optional), can include its first picks in the price, and can let a choice be picked more than once. A choice can draw its stock from another product, so a box shows a flavour as sold out when the single item runs out. A picker with a live total on the product page, the picks under the name in the cart, checkout, order and emails, and carried by Import / Export.",
+          "detect": {
+            "files": [
+              "includes/class-fw-shop-addons.php"
+            ]
+          },
+          "status": "done",
+          "progress": "1/1"
+        },
+        {
           "id": "s6-merch",
           "title": "Bundles, upsells and gift cards",
           "detail": "Product bundles, upsell and cross-sell picks, order bumps at checkout, and gift cards built on Membership's gifts.",

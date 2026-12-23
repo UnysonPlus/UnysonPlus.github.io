@@ -24,6 +24,8 @@ orders. You can switch back at any time; nothing you added is lost. [Selling →
 - **Products of three kinds**: physical things you ship, digital files people download, and services.
 - **Options and variants**: sizes, colours or any other choice, each combination with its own price, stock,
   SKU and picture. [Products →](/extensions/shop/products)
+- **Add-ons**: extras picked with a product and sold as one line, such as toppings for a bowl or the six
+  flavours in a box, with their own prices, rules and stock. [Add-ons →](/extensions/shop/add-ons)
 - **Stock** you can count, with a "running low" warning and a history of every change. [Stock →](/extensions/shop/stock)
 - **A cart and a one-page checkout**, paid through the shared [Payments](/extensions/payments) system: card,
   PayPal, bank transfer, GCash and the other regional providers, discount codes, tax and invoices.

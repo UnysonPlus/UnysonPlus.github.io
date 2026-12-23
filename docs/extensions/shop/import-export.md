@@ -75,6 +75,7 @@ Good to know:
 
 ## Not carried
 
+- **[Add-ons](./add-ons) in the spreadsheet.** The Shop file (JSON) carries them, with their stock links.
 - **Files uploaded for digital products.** They are protected and stay on the site they were uploaded to. A
   file given as an address is carried.
 - **The stock history** and **enquiries**.

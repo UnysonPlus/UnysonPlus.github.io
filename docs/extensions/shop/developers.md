@@ -157,7 +157,8 @@ Payments extension for the money and listens to what it reports.
 
 | Class | Owns |
 | --- | --- |
-| `FW_Shop_Cart` | A visitor's cart: `{ variant_id: qty }` and a coupon code, never a price |
+| `FW_Shop_Cart` | A visitor's cart: one line per variant (and per set of add-on picks) with its quantity, and a coupon code, never a price |
+| `FW_Shop_Addons` | Add-on groups: cleaning them, pricing a set of picks, the stock they need |
 | `FW_Shop_Shipping` | Delivery zones and what delivery costs |
 | `FW_Shop_Checkout` | Cart → order → payment, and what follows a payment |
 | `FW_Shop_Orders` | Orders, their lines (a copy of what was bought) and their history; the only place a status changes |
@@ -202,8 +203,9 @@ marks it paid: money received is never ignored.
 | Route | Body | Answer |
 | --- | --- | --- |
 | `GET cart` | | `{ count, html }` |
-| `POST cart/add` | `variant`, `qty` | `{ ok, message, count, cart_url }` |
-| `POST cart/set` | `variant`, `qty` (0 removes) | `{ ok, message, count, html }` |
+| `POST cart/add` | `variant`, `qty`, `addons` | `{ ok, message, count, cart_url, price, total, addons }` |
+| `POST cart/price` | `variant`, `qty`, `addons` | `{ ok, price, total, price_html, total_html, addons }` or `{ ok: false, message }`; adds nothing |
+| `POST cart/set` | `line` (or `variant`), `qty` (0 removes) | `{ ok, message, count, html }` |
 | `POST cart/coupon` | `code` (`''` removes) | `{ ok, message, count, html }` |
 | `POST checkout/quote` | `address`, `shipping_method`, `payment`, `email` | `{ choices, summary, count }` |
 | `POST checkout` | the checkout form | `{ ok, status, number, redirect }` or `{ ok: false, message, field }` |
@@ -212,6 +214,43 @@ The `html`, `choices` and `summary` are the pages' own renderings, so a redraw c
 
 **Shortcodes:** `[shop_cart]`, `[shop_checkout]` (builder elements; the checkout page also shows an order when
 the address has `?fw_order=NUMBER&key=KEY`), `[shop_cart_link]` (Cart and the count).
+
+## Add-ons
+
+A product's add-on groups are in its meta, `FW_Shop_Products::get( $id )['addons']` (and `has_addons`):
+
+```php
+array(
+    array( 'key' => 'buns', 'name' => 'Your buns', 'min' => 6, 'max' => 6, 'free' => 0, 'repeat' => 1,
+        'choices' => array(
+            array( 'key' => 'classic', 'label' => 'Classic', 'price' => 0.0, 'image_id' => 0, 'variant_id' => 27, 'off' => 0 ),
+            array( 'key' => 'matcha',  'label' => 'Matcha',  'price' => 0.5, 'image_id' => 0, 'variant_id' => 29, 'off' => 0 ),
+        ) ),
+)
+```
+
+`max` 0 = no limit; `free` = picks included in the price (the dearest ones); `repeat` 1 = a choice may be picked
+more than once; `variant_id` = the variant whose stock the choice draws on; `off` = "Not today". Write them
+with `FW_Shop_Products::save( $id, array( 'addons' => $groups ) )`: `FW_Shop_Addons::clean()` keeps keys that
+are already there and makes new ones (3-12 lower-case letters and digits).
+
+**Picks** are `{ group key: { choice key: how many } }`. `FW_Shop_Addons::picks()` also takes
+`{ group: [ choice, … ] }` and `[ "group:choice", … ]`.
+
+```php
+FW_Shop_Cart::add( $variant_id, 1, array( 'buns' => array( 'classic' => 2, 'matcha' => 4 ) ) );  // true | WP_Error
+FW_Shop_Cart::quote( $variant_id, $picks, $qty );    // { price, total, addons: { text, picks } } | WP_Error
+FW_Shop_Addons::price( $product, $picks, $qty );     // { picks, lines, extra, text } | WP_Error ("Cocoa is sold out.")
+FW_Shop_Cart::set( '31~77006a884f', 2 );             // a line by its key: "variant~fingerprint"
+```
+
+A cart line's key is its variant id, or `variant~fingerprint` when it has picks, so the same picks add up on
+one line. Each line in `FW_Shop_Cart::contents()` and each order item carries `addons`:
+`{ text: "Your buns: 2 × Classic, 4 × Matcha", picks: [ { group, label, qty, price, variant_id } ] }`, a copy
+like the item's name and price (`price` = what that pick added, after the included ones). `addons` is a column
+of `{prefix}fw_shop_order_items` (database version 3). `FW_Shop_Addons::stock_needs( $items )` adds up what a
+set of items takes from each variant, items and add-ons together; holds and stock use it.
+`FW_Shop_Addons::html( $addons, $currency )` is the list shown under a line's name.
 
 ## Hooks
 

@@ -36,6 +36,11 @@ they choose. One field can also offer several rooms or staff and show which are 
 [Choose what to book](./choose-what-to-book.md). The server checks everything again when the form is sent, so two people can never book the last place
 at the same moment.
 
+The calendar takes its fonts from your site and its highlight from your **Primary** colour (Theme Settings): the chosen
+day, the chosen time and the selected room are filled with it, with dark text on a light Primary and white text on a
+dark one. To use another colour for the booking calendar only, set `--fw-bk-accent` (and `--fw-bk-accent-ink` for its
+text) on `.fw-bk` in Theme Settings → Custom CSS.
+
 The **Reserve** action (Settings → Actions) is on by default and only does something on a form with this field.
 
 ## Answering bookings

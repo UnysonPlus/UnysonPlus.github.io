@@ -25,7 +25,7 @@ Click **Add product**. The screen is WordPress's own editor with one extra box, 
 | **Category and tags** | The boxes at the side |
 | **Order on the shop page** | **Order**, in the Page Attributes box. Lower numbers come first. |
 
-Everything else is in **Product details**, in six tabs.
+Everything else is in **Product details**, in seven tabs.
 
 ### General
 
@@ -102,6 +102,11 @@ Download links are sent with an order, once the shop sells. Until then you can p
 On an nginx server, which ignores the folder's protection file, the files are still under long random names
 that cannot be guessed, but ask your host to block the folder `wp-content/uploads/unysonplus/shop-files/` as
 well.
+
+### Add-ons
+
+Extras the customer picks with the product, such as toppings or the flavours in a box, sold as one line in the
+cart. See [Add-ons](./add-ons).
 
 ## Good to know
 

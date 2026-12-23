@@ -62,6 +62,23 @@ the stage, and the main script carries on from there. Nothing about how the Stag
 - It is about 2.8 KB and is printed only on pages that have a Stage.
 - To turn it off, return `false` from the filter `upw_scrollytelling_early_stage`.
 
+## Image Sequence films are drawn off the page's thread
+
+An [Image Sequence](/animation-engine/image-sequence) puts a new picture on its canvas many times a second. On a
+computer or phone without a graphics chip to help, the browser draws each of those pictures on the same thread that
+runs the page, so a full-screen film could hold the page up for 50 to 90 ms at a time, and speed tests counted that as
+blocked time.
+
+Since 1.6.30 the element hands its canvas to a background worker, which does the drawing. The page's thread only says
+which picture to show. Measured on a phone-sized page with no graphics chip and a processor slowed four times, the time
+the page was blocked while a 3.6 second entrance film played fell from 369-1132 ms to 96-361 ms over four runs each.
+The film itself is unchanged: the same pictures, in the same order, at the same moments.
+
+- It applies to every mode: scroll, autoplay, drag to turn and play on arrival.
+- The page draws the pictures itself, as before, when the browser cannot hand a canvas to a worker, when the pictures
+  come from another site, in the Live Editor, and if the worker ever fails (it switches over mid-film).
+- Each sequence on a page has its own worker. They do nothing while the picture stays the same.
+
 ## Background tabs cost nothing
 
 Continuous animations — a drifting background, a following cursor, a floating element — all run on a

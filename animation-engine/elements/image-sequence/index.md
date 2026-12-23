@@ -177,6 +177,7 @@ Always give the finished state as the second value (`1` and `0` above): it is wh
 ## Performance & accessibility
 
 - **Frames load step by step.** The picture in view comes first. The rest start when the element is within about two screens of the visitor: a few spread over the whole sequence, then the ones in between, so it can be scrubbed early and sharpens as it fills in. A sequence far down the page costs one picture until then.
+- **The pictures are drawn by a background worker** (since Animation Engine 1.6.30), so a playing film does not hold the page up on devices without a graphics chip. The film looks and plays the same. Browsers that cannot do this, pictures from another site and the Live Editor use the page's own drawing, as before. See [Performance](/animation-engine/performance).
 - **Reduced motion** shows a single picture (the one chosen in **Still picture**) and downloads only that one: no scrubbing, no autoplay, no entrance (a `#replay` link is hidden).
 - **Without JavaScript**, the same still picture shows in place of the sequence.
 - *Drag to turn* still answers the visitor's own drag under reduced motion, since they start it.

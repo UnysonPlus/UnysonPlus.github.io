@@ -308,6 +308,7 @@ visitors who ask for less motion.
   effect, in the picture's own colours or the theme's.*
 - **13h · Elastic text.** Letters that stretch towards the pointer or with the speed of the scroll, then spring back.
   It belongs in [Text Effects](/animation-engine/text-effects). The words stay real text. *Less motion:* plain text.
+  *Built in Animation Engine 1.6.32: the [Elastic Letters](/animation-engine/text-effects#elastic-letters) text effect.*
 - **13i · Load-up Scene.** A 3D driveway: visitors pick things up, throw them into a trailer and watch the price add up.
   As the page scrolls the trailer fills, drives down a street past the towns you serve, and returns to an empty
   driveway. *Settings:* the things with their prices and models, the sections it follows, the towns, the words painted

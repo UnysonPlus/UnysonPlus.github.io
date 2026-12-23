@@ -23,10 +23,10 @@ Open any element with text → **Animations** tab → **Add Animation** → **En
 
 ## The effects
 
-**38 effects**, in the picker's five tabs:
+**39 effects**, in the picker's five tabs:
 
 - **Reveal:** Blur Reveal · Mask Reveal · Split Reveal · Slide · Skew Reveal · Fill Sweep · Image Mask · Outline → Fill · Strike / Box · Marker Highlight
-- **Motion:** Bounce In · Float · Wave · Jitter · Letter Jump · Scale Pop · Breathing · Kinetic Scroll · Magnetic Letters
+- **Motion:** Bounce In · Float · Wave · Jitter · Letter Jump · Scale Pop · Breathing · Kinetic Scroll · Magnetic Letters · Elastic Letters
 - **Decode & Type:** Scramble · Random Order · Matrix Decode · Typewriter · Split-Flap · Count Up · Rotating Words
 - **Color & Glow:** Chromatic · Color Wave · Gradient Flow · Neon Flicker · Rainbow · Shimmer · Spotlight · Glitch
 - **Type & 3D:** Expand Spacing · Weight Sweep · Width Sweep · Flip 3D
@@ -47,6 +47,25 @@ The reveal family (Split Reveal, Blur, Mask, Flip 3D, Scale Pop, Slide, Bounce I
 The same multi-choice **Trigger** is on Scramble, Typewriter, Count Up, Split-Flap and Matrix Decode. A few effects take a single trigger instead: **Marker Highlight**, **Strike / Box**, **Outline → Fill**, **Fill Sweep**, **Color Wave** and **Width Sweep** play on **Scroll into view** *or* **Hover**, and **Glitch** plays on **Hover** or **Always**.
 
 Other effects have their own controls — e.g. **Typewriter** (speed, caret, loop), **Scramble** (duration), **Rotating Words** (word list + interval), **Count Up** (duration), **Gradient Flow** (three colors + speed), **Glitch** (trigger + intensity), **Image Mask** (an image the text becomes a window onto), **Spotlight** (a light that follows the pointer across the letters: base colour, **Radius** 60–400 px, **Softness** 0–100 %).
+
+### Elastic Letters
+
+*Needs Animation Engine 1.6.32 or later.*
+
+Each letter is a little spring. **Towards the pointer:** the letters near the pointer stretch towards it, then spring
+back with a wobble when it moves on. **With the scroll speed:** a quick scroll stretches the letters up and down, one
+after another like a wave, and they bounce back when the scroll stops. The words stay real text.
+
+<img src="/img/animation-engine/text-effects/elastic-letters.webp" alt="Two headings: 'Stretch me' with the letters near the pointer stretched towards it, and 'Scroll makes it bounce' with the first letters stretched tall by a quick scroll and the later ones still catching up." width="660" />
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| **They stretch** | Towards the pointer | Or **With the scroll speed**. Phones and tablets have no pointer, so there the letters always stretch with the scroll. |
+| **Stretch** | 0.5 | 0.1–1. How far the letters stretch. |
+| **Bounce** | 0.5 | 0–1. How much they wobble as they spring back. 0 settles calmly. |
+
+It works best on a short, large heading. It runs only while the text is on screen and moving, and with reduced
+motion the text stays still.
 
 ## Performance & accessibility
 

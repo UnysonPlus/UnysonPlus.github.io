@@ -287,6 +287,8 @@ visitors who ask for less motion.
   waterline, through a window, across a wall. *Settings:* the kind of light, its colour, strength, direction and speed,
   and the area (a side, a shape or a mask picture). *Less motion:* the light stands still. *Suits:* travel, spas, pools,
   diving, drinks.
+  *Built: [Light on a Picture](/animation-engine/picture-light), a download. It draws only the light, over the
+  picture, so it works with any image from the Media Library.*
 - **13c · Words between the layers of a [Parallax Scene](/animation-engine/parallax-scene).** A headline that stands
   behind a person and in front of the wall, moving at its own depth. An addition to an existing element, whose layers
   can only be pictures today. The words stay real text for search engines and screen readers.
@@ -339,7 +341,7 @@ added the same day and go in that order among themselves: 13j, 13k, 13l, 13m, an
 **New one-off elements are downloads** (decided 19 December 2026). An element most sites would use once, or never, is
 published in the [Shortcodes Library](/page-builder/shortcodes-library#elements-you-can-download) instead of with the
 extension, in the same **Animation Engine** group. Twelve earlier ones moved there in Animation Engine 1.6.24; sites that use
-them keep them. 13a Brush Stroke is one too.
+them keep them. 13a Brush Stroke and 13b Light on a Picture are too.
 
 ## Order of work
 

@@ -98,5 +98,10 @@ rename one because the site already had a product at that address).
 - The shop's styles are kept by the Asset Optimizer's unused-CSS purge on every page that loads them: much of the
   shop's markup (the small cart's lines, the box, the states) is added by its scripts after the page is scanned, so
   the shop registers its `fw-shop` classes with `fw:ext:asset-optimizer:protected_classes`.
+- The items in the box stand a little above its floor, so their shadows are not cut off at the tray line. The
+  height is the custom property `--fw-shop-pf-lift` (default `12px`; set it on `.fw-shop-pf__box`, or `0` for none),
+  applied with the CSS `translate` property. When the lid shuts, the items settle back onto the floor so none shows
+  through it. The little squash when an item lands uses the `scale` property alone, so a theme can change an item's
+  resting `transform` without a jump.
 - The script and styles (`static/js/product-form.js`, `static/css/product-form.css`) load only on pages with the
   element.

@@ -181,8 +181,8 @@
               "includes/class-fw-shop-documents.php"
             ]
           },
-          "status": "planned",
-          "progress": "0/2"
+          "status": "in-progress",
+          "progress": "1/2"
         },
         {
           "id": "s3-account",
@@ -454,6 +454,6 @@
     }
   ],
   "detected": true,
-  "extensionVersion": "1.0.1",
-  "generatedAt": "2026-11-18T13:21:50.032Z"
+  "extensionVersion": "1.0.9",
+  "generatedAt": "2026-12-27T11:17:32.525Z"
 }

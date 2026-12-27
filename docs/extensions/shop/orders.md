@@ -40,10 +40,41 @@ to send.
   and takes the order on.
 - **Mark as sent**: type the tracking number (or link) first; it goes in the email to the buyer.
 - **Cancel the order**: puts the items back in stock. For an order that was already paid, cancelling does
-  **not** return the money: refund it in Payments (the screen links to the payment).
-- **Refunds**: open the payment (**Open the payment**) and refund all or part of it. The order shows what was
-  refunded; a full refund marks it **Refunded** and stops its downloads. A refund alone does not put stock back,
-  because the item may not come back; adjust stock in **Shop → Stock** when it does.
+  **not** return the money: refund it in the **Refund** panel on the same screen.
+- **Refund all or part of it** jumps to the Refund panel below.
+
+### Refunds
+
+The **Refund** panel, under the items, appears on every paid order that still has money to give back.
+
+1. **Refund now**: for each item, how many to refund. The table shows how many were bought and how many were
+   refunded already, so the same bun is never refunded twice.
+2. **Refund the delivery too**: ticks in what is left of the delivery charge.
+3. **Amount to refund** fills in by itself: each item's share of the order after its discount, the delivery,
+   and the tax when it was added on top of the prices. Change it when you agree a different sum with the buyer
+   (a goodwill refund with no items picked is fine). It can never be more than what is left to refund.
+4. **Put these items back in stock**: ticked by itself while the order has not been sent; for an order already
+   sent, tick it only when the items came back in a state to sell again. Add-ons picked with an item go back too.
+5. **Reason**: optional; it goes into the buyer's email and the order's history.
+6. How the money goes back:
+   - When the payment provider can return money (cards and wallets through Stripe, PayPal, Mollie and the other
+     online providers), choose **Send it back through &lt;provider&gt; now**, or **Only record it** when you
+     already returned it another way.
+   - A bank transfer or a payment at a counter cannot be returned from the site: send the money yourself, then
+     **Record the refund**.
+
+Afterwards:
+
+- The buyer gets a **Refund** email with the amount, what it was for and the reason.
+- The panel lists every refund made there: the amount, the items, the reason, when, by whom, how the money went
+  back and whether the items were put back in stock. The history gets the same line.
+- A refund of everything marks the order **Refunded** and stops its downloads. A download refunded on its own
+  stops working too.
+- Cancelling an order later puts back only what a refund has not already put back.
+
+A refund made in **Payments** itself (or reported by the provider, for one made in its own dashboard) still
+reaches the order: the refunded amount and the status change, but the order cannot know which items it was for.
+Refund from the order when you can.
 
 The right-hand side shows the customer (with how many orders came from the same email, and their account if
 they have one), the delivery address and way, the buyer's note, and how it was paid.

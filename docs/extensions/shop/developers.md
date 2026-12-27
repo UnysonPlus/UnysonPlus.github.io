@@ -197,6 +197,29 @@ reference = the order number. Then `unysonplus_payments_waiting` → **on_hold**
 amount, and **refunded** when it is everything. A payment that arrives after an order was cancelled still
 marks it paid: money received is never ignored.
 
+**Refunds** (`FW_Shop_Refunds`, 1.0.9):
+
+```php
+FW_Shop_Refunds::make( $order_id, array(
+    'items'    => array( 812 => 1 ),   // order item id => quantity
+    'shipping' => true,                // the delivery left, or an amount
+    'amount'   => null,                // null = suggest(); never more than left()
+    'restock'  => true,                // items and their add-ons back into stock ('returned')
+    'reason'   => 'Arrived damaged',
+    'online'   => true,                // through the provider when it can; false = only record it
+) );                                   // true or WP_Error
+FW_Shop_Refunds::suggest( $order, array( 812 => 1 ), true );   // what that is worth
+FW_Shop_Refunds::left( $order );          // money still refundable
+FW_Shop_Refunds::shipping_left( $order ); // delivery not refunded yet
+FW_Shop_Refunds::refunded_qty( $order );  // item id => quantity refunded
+```
+
+The money moves through `FW_Payments::refund()` when the order has a payment record; an order marked as paid
+by hand is updated directly. Each refund is kept in the order's meta `refunds` (`at`, `by`, `amount`, `items`,
+`shipping`, `restock`, `reason`, `how` online|recorded) and what went back into stock in `restocked`.
+While `unysonplus_shop_order_refund` runs, `FW_Shop_Refunds::$current` holds the items, delivery and reason
+(null for a refund made in Payments).
+
 **Statuses:** `pending` (checkout started, not listed) · `on_hold` · `paid` · `packed` · `shipped` ·
 `completed` · `cancelled` · `refunded`.
 
@@ -295,7 +318,7 @@ the options it changed (`fw_ext_shop`, `fw_ext_shop_shipping`, `fw_ext_payments`
 | `unysonplus_shop_before_single`, `unysonplus_shop_after_single ( $product )` | Around the product page |
 | `unysonplus_shop_order_{status} ( $order )` | An order reached a status: `_paid`, `_shipped`, `_cancelled`… |
 | `unysonplus_shop_order_status ( $order, $old )` | After any status change |
-| `unysonplus_shop_order_refund ( $order, $amount )` | Money was returned on an order |
+| `unysonplus_shop_order_refund ( $order, $amount )` | Money was returned on an order (`FW_Shop_Refunds::$current` has the items and reason when made from the order) |
 
 | Filter | Use |
 | --- | --- |

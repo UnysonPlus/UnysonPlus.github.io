@@ -125,6 +125,8 @@ FW_Shop_Files::revoke( $token );   // after a refund
 ```php
 echo FW_Shop_Render::grid( array( 'category' => 'kitchen', 'per_page' => 6, 'columns' => 3 ) );
 echo FW_Shop_Render::card( $p, array( 'heading_tag' => 'h2', 'show_category' => true ) );
+echo FW_Shop_Render::card( $p, array( 'add_button' => true ) );   // + "Add to cart" / "Choose options" (add_label, options_label)
+echo FW_Shop_Render::card_button( $p );        // just that button ('' when not selling, price hidden or out of stock)
 echo FW_Shop_Render::price_html( $p );          // respects hidden prices
 echo FW_Shop_Render::single( $p );              // pictures + name, price, options, stock, the button
 echo FW_Shop_Render::specs( $p['id'] );         // extra fields, weight and size
@@ -238,7 +240,8 @@ array(
 ```
 
 `max` 0 = no limit; `free` = picks included in the price (the dearest ones); `repeat` 1 = a choice may be picked
-more than once; `variant_id` = the variant whose stock the choice draws on; `off` = "Not today". Write them
+more than once; `variant_id` = the variant whose stock the choice draws on; `heap_id` (optional, 0 = none) = a see-through cut-out
+of the choice for elements that draw picks onto the product (they fall back to `image_id`); `off` = "Not today". Write them
 with `FW_Shop_Products::save( $id, array( 'addons' => $groups ) )`: `FW_Shop_Addons::clean()` keeps keys that
 are already there and makes new ones (3-12 lower-case letters and digits).
 

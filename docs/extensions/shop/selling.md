@@ -38,7 +38,9 @@ things online and quote for the rest. [Catalog mode →](/extensions/shop/catalo
 
 - The buyer picks the options and a quantity. A combination that is out of stock disables the button.
 - Adding asks for more than is left? The shop says how many are left and adds nothing.
-- The page does not reload. The header's [cart icon](#the-cart-in-the-header) counts up at once. To show the
+- The page does not reload. The header's [cart icon](#the-cart-in-the-header) counts up at once.
+- The [Products element](./#the-products-element) can carry an **Add to cart** button on each card too (its
+  **Add to cart button** setting), for products with nothing to choose. To show the
   number of items anywhere else (a menu, a sidebar), use the shortcode `[shop_cart_link]`: it prints **Cart**
   with the count and links to the cart.
 

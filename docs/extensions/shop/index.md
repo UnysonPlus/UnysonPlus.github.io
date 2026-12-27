@@ -87,6 +87,12 @@ To show products on any page, add the **Products** element in the page builder (
 | **Products in a row** | 1 to 6 on a wide screen. Tablets show two, phones one. |
 | **Heading tag of a product name** | Pick by its place in the page's outline |
 | **Show the price / category / short description** | What each card carries |
+| **Add to cart button** | Off by default. On: a product with nothing to choose (no options, no add-ons) gets **Add to cart** on its card, which adds one to the cart without leaving the page; the rest get **Choose options**, which opens the product page. A product that is out of stock gets no button. Shown only while the shop is [selling](./selling.md) and the price shows |
+| **Button text** / **Button text for products with choices** | Your own words for the two buttons. Empty: "Add to cart" / "Choose options" |
+
+When **Add to cart** is pressed the button reads **Added** for a moment, the header's cart icon counts up, and
+screen readers hear "Added to your cart." If it cannot be added (sold out meanwhile, too many in the cart), the
+reason shows under the button.
 
 ## Extra fields (specifications)
 

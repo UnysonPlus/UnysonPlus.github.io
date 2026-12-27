@@ -39,6 +39,7 @@ Then add its choices:
 | **Choice** | Its name. |
 | **Extra price** | Added to the product's price for each one picked. Leave it empty for no extra. |
 | **Picture** | Optional. Shown on the choice. |
+| **Cut-out** | Optional. A see-through picture of the choice alone (a PNG or WebP with no background), for elements that draw the picks onto a picture of the product, such as a bowl that fills. Where there is none they use the **Picture**. The product page and the Product Form show the Picture. |
 | **Stock from** | Optional. Takes its stock from another product's variant (see below). |
 | **Not today** | Shows the choice as *Not today* and stops anyone picking it, without removing it. |
 
@@ -90,7 +91,7 @@ from* has no limit.
 ## Import / Export
 
 Add-ons travel in the **Shop file (JSON)** of [Import / Export](./import-export): the groups, choices, prices,
-pictures (by address) and *Not today*. A *Stock from* link is written as the other product's handle and the
+pictures and cut-outs (by address) and *Not today*. A *Stock from* link is written as the other product's handle and the
 variant's SKU (or its options), so it finds the same bun on the new site, wherever the bun is in the file. The
 spreadsheet (CSV) does not carry add-ons.
 

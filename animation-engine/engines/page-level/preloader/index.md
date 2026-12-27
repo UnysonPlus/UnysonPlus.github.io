@@ -55,12 +55,46 @@ The UnysonPlus theme has its own basic preloader under the same **Site-wide UX**
 | --- | --- |
 | **Background** | The overlay colour (and the curtain panels). |
 | **Accent** | Spinner / bar / dots / counter colour. |
-| **Logo** *(optional)* | Shown above the animation — and centred for the Logo pulse style. |
+| **Logo** *(optional)* | Shown above the animation — and centred for the Logo pulse style. A picture, or an **animated logo** (see below): an SVG with its own animation, a Lottie (`.json`), a Rive (`.riv`) or a short muted video (`.mp4` / `.webm`). |
+| **Animated logo plays** | *Once, then holds its last frame* (default) or *On a loop*. For Lottie, Rive and video; an SVG plays as its file says. |
+| **Wait for the animation to end** | Keep the screen up until the animated logo has played once, but never more than 3 seconds from the start. Off (default): the screen leaves when the page has loaded. |
+| **SVG animation length (s)** | How long an animated SVG runs (0.3–3, default 1.2), so the preloader knows when it has ended. |
+| **Still logo** *(optional)* | A plain picture of the animated logo's final frame: it shows at once while the animation loads, and alone on phones, slow connections and for visitors who ask for less motion. |
 | **Minimum display (s)** | Keep the loader up at least this long so it never just flashes (0–4, default 0.4). |
 | **Fade out (s)** | How long the exit fade / curtain slide takes (0.2–1.5, default 0.5). |
 | **Fly the logo into the header** | When loading ends, the logo flies to the header logo and lands exactly on it while the screen fades (see below). Off by default. |
 | **Logo flight (s)** | How long the flight takes (0.3–2, default 0.9). |
 | **Header logo selector** *(optional)* | Leave empty to find the header logo by itself; set a CSS selector when a custom header uses its own markup. |
+
+### Animated logo {#animated-logo}
+
+The **Logo** can be a moving logo as well as a picture. Four kinds of file work:
+
+| File | How it plays | Cost to the page |
+| --- | --- | --- |
+| **SVG with its own animation** (CSS keyframes or SMIL inside the file) | Plays by itself. A plain SVG is treated as a picture (the Logo pulse style pulses it). | None. |
+| **Video** (`.mp4` or `.webm`) | Muted, inline. A WebM with transparency (VP9 + alpha) sits on the background with no box. | None measurable; keep it small (under ~300 KB). |
+| **Lottie** (`.json`) | The Lottie player (168 KB) loads only when the preloader uses it. | Very little on a computer. Phones get the **Still logo**. |
+| **Rive** (`.riv`) | The Rive player (about 2.4 MB with its WebAssembly) loads only when the preloader uses it. | Heavy: in our test it cost a desktop PageSpeed run about 25 points. Phones get the **Still logo**. |
+
+- **Speed comes first.** The loading screen must never slow the page down, so the Lottie and Rive players are never
+  loaded on phones, on slow connections or with Save-Data: those visitors see the **Still logo** (or, with none set,
+  the header logo). For a site that has to score 100 in PageSpeed, use an animated SVG or a video. Use Rive only when
+  its interactivity is worth the weight.
+- **Uploading.** SVG, video and `.riv` files upload as usual. Lottie `.json` files upload for administrators, and only
+  when the file really is a Lottie animation (other JSON files are still refused).
+- **Once or on a loop.** *Once* stops on the last frame, which is what flies to the header. *On a loop* keeps playing,
+  and the logo is paused on its current frame when the flight starts.
+- **The page is never held.** By default the screen leaves when the page has loaded, wherever the animation is. With
+  **Wait for the animation to end** it stays until the logo has played once, but never more than 3 seconds from the
+  start (or the **Minimum display**, if that is longer).
+- **Flight.** The animated logo itself flies to the header (a copy would start its animation over). It lands with its
+  drawn part on the header logo's height, centred on it.
+- **Size.** The animation is fitted, never stretched, into a 220 × 120 px box. Change it in your CSS with
+  `--pl-logo-w` and `--pl-logo-h` on `.upw-preloader`.
+- **Less motion.** Visitors who ask for less motion see the **Still logo** (the player is not loaded). With no Still
+  logo, a Lottie shows its last frame and a video its last frame; the screen then just disappears.
+- **Kinetic Scenes** can export a logo reveal as a transparent WebM, which works here as it is.
 
 ### Logo flight into the header
 
@@ -95,6 +129,8 @@ The code is output as written on the front end, so only administrators should ed
 ## Performance & accessibility
 
 - **Front end only**, and its CSS/JS **load only when enabled**.
+- The overlay is hidden from screen readers (`aria-hidden`) and never takes the keyboard focus.
+- An animated logo's player (Lottie or Rive) loads only when that file is chosen, and never on phones or slow connections.
 - Locks page scroll while visible and **always releases** — a safety timeout removes the loader even if a resource stalls, so it can never trap the page.
 - **Reduce motion** — the animated indicators hold still; the loader still appears and clears.
 

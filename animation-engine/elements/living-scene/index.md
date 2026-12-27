@@ -156,8 +156,14 @@ On a phone there is no pointer that hovers, so the scene lives by itself, and a 
 
 - **The picture shows at once.** It is an ordinary image on the page, so it loads first and search engines see it. The
   scene is drawn over it and fades in when its first frame is ready.
+- **It waits for the page.** The scene starts once the page has finished loading and the browser is idle, so it never
+  competes with the page's own loading; until then visitors see the picture. The pictures are decoded off the main
+  thread and the koi and lily pads are prepared a little at a time, so starting never freezes the page. (On a test
+  page with the koi pond as its hero, Lighthouse's mobile Total Blocking Time with the scene is the same as without it.)
 - **Only what a scene uses is loaded.** The koi, the lily pads and the falling things are separate small files, loaded
   only when the scene has them. A scene further down the page starts only when it comes near the screen.
+- **Lighter on phones.** On Auto quality a phone or a weak device draws at a smaller size and 30 frames a second; the
+  moving water hides the difference.
 - **It stops when it is off screen** or the tab is hidden, and keeps its drawing size within limits on sharp screens.
   If a device cannot keep up, it draws smaller by itself.
 - **Less motion:** visitors who ask their device for less motion see the still picture. So do browsers without WebGL.

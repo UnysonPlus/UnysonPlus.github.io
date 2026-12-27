@@ -202,10 +202,10 @@ marks it paid: money received is never ignored.
 
 | Route | Body | Answer |
 | --- | --- | --- |
-| `GET cart` | | `{ count, html }` |
-| `POST cart/add` | `variant`, `qty`, `addons` | `{ ok, message, count, cart_url, price, total, addons }` |
-| `POST cart/price` | `variant`, `qty`, `addons` | `{ ok, price, total, price_html, total_html, addons }` or `{ ok: false, message }`; adds nothing |
-| `POST cart/set` | `line` (or `variant`), `qty` (0 removes) | `{ ok, message, count, html }` |
+| `GET cart` | `mini=1` for the header's small cart | `{ count, html }`, or `{ count, mini }` with `mini=1` |
+| `POST cart/add` | `variant`, `qty`, `addons` | `{ ok, message, count, line, cart_url, price, total, addons }` (`line`: the cart line's key) |
+| `POST cart/price` | `variant`, `qty`, `addons`, `partial` | `{ ok, price, total, price_html, total_html, addons }` or `{ ok: false, message }`; adds nothing. With `partial: 1` it prices picks that are not finished yet (no "choose at least" check; stock is still checked) and adds `receipt: [ { label, qty, price_html } ]` |
+| `POST cart/set` | `line` (or `variant`), `qty` (0 removes), `mini` | `{ ok, message, count, html }` (`mini` instead of `html` when `mini` is sent) |
 | `POST cart/coupon` | `code` (`''` removes) | `{ ok, message, count, html }` |
 | `POST checkout/quote` | `address`, `shipping_method`, `payment`, `email` | `{ choices, summary, count }` |
 | `POST checkout` | the checkout form | `{ ok, status, number, redirect }` or `{ ok: false, message, field }` |
@@ -214,6 +214,14 @@ The `html`, `choices` and `summary` are the pages' own renderings, so a redraw c
 
 **Shortcodes:** `[shop_cart]`, `[shop_checkout]` (builder elements; the checkout page also shows an order when
 the address has `?fw_order=NUMBER&key=KEY`), `[shop_cart_link]` (Cart and the count).
+
+**Header element:** `FW_Shop_Header_Cart` registers `shop_header_cart` with the theme's `unysonplus_hf_elements`
+filter (settings `cart_icon`, `cart_label`, `cart_count` = `items` / `always` / `never`, `cart_open` = `panel` /
+`link`, `cart_title`) and renders on `unysonplus_render_hf_element_shop_header_cart`. Its panel is
+`FW_Shop_Pages::mini_cart_inner()`, fetched with `GET cart?mini=1` when it opens. Every count on the page
+(`[data-fw-shop-count]`, which also gets `data-n`) is set by the script after any cart call, and the script fires
+the `fw-shop-cart-changed` event on `document` (`detail.count`), which an open small cart answers by reading the
+cart again. Classes: `.fw-shop-hcart`, `__btn`, `__count`, `__panel`; the panel's content `.fw-shop-mini`.
 
 ## Add-ons
 
@@ -257,15 +265,17 @@ set of items takes from each variant, items and add-ons together; holds and stoc
 `FW_Shop_Starter_Site` (Shop 1.0.5) adds a `shop` part to the Template Library's `fw_starter_site_parts` filter. Its
 export is the Shop JSON file (`FW_Shop_Import_Export::export()`, the same as Shop → Import / Export) with the three
 email settings (`order_email`, `enquiry_email`, `low_stock_email`) removed, the Cart and Checkout page ids turned into
-page keys, each product's `order` set to its place in the shop's own sort (menu order, then newest), plus `selling` and
-the delivery zones. It is exported only when the site has products and the Starter Site includes pages.
+page keys, each product's `order` set to its place in the shop's own sort (menu order, then newest), plus `selling`,
+the delivery zones, and `payments`: the Payments currency and, when it is on, the offline (bank transfer) method's
+`label` and `instructions` (never a key). It is exported only when the site has products and the Starter Site includes pages.
 
 On import it first renames any product whose handle is taken on the site (`classic-bun` → `classic-bun-2`, add-on
 stock links follow), because `FW_Shop_Import_Export::import()` updates a product with the same handle and a Starter
 Site only adds; it drops the settings when the site already has products. Then it runs the import with the page keys
-mapped to the new page ids, saves the delivery zones when the site has none, starts selling when the template was,
-and returns the new product and category ids and
-the two options it changed (`fw_ext_shop`, `fw_ext_shop_shipping`) so Undo can put them back. The Products element's
+mapped to the new page ids, saves the delivery zones when the site has none, on a site with no products sets the
+Payments currency and turns the offline method on with its words when no method is on, starts selling when the
+template was, and returns the new product and category ids and
+the options it changed (`fw_ext_shop`, `fw_ext_shop_shipping`, `fw_ext_payments`) so Undo can put them back. The Products element's
 `categories` attribute travels as `{{upk:term:fw_product_cat.<slug>}}` tokens.
 
 ## Hooks

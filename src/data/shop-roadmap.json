@@ -218,17 +218,19 @@
         {
           "id": "s4-elements",
           "title": "Store elements",
-          "detail": "Product grid and carousel, single product parts (gallery, price, options, add to cart), categories, product search and filters, cart icon and mini-cart, cart and checkout, styled with Theme Settings presets.",
+          "detail": "Product grid and carousel, single product parts (gallery, price, options, add to cart), categories, product search and filters, cart icon and mini-cart, a product form for any page (fill a box), cart and checkout, styled with Theme Settings presets.",
           "detect": {
             "files": [
               "shortcodes/shop-products/config.php",
               "shortcodes/shop-add-to-cart/config.php",
               "shortcodes/shop-cart/config.php",
-              "shortcodes/shop-checkout/config.php"
+              "shortcodes/shop-checkout/config.php",
+              "includes/class-fw-shop-header-cart.php",
+              "shortcodes/shop-product-form/config.php"
             ]
           },
           "status": "in-progress",
-          "progress": "3/4"
+          "progress": "5/6"
         },
         {
           "id": "s4-templates",

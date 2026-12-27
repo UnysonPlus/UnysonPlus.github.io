@@ -38,8 +38,42 @@ things online and quote for the rest. [Catalog mode →](/extensions/shop/catalo
 
 - The buyer picks the options and a quantity. A combination that is out of stock disables the button.
 - Adding asks for more than is left? The shop says how many are left and adds nothing.
-- The page does not reload. To show the number of items anywhere (a header, a menu), use the shortcode
-  `[shop_cart_link]`; it prints **Cart** with the count and links to the cart.
+- The page does not reload. The header's [cart icon](#the-cart-in-the-header) counts up at once. To show the
+  number of items anywhere else (a menu, a sidebar), use the shortcode `[shop_cart_link]`: it prints **Cart**
+  with the count and links to the cart.
+
+### The cart in the header
+
+<img src="/img/extensions/shop/header-cart.png" alt="A site header with a shopping-bag icon carrying the badge 2. Under it the small cart is open: Your cart, Classic Bun 2 × $3.00 with a picture and a remove button, Subtotal $6.00, and the buttons View cart and Checkout" width="660" />
+
+Put a cart icon in your header with **Theme Settings → Header**: in the column you want (usually the right one,
+next to the menu), click **Add element** and choose **Shop Cart**. It works in the Top Bar, the main row and the
+footer too.
+
+- **The badge** shows how many items the cart holds, and changes the moment something is added or removed.
+- **A click opens a small cart** under the icon: each line with its picture, options and add-ons, a button to
+  remove it, the subtotal, and the **View cart** and **Checkout** buttons. A click elsewhere, or Esc, closes it.
+  An empty cart says so, with a button to the shop.
+- **On a phone** the icon keeps its place next to the menu button, and the small cart opens across the screen
+  under the header bar.
+- **Cached pages are fine.** The badge and the small cart are read for each visitor when the page opens, so a
+  page cache never shows one visitor's cart to another.
+- It shows only while the shop is selling. In [catalog mode](./catalog-mode.md) there is no cart, so it hides.
+
+| Setting | What it does |
+| --- | --- |
+| **Icon** | The picture, from the icon library. A shopping bag unless you pick another (a basket, a cart). |
+| **Label** | Words next to the icon, such as "Cart" or "Basket". Empty shows the icon alone (screen readers still hear "Cart"). |
+| **Item Count** | When the badge shows: **only when the cart has items** (the default), **always** (0 when empty), or **never**. |
+| **On Click** | **Open the small cart** (the default), or **go to the cart page**. |
+| **Small Cart Title** | The heading at the top of the small cart. Empty: "Your cart". |
+
+The usual **Hide On** (mobile, tablet, desktop) and **CSS Class** settings of every header element apply too. On
+the cart page itself, the icon simply links to the page.
+
+The badge and the small cart take the site's colours: the badge uses the primary colour, the small cart the page's
+background, text and border colours (so it follows dark mode), and its buttons are your Primary and Secondary
+button styles.
 
 ### The cart
 
@@ -118,6 +152,9 @@ a FAQ).
 
 Neither has settings of its own: what they show comes from the shop's settings. Each has the usual Animations
 and Advanced tabs. Use each once, on the page chosen in the settings.
+
+To sell a product from any other page (a home page "fill a box" section, a landing page), use the
+[**Product Form**](./product-form) element: its add-ons as photo cards, a live receipt and **Add to cart**.
 
 ## Emails
 

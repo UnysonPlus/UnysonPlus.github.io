@@ -28,6 +28,10 @@ the **first zone that fits** the buyer's address, so put the most specific zones
   countries your zones name (unless one zone is `*`).
 - To deliver to a few postcodes at one price and the rest of the country at another, make two zones for the
   same country: the postcode zone first.
+- The checkout re-prices delivery as the buyer types the postcode (and when they change the country), so the
+  choices always match the address. If the buyer presses **Place order** while the address is still being
+  priced and the answer changes the choices or the total, the order is not placed: the new choices and total
+  show with a note asking them to check and press the button again.
 
 ## Ways to deliver
 

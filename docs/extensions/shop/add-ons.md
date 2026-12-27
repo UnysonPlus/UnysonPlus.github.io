@@ -65,6 +65,9 @@ with any extra price:
 
 The same product with the same picks is one line; a second bowl with different toppings is a line of its own.
 
+To put the same choices on another page, as photo cards with a live receipt and a box that fills as they are
+picked, use the [Product Form](./product-form) element.
+
 ## Included picks
 
 *Included in the price* counts picks, and **the dearest picks are the included ones**, so the customer always

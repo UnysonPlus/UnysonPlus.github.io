@@ -111,17 +111,24 @@ or takeaway template arrives ready to sell:
 - **Every product**, with its variants, prices, sale prices, stock, pictures, extra fields and downloads.
 - **The categories.** A Products element that shows one category (say "Buns") shows the same category on the new site:
   it is matched by its name in the address (`buns`), not by its number, which is different on every site.
+- **The products of a Product Form.** A [Product Form](/extensions/shop/product-form) points at the imported
+  products on the new site, also when one came in under a new address because the site already had a product there.
 - **The [add-ons](/extensions/shop/add-ons)**, with their pictures and their stock links: a "Box of 6" still draws its
   flavours from the single buns' stock.
 - **The shop settings**: the currency, the button, units, the low-stock level, how long a cart holds stock, and the
   template's own Cart and Checkout pages (they are among the pages you import, so keep them ticked).
 - **The delivery zones**, when your site has none yet. Zones you already set are kept as they are.
+- **The currency**, set in Payments: a template made in pounds shows pounds. On a site that already has products,
+  your currency stays.
+- **The bank-transfer method**, with its label and instructions, when the template took payments that way and your
+  site has no payment method switched on yet. Card and PayPal keys never travel: set those up yourself.
 - **The order the products show in**, the same as on the site they came from.
 
 What happens on your site:
 
-- **Shop is turned on for you**, and **Payments** too when the template was selling. A selling shop then needs a way to
-  take payments: the import ends with a reminder to set one up under Payments before the first order.
+- **Shop is turned on for you**, and **Payments** too when the template was selling. A selling shop needs a way to
+  take payments: when none is switched on after the import (the template carried no bank transfer, or your site
+  already had a shop), it ends with a reminder to set one up under Payments before the first order.
 - **The shop's emails stay behind.** The addresses that received orders, enquiries and low-stock notices are not in the
   file, so those notices go to your admin email until you set your own in Shop → Settings.
 - **Orders never travel**, only what is for sale. To move products alone between sites, use
@@ -130,8 +137,8 @@ What happens on your site:
   already taken on your site comes in as `classic-bun-2`, and the template's add-ons draw on its own copy's stock.
 - **A site that already has products keeps its shop settings** (its currency, pages and rules): only the products,
   categories and add-ons come in. The template's settings are used on a site with no products yet.
-- **Undo removes them**: the products and categories it added go, and the shop settings go back to what they were,
-  unless you have changed them since.
+- **Undo removes them**: the products and categories it added go, and the shop and Payments settings go back to what
+  they were, unless you have changed them since.
 
 This needs Template Library 1.1.18 and Shop 1.0.5 or later, on the site you export from and on the one you import into.
 

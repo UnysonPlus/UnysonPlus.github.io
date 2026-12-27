@@ -35,7 +35,7 @@ Pick a **Style** — two families:
 **3D Scenes (scroll-driven)**
 : Image Tunnel · Gallery Dolly · Product Orbit
 
-Each style reveals its own parameters (e.g. Glass → *Refraction* & *Iridescence*, Liquid Metal → *Metalness* & *Roughness*, Particle Field → *Particle count*, *size* & a *Formation* (sphere / galaxy / ring / wave grid / cloud / helix), **Image Particles** → an *Image* sampled into a grid of coloured particles, with *Grid density* (30–220 across), *Point size*, *Cursor scatter* and *Scatter radius* (how far and how widely the particles push away from the pointer), *Idle drift*, *Jitter* and *Blend speed*, Plasma → *Scale/Flow/Contrast*, Image Distortion → an *Image* + *Strength*, **Image Transitions** → a list of *Images* + a *Transition* (fade / ripple / liquid dissolve / displace / wave), *Time per image*, *Transition length* and *Effect strength* — a looping slideshow that melts one image into the next on the GPU).
+Each style reveals its own parameters (e.g. Glass → *Refraction* & *Iridescence*, Liquid Metal → *Metalness* & *Roughness*, Particle Field → *Particle count*, *size* & a *Formation* (sphere / galaxy / ring / wave grid / cloud / helix), which can [change into other shapes as the page scrolls](#particles-change-shape), **Image Particles** → an *Image* sampled into a grid of coloured particles, with *Grid density* (30–220 across), *Point size*, *Cursor scatter* and *Scatter radius* (how far and how widely the particles push away from the pointer), *Idle drift*, *Jitter* and *Blend speed*, Plasma → *Scale/Flow/Contrast*, Image Distortion → an *Image* + *Strength*, **Image Transitions** → a list of *Images* + a *Transition* (fade / ripple / liquid dissolve / displace / wave), *Time per image*, *Transition length* and *Effect strength* — a looping slideshow that melts one image into the next on the GPU).
 
 ### Image Tunnel (scroll-driven camera)
 
@@ -95,6 +95,29 @@ of every WebGL scene. To turn a model by dragging rather than by scrolling, or t
 
 All three scenes share the same foundation — the element's Three.js renderer, the per-page WebGL budget, the
 mobile/low-power throttle and the poster/CSS fallback — so they degrade gracefully and respect reduced motion.
+
+## Particles that change shape {#particles-change-shape}
+
+The **Particle Field** can turn from one shape into another as the page scrolls: a ball bursts and
+settles into a spiral galaxy, a helix opens into a ring. Turn on **Change shape on scroll** under the
+Particle Field settings.
+
+<img src="/img/animation-engine/webgl-object/particles-change-shape.webp" alt="Three stages of the change: a ball of particles, the particles scattered between shapes, and a spiral galaxy" width="870" />
+
+| Option | What it does |
+|---|---|
+| **Formation** | The first shape (sphere, galaxy, ring, wave grid, cloud or helix). |
+| **Then it becomes** | The second shape. |
+| **And then** | An optional third shape. *None* stops at the second. |
+| **Changes start at (%)** | How far the element has travelled up the screen when the first change begins: 0 = just coming in at the bottom, 50 = in the middle. Default 25. |
+| **Changes end at (%)** | When the last change is complete. With three shapes the two changes share this distance equally. Default 75. |
+| **Scatter on the way** | How far the particles fly apart between two shapes (0 to 2). 0 = they glide straight to their new places. Default 0.6. |
+
+- The change follows the scroll in both directions and eases a little, so a fast flick still looks smooth.
+- Every particle keeps its own place in each shape, so the change is drawn on the graphics card and
+  costs no more than the plain Particle Field.
+- **Reduced motion:** the first shape, still.
+- **Phones:** it works the same, since it follows the scroll and not the pointer.
 
 ## Shader backgrounds: Pixel Grid Glow, Black Hole, Clouds
 

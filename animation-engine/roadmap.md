@@ -325,7 +325,8 @@ visitors who ask for less motion.
 - **13k · Particles that change shape.** The particle cloud of the [WebGL Object](/animation-engine/webgl-object) turns
   from one shape into another as the page scrolls: a ball bursts and becomes a spiral galaxy. The element has both
   shapes today, but shows only the one you pick. *Settings:* the shapes in order, where on the page each change happens,
-  and how far the particles scatter on the way. *Less motion:* the first shape, still. *Suits:* technology, AI, science.
+  and how far the particles scatter on the way. *Less motion:* the first shape, still. *Suits:* technology, AI, science. *Built: [Particles that change shape](/animation-engine/webgl-object#particles-change-shape) on the
+  Particle Field (Animation Engine 1.6.36).*
 - **13l · A gust on click.** An addition to the Dandelion in [Particle Effects](/animation-engine/particle-effects): a
   click or a tap blows the seeds off, away from where you pressed, and they grow back. Today they leave only by
   themselves. *Settings:* on or off, and the strength. *Less motion:* the dandelion stands still.
@@ -350,6 +351,49 @@ published in the [Shortcodes Library](/page-builder/shortcodes-library#elements-
 extension, in the same **Animation Engine** group. Twelve earlier ones moved there in Animation Engine 1.6.24; sites that use
 them keep them. 13a Brush Stroke and 13b Light on a Picture are too.
 
+## Phase 14: Living Scene {#phase-14}
+
+*Added 27 December 2026, asked for by the Unyson+ Library team for its template heroes.* A photo that comes alive: a
+koi pond whose floor bends under slow waves, with light moving across the stones, fish that swim and dart away from
+the pointer, lily pads that bob, and ripples wherever the pointer goes. It is **one engine with many designs**: a scene
+is made of layers, each optional, each with its own settings, and a design is a ready-made set of layers that the
+person can change. The first design is the koi pond; fifteen more come from the same engine.
+
+**The layers** (a scene uses any of them, in this order from back to front):
+
+1. **Picture:** a photo or a video, with a focal point so it crops well on any screen.
+2. **Surface:** water (number of waves, speed, strength, how much the picture bends), wind sway, heat shimmer, or a
+   reflection (a mirrored copy that ripples, for a lake).
+3. **Light:** moving lines of light under water (caustics), rays from above, a glow along a line, stars.
+4. **Creatures:** koi, a shoal of fish that move as one, a ray, a turtle, jellyfish, birds, butterflies, fireflies, or
+   a picture of your own that bends as it moves. Each has a number, size, speed, path, depth and shadow.
+5. **Falling things:** rain, snow, petals, leaves, bubbles, dust, or golden dots that gather into a picture.
+6. **Floating things:** lily pads, leaves and petals that bob on the surface and are pushed by the ripples.
+7. **The pointer:** ripples, creatures that flee or follow, a pebble dropped on click, a little depth as it moves.
+   A finger on a phone does the same.
+
+**Built to be fast and safe:** the photo is a real image on the page first, so the page's main picture loads at once
+and search engines see it; the scene draws over it only when it can. It stops when it is off screen, keeps the
+drawing size within limits on sharp screens, and has a quality setting. Visitors who ask for less motion see the still
+photo, and so do browsers without WebGL. It is hidden from screen readers, since it is decoration. Each layer is its own
+small file, loaded only when the scene uses it, so a page keeps its speed score. Like the other one-off elements it is
+a download from the [Shortcodes Library](/page-builder/shortcodes-library#elements-you-can-download).
+
+- **14a · The engine and the koi pond.** The picture, water and light layers, koi drawn in code (a bending body whose tail
+  bends most, fins, spots and a soft shadow on the floor), lily pads, ripples and fish that flee. The design "Koi pond". *Built: the [Living Scene](/animation-engine/living-scene), a download (Living Scene 1.0.0).*
+- **14b · Weather and seasons.** The falling-things layer, wind sway, reflection and heat shimmer. Designs: rainy neon
+  street, snowy cabin, autumn leaves on a pond, cherry-blossom tea house reflected in a lake, green hills with a tree.
+- **14c · Under water.** A shoal that moves as one, rays of light from above, bubbles, a turtle, jellyfish and manta
+  rays. Designs: underwater shoal, turtle in the shallows, jellyfish, manta rays, night shore with glowing waves.
+- **14d · In the air.** Birds in a flock, butterflies and fireflies. Designs: sunset with a flock of birds, meadow with
+  butterflies, lily pond seen from above.
+- **14e · A picture made of light.** Golden dots that drift and gather into a picture (a face, a logo). Design: a face
+  of gold.
+- **14f · Your own creature.** Any cut-out picture as a creature that bends along its body as it swims or flies.
+
+*Less motion:* the still photo. *On phones:* fewer creatures and a smaller drawing size; the finger does what the
+pointer does. *Suits:* spas, gardens, hotels, restaurants, travel, nature brands; any site whose opening picture can move.
+
 ## Order of work
 
 Decided 25 November 2026: **Phase 9 first, then Phase 7, then Phase 8, then Phase 10.** Phase 9 (the scroll core, in
@@ -357,6 +401,7 @@ place of GSAP) shipped in Animation Engine 1.5.34: see [the scroll core](/animat
 motion core for every module) shipped in Animation Engine 1.5.35 and 1.5.36: see [the motion core](/animation-engine/motion-core).
 Phase 12 (added 9 December 2026) started with 12a, the loader-to-header-logo handoff; **Phase 12 is complete** (14 December 2026, with 12j).
 [Phase 13](#phase-13) (added 18 December 2026) is under way: 13d and 13e shipped in Animation Engine 1.6.22.
+[Phase 14](#phase-14), the Living Scene (added 27 December 2026), comes before the rest of Phase 13, since a team is waiting for it.
 
 ## Open ideas
 

@@ -91,6 +91,33 @@ from it, chosen within a budget, each with its time and the words spoken around 
 For example, an agent checking a render's call to action asks for `frames: 4, from: 50, cues: ["subscribe"]`; one
 learning a reel asks for `frames: 16` and reads the frames with their words.
 
+## Ask before building
+
+When you type a request for a **new scene** and it leaves out the **shape**, the **length** or the **voice**, AI assist asks
+first instead of guessing. A card with a few quick choices appears in the panel:
+
+<img src="/img/kinetic-scenes/ask-before-building.png" alt="AI assist's quick choices for a request about watercolour painting classes: Shape (Reel chosen), Length (30 seconds chosen), Voice-over (yes or no), Style (Flat vector, Watercolour and ink chosen, Whiteboard, or the AI chooses), and the Make it, Let the AI choose and Edit the request buttons" width="374" />
+
+| Question | Asked when | Choices |
+|---|---|---|
+| **Shape** | the request names no shape (Reel, Shorts, TikTok, vertical, 9:16, square, YouTube, 16:9, a hero or a banner) | Reel (9:16), Video (16:9), Square (1:1) or Web animation |
+| **Length** | it is a video and the request gives no length ("30 seconds", "a minute") | 15, 20, 30, 45 or 60 seconds, or the AI chooses |
+| **Voice-over** | it is a video, the request says nothing about a voice (a voice-over, narrated, silent, music only), and the AI Dev Kit's agent can make one | yes, in the voice chosen in AI assist's settings, with music; or no, words on screen |
+| **Style** | no style is chosen in AI assist's settings | three styles that fit the words of your request, or the AI chooses |
+
+Nothing is asked about what your request already says: "A 30-second Instagram reel for my bakery with a voice-over"
+goes straight to the plan. A web animation is never asked for a length or a voice, since it loops on a page.
+
+- **Make it** builds it the same way the start screen does: the stage takes the shape, and the request carries the
+  length, the voice and the style. It is ready once each question asked has an answer.
+- **Let the AI choose** sends your request as it is, as before.
+- **Edit the request** puts your words back in the box.
+
+To stop the questions, turn off **Ask before building** in AI assist's settings (the gear). Requests from the start
+screen, Check scene's **Fix with AI** and changes to an existing scene are never asked about. ChatGPT, Gemini and AI
+agents get the same rule in their instructions: when a request leaves out the shape or the length (and, for agents,
+the voice), they ask in one short message, at most three questions, then build.
+
 ## Three directions first
 
 A new scene (**New scene**, making **A scene**) starts with **three directions** to choose from, before anything is

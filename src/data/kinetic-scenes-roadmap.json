@@ -88,12 +88,6 @@
           "title": "Comment box that ends in the DM",
           "detail": "The Comment box piece already types a keyword and shows the reply. Add an ending where it swipes to the direct-message screen with the link arriving, as a reel's call to action (“comment VIDEO and I’ll send you the link”).",
           "status": "planned"
-        },
-        {
-          "id": "ask-before-building",
-          "title": "Ask before building when the request is missing something",
-          "detail": "When a request leaves out the shape, the length or the voice, the AI asks up to three short questions before it plans the scene, and offers a few of the 55 styles to pick from, instead of guessing. Nothing is asked when the request already says it.",
-          "status": "planned"
         }
       ]
     },

@@ -31,6 +31,9 @@ plan.
 The video opens as a new scene and plays. Click any words to change them, change colours and timing on the timeline, and
 save the video with **Export**. **Undo** brings back the scene you had before.
 
+If you write to the AI yourself instead of copying the request, and you leave out the shape or the length, it asks
+you first, in one short message, before writing the outline.
+
 ## When the answer has a problem
 
 AIs make mistakes. If something can't be used, the scene you have stays as it is and you see what is wrong in plain words.

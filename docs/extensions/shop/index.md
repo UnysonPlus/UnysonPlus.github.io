@@ -56,7 +56,7 @@ Your shop page is at `your-site.com/shop/`. Add it to your menu like any other l
 The shop page lists every published product, newest first unless you set an **Order** on a product. Each
 category has a page of its own, linked across the top.
 
-- **Products in a row** and **Products on a page** are in **Shop → Settings → The shop page**.
+- **Products in a row**, **Products in a row on phones** and **Products on a page** are in **Shop → Settings → The shop page**.
 - A product on sale shows its old price crossed out and a **Sale** flag. A product that ran out shows
   **Out of stock**.
 
@@ -84,7 +84,8 @@ To show products on any page, add the **Products** element in the page builder (
 | **Number of products** | How many to show |
 | **Order by** | Your own order, newest, name, price or random |
 | **Pages** | Numbered pages under the grid |
-| **Products in a row** | 1 to 6 on a wide screen. Tablets show two, phones one. |
+| **Products in a row** | 1 to 6 on a wide screen. Tablets show at most two. |
+| **Products in a row on phones** | 1 (the default) or 2 on a phone, 480 px wide and narrower. Two suits small products with short names, such as buns or prints; one gives each photo the full width. It is never more than the row above. |
 | **Heading tag of a product name** | Pick by its place in the page's outline |
 | **Show the price / category / short description** | What each card carries |
 | **Add to cart button** | Off by default. On: a product with nothing to choose (no options, no add-ons) gets **Add to cart** on its card, which adds one to the cart without leaving the page; the rest get **Choose options**, which opens the product page. A product that is out of stock gets no button. Shown only while the shop is [selling](./selling.md) and the price shows |
@@ -119,7 +120,7 @@ A physical product's **weight** and **size** are shown the same way, under **Shi
 | **Prices and products you do not sell online** | Whether prices show, and what the button on a product does. [Catalog mode →](/extensions/shop/catalog-mode) |
 | **Money and measures** | The currency your prices are in, and the units for weight and size |
 | **Stock** | The "running low" level, and the address that is told about it. [Stock →](/extensions/shop/stock) |
-| **The shop page** | Products in a row, products on a page, and the three addresses |
+| **The shop page** | Products in a row, products in a row on phones, products on a page, and the three addresses |
 
 - **Currency**: once the shared [Payments](/extensions/payments) system is switched on, the shop uses its currency, so
   prices and payments always agree.

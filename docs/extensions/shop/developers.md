@@ -126,6 +126,7 @@ FW_Shop_Files::revoke( $token );   // after a refund
 echo FW_Shop_Render::grid( array( 'category' => 'kitchen', 'per_page' => 6, 'columns' => 3 ) );
 echo FW_Shop_Render::card( $p, array( 'heading_tag' => 'h2', 'show_category' => true ) );
 echo FW_Shop_Render::card( $p, array( 'add_button' => true ) );   // + "Add to cart" / "Choose options" (add_label, options_label)
+echo FW_Shop_Render::grid_open( 4, 2 );        // a grid's opening tag: 4 in a row, 2 on phones (close it with </div>)
 echo FW_Shop_Render::card_button( $p );        // just that button ('' when not selling, price hidden or out of stock)
 echo FW_Shop_Render::price_html( $p );          // respects hidden prices
 echo FW_Shop_Render::single( $p );              // pictures + name, price, options, stock, the button

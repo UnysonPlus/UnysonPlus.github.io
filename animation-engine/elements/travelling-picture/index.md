@@ -22,6 +22,8 @@ section to section: a coffee cup that is full at the top and empty by the time t
 It suits a page about one thing people can hold: a cup, a bottle, a shoe, a watch. For a film that plays inside one
 section, use the [Image Sequence](/animation-engine/image-sequence) instead.
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/travelling-picture/)**.
+
 ## Set it up
 
 1. Prepare the pictures (see below) and put them in a zip.

@@ -22,6 +22,8 @@ It suits travel, spas, pools, diving, drinks, and old houses or churches with ta
 
 <img src="/img/animation-engine/picture-light/examples.webp" alt="Four photos with light added: water light over the tiles of a pool, sun rays across a panelled room, a beam from the window of the same room drawn with a shape, and a shaft of light from a small tower window down to the floor." width="1260" />
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/picture-light/)**.
+
 ## Add it
 
 Builder palette → **Animation Engine** → **Light on a Picture**.

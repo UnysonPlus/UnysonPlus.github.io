@@ -25,6 +25,8 @@ into a print while the others fly in around it.
 
 It suits anything people choose by looking: trips, rooms, dishes, projects, the members of a team.
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/photo-prints/)**.
+
 ## Set it up
 
 1. Add **Photo Prints** to a section of its own.

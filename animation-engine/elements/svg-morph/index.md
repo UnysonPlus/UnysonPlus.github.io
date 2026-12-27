@@ -9,6 +9,8 @@ description: An SVG shape that morphs smoothly into another — a liquid blob lo
 
 **SVG Morph** draws a shape that **morphs smoothly into the next**: a liquid blob that never stops moving, a circle that becomes a square, a heart that turns into a star, or your own logo outline. It works through a list of shapes in order, each with its own timing, and can loop forever or react to the visitor. It uses no morphing library: each shape is sampled into points and lined up so it doesn't twist.
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/svg-morph/)**.
+
 ## Where to find it
 
 Builder palette → **Animation Engine** → **SVG Morph**. It needs the Animation Engine extension. It also exists as a block for the block editor: see [SVG Morph block](/blocks/library/svg-morph).

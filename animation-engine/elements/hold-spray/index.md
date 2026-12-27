@@ -31,6 +31,8 @@ It goes in one of two places:
 
 <img src="/img/animation-engine/hold-spray/examples.webp" alt="Left, a computer view of the last picture of a scroll film: a perfume spray on a misty background, a soft white cloud of mist coming out of the nozzle, the Hold to spray button on the left and the big number 87 on the right with the line 'presses left. That is plenty.' and the link 'Fill it up again'. Right, the same on a phone: the spray in the middle with mist around the head, the number and the line on the right and a wide Hold to spray button at the bottom." width="796" />
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/hold-spray/)**.
+
 ## Add it
 
 Builder palette → **Animation Engine** → **Hold to spray**.

@@ -22,6 +22,8 @@ It suits anyone whose work is made by hand: calligraphy, beauty, food, art, craf
 
 <img src="/img/animation-engine/brush-stroke/examples.webp" alt="Four finished strokes: a black circle round the words Made by hand, a red underline under Slow food, every day, a small signature flourish under Yours truly, and a dry circle on its own with streaks." width="1280" />
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/brush-stroke/)**.
+
 ## Add it
 
 Builder palette → **Animation Engine** → **Brush Stroke**.

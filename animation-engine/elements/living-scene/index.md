@@ -24,7 +24,7 @@ It suits spas, gardens, hotels, restaurants, travel and nature brands: any site 
 
 *Needs Animation Engine 1.6.24 or later.*
 
-<img src="/img/animation-engine/living-scene/koi-pond.webp" alt="A koi pond seen from above: green and turquoise stones under rippled water, five koi in orange, white, black and gold, and lily pads with pink flowers round the edges" width="660" />
+<img src="/img/animation-engine/living-scene/koi-pond-real.webp" alt="A koi pond seen from above: green and turquoise stones under rippled water, five koi in orange, white, black and gold, and lily pads with pink flowers round the edges" width="660" />
 
 ## Add it
 
@@ -68,11 +68,14 @@ Builder palette → **Animation Engine** → **Living Scene**.
 | **How many** | 1 to 12 (5). Phones show about half. |
 | **Size** / **Speed** | 0.4 to 2.5 and 0.2 to 3 (both 1). |
 | **Koi colours** | Mixed (orange, white, black, gold), Red and white, Gold, or White and black. |
+| **Your own fish picture** | Optional: one fish seen from straight above, head pointing right, on a transparent background (PNG or WebP). Every fish then uses it. Empty = the koi pictures for the colours above. |
 | **Depth** | How deep they swim: deeper = paler, and further from their shadow on the floor. |
 | **Shadow strength** | How dark their shadows are. |
 
-Each koi has a body that bends along its length as it turns and swims (the tail bends most), fins that move with the
-stroke, its own pattern of patches and a soft shadow on the floor below it.
+Each koi is a real koi picture, drawn in thin slices along a bending spine, so the fish bends along its length as it
+turns and swims (the tail bends most) and casts a soft shadow of its own shape on the floor below it. The lily pads and
+water lilies are real pictures too, in three shades so no two pads look alike; a **Flower colour** other than the
+default tints the water lily picture.
 
 ## Floating
 
@@ -93,7 +96,7 @@ stroke, its own pattern of patches and a soft shadow on the floor below it.
 
 On a phone there is no pointer that hovers, so the scene lives by itself, and a tap drops a pebble.
 
-<img src="/img/animation-engine/living-scene/koi-pond-phone.webp" alt="The koi pond on a phone: the same pond in a tall frame with fewer koi and the pads round the edges" width="195" />
+<img src="/img/animation-engine/living-scene/koi-pond-real-phone.webp" alt="The koi pond on a phone: the same pond in a tall frame with fewer koi and the pads round the edges" width="195" />
 
 ## Quality and speed
 

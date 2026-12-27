@@ -15,6 +15,8 @@ serve, and the page ends on an empty driveway with your phone number painted on 
 
 It suits a business that takes things away or moves them: junk removal, moving, storage, equipment hire.
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/load-up-scene/)**.
+
 ## Get it
 
 It is a download of about 5 MB, because the 3D models come with it. Open **Library** above your page, then **Shortcodes**,
@@ -76,6 +78,9 @@ Type these anywhere on the page, in a heading or a text, and they change as thin
 | `{load}` | How full the trailer is, in words |
 
 The wording for an empty trailer, a few things or a full load is in the **Words** tab.
+
+To write one of these words as it is (to explain it on the page, say), put a backslash before it, `\{total}`, or put
+it in inline code. Text inside the CSS class `no-loadup` is left alone too. (Load-up Scene 1.0.2)
 
 - A link or button to `#load-all` takes everything, and one to `#load-none` puts it all back.
 - The CSS class `upw-when-picked` shows an element only once something is picked; `upw-when-empty` only before that.

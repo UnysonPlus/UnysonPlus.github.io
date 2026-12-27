@@ -16,7 +16,7 @@ Play with every option — frames, mode, scroll length, direction, fit and backg
 
 Builder palette → **Animation Engine** → **Image Sequence**.
 
-See both new modes live: **[Image Sequence demo](https://demos.unysonplus.com/image-sequence-player/)**.
+See both new modes live: **[Image Sequence demo](https://demos.unysonplus.com/animation-engine/image-sequence/)**.
 
 ## Frames
 

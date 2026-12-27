@@ -22,6 +22,8 @@ It suits engineering, building and architecture, medicine, restoration, and any 
 
 <img src="/img/animation-engine/xray-hover/examples.webp" alt="The same photo of a white villa twice. On the left a round window with a thin white ring shows the building's blueprint underneath; on the right a square window with no ring does the same." width="930" />
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/xray-hover/)**.
+
 ## Add it
 
 Builder palette → **Animation Engine** → **X-ray Hover**.

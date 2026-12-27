@@ -15,6 +15,8 @@ animation.
 
 A **self-drawing SVG** — line art, a signature, an animated divider or icon — that traces itself on as it scrolls into view, or draws along with the scroll. No heavy 3D library.
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/svg-draw/)**.
+
 ## Add it
 
 Builder palette → **Animation Engine** → **SVG Draw**.

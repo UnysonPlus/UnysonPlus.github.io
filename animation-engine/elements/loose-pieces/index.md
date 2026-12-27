@@ -21,6 +21,8 @@ down the page: small and sharp behind the content, large and blurred in front of
 
 It suits anything that comes in handfuls: coffee beans, petals, crisps, sweets, leaves, screws.
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/loose-pieces/)**.
+
 ## Set it up
 
 1. Prepare one picture with all the pieces on it (see below).

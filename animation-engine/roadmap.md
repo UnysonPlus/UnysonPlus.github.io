@@ -329,7 +329,7 @@ visitors who ask for less motion.
   Particle Field (Animation Engine 1.6.36).*
 - **13l · A gust on click.** An addition to the Dandelion in [Particle Effects](/animation-engine/particle-effects): a
   click or a tap blows the seeds off, away from where you pressed, and they grow back. Today they leave only by
-  themselves. *Settings:* on or off, and the strength. *Less motion:* the dandelion stands still.
+  themselves. *Settings:* on or off, and the strength. *Less motion:* the dandelion stands still. *Built: [A gust on click](/animation-engine/particle-effects#a-gust-on-click) (Animation Engine 1.6.37).*
 - **13m · Smear a picture or video.** The pointer drags the picture behind it into a soft motion blur that settles
   again. The Fluid Smear [cursor](/animation-engine/cursor) paints colour over the page; this one moves the picture
   itself. *Settings:* the strength, the width and how fast it settles. *On phones:* it follows the finger. *Less
@@ -337,7 +337,7 @@ visitors who ask for less motion.
 - **13n · Living grass.** A field of 3D grass that bends under the pointer and springs back, behind a headline or round
   a product. *Settings:* the height, colour and thickness of the grass, the wind and the shape of the ground. *On
   phones:* far fewer blades, or a still picture. *Less motion:* a still field. *Suits:* few sites (gardens, farms,
-  outdoor brands), and it is heavy to draw, so it comes last and would be a download.
+  outdoor brands), and it is heavy to draw, so it comes last and would be a download. *Built: [Living Grass](/animation-engine/living-grass), a download.*
 
 **On phones** there is no mouse, so anything that leans with the pointer follows the scroll or drifts by itself instead.
 

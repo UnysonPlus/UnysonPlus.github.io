@@ -24,6 +24,8 @@ where a few products deserve the whole screen.
 
 <img src="/img/animation-engine/product-arc/examples.webp" alt="Left, a computer view: a large Margherita pizza in the middle, two smaller pizzas on each side going down a faint arc, round arrow buttons, the name Margherita, a line of description, size buttons 10, 12 and 14 inch with 12 inch chosen, the price $11.00 and an Add to cart button. Right, the same board on a phone: one pizza on each side, the name between the arrows, the description, the size buttons, $9.00 and Add to cart." width="930" />
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/product-arc/)**.
+
 ## Add it
 
 Builder palette → **Animation Engine** → **Product Arc**.

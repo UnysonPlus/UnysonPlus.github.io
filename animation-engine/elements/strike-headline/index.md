@@ -19,6 +19,8 @@ It suits anyone whose work is making something complicated simple: lawyers, acco
 
 *Needs Animation Engine 1.6.14 or later.*
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/strike-headline/)**.
+
 ## Add it
 
 Builder palette → **Animation Engine** → **Strike to Headline**. Put it in a full-width section or Flexbox with no top or

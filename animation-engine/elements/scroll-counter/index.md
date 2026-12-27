@@ -18,6 +18,8 @@ number and the picture always agree.
 
 *Needs Animation Engine 1.6.20 or later.*
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/scroll-counter/)**.
+
 ## Add it
 
 Builder palette → **Animation Engine** → **Scroll Counter**. Put it in the same section as the film or story it follows.

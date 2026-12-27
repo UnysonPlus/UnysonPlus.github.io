@@ -23,6 +23,8 @@ with their own hand.
 
 <img src="/img/animation-engine/wipe-reveal/examples.webp" alt="Above, a living room photo under dusty glass with rain marks; a wide band across the middle has been wiped clean, a small blue cloth follows the pointer, and under the picture it says 33% clean next to a Clean it for me button. Below, three cards: a kitchen under grease, a bathroom under steam with one stroke wiped through, and a bedroom under light dust, each with a small Wipe label." width="930" />
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/wipe-reveal/)**.
+
 ## Add it
 
 Builder palette → **Animation Engine** → **Wipe to Reveal**.

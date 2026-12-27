@@ -21,6 +21,8 @@ It takes two elements, both in the builder palette under **Animation Engine**:
 - **Line Stop**, one for every place the line should pass. It is a
   [download](/page-builder/shortcodes-library#elements-you-can-download); sites that already use it keep it.
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/scroll-line/)**.
+
 ## Add it
 
 1. Put a **Scroll Line** on the page, for example at the top of the first section.

@@ -23,6 +23,8 @@ Two elements that share one idea: cards that hang, and swing.
 
 *Needs Animation Engine 1.6.17 or later. Both are in the builder palette under **Animation Engine**.*
 
+Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/hanging-badge/)**.
+
 ## Hanging Badge
 
 1. Put a **Hanging Badge** in the empty half of your opening section.

@@ -21,7 +21,7 @@ Builder palette → **Animation Engine** → **Particle Effects**. It needs the 
 | --- | --- | --- |
 | **Vortex** | A spiral drawn into its middle. | **Arms** (1–8), **Pull to the middle** (0 only spins), **Tilt** (0–85°). |
 | **Halo** | A glowing ring of particles. | **Thickness**, **Tilt** (0 is a full circle; higher leans it back). |
-| **Dandelion** | A seed head whose seeds blow away and grow back. | **Wind**: how many seeds are taken. 0 keeps them all. |
+| **Dandelion** | A seed head whose seeds blow away and grow back. | **Wind**: how many seeds are taken. 0 keeps them all. **A gust on click**, **Gust strength**: see [A gust on click](#a-gust-on-click). |
 | **Light Filaments** | Threads of light that gather in the middle and fan out at the sides, with beads running along them. | **Strands** (10–120), **Spread**. |
 | **Image Storm** | Your own pictures circling in depth. | **Pictures**, **Picture size**, **Rounded corners**. |
 | **Embers** | Glowing specks drifting across. | **They drift**: up, down, left or right. |
@@ -38,6 +38,22 @@ Every effect also has:
 | **Amount (%)** | 100 | 20–200. How many particles. |
 | **Particle size** | 1 | 0.4–3. |
 | **Speed** | 1 | 0–3. 0 stands still (the pointer still moves it). |
+
+## A gust on click
+
+On the **Dandelion**, a click or a tap blows the seeds near it away from where you pressed: press on the left and they
+fly off to the right, rising and turning upright like little parachutes, then they grow back on the head. It works
+with a finger on a phone too, which gives the effect something to do where there is no pointer to follow.
+
+<img src="/img/animation-engine/particle-effects/dandelion-gust.webp" alt="Four moments on a phone: the full seed head, a tap beside it, the seeds flying off away from the tap, and the head grown back" width="800" />
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| **A gust on click** | Yes | Turn it off to keep the seeds for the wind alone. |
+| **Gust strength** | 0.6 | 0.2–1. How far the gust reaches and how many seeds it takes. |
+
+- A click on a link, a button or a form field in the same section does nothing to the seeds.
+- **Less motion:** visitors who ask for less motion see the still dandelion, and a click does nothing.
 
 ## Your Logo: a logo made of particles
 

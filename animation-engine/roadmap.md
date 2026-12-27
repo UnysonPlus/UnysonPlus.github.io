@@ -333,7 +333,8 @@ visitors who ask for less motion.
 - **13m · Smear a picture or video.** The pointer drags the picture behind it into a soft motion blur that settles
   again. The Fluid Smear [cursor](/animation-engine/cursor) paints colour over the page; this one moves the picture
   itself. *Settings:* the strength, the width and how fast it settles. *On phones:* it follows the finger. *Less
-  motion:* the plain picture or video. *Suits:* sport, fashion, cars.
+  motion:* the plain picture or video. *Suits:* sport, fashion, cars. *Built: [Smear](/animation-engine/webgl-object#image-smear), an
+  image effect of the WebGL Object (Animation Engine 1.6.39).*
 - **13n · Living grass.** A field of 3D grass that bends under the pointer and springs back, behind a headline or round
   a product. *Settings:* the height, colour and thickness of the grass, the wind and the shape of the ground. *On
   phones:* far fewer blades, or a still picture. *Less motion:* a still field. *Suits:* few sites (gardens, farms,

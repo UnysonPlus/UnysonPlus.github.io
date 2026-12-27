@@ -23,6 +23,8 @@ them. More designs are planned: see the [roadmap](/animation-engine/roadmap#phas
 
 It suits spas, gardens, hotels, restaurants, travel and nature brands: any site whose opening picture could move.
 
+**See it live:** the [Living Scene demo](https://demos.unysonplus.com/animation-engine/living-scene/) shows every design.
+
 *Needs Animation Engine 1.6.24 or later. The designs below the koi pond need Living Scene 1.0.2 or later.*
 
 <img src="/img/animation-engine/living-scene/koi-pond-live.webp" alt="A koi pond seen from above: green and turquoise stones under rippled water, five koi in orange, white and gold, and lily pads with pink flowers round the edges" width="660" />

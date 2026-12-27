@@ -19,6 +19,8 @@ little overshoot, once the pointer has moved on. The far grass fades into the sk
 It suits gardens, farms, golf, camping and outdoor brands, and seasonal pages: put a headline over it, or stand a
 product on the mound in the middle.
 
+**See it live:** the [Living Grass demo](https://demos.unysonplus.com/animation-engine/living-grass/).
+
 *Needs Animation Engine 1.6.24 or later.*
 
 <img src="/img/animation-engine/living-grass/meadow.webp" alt="A green meadow under a pale blue sky, rolling hills of grass to the horizon, with a parted strip on the right where the pointer has passed" width="660" />

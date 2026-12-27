@@ -102,6 +102,8 @@ The **Particle Field** can turn from one shape into another as the page scrolls:
 settles into a spiral galaxy, a helix opens into a ring. Turn on **Change shape on scroll** under the
 Particle Field settings.
 
+**See it live:** the [3D Scenes demo](https://demos.unysonplus.com/3d-scenes/) (the "From a ball to a galaxy" sections near the end).
+
 <img src="/img/animation-engine/webgl-object/particles-change-shape.webp" alt="Three stages of the change: a ball of particles, the particles scattered between shapes, and a spiral galaxy" width="870" />
 
 | Option | What it does |
@@ -153,9 +155,9 @@ hole (see the demo).
 - **Drift speed**: how fast the clouds move.
 - **Softness**: from crisp cloud edges to a hazy blur.
 
-## Image effects: Fluid, Ripple, Halftone
+## Image effects: Fluid, Smear, Ripple, Halftone
 
-Also added in 1.5.80. These three work on **your own photo or video** instead of drawing their own
+Also added in 1.5.80 (Smear in 1.6.39). These four work on **your own photo or video** instead of drawing their own
 picture. Each has the same two media fields:
 
 - **Picture**: the photo the effect works on (JPG, PNG, WebP or GIF). The picture fills the element
@@ -178,6 +180,23 @@ along, and the swirls slowly settle back.
 - **Stir by itself**: on by default. When nobody is pointing (and on phones, where there is no
   pointer), a slow stroke keeps the picture moving. Turn it off for a still picture until someone
   points at it.
+
+<a id="image-smear"></a>
+
+<img src="/img/animation-engine/webgl-object/image-smear.webp" alt="Smear image effect: a dark hero picture with a white screenshot panel, its right half dragged into a soft horizontal motion blur where the pointer swept across" width="616" />
+
+**Smear** drags the picture behind the pointer into a soft motion blur, as if the photo were shot on
+the move, and lets it settle sharp again. Fluid stirs the picture into swirls; Smear only streaks it
+along the way the pointer went, so it suits sport, fashion, cars and anything about speed.
+
+- **Strength**: how far the picture is dragged behind the pointer.
+- **Width**: how wide a band of the picture the pointer catches.
+- **Settle speed**: how fast the blur fades and the picture comes back sharp.
+- **Smear by itself**: off by default, so the picture stays sharp until someone moves over it. Turn
+  it on and a slow stroke drags the picture now and then when nobody is pointing.
+
+On a phone a finger drags the picture: a sideways swipe across the element smears it, and an up-down
+swipe still scrolls the page.
 
 <img src="/img/animation-engine/webgl-object/image-ripple.webp" alt="Ripple image effect: the same street photo with faint rings spreading across the sky and sea" width="616" />
 
@@ -206,7 +225,8 @@ newspaper photo. Under the pointer a round lens shows the real photo.
 
 ### Tips and limits
 
-- **Phones**: Fluid stirs by itself and Ripple drops by itself when nobody is pointing, so both still
+- **Phones**: a sideways finger swipe across Fluid or Smear works the effect (an up-down one scrolls
+  the page). Fluid stirs by itself and Ripple drops by itself when nobody is pointing, so both still
   move on a phone. A tap on Ripple drops a ring. On a phone the Halftone lens appears where a finger
   touches and follows it while it moves.
 - **Reduced motion**: visitors who ask their device for less motion see a still frame of the effect

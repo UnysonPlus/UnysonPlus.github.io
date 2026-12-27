@@ -1,0 +1,108 @@
+---
+sidebar_position: 2.49
+title: Logo reveal and logo animation
+description: Make your logo animate itself in Kinetic Scenes. An SVG logo draws its outline stroke by stroke and fills in, or its letters rise one by one; any logo can wipe in, open from a circle or pop in. Save it as a Lottie file for a website preloader, or as a transparent video.
+keywords: [logo animation, logo reveal, animated logo, logo intro, svg logo animation, draw logo outline animation, lottie logo, logo preloader animation, logo end card, kinetic scenes]
+---
+
+# Logo reveal and logo animation
+
+**Logo reveal** is a clip that animates the logo itself, not just moves it around as one flat picture. An SVG logo can
+draw its own outline, stroke by stroke from left to right, and then fill in. Or each of its letters can rise into place
+one by one. Any logo, a PNG or JPG too, can wipe in, open from a circle, or pop in and settle. Set the direction to
+**Out** and the same reveal plays backwards as an exit.
+
+<img src="/img/kinetic-scenes/logo-reveal.jpg" alt="Six frames of the Unyson+ logo on a green wall: the outline drawing itself, the letters rising one by one, a wipe, a circle opening, a pop, and the finished logo" width="726" />
+
+It is made for intros, end cards and website preloaders. The same reveal can be saved as a **Lottie file**, so your
+logo animates the same way in your videos and on your site.
+
+## Add a logo reveal
+
+1. Add your logo as an image (**Insert › Image**). An **SVG** gives you every style. A PNG or JPG gives you Wipe,
+   Circle and Pop.
+2. Select the logo, then choose **Add clip › Reveal and exit › Logo reveal**.
+3. Pick a **Style** in the Inspector and play it.
+
+You can also add a ready-made ending from your brand kit. Open **Scene › Styles and brand kit**, open your style, and
+click **Logo end card**. This adds 3 seconds to the end of the scene: your background, with your logo in the middle
+revealing itself (Draw for an SVG, Wipe for a bitmap). Select the logo to change its reveal.
+
+## The styles
+
+| Style | What it does | Logo |
+|---|---|---|
+| **Draw the outline, then fill** | Each piece of the logo is drawn as an outline, from left to right, and then the fill fades in as the outline fades out. A logo that already has outlines keeps them. | SVG |
+| **Letters rise one by one** | Each piece rises a little way and fades in, one after another from left to right. On a text layer, each letter rises. | SVG or text |
+| **Wipe** | The logo is uncovered behind a soft edge that sweeps across it. | Any |
+| **Circle opening** | The logo is uncovered by a circle that grows from the middle. | Any |
+| **Pop and settle** | The logo pops in, slightly too big, and settles at its size. | Any |
+
+If a PNG or JPG logo is given Draw or Letters, it wipes in or pops in instead. Check scene tells you so, and offers to
+switch the style for you.
+
+### How the logo is split into pieces
+
+Draw and Letters work on the separate pieces of an SVG logo. Many logos, especially ones traced from a picture, are a
+single shape that holds every letter. Logo reveal splits a shape like that into its letters by itself, and keeps the
+holes of a letter (the inside of an "o", say) with that letter. The pieces are drawn and raised from left to right, so
+the logo is written the way it is read.
+
+## Options
+
+| Option | What it does | Default |
+|---|---|---|
+| **Direction** | **In** reveals the logo. **Out** plays the same reveal backwards, as an exit. | In |
+| **Style** | One of the five styles above. | Draw |
+| **Part spent drawing** | Draw only. How much of the clip is spent drawing the outline. The rest fills it in. | 0.7 |
+| **Spread between pieces** | 0 draws or raises every piece at once. 1 does them one after another. | 0.55 |
+| **Outline colour** | Draw only. The colour of the outline as it draws. Leave it empty to use the logo's own colour. | The logo's colour |
+| **Outline width** | Draw only. As a % of the logo's width. Small letters, such as a tagline, get a thinner outline by themselves, so they stay outlines. | 0.45 % |
+| **Rise** | Letters only. How far each piece rises, as a % of the logo's height. | 35 % |
+| **From** | Wipe only. The side the wipe starts from. | Left |
+
+The clip's **length** and **ease** set the speed and the feel, as with any clip. The default is 2.2 seconds with an
+ease-out.
+
+## Save it for a website
+
+Open **Export › Logo animation**. This tab appears when the scene has a logo with a Logo reveal clip.
+
+- **Download Lottie file** saves the reveal as a Lottie animation (`.json`), with the same pieces and timing. A
+  website's preloader can play it, and so can any Lottie player (the Animation Engine's Lottie support, a Lottie
+  block, or lottie-web). It needs the logo as an SVG. Set how long the finished logo stays on at the end, and the size
+  of the file's longer side. A typical logo comes out at 30 to 60 KB.
+- For a **video** of it with a see-through background, use **Export › Video** with **See-through background** on. You
+  get a WebM with transparency, which works for any logo, a PNG too. For an MP4, give the scene a background colour
+  instead.
+
+A gradient fill comes out in the Lottie file as its first colour.
+
+## Ask your AI to make one
+
+With the [AI Dev Kit](./ai-agents.md), you can ask your AI agent for a logo animation, for example:
+
+> Make a logo animation from my logo at C:\Brand\logo.svg: draw the outline, then fill, on a dark background. I also
+> need it as a Lottie file for my website's preloader.
+
+The agent uses the kit's `logo_animation` tool. In one step it makes a Kinetic Scenes project with the reveal, which you
+can preview and change in the Studio, and writes the Lottie file next to it. It only renders the video when you ask
+for it. From a terminal, the same thing is:
+
+```
+node studio-cli.mjs logo logo.svg --style draw --seconds 2.2 --background "#0d181a"
+```
+
+Add `--background transparent` for a see-through video scene, `--aspect 9:16` for a vertical one, and
+`--direction out` for an exit. An agent working on a scene it already has adds the clip itself:
+`{ "preset": "logo-reveal", "params": { "style": "letters" } }` on the logo's layer.
+
+## Good to know
+
+- **Draw and Letters need the SVG's shapes.** When the logo is a picture (PNG, JPG), use its SVG if you have one;
+  otherwise Wipe, Circle and Pop look just as clean.
+- **Keep the logo set to Contain.** A logo set to fill its box (Cover) is cropped, and Check scene suggests Contain.
+- **A text logo** (a wordmark typed in a text layer) can use Letters, Wipe, Circle and Pop. Draw on a text layer rises
+  by letter instead.
+- **Every frame is the same each time.** A reveal is worked out from the playhead's position, so scrubbing, the preview
+  and the exported video all show the same picture.

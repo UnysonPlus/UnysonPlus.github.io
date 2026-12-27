@@ -65,6 +65,7 @@ This page is generated from the Studio's own preset catalogue, so it lists every
 | Preset | What it does | Works on | Settings |
 |---|---|---|---|
 | **Fade** | Fades in or out with a small drift, optionally scaling or blurring as it goes. | any layer | Direction, Drift X, Drift Y, Scale, Blur |
+| **Logo reveal** | The logo animates itself. Draw: an SVG logo's outline is drawn stroke by stroke, left to right, then filled. Letters: each letter rises into place (an SVG's pieces, or a text logo's letters). Wipe, Circle and Pop work for any logo, a bitmap too (a bitmap given Draw or Letters gets a wipe or a pop). One traced path holding every letter is split into its letters by itself. Out plays it backwards as an exit. Export › Logo animation saves it as a Lottie file for a website preloader. | image, text | Direction, Style, Part spent drawing (Draw), Spread between pieces, Outline colour (Draw; empty = the logo's colour), Outline width (Draw), Rise (Letters), From (Wipe) |
 | **Wipe** | Reveals or hides behind a straight edge sweeping across. | any layer | Direction, From |
 | **Iris** | Opens (or closes) through a growing circle. | any layer | Direction, Centre X, Centre Y |
 | **Slide** | Slides in from a side (or out to one) while fading. Motion blur smears it along the move while it is fast, so a quick move reads as speed. | any layer | Direction, From, Distance, Motion blur |

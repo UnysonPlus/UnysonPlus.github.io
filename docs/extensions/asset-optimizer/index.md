@@ -144,9 +144,10 @@ Each option is a different trade. This is the whole list (the table above says w
 | [Minify combined script](/extensions/asset-optimizer/javascript#minify-combined-script) | On | Strip comments and whitespace from the bundle |
 | [Scripts to combine](/extensions/asset-optimizer/javascript#choosing-which-scripts-to-merge) | First-party | The JavaScript tab's per-file list |
 
-Two more behaviours have no setting at all and are always on:
+Three more behaviours have no setting at all and are always on:
 [caching of the generated files](/extensions/asset-optimizer/caching-and-scope#caching-of-generated-files) and
-[learning about stylesheets that arrive late](/extensions/asset-optimizer/css#stylesheets-that-arrive-late).
+[learning about stylesheets that arrive late](/extensions/asset-optimizer/css#stylesheets-that-arrive-late) and
+[keeping the first paint whole](/extensions/asset-optimizer/javascript#keeping-the-first-paint-whole).
 
 ## The sections
 

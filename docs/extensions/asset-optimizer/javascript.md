@@ -212,3 +212,55 @@ Open a page signed out, and view its source. A delayed script reads
 `</body>`. In the browser's Network panel the delayed file is requested only after you scroll, or once
 the wait has passed. Then check the service itself (your counter's dashboard, the chat bubble) still
 receives the visit.
+
+## Keeping the first paint whole
+
+Always on, with no setting (since Asset Optimizer 1.2.19).
+
+Some elements print a small script in the page right where they sit, so they can set themselves up before anything is
+drawn. A script like that has to wait for the stylesheet. If it sits **before the page's first headline**, the browser
+has, at that moment, read the page only as far as the script, and it sometimes paints what it has: the header alone.
+The headline follows a frame or more later.
+
+Visitors see the page build up in two steps. Speed tests go further: they time the "largest" thing on screen from that
+second step, so the same page scores well on one run and worse on the next. On two hero pages tested on a slowed
+phone, the headline was painted late on 4 of 16 loads; a speed test put the largest element at 1.1 s on a good run and
+2.6 to 2.9 s on a bad one.
+
+When a page has that shape, the Asset Optimizer adds one line to its head:
+
+```html
+<link rel="expect" href="#fw-ao-first" blocking="render">
+```
+
+It asks the browser to hold its first paint until the headline has been read. With it, the headline was in the first
+paint on 16 of 16 loads. The page looks and moves exactly as before; only the header-only first frame is gone.
+
+**When the line is added.** All of these must be true:
+
+- the page has an `<h1>`, and it starts within the first 64 KB of the body;
+- a script that stops the browser reading comes before it: a script written into the page, or a linked script without
+  `async` or `defer`. Data blocks (JSON-LD, templates), module scripts and scripts inside comments or `<noscript>` do
+  not count;
+- the page is not open in an editor, and its address is not in **Exclude URLs**.
+
+Pages without such a script are left alone, which is most pages.
+
+**What it changes in the page.** The line in the head, and an `id` on the headline when it has none
+(`id="fw-ao-first"`). A headline that already has an id keeps it and the line points at that.
+
+**Limits.**
+
+- The hold ends as soon as the headline has been read, or the whole page has, so it cannot leave a page blank.
+- It needs a browser that knows `rel="expect"` (Chrome and Edge 124 and later). Others ignore the line and behave as
+  before.
+- It looks at the first `<h1>` only. A first screen whose main element is a picture further down is not covered.
+
+**Turning it off.** In a child theme or a snippet:
+
+```php
+add_filter( 'fw_ao_first_paint', '__return_false' );
+```
+
+To allow a headline further into the page, return a larger number of bytes from `fw_ao_first_paint_max_bytes`
+(default `65536`).

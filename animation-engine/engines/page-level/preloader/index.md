@@ -42,7 +42,7 @@ Seventeen to choose from: sixteen built-in styles, plus **Custom (code)**.
 | **Progress ring (%)** | A circular ring that fills toward 100 with the number inside. |
 | **Counter (%)** | A big number that counts up toward 100 as the page loads. |
 | **Curtain** | Two panels that slide apart to reveal the page. |
-| **Logo pulse** | Your logo, gently pulsing (needs a logo below). |
+| **Logo pulse** | Your logo, gently pulsing (needs a logo below). With a **Logo reveal** set, the logo plays its reveal instead. |
 | **Custom (code)** | Your own loader, from three code boxes (see below). |
 
 :::info[Replaces the theme's preloader]
@@ -56,9 +56,11 @@ The UnysonPlus theme has its own basic preloader under the same **Site-wide UX**
 | **Background** | The overlay colour (and the curtain panels). |
 | **Accent** | Spinner / bar / dots / counter colour. |
 | **Logo** *(optional)* | Shown above the animation — and centred for the Logo pulse style. A picture, or an **animated logo** (see below): an SVG with its own animation, a Lottie (`.json`), a Rive (`.riv`) or a short muted video (`.mp4` / `.webm`). |
+| **Logo reveal** | How a plain logo appears: *Draw the outline, then fill*, *Letter by letter*, *Wipe in*, *Open from a circle* or *Pop in* (default *None*: the style decides). See [Logo reveal](#logo-reveal). |
+| **Wipe from** | For *Wipe in*: Left (default), Right, Bottom (moving up) or Top (moving down). |
 | **Animated logo plays** | *Once, then holds its last frame* (default) or *On a loop*. For Lottie, Rive and video; an SVG plays as its file says. |
 | **Wait for the animation to end** | Keep the screen up until the animated logo has played once, but never more than 3 seconds from the start. Off (default): the screen leaves when the page has loaded. |
-| **SVG animation length (s)** | How long an animated SVG runs (0.3–3, default 1.2), so the preloader knows when it has ended. |
+| **Reveal / SVG animation length (s)** | How long the logo reveal runs, or how long an animated SVG runs so the preloader knows when it has ended (0.3–3, default 1.2). |
 | **Still logo** *(optional)* | A plain picture of the animated logo's final frame: it shows at once while the animation loads, and alone on phones, slow connections and for visitors who ask for less motion. |
 | **Minimum display (s)** | Keep the loader up at least this long so it never just flashes (0–4, default 0.4). |
 | **Fade out (s)** | How long the exit fade / curtain slide takes (0.2–1.5, default 0.5). |
@@ -96,6 +98,39 @@ The **Logo** can be a moving logo as well as a picture. Four kinds of file work:
   logo, a Lottie shows its last frame and a video its last frame; the screen then just disappears.
 - **Kinetic Scenes** can export a logo reveal as a transparent WebM, which works here as it is.
 
+### Logo reveal {#logo-reveal}
+
+A plain logo (a picture or a still SVG) can appear with a short reveal instead of just being there. The five reveals
+are the same ones, under the same names, as Kinetic Scenes' logo reveals (`draw`, `letters`, `wipe`, `circle`, `pop`).
+
+<img src="/img/animation-engine/preloader/logo-reveals.webp" alt="The five logo reveals, frame by frame from left to right: Draw traces the outline in the accent colour and then fills in; Letter by letter raises each letter in turn; Wipe in uncovers the logo from the left; Open from a circle grows from the centre; Pop in scales up from smaller" width="1110" />
+
+| Reveal | What it does | Needs |
+| --- | --- | --- |
+| **Draw the outline, then fill** | Traces every shape's outline in the **Accent** colour over the first 70% of the reveal, then fills the logo in its own colours as the outline fades. A shape that has its own outline keeps it. | An SVG logo. A picture fades in instead. |
+| **Letter by letter** | Each letter rises a little and fades in, one after another (the stagger takes 55% of the reveal). | An SVG with each letter as its own shape (an outlined wordmark exported from a design tool usually is). With no logo set, the header's text logo is split into letters. A picture fades in instead. |
+| **Wipe in** | Uncovers the logo from one side (**Wipe from**). | Any logo. |
+| **Open from a circle** | The logo opens from a small circle in its centre. | Any logo. |
+| **Pop in** | The logo grows from 60% with a slight overshoot. | Any logo. |
+
+- **It plays once, from the first paint.** The reveal is plain CSS in the page, so it starts as soon as the loading
+  screen shows, needs no script and costs nothing on PageSpeed. (On our test page, mobile and desktop Performance,
+  Total Blocking Time and layout shift were the same with and without a reveal; Accessibility stayed at 100.)
+- **The screen waits for it.** The loading screen stays until the reveal has finished, then the logo flies to the
+  header (when **Fly the logo into the header** is on). It never waits past 3 seconds from the start (or the
+  **Minimum display**, if that is longer), and it never shortens your **Minimum display**.
+- **Length.** **Reveal / SVG animation length** sets how long it runs (default 1.2 s; about 1 s feels brisk).
+- **How Draw and Letter by letter work.** The SVG file is written into the page (so its shapes can move), cleaned
+  first: scripts, event attributes, outside links, embedded pictures and animation tags are removed, its ids are made
+  unique and its own styles apply only to the logo. A file over 300 KB, or one that cannot be read, fades in instead.
+- **No logo set?** With **Fly the logo into the header** on, the loading screen shows the header logo, and the reveal
+  plays on it: a text logo can rise letter by letter; a picture fades in for Draw and Letter by letter.
+- **Less motion.** Visitors who ask for less motion see the finished logo at once, with no wait.
+- **An animated logo** (an SVG with its own animation, Lottie, Rive or video) plays itself; the reveal setting is
+  ignored for it.
+- An SVG logo that has a viewBox but no width or height now gets its size from the viewBox, so it no longer
+  disappears on the loading screen.
+
 ### Logo flight into the header
 
 Turn on **Fly the logo into the header** and the loading screen stops feeling like a separate screen: when the page is
@@ -132,7 +167,8 @@ The code is output as written on the front end, so only administrators should ed
 - The overlay is hidden from screen readers (`aria-hidden`) and never takes the keyboard focus.
 - An animated logo's player (Lottie or Rive) loads only when that file is chosen, and never on phones or slow connections.
 - Locks page scroll while visible and **always releases** — a safety timeout removes the loader even if a resource stalls, so it can never trap the page.
-- **Reduce motion** — the animated indicators hold still; the loader still appears and clears.
+- **Reduce motion** — the animated indicators hold still and a logo reveal shows the finished logo at once; the loader still appears and clears.
+- A **logo reveal** is CSS that runs from the first paint: no script, no extra file, no cost to PageSpeed.
 
 :::tip[Brand moment]
 Set the **Background** to your brand's dark colour, add your **Logo**, and pick **Curtain** — the page opens like a stage. Keep **Minimum display** around 0.4–0.6s so it reads as intentional, not slow.

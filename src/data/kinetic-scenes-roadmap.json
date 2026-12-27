@@ -79,19 +79,6 @@
       ]
     },
     {
-      "id": "motion-skills-ideas",
-      "title": "Small additions from the motion-skills review",
-      "goal": "Small, useful pieces found while comparing Kinetic Scenes with the agent skills and tools in a public list of motion-design tools (2026-11-27). Most of what that list offers Kinetic Scenes already has; these are the gaps.",
-      "tasks": [
-        {
-          "id": "comment-to-dm",
-          "title": "Comment box that ends in the DM",
-          "detail": "The Comment box piece already types a keyword and shows the reply. Add an ending where it swipes to the direct-message screen with the link arriving, as a reel's call to action (“comment VIDEO and I’ll send you the link”).",
-          "status": "planned"
-        }
-      ]
-    },
-    {
       "id": "p32-better-3d",
       "title": "Phase 32 · Better 3D",
       "goal": "Better and wider 3D for scenes. Agents already build models and shots in Blender through the AI Dev Kit (blender_model, blender_render) and put them in 3D layers; this phase makes those models better, reaches shapes that scripted modelling cannot (a shoe, a plant, a character), and lets you work in a live Blender window when you want to. Each tool is optional and is switched on in the AI Dev Kit's Tools section, planned with the kit.",

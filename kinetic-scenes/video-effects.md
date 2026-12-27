@@ -271,6 +271,7 @@ cut out, a piece goes behind them.
 | Piece | What it is |
 |---|---|
 | **Comment box** | A comment box types a word ("EDIT"), sends it with a heart, and a reply pops up: the comment call to action. |
+| **Comment to DM** | The comment call to action carried through: the word is typed and sent, the screen swipes to a direct-message chat, and the link arrives as a card. See [below](#comment-to-dm). |
 | **Prompt bar** | A prompt typed into an AI prompt bar, then the send button pressed. |
 | **Chat window** | Your message lands, then the reply is typed and ticks through its steps. |
 | **File drop** | A dashed drop zone, a file card drops in, and the outline turns solid. |
@@ -309,6 +310,25 @@ cut out, a piece goes behind them.
 | **Toggle switches** | A settings panel whose switches turn on one line at a time: the knob slides across with a click and the track turns green. |
 | **Notifications** | Phone notifications (a sale, a subscriber, a payment) stack up one by one, each with a soft glow in its app's colour as it lands. |
 | **Glass widgets** | Four frosted-glass widgets float in around the speaker and drift gently: a stat that counts up, a progress ring that fills, a calendar date and a now-playing card. Over footage, the glass blurs the video behind it (the shapes' **Frosted** setting). |
+
+
+### Comment to DM
+
+The "comment LINK and I'll send it to you" call to action, shown from start to finish, in a generic phone style:
+
+<img src="/img/kinetic-scenes/comment-to-dm.png" alt="Three moments of the Comment to DM piece: the word LINK typed in a comment box with the reply Sent. Check your DMs.; the direct-message chat with the typing dots; and the message Here is the link you asked for with a link card titled The free guide and Seen under it" width="822" />
+
+1. **The comment** (0 to 3.7 s): a comment box types the word with a typing sound, sends it with a heart, and the reply
+   "Sent. Check your DMs." pops up, long enough to read.
+2. **The swipe** (3.7 s): the comment slides away to the left and a direct-message chat slides in from the right, with a
+   swish. The chat shows the account's name and "Active now", and the word you sent.
+3. **The link** (4.3 to 6.3 s): typing dots, then the message "Here is the link you asked for", then the link card
+   (a picture, a title and an address) with a notification sound, and "Seen".
+
+Change the word (in both places: the comment and the blue bubble), the account's name, the message, the card's title
+and address, and the card's picture or colours. The comment and the chat are two groups inside the piece, so you can
+stretch either one, or move the swipe later to fit your voice-over. The words sit clear of the apps' buttons on a
+vertical video.
 
 ## Edit my video with AI
 

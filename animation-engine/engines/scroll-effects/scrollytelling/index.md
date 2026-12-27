@@ -60,7 +60,7 @@ So the steps line up 1-to-1 with the media, make **each step a single element**.
 | **3D** | Flip (3D), Cube (tumble), Tilt 3D, Page Turn |
 | **Reveal / mask** | Clip Wipe, Iris, Barn Doors, Blinds |
 | **FX** | Glitch, Flash, Scan (CRT), Color Shift |
-| **Advanced** | Parallax Depth, Pixelate Resolve, Frame Sequence, Liquid (WebGL), Mist (WebGL) |
+| **Advanced** | Parallax Depth, Pixelate Resolve, Frame Sequence, Liquid (WebGL), Mist (WebGL), Pixel Wipe |
 
 A few are special: **Frame Sequence** and **Horizontal Track** are driven by continuous scroll *progress* (a flipbook / filmstrip); **Liquid** is a real-time WebGL displacement warp (falls back to a plain crossfade where WebGL isn't available); **Mist** changes full-screen pictures through a cloud (see [below](#mist)); **Color Shift** hue-shifts the whole panel per step; **Pixelate Resolve** re-uses the Canvas pixel-in reveal.
 
@@ -176,6 +176,30 @@ words; the pictures come from the style's own list:
 - It also works in the **Media Panel + Steps** layout, where it changes the panel's pictures.
 
 *Mist: Animation Engine 1.6.33 and later.*
+
+### Pixel Wipe
+
+When the scene changes, a wave of small squares sweeps across the picture until it is covered, the next scene comes in
+underneath, and the squares clear off it in the same direction. Like Mist, it plays at its own pace as soon as the scene
+changes (twice the **Transition** length), not with the scroll. It works in both layouts: over the media panel, or over
+the whole Stage.
+
+<img src="/img/animation-engine/scrollytelling/pixel-wipe.webp" alt="Left, a media panel half way through a Pixel Wipe: dark squares cover the left of a picture and clear towards the right, beside the step headings Two and Three. Right, a full-screen Stage half way through the change: green squares scattered over a picture of a spray bottle." width="912" />
+
+| Option | Notes |
+| --- | --- |
+| **Square size (px)** | 8 to 120, default 32 |
+| **Square colour** | Empty = the text colour |
+| **Ragged edge (%)** | 0 = a straight front; higher = a looser, scattered front. Default 50 |
+| **Direction** | The way the wave travels. Default = to the right (from the left edge) |
+| **Transition length** | The wave takes twice this, in and out |
+
+- **The first scene** shows without a wipe; every change after it, forward or back, plays one.
+- **On phones**, where a Media Panel's pictures stand in a stack, there is nothing to hide, so no wipe plays.
+- **Reduced motion:** the scenes change without the wipe.
+- The same effect on ordinary elements and sections: [Scroll Reveal › Pixel Wipe](/animation-engine/scroll-reveal#pixel-wipe).
+
+*Pixel Wipe: Animation Engine 1.6.35 and later.*
 
 ## Set it up
 

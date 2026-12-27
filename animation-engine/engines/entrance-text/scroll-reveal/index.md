@@ -12,7 +12,7 @@ wipes and the Canvas **Pixelate In**, with live duration / delay / easing (and c
 speed for Pixelate). Hit **Replay** to watch it un-mask again.
 :::
 
-**Un-mask an element**, the engine's one reveal system. **26 styles** in four kinds, per element, no library:
+**Un-mask an element**, the engine's one reveal system. **27 styles** in five kinds, per element, no library:
 
 - **20 clip-path wipes**: directional wipes, diagonals, splits, shapes that grow from the centre, and strips.
 - **3 edge reveals** (new in Animation Engine 1.5.81): **Scan**, a band of dissolving pixels behind a glowing
@@ -21,6 +21,7 @@ speed for Pixelate). Hit **Replay** to watch it un-mask again.
 - **2 image reveals**: **Pixelate In** resolves an image from chunky pixel blocks to sharp, and
   **Dissolve In** fills it in block by block in random order.
 - **Pointer Reveal** (1.5.81): only a soft circle around the pointer shows the element.
+- **Pixel Wipe** (1.6.35): a wave of squares covers the element, then clears off it. See [below](#pixel-wipe).
 
 Most styles can **play once** as the element scrolls into view, or **follow the scroll**, opening as you
 scroll down and closing again as you scroll back.
@@ -55,6 +56,7 @@ The module ships with the engine and loads its runtime **only** on pages that ac
 | **Cloud Cut** | The element is uncovered by a billowing cloud edge, like clouds parting. |
 | **Soft Edge** | A wipe with a feathered edge instead of a hard line. |
 | **Pointer Reveal** | Hidden except for a soft circle that follows the pointer. |
+| **Pixel Wipe** | A wave of squares sweeps across and covers the element, then the squares clear off it in the same direction, leaving the element in place. Works on anything: pictures, headings, whole groups. |
 
 ## Options
 
@@ -146,6 +148,31 @@ text that people need to read.
   whole**. Choose *The circle follows a finger* to keep the effect: a tap opens the circle where the finger
   touched, and it stays there, even while the page scrolls, until the next tap (a tap outside the element
   closes it). A dragging finger scrolls the page, so the circle cannot follow a drag far.
+
+## Pixel Wipe
+
+<img src="/img/animation-engine/scroll-reveal/pixel-wipe.webp" alt="Three moments of a Pixel Wipe on a phone: dark squares cover a picture from the top down, then clear off it from the top down, then the picture of a spray bottle stands whole." width="609" />
+
+A wave of small squares sweeps across the element until it is covered, the element appears underneath, and the
+squares clear off it in the same direction. The front of the wave is ragged, so it reads as pixels rather than a
+straight wipe. It plays once when the element comes into view (a sixth of it on the screen), at its own pace.
+
+| Option | Notes |
+| --- | --- |
+| **Square size (px)** | 8 to 120, default 28 |
+| **Square colour** | Empty = the element's text colour. A brand colour or the next section's background colour work well |
+| **Direction** | Left to right (default), right to left, bottom to top, top to bottom |
+| **Ragged edge (%)** | 0 = a straight front; higher = a looser, scattered front. Default 50 |
+| **Duration (s)** | The whole wipe, in and out: 0.3 to 4, default 1.2. The element appears half way through |
+| **Replay on scroll** | Run it again each time the element comes back into view |
+
+- **Where:** on any element's Scroll Reveal picker, and on Sections and Flexboxes.
+- **Reduced motion:** a plain fade.
+- **Without the script** (or in the editor) nothing is hidden: the element simply shows.
+- The squares are drawn on one `<canvas>` laid over the element while the wipe runs, and cleared at the end.
+- Scrollytelling has the same change between its scenes: see [Scrollytelling › Pixel Wipe](/animation-engine/scrollytelling#pixel-wipe).
+
+*Pixel Wipe: Animation Engine 1.6.35 and later.*
 
 ## How it works
 

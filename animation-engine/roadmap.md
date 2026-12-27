@@ -320,7 +320,8 @@ visitors who ask for less motion.
   addition to [Scrollytelling](/animation-engine/scrollytelling), as a new change between scenes, and to ordinary
   sections. [Page Transitions](/animation-engine/page-transitions) already has a pixel change, but only between pages.
   *Settings:* the size and colour of the squares, the direction, how ragged the edge is and how long it takes. *Less
-  motion:* a plain fade. *Suits:* almost any site.
+  motion:* a plain fade. *Suits:* almost any site. *Built: a [Scroll Reveal](/animation-engine/scroll-reveal#pixel-wipe)
+  style and a [Scrollytelling](/animation-engine/scrollytelling#pixel-wipe) change between scenes (Animation Engine 1.6.35).*
 - **13k · Particles that change shape.** The particle cloud of the [WebGL Object](/animation-engine/webgl-object) turns
   from one shape into another as the page scrolls: a ball bursts and becomes a spiral galaxy. The element has both
   shapes today, but shows only the one you pick. *Settings:* the shapes in order, where on the page each change happens,

@@ -116,6 +116,9 @@ independently:
 | **Glass on scroll** (`scroll_glass`) | Frost once stuck - e.g. a **clear header over the hero that frosts on scroll**. |
 | **Border on scroll** / **Shadow on scroll** | Add the rule / drop shadow once stuck. |
 | **Shrink logo on scroll** (`scroll_shrink`) + **Shrunk Logo Height** | Tighten the padding and shrink the logo once stuck. |
+| **Scrolled Header Height** (`scroll_height`) | The height of the main header row once stuck. Empty = keep the At-top height. |
+| **Scrolled Link Color** (`scroll_link_color`) | The colour of the header links once stuck -> `--header-scroll-link`. Buttons keep their own colours. Empty = keep the At-top link colour. Set it when light links over a hero land on a light scrolled bar. |
+| **Scrolled Menu Button Color** (`scroll_toggle_color`) | The colour of the phone menu button (its bars, custom icon and label) once stuck -> `--header-scroll-toggle`. Empty = keep its **Toggle Colour** (Header -> Mobile & Tablet). Set it with Scrolled Link Color, so the button on phones changes with the links on desktop. |
 
 :::tip[This is what makes every setup possible]
 Because position and the two appearance states are separate, combinations that used to be impossible now

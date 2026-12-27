@@ -165,7 +165,11 @@ On a phone there is no pointer that hovers, so the scene lives by itself, and a 
 - **Lighter on phones.** On Auto quality a phone or a weak device draws at a smaller size and 30 frames a second; the
   moving water hides the difference.
 - **It stops when it is off screen** or the tab is hidden, and keeps its drawing size within limits on sharp screens.
-  If a device cannot keep up, it draws smaller by itself.
+  If a device cannot keep up, it draws smaller by itself; if frames still take too long (over 50 ms), it goes back to
+  the picture rather than slow the page down.
+- **No graphics chip, no scene.** Where WebGL runs on a software renderer (a computer with no working graphics chip,
+  and the machines PageSpeed Insights tests on), visitors see the picture: drawing the scene there would block the
+  page for a tenth of a second every frame. The check runs in a background worker, so it costs the page nothing.
 - **Less motion:** visitors who ask their device for less motion see the still picture. So do browsers without WebGL.
 - **Screen readers** skip it: it is decoration. Put the words that matter in a heading beside it or over it.
 

@@ -383,6 +383,9 @@ a download from the [Shortcodes Library](/page-builder/shortcodes-library#elemen
   bends most, fins, spots and a soft shadow on the floor), lily pads, ripples and fish that flee. The design "Koi pond". *Built: the [Living Scene](/animation-engine/living-scene), a download (Living Scene 1.0.0).*
 - **14b · Weather and seasons.** The falling-things layer, wind sway, reflection and heat shimmer. Designs: rainy neon
   street, snowy cabin, autumn leaves on a pond, cherry-blossom tea house reflected in a lake, green hills with a tree.
+  *Built: Living Scene 1.0.2 (rain, snow, petals and leaves that land on water; Reflection, Heat shimmer and Wind sway
+  surfaces with a surface line; the designs Rainy neon street, Snowy cabin, Autumn leaves on a pond, Cherry blossom over
+  a lake and Green hill with a tree). The koi are now drawn as one bending mesh each.*
 - **14c · Under water.** A shoal that moves as one, rays of light from above, bubbles, a turtle, jellyfish and manta
   rays. Designs: underwater shoal, turtle in the shallows, jellyfish, manta rays, night shore with glowing waves.
 - **14d · In the air.** Birds in a flock, butterflies and fireflies. Designs: sunset with a flock of birds, meadow with

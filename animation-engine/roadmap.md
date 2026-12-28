@@ -270,7 +270,7 @@ sites), 12e–12g, then 12h, then 12l with the GLB part of 12i, and 12m (it can 
 ## Phase 13: Scenes that tell the story {#phase-13}
 
 *Added 18 December 2026. 13d and 13e are released: the [Travelling Picture](/animation-engine/travelling-picture) and
-[Loose Pieces](/animation-engine/loose-pieces). The rest is planned.* The opening screens people remember use one effect
+[Loose Pieces](/animation-engine/loose-pieces). Every item is built (28 December 2026).* The opening screens people remember use one effect
 that belongs to the subject: ink for a calligraphy school, light through water for an iceberg. This phase adds such
 effects. Each must have settings worth reusing, keep words as real text, work on phones, and have a calm version for
 visitors who ask for less motion.
@@ -414,8 +414,8 @@ Decided 25 November 2026: **Phase 9 first, then Phase 7, then Phase 8, then Phas
 place of GSAP) shipped in Animation Engine 1.5.34: see [the scroll core](/animation-engine/scroll-core). Phase 11 (one
 motion core for every module) shipped in Animation Engine 1.5.35 and 1.5.36: see [the motion core](/animation-engine/motion-core).
 Phase 12 (added 9 December 2026) started with 12a, the loader-to-header-logo handoff; **Phase 12 is complete** (14 December 2026, with 12j).
-[Phase 13](#phase-13) (added 18 December 2026) is under way: 13d and 13e shipped in Animation Engine 1.6.22.
-[Phase 14](#phase-14), the Living Scene (added 27 December 2026), comes before the rest of Phase 13, since a team is waiting for it.
+[Phase 14](#phase-14), the Living Scene (added 27 December 2026), came before the rest of Phase 13, since a team was waiting for it.
+**Phases 13 and 14 are complete** (28 December 2026, with Living Scene 1.0.8).
 
 ## Open ideas
 

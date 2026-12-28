@@ -23,6 +23,9 @@ It suits restaurants, takeaways, bakeries and cafés: any shop whose products ar
 the line under each one is its short description, the weight is its **Weight** field (under Shipping), and the photo is
 its featured image.*
 
+**See it live:** the [Menu Book demo page](https://demos.unysonplus.com/animation-engine/menu-book/) shows a
+four-course menu, a dark book in your own colours, a fading book without the page turn, and a plain one.
+
 <img src="/img/animation-engine/menu-book/examples.webp" alt="Left, a computer view on a dark page: four tabs (Burgers, chosen in red, then Chicken, Sides and Shakes) above an open cream-coloured book. The left page is headed BURGERS and lists Double Heft (two smashed patties, double cheese, pickles, slaw; 412 g, £11.50) with a red ADDED stamp on its line, and Single Smash (238 g, £7.50), each with a black plus button. The right page shows a large photo of a cheeseburger captioned Single Smash, 238 g of it. Right, the same on a phone: the tabs, the list, then the photo of the Double Heft under it." width="930" />
 
 ## Add it
@@ -63,7 +66,7 @@ photo keeps the previous photo on the right page.
 
 | Option | What it does |
 | --- | --- |
-| **Stamp** | Printed across a line once it is in the cart; a second add makes it "ADDED ×2". Empty = "ADDED". |
+| **Stamp** | Printed across a line once it is in the cart; a second add makes it "ADDED ×2". Empty = "ADDED". Keep it to a word or two: from version 1.0.2 a longer stamp wraps onto two lines. |
 | **After adding** | **Stamp the line and bump the header's cart** (the default), or **also open the header's cart** when it can be seen. |
 | **Button for products that need choices** | A product whose add-ons must be picked first (a "choose 2 sauces" group) gets a link to its own page instead of **+**. Empty = "Choose". |
 

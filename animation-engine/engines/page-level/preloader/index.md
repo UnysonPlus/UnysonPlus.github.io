@@ -113,6 +113,15 @@ are the same ones, under the same names, as Kinetic Scenes' logo reveals (`draw`
 | **Open from a circle** | The logo opens from a small circle in its centre. | Any logo. |
 | **Pop in** | The logo grows from 60% with a slight overshoot. | Any logo. |
 
+**See it live:** each reveal plays on the [Preloader Reveals demo page](https://demos.unysonplus.com/animation-engine/preloader-reveals/):
+[Draw](https://demos.unysonplus.com/animation-engine/preloader-reveals/#plr-draw),
+[Letter by letter](https://demos.unysonplus.com/animation-engine/preloader-reveals/#plr-letters) (an SVG wordmark, and a
+header text logo with no logo set),
+[Wipe in](https://demos.unysonplus.com/animation-engine/preloader-reveals/#plr-wipe) (from the left and from the bottom),
+[Open from a circle](https://demos.unysonplus.com/animation-engine/preloader-reveals/#plr-circle),
+[Pop in](https://demos.unysonplus.com/animation-engine/preloader-reveals/#plr-pop) and
+[on phones](https://demos.unysonplus.com/animation-engine/preloader-reveals/#plr-phones).
+
 - **It plays once, from the first paint.** The reveal is plain CSS in the page, so it starts as soon as the loading
   screen shows, needs no script and costs nothing on PageSpeed. (On our test page, mobile and desktop Performance,
   Total Blocking Time and layout shift were the same with and without a reveal; Accessibility stayed at 100.)

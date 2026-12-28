@@ -2,7 +2,7 @@
 sidebar_position: 2.49
 title: Logo reveal and logo animation
 description: Make your logo animate itself in Kinetic Scenes. An SVG logo draws its outline stroke by stroke and fills in, or its letters rise one by one; any logo can wipe in, open from a circle or pop in. Save it as a Lottie file for a website preloader, or as a transparent video.
-keywords: [logo animation, logo reveal, logo sting, logo intro animation, 3d logo animation, light trace logo, animated logo, logo intro, svg logo animation, draw logo outline animation, lottie logo, logo preloader animation, logo end card, kinetic scenes]
+keywords: [logo animation, logo reveal, logo sting, logo intro animation, 3d logo animation, light trace logo, particle logo animation, shatter logo animation, glitch logo animation, ink logo reveal, animated logo, logo intro, svg logo animation, draw logo outline animation, lottie logo, logo preloader animation, logo end card, kinetic scenes]
 ---
 
 # Logo reveal and logo animation
@@ -87,17 +87,23 @@ from your SVG logo in a single step (see the next section), and you can open it 
 
 <img src="/img/kinetic-scenes/logo-stings.jpg" alt="Top row, the Light trace sting: light tracing the Unyson+ logo's outlines, the flash with a flare across the screen, and the glowing finished logo. Bottom row, the 3D turn sting: the logo in metal turning in from the dark, landing with a flare, and the finished logo" width="726" />
 
+<img src="/img/kinetic-scenes/logo-stings-2.jpg" alt="Four rows of three frames. Particle assemble: grains blowing together into the Unyson+ logo. Shatter and rebuild: shards flying in, the logo slamming together, a ring of light going out. Glitch: the logo cutting in with split colours and jumping slices, then settling. Ink and liquid: a drop splattering into a pool of green ink, the logo brushed on, the finished logo" width="726" />
+
 | Sting | What happens | Length |
 |---|---|---|
 | **Light trace** (`trace`) | Light traces every outline of the logo in the dark, with dust drifting in the light. On the flash, a pool of light blooms behind the logo and a thin flare crosses the screen. Then a glint passes over the finished logo while the camera keeps moving in slowly. Sounds: a shimmer, a rising swell, a deep hit on the flash and a sparkle on the glint. | About 6 seconds |
 | **3D turn** (`3d-turn`) | The logo, made solid in brushed metal, swings in out of the dark as the camera moves towards it. It lands on a low hit with a flare and a soft shadow underneath, turns into the flat logo, and catches a glint. Sounds: a whoosh, a swell, a sub hit and a sparkle. | About 5 seconds |
+| **Particle assemble** (`particles`) | A cloud of grains in the accent colour swirls in the dark, then the wind carries them together into the logo. A flare and a bloom of light on the moment it is whole, then the glint. Sounds: a swell, a shimmer, a rising swell, a hit and a sparkle. | About 6 seconds |
+| **Shatter and rebuild** (`shatter`) | Shards fly in out of the dark and slam together into the logo. On the impact the logo shakes, a ring of light goes out from it and a flare crosses the screen. Sounds: a riser, a whoosh, a hit with a sub hit under it, and a sparkle. | About 4.5 seconds |
+| **Glitch** (`glitch`) | The logo cuts in on a broken signal: slices jump, the colours split into red and blue, scanlines roll over it. It hiccups once more, then locks, the signal clears and a glint crosses it. Sounds: two glitches, a beep, a hit and a sparkle. | About 5 seconds |
+| **Ink and liquid** (`ink`) | A drop of ink lands, throws out splatter and spreads into a slowly moving pool of the accent colour, and the logo is brushed on over it in three strokes. Sounds: a drop, three brush swishes, a reveal and a sparkle. | About 5.5 seconds |
 
-Both use a dark background with a soft pool of light in the middle, or no background when you ask for a see-through
+All six use a dark background with a soft pool of light in the middle, or no background when you ask for a see-through
 one. Choose the **accent** colour, the colour of the light, the flare and the glow; use your brand colour. The 3D turn
 also takes the **colour of the metal**. Each part is an ordinary layer with ordinary clips (the logo, the light pool, the
-flare, the dust, the 3D logo inside a Camera group), so you can retime, recolour or remove any of them.
+flare, the dust, the grains, the shockwave ring, the ink pool and drops, the 3D logo, all inside a Camera group), so you can retime, recolour or remove any of them.
 
-Stings need the logo as an SVG: one traces its outlines, the other makes it solid. Their Lottie file holds only the
+Stings need the logo as an SVG: they trace its outlines, break it into shards or grains, or make it solid. Their Lottie file holds only the
 plain reveal, because Lottie has no glow, particles or 3D. For a website, export the whole sting as a video with a
 see-through background.
 
@@ -117,11 +123,12 @@ node studio-cli.mjs logo logo.svg --style draw --seconds 2.2 --background "#0d18
 ```
 
 For a sting, ask for it by name ("make a light trace logo sting from my logo, in my brand green #2AD38B" or "a 3D
-turn sting"). From a terminal:
+turn sting", "a glitch logo intro", "an ink logo reveal"). From a terminal:
 
 ```
 node studio-cli.mjs logo logo.svg --sting trace --accent "#2AD38B"
 node studio-cli.mjs logo logo.svg --sting 3d-turn --accent "#2AD38B" --color "#e9f3f0"
+node studio-cli.mjs logo logo.svg --sting particles --accent "#2AD38B"   # or shatter, glitch, ink
 ```
 
 `--no-sound` leaves out the sounds. Add `--background transparent` for a see-through video scene, `--aspect 9:16` for a vertical one, and

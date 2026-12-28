@@ -198,6 +198,8 @@ along the way the pointer went, so it suits sport, fashion, cars and anything ab
 On a phone a finger drags the picture: a sideways swipe across the element smears it, and an up-down
 swipe still scrolls the page.
 
+**See it live:** the [Smear demo](https://demos.unysonplus.com/animation-engine/smear/): [the default](https://demos.unysonplus.com/animation-engine/smear/#sm-default), [a strong smear](https://demos.unysonplus.com/animation-engine/smear/#sm-strong), [Smear by itself](https://demos.unysonplus.com/animation-engine/smear/#sm-auto) and [on a video](https://demos.unysonplus.com/animation-engine/smear/#sm-video).
+
 <img src="/img/animation-engine/webgl-object/image-ripple.webp" alt="Ripple image effect: the same street photo with faint rings spreading across the sky and sea" width="616" />
 
 **Ripple** sends rings across the picture, like drops falling on water. The pointer leaves a trail of

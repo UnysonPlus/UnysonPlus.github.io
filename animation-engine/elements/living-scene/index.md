@@ -2,7 +2,7 @@
 sidebar_position: 12.995
 title: Living Scene
 slug: /living-scene
-description: A photo that comes alive - a koi pond, autumn leaves on a pond, cherry blossom over a lake that mirrors it, a rainy neon street, a snowy cabin or a tree swaying on a hill.
+description: A photo that comes alive - a koi pond, autumn leaves, cherry blossom over a lake, a rainy neon street, a snowy cabin, a swaying tree, and under the sea a shoal of fish, a turtle, jellyfish, manta rays and glowing waves at night.
 ---
 
 # Living Scene
@@ -15,7 +15,9 @@ See [Elements you can download](/page-builder/shortcodes-library#elements-you-ca
 A photo that comes alive. In the **koi pond**, slow waves bend the pond floor as if you were looking through the
 surface, lines of light move across the stones, koi swim with bending bodies and soft shadows, lily pads bob on the
 surface, and the pointer leaves ripples that push the pads and send the fish darting away. Other designs bring rain,
-snow, falling petals and leaves, a lake that mirrors the picture above it, and a tree that sways in the wind.
+snow, falling petals and leaves, a lake that mirrors the picture above it, and a tree that sways in the wind. Under the
+sea, rays of light fan down through the water while a shoal of fish moves as one, turtles row across the shallows,
+jellyfish pulse and manta rays glide past; and on a night shore, glowing waves roll in.
 
 It is **one engine with many designs**. A scene is made of layers (the picture, its surface, the light, the creatures,
 what floats, what falls, and what the pointer does), each with its own settings, and a design is a ready-made set of
@@ -25,7 +27,8 @@ It suits spas, gardens, hotels, restaurants, travel and nature brands: any site 
 
 **See it live:** the [Living Scene demo](https://demos.unysonplus.com/animation-engine/living-scene/) shows every design.
 
-*Needs Animation Engine 1.6.24 or later. The designs below the koi pond need Living Scene 1.0.2 or later.*
+*Needs Animation Engine 1.6.24 or later. The designs below the koi pond need Living Scene 1.0.2 or later; the under-water
+designs and the night shore need Living Scene 1.0.5 or later.*
 
 <img src="/img/animation-engine/living-scene/koi-pond-live.webp" alt="A koi pond seen from above: green and turquoise stones under rippled water, five koi in orange, white and gold, and lily pads with pink flowers round the edges" width="660" />
 
@@ -39,6 +42,11 @@ It suits spas, gardens, hotels, restaurants, travel and nature brands: any site 
 | **Rainy neon street** | Rain falls and splashes on the road; the wet road's reflections waver. |
 | **Snowy cabin** | Snow drifts down in front of a cabin in the woods at night. |
 | **Green hill with a tree** | The tree sways in the wind, more towards its top; the hill stays still. |
+| **Under water: a shoal of fish** | A sunlit sea floor seen from under the surface. About seventy small silver fish move as one; the pointer parts them. Rays of light fan down and bubbles rise. |
+| **Under water: a turtle in the shallows** | Rippled sand seen from above through the water, with moving light. Two sea turtles row with their front flippers, glide, and turn away from the pointer; their shadows move on the sand. |
+| **Under water: jellyfish** | Deep blue water with light from above. See-through jellyfish pulse upwards and sink slowly, their tentacles trailing every move. |
+| **Under water: manta rays** | Open teal water with rays of light. Manta rays glide across with slow beats of their wings and come back from the other side; bubbles rise. |
+| **Night shore with glowing waves** | A beach under the stars. Crests of blue light roll in to the shore and wash along it, and the pointer leaves glowing rings on the water. |
 
 <img src="/img/animation-engine/living-scene/design-blossom-lake.webp" alt="Cherry blossom branches over a still lake at dusk, mirrored in the water below the shore line, with pink petals falling" width="660" />
 
@@ -49,6 +57,16 @@ It suits spas, gardens, hotels, restaurants, travel and nature brands: any site 
 <img src="/img/animation-engine/living-scene/design-autumn-pond.webp" alt="Turquoise pond water covered in red, orange and yellow autumn leaves, seen from above" width="660" />
 
 <img src="/img/animation-engine/living-scene/design-hill-tree.webp" alt="A single leafy tree on a green grassy hill under a clear blue sky" width="660" />
+
+<img src="/img/animation-engine/living-scene/design-sea-shoal.webp" alt="Under the sea: rays of light fan down through rippled water over a sunlit sandy floor, a shoal of small silver fish swimming together in the middle" width="660" />
+
+<img src="/img/animation-engine/living-scene/design-sea-turtle.webp" alt="Rippled pale green sand seen from above through clear water, with two sea turtles swimming and their shadows on the sand" width="660" />
+
+<img src="/img/animation-engine/living-scene/design-sea-jelly.webp" alt="Deep blue water with beams of light from above and see-through jellyfish trailing long tentacles" width="660" />
+
+<img src="/img/animation-engine/living-scene/design-sea-manta.webp" alt="Open teal water under the surface with rays of light and bubbles, a manta ray gliding with its wings raised" width="660" />
+
+<img src="/img/animation-engine/living-scene/design-night-shore.webp" alt="A beach at night under a starry sky, the waves lit with glowing blue crests along the shore" width="660" />
 
 ## Add it
 
@@ -80,7 +98,7 @@ override it.
 
 | Option | What it does |
 | --- | --- |
-| **Surface** | **Water**: slow waves bend the picture, as if seen through the surface. **Reflection (a lake)**: below the line, the picture above it is mirrored as a rippling lake, darker and with the lake bed showing nearer. **Heat shimmer**: the air wavers, most near the bottom. **Wind sway**: what grows above the line (a tree, tall grass) bends in the wind, more the higher it is, with a flutter of leaves. **None**. |
+| **Surface** | **Water**: slow waves bend the picture, as if seen through the surface. **Under water**: the whole picture sways slowly, as if seen through the sea (no ripples). **Reflection (a lake)**: below the line, the picture above it is mirrored as a rippling lake, darker and with the lake bed showing nearer. **Heat shimmer**: the air wavers, most near the bottom. **Wind sway**: what grows above the line (a tree, tall grass) bends in the wind, more the higher it is, with a flutter of leaves. **None**. |
 | **Surface line (% down the picture)** | Where the water, the lake or the ground begins, as a share of the picture's height from the top. It belongs to the picture, so it stays on the shore when a phone crops it. 0 = the whole picture. Empty = the design's line. |
 | **Number of waves** | 4 to 30 (18). More waves = a busier, smaller ripple. |
 | **Wave speed** | 0.1 to 3 (1). |
@@ -88,6 +106,11 @@ override it.
 | **How much the picture bends** | 0 to 2 (1). |
 | **Light on the floor** | Moving lines of light, like sun through shallow water. |
 | **Light strength** / **Light pattern size** | How bright the lines are, and how large their pattern is. |
+| **Rays of light from above** | Slow bands of sunlight that fan down through the water from above the top of the scene, over the creatures. The **Wind** leans them a little. |
+| **Ray strength** | 0 to 2 (1). |
+| **Glowing water** | For a night sea: crests of light roll from the Surface line (the horizon) to the shore and wash along it, and the pointer's rings glow. Needs the Water surface (or Reflection) and a Surface line. |
+| **Shore line (% down the picture)** | Where the waves reach the sand; the glow fades out below it. Empty = the design's shore (the bottom of the picture for your own). |
+| **Glow strength** / **Glow colour** | 0 to 2 (1), and its colour (a bright sea blue by default). |
 | **Water tint** | A colour mixed lightly over the water. Empty = the design's tint. |
 
 Ripples from the pointer, from a pebble or from a landing leaf appear only on water: never on a dry scene, and never
@@ -97,17 +120,24 @@ above a lake's shore line. On a lake they spread as flat ovals, as they look fro
 
 | Option | What it does |
 | --- | --- |
-| **Creatures** | As the design sets, Koi, or None. |
-| **How many** | 1 to 12 (5). Phones show about half. |
+| **Creatures** | As the design sets, Koi, **A shoal of small fish**, **Sea turtles** (seen from above), **Jellyfish**, **Manta rays**, or None. |
+| **How many** | 1 to 12 (5). For koi, the number of fish. For the sea creatures, 5 is their usual number (about 70 fish in a shoal, 2 turtles, 7 jellyfish, 2 manta rays) and 10 is twice as many. Phones show about half as many koi, shoal fish and jellyfish; turtles and manta rays keep their number. |
 | **Size** / **Speed** | 0.4 to 2.5 and 0.2 to 3 (both 1). |
 | **Koi colours** | Mixed (orange, white, black, gold), Red and white, Gold, or White and black. |
 | **Your own fish picture** | Optional: one fish seen from straight above, head pointing right, on a transparent background (PNG or WebP). Every fish then uses it. Empty = the koi pictures for the colours above. |
+| **Colour** | For the sea creatures: the shoal's backs, the turtles' shells, the jellyfish, the manta rays. Empty = their own colours. |
 | **Depth** | How deep they swim: deeper = paler, and further from their shadow on the floor. |
 | **Shadow strength** | How dark their shadows are. |
 
 Each koi is a real koi picture laid on a strip that follows a bending spine, so the whole fish curves in one smooth
 line as it turns and swims (the tail bends most, the head hardly at all) and casts a soft shadow of its own shape on the
-floor below it. The water bends the fish too. The lily pads and water lilies are real pictures, in three shades so no
+floor below it. The water bends the fish too.
+
+The sea creatures are drawn in code. The **shoal** moves as one: each fish keeps a little apart from its neighbours,
+swims the way they swim and stays with them, while the whole shoal follows a slow path round the scene; the pointer
+parts it and a pebble scatters it. **Turtles** row with their front flippers and then glide, as real ones do. **Jellyfish**
+rise on each pulse of their bells and sink slowly between, and the pointer pushes them gently aside. **Manta rays** glide
+across with slow wing beats, rise and beat faster near the pointer, and come back from the other side. The lily pads and water lilies are real pictures, in three shades so no
 two pads look alike; a **Flower colour** other than the default tints the water lily picture.
 
 ## Floating
@@ -122,7 +152,7 @@ two pads look alike; a **Flower colour** other than the default tints the water 
 
 | Option | What it does |
 | --- | --- |
-| **Falling** | As the design sets, **Rain** (thin streaks, and a small splash ring where a drop meets the ground below the surface line), **Snow** (soft flakes that drift), **Petals** or **Autumn leaves** (they turn and flip over as they fall), or Nothing. |
+| **Falling** | As the design sets, **Bubbles** (they rise from the bottom, mostly in a few streams, wobbling as they go; the pointer pushes them aside), **Rain** (thin streaks, and a small splash ring where a drop meets the ground below the surface line), **Snow** (soft flakes that drift), **Petals** or **Autumn leaves** (they turn and flip over as they fall), or Nothing. |
 | **How much** | 0.2 to 3 (1 = the design's amount). Phones show a little over half. |
 | **Size** / **Speed** | 0.4 to 2.5 and 0.2 to 3 (both 1). |
 | **Wind** | -1 to 1 (0.3). Leans the fall, and sets which way the sway leans: below 0 to the left, above 0 to the right. |
@@ -160,7 +190,7 @@ On a phone there is no pointer that hovers, so the scene lives by itself, and a 
   competes with the page's own loading; until then visitors see the picture. The pictures are decoded off the main
   thread and the koi and lily pads are prepared a little at a time, so starting never freezes the page. (On a test
   page with the koi pond as its hero, Lighthouse's mobile Total Blocking Time with the scene is the same as without it.)
-- **Only what a scene uses is loaded.** The koi, the lily pads and the falling things are separate small files, loaded
+- **Only what a scene uses is loaded.** The koi, the sea creatures, the lily pads and the falling things are separate small files, loaded
   only when the scene has them. A scene further down the page starts only when it comes near the screen.
 - **Lighter on phones.** On Auto quality a phone or a weak device draws at a smaller size and 30 frames a second; the
   moving water hides the difference.
@@ -179,6 +209,9 @@ On a phone there is no pointer that hovers, so the scene lives by itself, and a 
 - For water and koi, a photo from straight above looks right; a photo taken at an angle makes the waves and fish look
   wrong. A lake (Reflection) wants the opposite: a photo taken from the shore, with the horizon across it.
 - Light floors (sand, pale stones) show the light lines best; very dark floors hide them.
+- For the shoal, the jellyfish and the manta rays, use a photo taken under water, looking across (with the Under water
+  surface). For turtles, a sea floor seen from straight above (with the Water surface). For glowing waves, a night
+  sea seen from the beach: set the Surface line on the horizon and the Shore line where the waves reach the sand.
 - Wind sway moves everything above the line, so it suits a tree or grass against a plain sky; clouds or buildings
   above the line would sway too.
 - The design pictures are free stock photos (Pixabay licence: free for commercial use, no credit needed).

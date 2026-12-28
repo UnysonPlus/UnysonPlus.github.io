@@ -152,6 +152,8 @@ above a lake's shore line. On a lake they spread as flat ovals, as they look fro
 | **Depth** | How deep they swim: deeper = paler, and further from their shadow on the floor. |
 | **Shadow strength** | How dark their shadows are. |
 
+**See it live:** [your own creature](https://demos.unysonplus.com/animation-engine/living-scene/#ls-own-swimmer), a cut-out sea turtle that swims head-first and bends.
+
 Each koi is a real koi picture laid on a strip that follows a bending spine, so the whole fish curves in one smooth
 line as it turns and swims (the tail bends most, the head hardly at all) and casts a soft shadow of its own shape on the
 floor below it. The water bends the fish too.
@@ -228,8 +230,9 @@ A swimming creature bends along its body instead, like the koi.
 
 **See it live:** [birds at sunset](https://demos.unysonplus.com/animation-engine/living-scene/#ls-sunset),
 [the meadow](https://demos.unysonplus.com/animation-engine/living-scene/#ls-meadow),
-[the lily pond at dusk](https://demos.unysonplus.com/animation-engine/living-scene/#ls-lily) and
-[birds over the green hill](https://demos.unysonplus.com/animation-engine/living-scene/#ls-flying).
+[the lily pond at dusk](https://demos.unysonplus.com/animation-engine/living-scene/#ls-lily),
+[birds over the green hill](https://demos.unysonplus.com/animation-engine/living-scene/#ls-flying) and
+[gulls over a beach](https://demos.unysonplus.com/animation-engine/living-scene/#ls-gulls), your own flying creature.
 
 ## Pointer
 

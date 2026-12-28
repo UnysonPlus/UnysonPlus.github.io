@@ -1,8 +1,8 @@
 ---
 sidebar_position: 2.49
 title: Logo reveal and logo animation
-description: Make your logo animate itself in Kinetic Scenes. An SVG logo draws its outline stroke by stroke and fills in, or its letters rise one by one; any logo can wipe in, open from a circle or pop in. Save it as a Lottie file for a website preloader, or as a transparent video.
-keywords: [logo animation, logo reveal, logo sting, logo intro animation, 3d logo animation, light trace logo, particle logo animation, shatter logo animation, glitch logo animation, ink logo reveal, animated logo, logo intro, svg logo animation, draw logo outline animation, lottie logo, logo preloader animation, logo end card, kinetic scenes]
+description: Make your logo animate itself in Kinetic Scenes. Upload it in Make a logo animation and pick a sting or a reveal. An SVG logo draws its outline stroke by stroke and fills in, or its letters rise one by one; any logo can wipe in, open from a circle or pop in. Save it as a Lottie file for a website preloader, or as a transparent video.
+keywords: [logo animation, logo animation maker, free logo animation, make a logo animation online, logo reveal, logo sting, logo intro animation, 3d logo animation, light trace logo, particle logo animation, shatter logo animation, glitch logo animation, ink logo reveal, animated logo, logo intro, svg logo animation, draw logo outline animation, lottie logo, logo preloader animation, logo end card, kinetic scenes]
 ---
 
 # Logo reveal and logo animation
@@ -27,6 +27,36 @@ logo animates the same way in your videos and on your site.
 You can also add a ready-made ending from your brand kit. Open **Scene › Styles and brand kit**, open your style, and
 click **Logo end card**. This adds 3 seconds to the end of the scene: your background, with your logo in the middle
 revealing itself (Draw for an SVG, Wipe for a bitmap). Select the logo to change its reveal.
+
+## Make one in the Studio
+
+The quickest way: **Tools › Make a logo animation**, or **A logo animation** in the "What do you want to make today?" box.
+It needs nothing installed and no AI agent.
+
+<img src="/img/kinetic-scenes/logo-animation-window.jpg" alt="The Make a logo animation window: a preview of the logo assembling from grains on a dark background, the upload button, the accent colour, background and shape options, the Make it button, and tiles for the six stings and the six reveals" width="860" />
+
+1. Click **Upload your logo** and choose the file. An **SVG** gets every sting and reveal. A PNG or JPG gets the
+   Wipe, Circle and Pop reveals (the others are greyed out, and say why when you point at them). Until you upload, the
+   preview shows a sample logo.
+2. Pick a **sting** or a **reveal** from the tiles. The preview plays it with your own logo, over and over, without
+   sound.
+3. Choose the options:
+   - **Accent colour**: the colour of the light, the flare, the glow, the grains and the ink. Use your brand colour.
+   - **Metal colour**: for the 3D turn only, the colour of the brushed metal.
+   - **Background**: dark with a pool of light (the default), a colour of your choice, or **see-through**, for a video to
+     lay over footage or put on a website. The preview shows a see-through background as a grey checkerboard.
+   - **Shape**: wide 16:9, vertical 9:16 (Reels, Shorts, TikTok) or square 1:1.
+   - **Add its sounds**: for a sting, its hit, whoosh, shimmer and sparkle, placed on their moments. Turn it off for a
+     silent version.
+4. Click **Make it**. You get a new scene, about 4 to 6 seconds long, that plays once by itself. The scene you had
+   before comes back with Undo.
+
+Every part of it is an ordinary layer with ordinary clips, so change what you like on the timeline: retime the flash,
+recolour the light, remove the dust. Then **Export › Video** makes the video (with a see-through background, a WebM).
+For a reveal on an SVG logo, **Export › Logo animation** also saves it as a Lottie file.
+
+What the window makes is exactly what an AI agent makes with the kit's `logo_animation` tool, so a sting looks the same
+whichever way you make it.
 
 ## The styles
 
@@ -82,8 +112,8 @@ A gradient fill comes out in the Lottie file as its first colour. In the Lottie 
 ## Logo stings
 
 A logo reveal is one clip. A **logo sting** is a whole short composition built round your logo, the kind of logo intro
-a motion designer makes: light, particles, a camera move and sound, all timed to one moment. Your AI agent builds one
-from your SVG logo in a single step (see the next section), and you can open it in the Studio and change any part of it.
+a motion designer makes: light, particles, a camera move and sound, all timed to one moment. Make one in the Studio with **Tools › Make a logo animation** (see [Make one in the Studio](#make-one-in-the-studio)), or
+ask your AI agent for one (see the next section). Either way you can change any part of it afterwards.
 
 <img src="/img/kinetic-scenes/logo-stings.jpg" alt="Top row, the Light trace sting: light tracing the Unyson+ logo's outlines, the flash with a flare across the screen, and the glowing finished logo. Bottom row, the 3D turn sting: the logo in metal turning in from the dark, landing with a flare, and the finished logo" width="726" />
 

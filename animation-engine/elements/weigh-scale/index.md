@@ -24,6 +24,9 @@ part of the fun.
 each one's weight is its **Weight** field (under Shipping), its price is its price and its picture is its featured
 image.*
 
+**See it live:** the [Weigh Scale demo page](https://demos.unysonplus.com/animation-engine/weigh-scale/) shows a
+pizza shop's scale, one in your own colours, a small one, and a counter outside the scale that reads the pile.
+
 <img src="/img/animation-engine/weigh-scale/examples.webp" alt="Left, a computer view on a dark page: eight product buttons (Double Heft 412 g £11.50, Single Smash, Crispy Chicken, Hot-Honey Wings, Fries, Onion Rings, Cheeseburger Pizza Slice, Vanilla Shake), a yellow Add the pile to the cart button, Take the last one off and Clear the scale links, and the line Vanilla Shake is on the scale, 1,042 grams, £20.20 so far. Right of it a red kitchen scale with a burger, fries and a milkshake on its plate, the needle just past 1 on a dial marked 0 to 2.5 kilograms, and under it 1,042 grams and £20.20 so far. Far right, the same on a phone: the buttons first, then the scale, smaller." width="930" />
 
 ## Add it

@@ -181,8 +181,8 @@
               "includes/class-fw-shop-documents.php"
             ]
           },
-          "status": "in-progress",
-          "progress": "1/2"
+          "status": "done",
+          "progress": "2/2"
         },
         {
           "id": "s3-account",

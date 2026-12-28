@@ -138,6 +138,7 @@ it is also in every email.
 | **Tell me about new orders at** | Who gets the new-order email. Empty: the site's admin email. |
 | **Order numbers start with** | `S-` gives S-1001, S-1002… |
 | **Keep items for a buyer who is paying** | While someone is on a payment page nobody else can buy their items; after this many minutes they are offered again |
+| **Packing slips: Return address, Note at the bottom** | What a printed packing slip says under "From" and at its foot. [Packing slips →](/extensions/shop/orders#packing-slips) |
 
 The currency, the ways to pay, coupons, tax and invoices are set in **Payments**, once for the whole site.
 [Payments →](/extensions/payments)

@@ -1,9 +1,9 @@
 ---
 sidebar_position: 6
-title: "Manage Orders in WordPress: Paid, Packed, Shipped, Tracking and Refunds"
+title: "Manage Orders in WordPress: Packing Slips, Invoices, Tracking and Refunds"
 sidebar_label: "Orders"
-description: "Run the orders of the Unyson+ Shop: the To do list, an order's screen with what to do next, marking a bank transfer as paid, packing, sending with a tracking number, cancelling, refunds through Payments, and the history of every change."
-keywords: [wordpress order management, mark order as shipped wordpress, tracking number email wordpress, bank transfer order paid, wordpress refunds, order status wordpress, unyson shop orders]
+description: "Run the orders of the Unyson+ Shop: the To do list, an order's screen with what to do next, marking a bank transfer as paid, packing, sending with a tracking number, cancelling, refunds through Payments, printable packing slips and invoices, and the history of every change."
+keywords: [wordpress order management, wordpress packing slip, print packing slips wordpress, wordpress order invoice, mark order as shipped wordpress, tracking number email wordpress, bank transfer order paid, wordpress refunds, order status wordpress, unyson shop orders]
 ---
 
 # Orders
@@ -85,6 +85,67 @@ they have one), the delivery address and way, the buyer's note, and how it was p
 
 Every change, every email sent and every note, with when and who. **Add note** writes a note only you see.
 
+## Packing slips and invoices
+
+### Packing slips
+
+A packing slip is the sheet whoever packs the parcel works from: the address to send it to, and what goes in it.
+It shows no prices, so it can go in the box.
+
+<img src="/img/extensions/shop/packing-slip.png" alt="A packing slip for order S-1002: the shop logo, Packing slip, the order date and delivery way, Send to with the buyer's name, address and phone, From with the shop's name and return address, a list with a tick box, the item, its options and add-ons, SKU and quantity (Linen shirt Blue / M, Extras: Gift wrap, 1 refunded: do not pack it; Canvas tote), 2 items in the parcel, a line about one download sent by email, the buyer's note and a thank-you line" width="800" />
+
+- **One order:** open the order and click **Print the packing slip** in its **Papers** panel.
+- **Several orders:** in **Shop → Orders**, tick the orders (the box in the header ticks the whole page) and click
+  **Print packing slips**. Each order gets its own page, oldest first, so one print run gives one sheet per parcel.
+
+The slip opens in a new tab with a **Print or save as PDF** button (your browser's own print window, where you can
+also choose *Save as PDF*). On screen it is a card; printed, each order starts on a new page.
+
+What a slip shows:
+
+- the shop's logo (the site logo from the Customizer), the order number, when it was ordered, the delivery way and
+  the tracking number once there is one;
+- **Send to**: the buyer's name, address and phone;
+- **From**: the shop's name and the return address (see the settings below);
+- every physical item with its options, its add-ons (without their prices), SKU and quantity, and a box to tick as
+  it goes in. Items refunded on the order are taken off the quantity with a "refunded: do not pack it" line, and the
+  total at the foot counts only what goes in the parcel;
+- a line when the order also has downloads or services (they are sent by email, not packed);
+- the buyer's note, and your note at the bottom.
+
+The button shows on orders with something to deliver. Only people who can run the shop can open a slip.
+
+**Settings** (Shop → Settings → **Packing slips**, shown once the shop sells):
+
+| Setting | What it does |
+| --- | --- |
+| **Return address** | Printed under "From". Empty: the seller address from Payments → Tax and invoices, when there is one. |
+| **Note at the bottom** | A thank-you, or how to send something back. Empty: no note. |
+
+The name under "From" is the seller name from Payments → Tax and invoices, or the site title.
+
+### Invoices
+
+Invoices are made by **Payments**, not by the Shop, so the whole site has one numbered sequence (shop orders,
+memberships, bookings and form payments alike). Switch them on in **Payments → Tax and invoices**. From then on
+every paid order gets a numbered invoice the moment its payment arrives, and every refund a credit note.
+[How invoices work →](/extensions/payments)
+
+<img src="/img/extensions/shop/order-papers.png" alt="The Papers panel of an order: a Print the packing slip button, then Invoice INV-00001, $115.00, December 28, 2026, and a line saying the buyer gets the invoice link in their emails and on their order page" width="264" />
+
+The order's **Papers** panel lists them: the invoice and any credit notes, with their amounts and dates. Each opens
+on its own page, ready to print or save as a PDF. The buyer already has the invoice link in their receipt email and
+on their order page.
+
+What the panel says when there is no invoice:
+
+| It says | Why, and what to do |
+| --- | --- |
+| **Make the invoice** button | The order was paid before invoices were switched on. The button gives it the next invoice number, dated today, and writes "Invoice made" in the history. A refund made before that gets no credit note. |
+| Invoices are off | Payments is not making invoices. The link goes to Payments → Tax and invoices. |
+| The invoice is made when the payment arrives | The order is waiting for its payment (a bank transfer, for example). |
+| No invoice: there was nothing to pay | A free order, or a code that covered it all. |
+
 ## What an order keeps
 
 An order keeps a copy of what was bought: each product's name, its options, SKU and price at the time. Renaming
@@ -94,8 +155,8 @@ Orders are kept when the shop goes back to catalog mode or the extension is swit
 
 ## Limits of this version
 
-- No packing slips or printed invoices from the order screen yet (invoices from Payments are linked when on).
 - No editing of an order's lines after it is placed.
-- No bulk actions on the list yet.
+- No bulk actions on the list other than printing packing slips (no bulk status changes yet).
+- Packing slips have one layout; the logo, return address and note are the parts you set.
 
 See the [roadmap](/extensions/shop/roadmap) for what comes next.

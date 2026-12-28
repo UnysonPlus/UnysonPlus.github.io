@@ -321,6 +321,49 @@ that itself, once, whenever its version or any of the three bases changes (a new
 on or off) as well as after its settings are saved. It keeps the last state in the `fw_ext_shop_rewrite_sig` option, so
 there is no need to re-save Settings → Permalinks after an update.
 
+## Packing slips and invoices
+
+Since Shop 1.0.13, `FW_Shop_Documents` prints packing slips and connects an order to its invoice. Invoices themselves
+belong to Payments (`FW_Payments_Invoices`); the Shop never numbers a document.
+
+```php
+// The page with the packing slips of orders 12 and 13 (signed: only for people who can run the shop).
+$url = FW_Shop_Documents::slip_url( array( 12, 13 ) );
+
+// What a slip lists for an order: the physical items, less what was refunded.
+$lines = FW_Shop_Documents::slip_lines( FW_Shop_Orders::get( 12 ) );
+// [ { name, variant, sku, qty, refunded, addons: [ "Extras: Gift wrap" ] } ]
+
+// The whole slips page as HTML (one .sheet per order, page breaks when printed).
+$html = FW_Shop_Documents::slips_html( array( FW_Shop_Orders::get( 12 ) ) );
+
+// The order's invoice and credit notes, oldest first: { type: invoice|credit, number, amount, currency, issued_at, url }.
+$docs = FW_Shop_Documents::invoices( $order );
+
+// An order paid before invoices were switched on: make its invoice now (WP_Error when it cannot have one).
+if ( FW_Shop_Documents::can_make_invoice( $order ) ) {
+    $doc = FW_Shop_Documents::make_invoice( $order );
+}
+```
+
+The slips page is `admin-post.php?action=fw_shop_slips&orders=12,13` (or `orders[]=12&orders[]=13`) with a
+`fw_shop_slips` nonce, up to 100 orders at a time. The two settings it reads are `slip_address` and `slip_note` in
+`fw_ext_shop` (both travel in a Shop file export). Two filters change it:
+
+```php
+// Leave a free gift off the slip.
+add_filter( 'unysonplus_shop_packing_slip_items', function ( $lines, $order ) {
+    return array_values( array_filter( $lines, function ( $l ) {
+        return 'GIFT-1' !== $l['sku'];
+    } ) );
+}, 10, 2 );
+
+// Add your own CSS to the page.
+add_filter( 'unysonplus_shop_packing_slip_html', function ( $html, $orders ) {
+    return str_replace( '</style>', '.sheet h1 { font-size: 22px; }</style>', $html );
+}, 10, 2 );
+```
+
 ## Hooks
 
 | Action | When |
@@ -356,6 +399,8 @@ there is no need to re-save Settings → Permalinks after an update.
 | `unysonplus_shop_countries` | Rename or add countries |
 | `unysonplus_shop_email ( $mail, $type, $order )` | Change an order email, or return `false` to send none |
 | `unysonplus_shop_customer_role` | The role of an account made at checkout |
+| `unysonplus_shop_packing_slip_items ( $lines, $order )` | Change what a packing slip lists |
+| `unysonplus_shop_packing_slip_html ( $html, $orders )` | Change the whole packing slips page |
 
 Example: show prices only to a "trade" role.
 

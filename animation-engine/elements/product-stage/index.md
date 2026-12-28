@@ -26,6 +26,11 @@ It works for any product line: juices, perfume, sneakers, candles, ice cream, co
 
 <img src="/img/animation-engine/product-stage/hero.webp" alt="A bottle of orange juice with a blank cream label printed Pulpwright, No. 1, standing in an orange glow on a dark background. Orange slices, a carrot slice and leaves float round it, the words Blood Orange faintly slide behind it, the name Blood Orange and Carrot with its text, $4.80 and an Add to order button on the left, and four picks with a small bottle each on the right." width="620" />
 
+**See it live:** the [Product Stage demo page](https://demos.unysonplus.com/animation-engine/product-stage/) shows
+[the default stage](https://demos.unysonplus.com/animation-engine/product-stage/#ps-default), [a light one with the words on the left](https://demos.unysonplus.com/animation-engine/product-stage/#ps-light),
+[the picks under the words](https://demos.unysonplus.com/animation-engine/product-stage/#ps-under), [the accent colour carried to a button](https://demos.unysonplus.com/animation-engine/product-stage/#ps-accent),
+[four Shop products picked by SKU](https://demos.unysonplus.com/animation-engine/product-stage/#ps-shop) and [how it looks on phones](https://demos.unysonplus.com/animation-engine/product-stage/#ps-phones).
+
 ## Add it
 
 Builder palette → **Animation Engine** → **Product Stage**.

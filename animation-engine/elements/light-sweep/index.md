@@ -26,6 +26,16 @@ preloader to end from Animation Engine 1.6.43 (earlier versions are recognised t
 
 <img src="/img/animation-engine/light-sweep/hero.webp" alt="A dark car bonnet under hexagon studio lights. A thin bar of white light crosses it at a slight tilt: left of the bar the paint is a deep mirror reflecting the lights, right of it the reflections are dull and swirled. Over it, the heading Bring the gloss back with gloss in cyan, a line of words, two buttons, and 54% Swirls removed in the bottom right." width="620" />
 
+**See it live:** the [Light Sweep demo page](https://demos.unysonplus.com/animation-engine/light-sweep/) shows
+[the default settings](https://demos.unysonplus.com/animation-engine/light-sweep/#lsw-default),
+[corner labels and the readout](https://demos.unysonplus.com/animation-engine/light-sweep/#lsw-labels),
+[a steeper, longer sweep in two colours](https://demos.unysonplus.com/animation-engine/light-sweep/#lsw-steep),
+[a sweep that starts at 0 with the theme's heading size](https://demos.unysonplus.com/animation-engine/light-sweep/#lsw-scroll)
+and [how it looks on phones](https://demos.unysonplus.com/animation-engine/light-sweep/#lsw-phones).
+
+*Use Light Sweep 1.0.1 or later on a theme that colours headings and paragraphs inside the page content: in 1.0.0 the
+theme's colours could win over **Text colour** and **Accent**.*
+
 ## Add it
 
 Builder palette → **Animation Engine** → **Light Sweep**.

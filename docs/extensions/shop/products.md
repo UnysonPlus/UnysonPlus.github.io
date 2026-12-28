@@ -67,6 +67,10 @@ Every combination becomes a **variant**, one row each:
 - Removing a value removes its variants. The others keep their prices and stock.
 - A new variant starts from the first one's price.
 - A sale price that is not lower than the price is ignored.
+- **More than 200 variants:** the tab shows a note instead of the table, and saving the product leaves its variants
+  as they are (Shop 1.0.11 and later; earlier versions could drop the variants past the 200th). Change them with
+  [Import / Export](/extensions/shop/import-export). A product that sells [seats](/extensions/shop/seats) shows a
+  note here too: its seats come from its Seating plan.
 
 ### Stock
 

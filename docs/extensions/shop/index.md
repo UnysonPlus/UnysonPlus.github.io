@@ -27,6 +27,8 @@ orders. You can switch back at any time; nothing you added is lost. [Selling →
 - **Add-ons**: extras picked with a product and sold as one line, such as toppings for a bowl or the six
   flavours in a box, with their own prices, rules and stock. [Add-ons →](/extensions/shop/add-ons)
 - **Stock** you can count, with a "running low" warning and a history of every change. [Stock →](/extensions/shop/stock)
+- **Seats** for a play, a concert or a screening: one product per performance, rows typed as text, price bands,
+  wheelchair, restricted-view and house seats, standing room, and seats that are never sold twice. [Seats →](/extensions/shop/seats)
 - **A cart and a one-page checkout**, paid through the shared [Payments](/extensions/payments) system: card,
   PayPal, bank transfer, GCash and the other regional providers, discount codes, tax and invoices.
   [Selling →](/extensions/shop/selling)

@@ -398,6 +398,8 @@ a download from the [Shortcodes Library](/page-builder/shortcodes-library#elemen
   dusk with its koi and pads).*
 - **14e · A picture made of light.** Golden dots that drift and gather into a picture (a face, a logo). Design: a face
   of gold.
+  *Built: Living Scene 1.0.7 (golden dots that drift, gather into any picture (read by its light, or by its shape for a
+  logo), hold it and let go, or gather once and stay; the pointer parts them; the design A face of gold).*
 - **14f · Your own creature.** Any cut-out picture as a creature that bends along its body as it swims or flies.
 
 *Less motion:* the still photo. *On phones:* fewer creatures and a smaller drawing size; the finger does what the

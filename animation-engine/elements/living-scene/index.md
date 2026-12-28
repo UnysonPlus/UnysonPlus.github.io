@@ -2,7 +2,7 @@
 sidebar_position: 12.995
 title: Living Scene
 slug: /living-scene
-description: A photo that comes alive - a koi pond, autumn leaves, cherry blossom over a lake, a rainy neon street, a snowy cabin, a swaying tree, and under the sea a shoal of fish, a turtle, jellyfish, manta rays and glowing waves at night; and in the air a flock of birds at sunset, butterflies over a meadow and fireflies over a lily pond.
+description: A photo that comes alive - a koi pond, autumn leaves, cherry blossom over a lake, a rainy neon street, a snowy cabin, a swaying tree, and under the sea a shoal of fish, a turtle, jellyfish, manta rays and glowing waves at night; and in the air a flock of birds at sunset, butterflies over a meadow and fireflies over a lily pond; and a face of gold made of drifting dots of light.
 ---
 
 # Living Scene
@@ -19,7 +19,8 @@ snow, falling petals and leaves, a lake that mirrors the picture above it, and a
 sea, rays of light fan down through the water while a shoal of fish moves as one, turtles row across the shallows,
 jellyfish pulse and manta rays glide past; and on a night shore, glowing waves roll in. In the air, a flock of birds
 turns over a lake at sunset, butterflies flutter and settle on a meadow that waves in the wind, and fireflies blink over
-a lily pond at dusk.
+a lily pond at dusk. And in the **face of gold**, golden dots drift like dust in the dark, then gather into a face,
+hold it, and let it go again.
 
 It is **one engine with many designs**. A scene is made of layers (the picture, its surface, the light, the creatures,
 what floats, what falls, what flies, and what the pointer does), each with its own settings, and a design is a ready-made set of
@@ -31,7 +32,7 @@ It suits spas, gardens, hotels, restaurants, travel and nature brands: any site 
 
 *Needs Animation Engine 1.6.24 or later. The designs below the koi pond need Living Scene 1.0.2 or later; the under-water
 designs and the night shore need Living Scene 1.0.5 or later; the birds, the meadow and the lily pond at dusk need
-Living Scene 1.0.6 or later.*
+Living Scene 1.0.6 or later; the face of gold and the golden dots need Living Scene 1.0.7 or later.*
 
 <img src="/img/animation-engine/living-scene/koi-pond-live.webp" alt="A koi pond seen from above: green and turquoise stones under rippled water, five koi in orange, white and gold, and lily pads with pink flowers round the edges" width="660" />
 
@@ -53,6 +54,7 @@ Living Scene 1.0.6 or later.*
 | **Birds over a lake at sunset** | An orange sky over a lake. A flock of about forty-five birds turns and wheels above the water as one, beating their wings and gliding; the pointer splits the flock. The lake ripples below the shore. |
 | **Meadow with butterflies** | An alpine meadow of yellow and blue flowers under snowy mountains. The field waves in the wind, more in the foreground; butterflies flutter in short hops and now and then settle on the flowers, opening and closing their wings. |
 | **Lily pond at dusk, from above, with fireflies** | The koi pond in the evening: darker water, koi and lily pads in the evening light, and fireflies drifting over it, each blinking on its own rhythm and lighting the water a little. |
+| **A face of gold** | A dark backdrop where golden dots drift like dust, then gather into a face (a classical plaster head), its shading drawn by where the dots crowd, hold it a few seconds while it breathes and twinkles, and let go with a soft puff. The pointer parts the dots and they close again; a click blows a hole in the face. |
 
 <img src="/img/animation-engine/living-scene/design-blossom-lake.webp" alt="Cherry blossom branches over a still lake at dusk, mirrored in the water below the shore line, with pink petals falling" width="660" />
 
@@ -79,6 +81,8 @@ Living Scene 1.0.6 or later.*
 <img src="/img/animation-engine/living-scene/design-meadow.webp" alt="A green meadow full of yellow and blue wildflowers sloping up to pine woods and snowy mountains, with colourful butterflies over it" width="660" />
 
 <img src="/img/animation-engine/living-scene/design-lily-dusk.webp" alt="A dark pond seen from above at dusk with koi, lily pads with pink water lilies, and small yellow-green fireflies glowing over the water" width="660" />
+
+<img src="/img/animation-engine/living-scene/design-gold-face.webp" alt="A face made of thousands of golden dots of light, gathered in the dark over a faint warm glow" width="660" />
 
 ## Add it
 
@@ -164,15 +168,30 @@ two pads look alike; a **Flower colour** other than the default tints the water 
 
 | Option | What it does |
 | --- | --- |
-| **Falling** | As the design sets, **Bubbles** (they rise from the bottom, mostly in a few streams, wobbling as they go; the pointer pushes them aside), **Rain** (thin streaks, and a small splash ring where a drop meets the ground below the surface line), **Snow** (soft flakes that drift), **Petals** or **Autumn leaves** (they turn and flip over as they fall), or Nothing. |
+| **Falling** | As the design sets, **Bubbles** (they rise from the bottom, mostly in a few streams, wobbling as they go; the pointer pushes them aside), **Rain** (thin streaks, and a small splash ring where a drop meets the ground below the surface line), **Snow** (soft flakes that drift), **Petals** or **Autumn leaves** (they turn and flip over as they fall), **Golden dots that gather into a picture** (see below), or Nothing. |
 | **How much** | 0.2 to 3 (1 = the design's amount). Phones show a little over half. |
 | **Size** / **Speed** | 0.4 to 2.5 and 0.2 to 3 (both 1). |
 | **Wind** | -1 to 1 (0.3). Leans the fall, and sets which way the sway leans: below 0 to the left, above 0 to the right. |
 | **Colour** | Of the rain, the petals or the leaves. Empty = their own colours (leaves in mixed autumn colours, pink petals). |
 | **Land on the water** | On a scene with water, petals and leaves land on it with a small ring, float a while (pushed by the ripples) and fade. |
+| **Golden dots: the picture they gather into** | A face, a logo or a shape, best on a see-through or black background. Empty = the face of gold's face. |
+| **Golden dots: how they gather** | **Again and again** (drift, gather, hold, let go: about 14 seconds a round at speed 1) or **Once, then keep the picture**. |
+| **Golden dots: read the picture by** | **Its look** (decided for you), **Its light** (photos and faces: more dots where the picture is bright, so a face keeps its shading) or **Its shape** (logos in any colour: every visible part gets dots). Its look picks Its shape for a mostly dark picture on a see-through background, such as a black logo. |
+| **Golden dots: picture across / down** | Where the middle of the picture sits, in % of the scene (62 and 50). On a narrow scene (a phone) it is centred across. |
+| **Golden dots: picture height** | 20 to 100% of the scene's height (86). A wide picture is kept inside the scene's width. |
 
 What falls is drawn in front of everything else, with nearer pieces larger, faster and brighter. The pointer pushes
 snow, petals and leaves aside as it moves through them.
+
+**Golden dots** (2,400 of them; about 1,400 on a phone; **How much** scales the number) drift as dust in a slow
+swirling current, then gather into the picture, each dot on its own small delay, so the picture fills in rather than
+snapping into place. While it is held, a soft glow of the picture shows under the dots so the face or logo reads at a
+glance. **Colour** sets the dots' colour (gold by default); **Size** and **Speed** change the dots and the pace of
+the whole round. The pointer pushes the dots aside (they spring back into the picture), or with **Follow** it draws
+the drifting dust; a click blows a hole that closes again. They can go over any design: here they gather in pale blue
+over the snowy cabin, once, at 60% of its height.
+
+<img src="/img/animation-engine/living-scene/gold-over-cabin.webp" alt="The snowy cabin at night with a face made of pale blue dots of light gathered in the sky above it" width="660" />
 
 <img src="/img/animation-engine/living-scene/design-rainy-street-phone.webp" alt="The rainy neon street on a phone: the same street in a tall frame, rain falling and small splash rings on the road" width="195" />
 
@@ -189,6 +208,11 @@ snow, petals and leaves aside as it moves through them.
 What flies is drawn in front of the picture and of what swims and floats, under anything falling. With **The creatures**
 (Pointer tab) set to dart away, the pointer splits the flock, startles the butterflies off their flowers and scatters the
 fireflies; set to come, the birds and the fireflies gather towards it. A dropped pebble scares them all off.
+
+**See it live:** [birds at sunset](https://demos.unysonplus.com/animation-engine/living-scene/#ls-sunset),
+[the meadow](https://demos.unysonplus.com/animation-engine/living-scene/#ls-meadow),
+[the lily pond at dusk](https://demos.unysonplus.com/animation-engine/living-scene/#ls-lily) and
+[birds over the green hill](https://demos.unysonplus.com/animation-engine/living-scene/#ls-flying).
 
 ## Pointer
 
@@ -220,6 +244,8 @@ On a phone there is no pointer that hovers, so the scene lives by itself, and a 
   only when the scene has them. A scene further down the page starts only when it comes near the screen.
 - **Lighter on phones.** On Auto quality a phone or a weak device draws at a smaller size and 30 frames a second; the
   moving water hides the difference.
+- **Golden dots are drawn in one go.** Their thousands of dots are drawn on the graphics chip in a single call, so a
+  frame of the face of gold costs about a millisecond on a desktop computer.
 - **It stops when it is off screen** or the tab is hidden, and keeps its drawing size within limits on sharp screens.
   If a device cannot keep up, it draws smaller by itself; if frames still take too long (over 50 ms), it goes back to
   the picture rather than slow the page down.
@@ -243,4 +269,9 @@ On a phone there is no pointer that hovers, so the scene lives by itself, and a 
   butterflies settle below it). Fireflies want a dark picture, with Evening light at Dusk or Night.
 - Wind sway moves everything above the line, so it suits a tree or grass against a plain sky; clouds or buildings
   above the line would sway too.
+- For golden dots, use a picture with nothing behind it: a cut-out face (a photo with its background removed) or a
+  logo on a see-through background. A busy photo makes a busy cloud. Keep the picture simple and large: the dots draw
+  its main shapes and its light, not fine lines or small text.
+- The face of gold shows a still of the face already gathered while the page loads and to visitors who ask for less
+  motion. With your own picture or your own gold picture, the still is your picture as it is.
 - The design pictures are free stock photos (Pixabay licence: free for commercial use, no credit needed).

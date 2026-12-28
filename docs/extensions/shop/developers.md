@@ -305,6 +305,22 @@ template was, and returns the new product and category ids and
 the options it changed (`fw_ext_shop`, `fw_ext_shop_shipping`, `fw_ext_payments`) so Undo can put them back. The Products element's
 `categories` attribute travels as `{{upk:term:fw_product_cat.<slug>}}` tokens.
 
+Since Shop 1.0.12 the part also maps the elements that pick by id, so their picks survive the move: the `products`
+attribute of `shop_product_form`, `product_wall`, `product_arc` and `weigh_scale` (product ids), and the `categories`
+attribute of `shop_products`, `product_wall`, `product_arc`, `weigh_scale` and `menu_book` (category ids). Some of these
+are Shortcodes Library downloads; a site without one simply has nothing to map. An element that picks by SKU needs no
+mapping.
+
+## Product addresses
+
+Products live at `/<product base>/<handle>/`, the shop page at `/<shop base>/` and categories at
+`/<category base>/<slug>/`. The defaults are `product`, `shop` and `product-category`, or `catalog-item`, `catalog` and
+`catalog-category` when WooCommerce is active (so the two never fight over an address); the bases are set in Shop →
+Settings. WordPress serves these addresses only after it rebuilds its rewrite rules, and since Shop 1.0.12 the shop does
+that itself, once, whenever its version or any of the three bases changes (a new install, an update, WooCommerce turned
+on or off) as well as after its settings are saved. It keeps the last state in the `fw_ext_shop_rewrite_sig` option, so
+there is no need to re-save Settings → Permalinks after an update.
+
 ## Hooks
 
 | Action | When |

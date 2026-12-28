@@ -2,7 +2,7 @@
 sidebar_position: 1.5
 title: Roadmap
 slug: /roadmap
-description: "What is planned next for the Animation Engine and the Live Editor around it: the design tools Framer and Webflow have that Unyson+ does not yet, and motion capture in the Site Converter. Shipped work lives in the docs, not here."
+description: "What is planned next for the Animation Engine: the Seat Map, a 3D seating plan people buy tickets from. Shipped work lives in the docs, not here."
 ---
 
 # Roadmap
@@ -408,6 +408,52 @@ a download from the [Shortcodes Library](/page-builder/shortcodes-library#elemen
 *Less motion:* the still photo. *On phones:* fewer creatures and a smaller drawing size; the finger does what the
 pointer does. *Suits:* spas, gardens, hotels, restaurants, travel, nature brands; any site whose opening picture can move.
 
+## Phase 15: Seat Map {#phase-15}
+
+*Added 28 December 2026, asked for by the Unyson+ Library team for a playhouse template.* A seating plan that people
+buy from. The first screen shows the room in 3D: a theatre, a cinema or a hall. Free seats glow, and taken ones are
+dark. Pick a seat and the camera drops into it, so the visitor sees the stage from exactly there before paying. Then
+**Add to cart** puts that seat, for that performance, in the cart. A seat can be sold only once. Under the 3D view
+there is always a plain 2D plan that works on every device, with a keyboard and with a screen reader.
+
+It is built in two halves: the selling (in the Shop) and the showing (the element).
+
+- **15a · Seats in the Shop.** A performance is a Shop product, and each seat is one of its variants, with a stock of
+  one. The Shop already holds stock while a customer pays, so two people cannot buy the same seat. Three things are
+  added:
+  - a **seat generator**: from rows, seats per row, gaps and price bands, it makes the seat variants (A1, A2…) with
+    their prices, so nobody types three hundred of them;
+  - a **fresh "which seats are taken" read** (seats sold, or held while someone pays), which a cached page can ask
+    for;
+  - **Copy to another performance**, so a run of eight evenings takes one click.
+- **15b · The 2D plan (the Seat Map element, first part).** It draws the room's layout from the seats the Shop knows
+  (rows, curves, aisles, price bands in colour, the stage at the top). Taken seats come from the fresh read.
+  - Picking: hover or focus shows the seat's row, number and price. A click picks it, and several can be picked.
+    **Best available** picks the best free seats together for a number of people.
+  - A **performance picker** lists the products of one category (a show's dates). Add to cart sends the picked seats.
+  - Keyboard: the arrow keys move through the seats, and Enter picks one.
+  - This part works without WebGL, and it is the whole element on a slow phone or with less motion.
+- **15c · The room in 3D (second part).** The same layout, built in 3D: the stalls rise row by row (rake) and curve
+  to face the stage, with a balcony and boxes as options.
+  - It has curtains that part, a stage with your own backdrop picture, and seats in their price band's colour, drawn
+    as one batch so hundreds cost no more than one.
+  - **Fly into the seat:** after a pick, the camera moves to that seat's eye height, so the visitor sees the view from
+    there.
+  - It loads behind a progress bar, and the shaders are prepared before the room shows. It runs on the engine's own
+    three.js (the one WebGL Object uses), only when it is in view.
+- **15d · Looks.** **Theatre** (velvet, gilt, a chandelier), **Cinema** (a screen and straight rows),
+  **Hall** (a flat floor and a platform, for talks and concerts). Each look has light and materials made for it.
+  Colours, the seat shape and the backdrop can be changed. Your own room as a 3D model, with its seats named, comes
+  later, if people ask for it.
+- **15e · Docs, a demo page, and the playhouse template** switched onto the element.
+
+*Less motion:* the 2D plan, and no camera flight. *On phones:* the 2D plan first, with the 3D room on a tap. The
+seat view still works, as a still picture from that seat. *Suits:* theatres, cinemas, concert halls, comedy clubs,
+lecture halls, dinner shows; any event sold by the seat.
+
+**Build order:** 15a and 15b together, since the plan is no use without seats to sell, then 15c, then 15d, then 15e.
+The Shop owner reviews 15a before it ships.
+
 ## Order of work
 
 Decided 25 November 2026: **Phase 9 first, then Phase 7, then Phase 8, then Phase 10.** Phase 9 (the scroll core, in
@@ -415,7 +461,7 @@ place of GSAP) shipped in Animation Engine 1.5.34: see [the scroll core](/animat
 motion core for every module) shipped in Animation Engine 1.5.35 and 1.5.36: see [the motion core](/animation-engine/motion-core).
 Phase 12 (added 9 December 2026) started with 12a, the loader-to-header-logo handoff; **Phase 12 is complete** (14 December 2026, with 12j).
 [Phase 14](#phase-14), the Living Scene (added 27 December 2026), came before the rest of Phase 13, since a team was waiting for it.
-**Phases 13 and 14 are complete** (28 December 2026, with Living Scene 1.0.8).
+**Phases 13 and 14 are complete** (28 December 2026, with Living Scene 1.0.8). [Phase 15](#phase-15), the Seat Map, is next.
 
 ## Open ideas
 

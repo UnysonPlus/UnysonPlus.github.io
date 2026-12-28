@@ -44,6 +44,10 @@ The reveal family (Split Reveal, Blur, Mask, Flip 3D, Scale Pop, Slide, Bounce I
 | **Trigger** | Pick **one or more**: **Scroll into view**, **Page load**, **Click**, **Hover**. *Scroll into view* and *Page load* reveal the text once; *Click* and *Hover* replay it on each event |
 | **From / Rise from** | Where pieces rise or slide from: Below, Above, Left or Right (effect-dependent) |
 
+Formatting inside the text stays: italic and bold words, links and line breaks keep their look while they reveal (this
+also goes for Matrix Decode and Split-Flap). Split by **Lines** follows the lines as they wrap on screen, so an italic
+phrase that runs onto the next line is revealed line by line with its styling.
+
 The same multi-choice **Trigger** is on Scramble, Typewriter, Count Up, Split-Flap and Matrix Decode. A few effects take a single trigger instead: **Marker Highlight**, **Strike / Box**, **Outline → Fill**, **Fill Sweep**, **Color Wave** and **Width Sweep** play on **Scroll into view** *or* **Hover**, and **Glitch** plays on **Hover** or **Always**.
 
 Other effects have their own controls — e.g. **Typewriter** (speed, caret, loop), **Scramble** (duration), **Rotating Words** (word list + interval), **Count Up** (duration), **Gradient Flow** (three colors + speed), **Glitch** (trigger + intensity), **Image Mask** (an image the text becomes a window onto), **Spotlight** (a light that follows the pointer across the letters: base colour, **Radius** 60–400 px, **Softness** 0–100 %).

@@ -78,8 +78,10 @@ its first available variant. A product out of stock keeps its button, switched o
   thuds, the needle swings to the new total and overshoots by a few percent before it settles, and the grams and price
   count up.
 - **The heap:** the dishes sit in rows, the widest row at the bottom, each row above a little narrower. The last nine
-  pictures are drawn; when the heap grows taller than its space it shrinks to fit. A product with no picture still adds
-  its weight and price.
+  pictures are drawn. The space above the plate starts small, so the empty scale sits close to what is above it, and
+  grows with the heap; when the scale is beside the buttons, the page scrolls with it, so the scale and the buttons stay
+  where they are while you tap. A heap taller than its full space shrinks to fit. A product with no picture still adds
+  its weight and price, and its button shows just its name, weight and price.
 - **Add the pile to the cart** adds every product on the scale, each with how many of it are there. The cart works out
   the real price (sales, add-on prices and so on): the running total is only the sum of the prices on the buttons. If
   something cannot be added, what did go in comes off the scale and the reason shows under the buttons.

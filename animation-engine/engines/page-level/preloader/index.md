@@ -161,6 +161,19 @@ Pick **Custom (code)** to build your own loader. Three boxes appear:
 
 The code is output as written on the front end, so only administrators should edit it.
 
+## When the preloader ends
+
+As the loader starts to fade, the page gets the event **`upw:preloader-done`** (on `document`) and
+**`window.upwPreloaderEnded`** becomes `true` (Animation Engine 1.6.43 and later). Elements with an entrance wait for it,
+so their first move is not lost behind the loader: [Light Sweep](/animation-engine/light-sweep) starts its sweep then.
+Your own code can do the same:
+
+```js
+function start() { /* your entrance */ }
+if (!document.querySelector('.upw-preloader') || window.upwPreloaderEnded) start();
+else document.addEventListener('upw:preloader-done', start, { once: true });
+```
+
 ## Performance & accessibility
 
 - **Front end only**, and its CSS/JS **load only when enabled**.

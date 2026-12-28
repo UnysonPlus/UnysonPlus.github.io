@@ -24,6 +24,10 @@ stock there.
 
 *Needs Animation Engine 1.6.24 or later and the Shop 1.0.1 or later.*
 
+**See it live:** the [Product Wall demo page](https://demos.unysonplus.com/animation-engine/product-wall/) shows a
+wall of glass vessels, one with a boxed panel, one where a small icon flies to the cart, tiles named on hover, and a
+smaller wall of two columns.
+
 <img src="/img/animation-engine/product-wall/wall.webp" alt="A wall of six motorcycle helmets, three across and two down, each on a lit plinth in front of dark marble, with its name and price under it. A large word, Halvane, sits in the middle of the wall and a small line, Pick a helmet, at the bottom." width="620" />
 
 ## Add it
@@ -39,8 +43,9 @@ Builder palette → **Animation Engine** → **Product Wall**.
    picture of its gallery**.
 
 **The pictures make it.** Take every product the same way: the same background, light, angle and framing. Then the wall
-reads as one set and the flight lands without a jump. A wide picture (16:9) suits the screen up close; leave room on the
-side where the panel goes (on the right, by default).
+reads as one set and the flight lands without a jump. A wide picture (16:9 or wider) suits the screen up close; leave
+room on the side where the panel goes (on the right, by default). The picture grows a little where it must, so it
+always reaches both edges of the screen with no strip beside it.
 
 ## Products
 
@@ -78,7 +83,7 @@ tile, so the two never collide.
 
 | Option | What it does |
 | --- | --- |
-| **Where the product sits** | Across the screen, in % (33). The panel takes the other side. |
+| **Where the product sits** | Across the screen, in % (33). The panel takes the other side: past 50, the product sits right and the panel moves to the left. |
 | **Up or down** | In % from the top (50). |
 | **Zoom** | In % of a picture that just covers the screen (106). |
 | **Zoom on phones** | On phones the picture fills the top of the screen and the panel sits under it (80). |

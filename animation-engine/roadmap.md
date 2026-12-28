@@ -426,6 +426,7 @@ It is built in two halves: the selling (in the Shop) and the showing (the elemen
   - a **fresh "which seats are taken" read** (seats sold, or held while someone pays), which a cached page can ask
     for;
   - **Copy to another performance**, so a run of eight evenings takes one click.
+  *Shipped 28 December 2026 in Shop 1.0.11: see [Seats](/extensions/shop/seats).*
 - **15b · The 2D plan (the Seat Map element, first part).** It draws the room's layout from the seats the Shop knows
   (rows, curves, aisles, price bands in colour, the stage at the top). Taken seats come from the fresh read.
   - Picking: hover or focus shows the seat's row, number and price. A click picks it, and several can be picked.
@@ -433,6 +434,8 @@ It is built in two halves: the selling (in the Shop) and the showing (the elemen
   - A **performance picker** lists the products of one category (a show's dates). Add to cart sends the picked seats.
   - Keyboard: the arrow keys move through the seats, and Enter picks one.
   - This part works without WebGL, and it is the whole element on a slow phone or with less motion.
+  *Built 28 December 2026 as Seat Map 1.0.0, a Library download: see [Seat Map](/animation-engine/seat-map). The rows
+  are drawn straight, as the plan gives them; curved rows come with the 3D room.*
 - **15c · The room in 3D (second part).** The same layout, built in 3D: the stalls rise row by row (rake) and curve
   to face the stage, with a balcony and boxes as options.
   - It has curtains that part, a stage with your own backdrop picture, and seats in their price band's colour, drawn

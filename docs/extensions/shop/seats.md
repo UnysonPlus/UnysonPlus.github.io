@@ -9,8 +9,8 @@ keywords: [wordpress seat booking, reserved seating wordpress, theatre tickets w
 # Seats
 
 A product can sell **seat by seat**: a play, a concert, a screening, a dinner with numbered tables. Each seat
-can be bought once. Visitors pick their seats on a map (the **Seat Map** element, coming next on the
-[Animation Engine roadmap](/animation-engine/roadmap#phase-15)), or from the product's own seat list.
+can be bought once. Visitors pick their seats on a drawn plan of the room with the
+[Seat Map](/animation-engine/seat-map) element, or from the product's own seat list.
 
 **One product is one performance.** "Hamlet, Friday 12 March, 7:30 pm" is a product; Saturday's show is
 another. Put the performances of a show in one category, so a page can list them together.

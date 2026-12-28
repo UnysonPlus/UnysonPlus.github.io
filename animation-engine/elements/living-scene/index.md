@@ -2,7 +2,7 @@
 sidebar_position: 12.995
 title: Living Scene
 slug: /living-scene
-description: A photo that comes alive - a koi pond, autumn leaves, cherry blossom over a lake, a rainy neon street, a snowy cabin, a swaying tree, and under the sea a shoal of fish, a turtle, jellyfish, manta rays and glowing waves at night; and in the air a flock of birds at sunset, butterflies over a meadow and fireflies over a lily pond; and a face of gold made of drifting dots of light.
+description: A photo that comes alive - a koi pond, autumn leaves, cherry blossom over a lake, a rainy neon street, a snowy cabin, a swaying tree, and under the sea a shoal of fish, a turtle, jellyfish, manta rays and glowing waves at night; and in the air a flock of birds at sunset, butterflies over a meadow and fireflies over a lily pond; a face of gold made of drifting dots of light; and any cut-out picture of your own as a creature that swims or flies.
 ---
 
 # Living Scene
@@ -20,7 +20,9 @@ sea, rays of light fan down through the water while a shoal of fish moves as one
 jellyfish pulse and manta rays glide past; and on a night shore, glowing waves roll in. In the air, a flock of birds
 turns over a lake at sunset, butterflies flutter and settle on a meadow that waves in the wind, and fireflies blink over
 a lily pond at dusk. And in the **face of gold**, golden dots drift like dust in the dark, then gather into a face,
-hold it, and let it go again.
+hold it, and let it go again. And any cut-out picture of your own can join in as a creature: a fish, a turtle or a
+toy boat that swims and bends like the koi, or a gull, an eagle or a dragon that flies over the scene, as in the
+**gulls over a beach**.
 
 It is **one engine with many designs**. A scene is made of layers (the picture, its surface, the light, the creatures,
 what floats, what falls, what flies, and what the pointer does), each with its own settings, and a design is a ready-made set of
@@ -32,7 +34,8 @@ It suits spas, gardens, hotels, restaurants, travel and nature brands: any site 
 
 *Needs Animation Engine 1.6.24 or later. The designs below the koi pond need Living Scene 1.0.2 or later; the under-water
 designs and the night shore need Living Scene 1.0.5 or later; the birds, the meadow and the lily pond at dusk need
-Living Scene 1.0.6 or later; the face of gold and the golden dots need Living Scene 1.0.7 or later.*
+Living Scene 1.0.6 or later; the face of gold and the golden dots need Living Scene 1.0.7 or later; your own creature and the gulls need
+Living Scene 1.0.8 or later.*
 
 <img src="/img/animation-engine/living-scene/koi-pond-live.webp" alt="A koi pond seen from above: green and turquoise stones under rippled water, five koi in orange, white and gold, and lily pads with pink flowers round the edges" width="660" />
 
@@ -55,6 +58,7 @@ Living Scene 1.0.6 or later; the face of gold and the golden dots need Living Sc
 | **Meadow with butterflies** | An alpine meadow of yellow and blue flowers under snowy mountains. The field waves in the wind, more in the foreground; butterflies flutter in short hops and now and then settle on the flowers, opening and closing their wings. |
 | **Lily pond at dusk, from above, with fireflies** | The koi pond in the evening: darker water, koi and lily pads in the evening light, and fireflies drifting over it, each blinking on its own rhythm and lighting the water a little. |
 | **A face of gold** | A dark backdrop where golden dots drift like dust, then gather into a face (a classical plaster head), its shading drawn by where the dots crowd, hold it a few seconds while it breathes and twinkles, and let go with a soft puff. The pointer parts the dots and they close again; a click blows a hole in the face. |
+| **Gulls over a beach, from above** | A beach seen from a drone: sand above, turquoise sea below the shore. Three gulls (a cut-out photo, the "your own creature" flyer) wheel over it, beating their wings and gliding, banking into their turns, with their shadows on the sand and the water. The sea ripples below the shore. |
 
 <img src="/img/animation-engine/living-scene/design-blossom-lake.webp" alt="Cherry blossom branches over a still lake at dusk, mirrored in the water below the shore line, with pink petals falling" width="660" />
 
@@ -81,6 +85,8 @@ Living Scene 1.0.6 or later; the face of gold and the golden dots need Living Sc
 <img src="/img/animation-engine/living-scene/design-meadow.webp" alt="A green meadow full of yellow and blue wildflowers sloping up to pine woods and snowy mountains, with colourful butterflies over it" width="660" />
 
 <img src="/img/animation-engine/living-scene/design-lily-dusk.webp" alt="A dark pond seen from above at dusk with koi, lily pads with pink water lilies, and small yellow-green fireflies glowing over the water" width="660" />
+
+<img src="/img/animation-engine/living-scene/design-gull-beach.webp" alt="A beach seen from above, sand at the top and turquoise sea below, with three gulls flying over the shore and their shadows on the sand" width="660" />
 
 <img src="/img/animation-engine/living-scene/design-gold-face.webp" alt="A face made of thousands of golden dots of light, gathered in the dark over a faint warm glow" width="660" />
 
@@ -136,11 +142,12 @@ above a lake's shore line. On a lake they spread as flat ovals, as they look fro
 
 | Option | What it does |
 | --- | --- |
-| **Creatures** | As the design sets, Koi, **A shoal of small fish**, **Sea turtles** (seen from above), **Jellyfish**, **Manta rays**, or None. |
+| **Creatures** | As the design sets, Koi, **A shoal of small fish**, **Sea turtles** (seen from above), **Jellyfish**, **Manta rays**, **Your own creature** (your picture, below: it swims like the koi and bends along its body), or None. |
 | **How many** | 1 to 12 (5). For koi, the number of fish. For the sea creatures, 5 is their usual number (about 70 fish in a shoal, 2 turtles, 7 jellyfish, 2 manta rays) and 10 is twice as many. Phones show about half as many koi, shoal fish and jellyfish; turtles and manta rays keep their number. |
 | **Size** / **Speed** | 0.4 to 2.5 and 0.2 to 3 (both 1). |
 | **Koi colours** | Mixed (orange, white, black, gold), Red and white, Gold, or White and black. |
-| **Your own fish picture** | Optional: one fish seen from straight above, head pointing right, on a transparent background (PNG or WebP). Every fish then uses it. Empty = the koi pictures for the colours above. |
+| **Your own creature picture** | One creature seen from straight above (a fish, a turtle, a newt, a toy boat), cut out on a transparent background (PNG or WebP). **Your own creature** wears it, and so does **Koi** when it is set (every fish then wears it). Empty = the koi pictures. |
+| **Its head points** | **Find it for me** (default), Right, Left, Up or Down: which way the head points in your picture. Find it for me lays the creature's long side along its body and takes the fuller end as its head (right for most fish); set it by hand if it swims backwards. A koi picture on a page saved before 1.0.8 is read as head-right, as before. |
 | **Colour** | For the sea creatures: the shoal's backs, the turtles' shells, the jellyfish, the manta rays. Empty = their own colours. |
 | **Depth** | How deep they swim: deeper = paler, and further from their shadow on the floor. |
 | **Shadow strength** | How dark their shadows are. |
@@ -191,6 +198,9 @@ the whole round. The pointer pushes the dots aside (they spring back into the pi
 the drifting dust; a click blows a hole that closes again. They can go over any design: here they gather in pale blue
 over the snowy cabin, once, at 60% of its height.
 
+**See it live:** [the face of gold](https://demos.unysonplus.com/animation-engine/living-scene/#ls-gold) and
+[golden dots over the snowy cabin](https://demos.unysonplus.com/animation-engine/living-scene/#ls-gold-cabin).
+
 <img src="/img/animation-engine/living-scene/gold-over-cabin.webp" alt="The snowy cabin at night with a face made of pale blue dots of light gathered in the sky above it" width="660" />
 
 <img src="/img/animation-engine/living-scene/design-rainy-street-phone.webp" alt="The rainy neon street on a phone: the same street in a tall frame, rain falling and small splash rings on the road" width="195" />
@@ -199,15 +209,22 @@ over the snowy cabin, once, at 60% of its height.
 
 | Option | What it does |
 | --- | --- |
-| **Flying** | As the design sets, **A flock of birds** (dark shapes that fly as one above the surface line, beating their wings and gliding), **Butterflies** (they flutter in short hops, drift with the wind and now and then settle on the field below the line), **Fireflies** (small lights that drift and blink, each on its own rhythm, lighting the ground a little), or Nothing. |
+| **Flying** | As the design sets, **A flock of birds** (dark shapes that fly as one above the surface line, beating their wings and gliding), **Butterflies** (they flutter in short hops, drift with the wind and now and then settle on the field below the line), **Fireflies** (small lights that drift and blink, each on its own rhythm, lighting the ground a little), **Your own creature** (your picture, below), or Nothing. |
 | **Evening light** | As the design sets, **Day**, **Dusk** or **Night**: darkens what swims and floats (koi, pads), so they match a picture taken in the evening, while what flies keeps its own light. Use it with a dark picture. |
 | **How many** | 1 to 12 (5 = about 46 birds, 7 butterflies or 34 fireflies). Phones show about 60% as many birds and fireflies. |
 | **Size** / **Speed** | 0.4 to 2.5 and 0.2 to 3 (both 1). |
 | **Colour** | Of the birds, the butterflies' wings (one colour for all) or the fireflies' light. Empty = their own: dark birds, butterflies in orange, blue, yellow, white and pink, yellow-green lights. |
+| **Your own flying creature picture** | One creature seen from straight above or below with its wings spread (a gull, an eagle, a dragon, a kite), cut out on a transparent background. Empty = a gull. **How many** 5 = three of them (12 = seven). |
+| **Its head points** | Up (default: most birds are photographed head up), Right, Left, Down, or Find it for me. |
 
 What flies is drawn in front of the picture and of what swims and floats, under anything falling. With **The creatures**
 (Pointer tab) set to dart away, the pointer splits the flock, startles the butterflies off their flowers and scatters the
 fireflies; set to come, the birds and the fireflies gather towards it. A dropped pebble scares them all off.
+
+Your own flying creature flies over the whole scene, turned to where it is going: it beats its wings for a while
+(the picture folds across its body and springs back), then glides, and banks into its turns (the inner wing shortens).
+Its shadow falls on the ground or the water below it. Dart away turns it away from the pointer; Come draws it in.
+A swimming creature bends along its body instead, like the koi.
 
 **See it live:** [birds at sunset](https://demos.unysonplus.com/animation-engine/living-scene/#ls-sunset),
 [the meadow](https://demos.unysonplus.com/animation-engine/living-scene/#ls-meadow),
@@ -274,4 +291,7 @@ On a phone there is no pointer that hovers, so the scene lives by itself, and a 
   its main shapes and its light, not fine lines or small text.
 - The face of gold shows a still of the face already gathered while the page loads and to visitors who ask for less
   motion. With your own picture or your own gold picture, the still is your picture as it is.
+- For your own creature, cut the creature out of its photo first (a transparent PNG or WebP with nothing around it),
+  and use a photo taken from straight above or below: one taken from the side looks wrong once it turns. A flyer's
+  shadow sits as if the sun were high to the upper left.
 - The design pictures are free stock photos (Pixabay licence: free for commercial use, no credit needed).

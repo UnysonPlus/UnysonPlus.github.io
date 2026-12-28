@@ -401,6 +401,9 @@ a download from the [Shortcodes Library](/page-builder/shortcodes-library#elemen
   *Built: Living Scene 1.0.7 (golden dots that drift, gather into any picture (read by its light, or by its shape for a
   logo), hold it and let go, or gather once and stay; the pointer parts them; the design A face of gold).*
 - **14f · Your own creature.** Any cut-out picture as a creature that bends along its body as it swims or flies.
+  *Built: Living Scene 1.0.8 (Your own creature in the Creatures list: any cut-out picture swims and bends like the
+  koi, its head found for you; and in the Flying list: a cut-out seen from above flies over the scene, beats its wings
+  and glides, banks into its turns and casts a shadow; the design Gulls over a beach). This completes phase 14.*
 
 *Less motion:* the still photo. *On phones:* fewer creatures and a smaller drawing size; the finger does what the
 pointer does. *Suits:* spas, gardens, hotels, restaurants, travel, nature brands; any site whose opening picture can move.

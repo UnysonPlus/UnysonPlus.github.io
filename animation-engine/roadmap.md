@@ -444,6 +444,9 @@ It is built in two halves: the selling (in the Shop) and the showing (the elemen
     there.
   - It loads behind a progress bar, and the shaders are prepared before the room shows. It runs on the engine's own
     three.js (the one WebGL Object uses), only when it is in view.
+  *Built 28 December 2026 in Seat Map 1.0.1: see [The room in 3D](/animation-engine/seat-map#the-room-in-3d). It uses
+  its own lean three.js r186 bundle (loaded only when the room is near the screen). Boxes and a chandelier come with
+  the looks (15d).*
 - **15d · Looks.** **Theatre** (velvet, gilt, a chandelier), **Cinema** (a screen and straight rows),
   **Hall** (a flat floor and a platform, for talks and concerts). Each look has light and materials made for it.
   Colours, the seat shape and the backdrop can be changed. Your own room as a 3D model, with its seats named, comes

@@ -2,7 +2,7 @@
 sidebar_position: 12.9995
 title: Seat Map
 slug: /seat-map
-description: A seating plan to book seats on. Visitors pick their seats on a drawn plan of the room, see the price of each band, let it find the best seats together, and add them to the cart. What is taken updates as people book.
+description: A seating plan to book seats on, with the room in 3D above it. Visitors pick their seats on the plan or in the room, see the stage from their seat, see the price of each band, let it find the best seats together, and add them to the cart. What is taken updates as people book.
 ---
 
 # Seat Map
@@ -12,7 +12,10 @@ Open **Library** above your page, then **Shortcodes**, and click **Download** on
 group. See [Elements you can download](/page-builder/shortcodes-library#elements-you-can-download).
 :::
 
-A booking page for a theatre, a cinema, a concert hall, a lecture room or a dinner show. The element draws the room from
+A booking page for a theatre, a cinema, a concert hall, a lecture room or a dinner show. Above the plan, the room opens
+in 3D: the stage with its curtains parting, the stalls rising row by row and any balcony above them, every seat in its
+price colour. A click on a seat picks it and flies the camera to that seat, so the visitor sees the stage from exactly
+there before buying. Under the room, the element draws the room from
 a performance's seating plan: the stage at the top, then each section (Stalls, Circle) with its rows, aisles and seats,
 coloured by price band. A visitor clicks or taps seats to pick them, sees the seats and the total under the plan, and
 adds them to the cart in one go. Seats already sold are grey and cannot be picked, and the plan checks every few
@@ -22,9 +25,57 @@ The seats are made in the [Shop](/extensions/shop): a performance is a Shop prod
 seat is one item in stock. Write the plan there first; see [Seats](/extensions/shop/seats). The element only shows it
 and books it, so a change to the plan, a price or a sale shows up here at once.
 
-*Needs Animation Engine 1.6.24 or later and the Shop 1.0.11 or later.*
+*Needs Animation Engine 1.6.24 or later and the Shop 1.0.11 or later. The 3D room came in Seat Map 1.0.1.*
 
 <img src="/img/animation-engine/seat-map/plan.webp" alt="A seating plan for Hamlet with a date picker, Fri 12 March 7.30pm chosen. A price key shows Premium $65, Standard $45 and Circle $30. Under a curved stage, the Stalls have rows A to L split by an aisle: three red Premium rows with a wheelchair space and a companion seat, then blue Standard rows, with four seats in row G ticked. Two seats in row A are greyed out. A tooltip reads Stalls C3, Premium, $65.00, Wheelchair space, Free. Under the Stalls, five grey Circle rows. At the bottom: Find me 4 seats together, Best seats; Standing $15.00 with a counter; 4 seats: Stalls G7 to G10, Total $180.00; Clear and Add to cart." width="1280" />
+
+## The room in 3D
+
+<img src="/img/animation-engine/seat-map/room.webp" alt="The theatre in 3D, seen from high at the back: a gilt arch with red curtains drawn to the sides and a softly lit backdrop at the top, then the stalls fanning round the stage in curved rows, red Premium rows at the front, blue Standard rows behind, and a grey Circle balcony with a gilt rail above the back of the stalls." width="1240" />
+
+The room is built from the same Seating plan as the 2D plan, so nothing extra has to be made:
+
+- **The stalls** (the plan's first section) rise a little with each row and curve to face the stage.
+- **Every further section** (a Circle, an Upper circle) becomes a balcony above the back of the stalls, steeper, with a
+  gilt rail along its front.
+- **Seats** are chairs in their band's colour, glowing faintly while they are free. Taken seats are dark, house seats
+  darker, a picked seat is the picked colour and glows, and a seat already in the cart is the picked colour, faded. A
+  wheelchair space is a low platform rather than a chair.
+- **The stage** has a gilt arch, red curtains that part once the room has loaded, and a backdrop: your own picture, or a
+  lit evening sky.
+
+Pointing at a seat shows the same words as the plan's tooltip. Dragging looks around a little; the stage stays the
+centre of the room. A click on a seat picks it on the plan (the limit, the total and the cart all work as on the plan)
+and flies to it:
+
+<img src="/img/animation-engine/seat-map/seat-view.webp" alt="The view from seat Stalls F7: the stage straight ahead, framed by the gilt arch and the parted red curtains, with the backs of the seats in front at the bottom. A line at the bottom reads The view from Stalls F7, and a Back to the room button sits on the right." width="1240" />
+
+**Back to the room** flies back up. Picking a seat on the plan, or with **Best seats**, flies to it too (to the first of
+the seats found), unless **Fly to a seat when it is picked** is off.
+
+| Option (3D room tab) | What it does |
+| --- | --- |
+| **Show the room in 3D** | On by default. Off: the element is the plan alone, as in 1.0.0. |
+| **On phones** | **A button opens the room** (the default: the plan shows first, and a tap on **See the room in 3D** loads it), **Show the room, like on a computer**, or **No room**. |
+| **Height** | In % of the screen's height (62; at least 380 px). |
+| **Curve of the rows** | 0 = straight rows, like a cinema; 100 = tightly curved round the stage (60). |
+| **Backdrop** | A picture on the stage, such as the show's artwork. It covers the opening without stretching; 16:9 suits it. |
+| **Curtains** | Red curtains that part after loading. Off: an open stage. |
+| **Fly to a seat when it is picked** | On by default. Off: picking only changes the seat's colour. |
+| **Walls**, **Curtains and pelmet**, **Gilt trim** | The room's colours: dark plum, theatre red and gold by default. |
+
+The 3D room is loaded only when it comes near the screen (on phones, only when asked for): about 590 KB of three.js
+plus 17 KB for the room, with a progress bar while it loads. Every shader is prepared before the room shows, so the
+first frame does not stutter, and the room draws only while something moves.
+
+**Where the room is left out:** on a device without WebGL the room hides itself and the plan carries on; with less
+motion, the curtains are already open and the camera cuts to a seat instead of flying; in the page builder and the
+Live Editor only the plan shows. The canvas is a picture with a label for screen readers, and the plan below remains
+the way to book with a keyboard or a screen reader.
+
+<img src="/img/animation-engine/seat-map/room-phone.webp" alt="The room on a phone after tapping See the room in 3D: seen from above, the stage at the top, then curved red and blue rows and the grey balcony rows, all filling the tall frame." width="326" />
+
+*On a phone the room is seen from above, so every seat is in reach of a finger.*
 
 ## Add it
 

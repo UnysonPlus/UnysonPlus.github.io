@@ -2,7 +2,7 @@
 sidebar_position: 12.995
 title: Living Scene
 slug: /living-scene
-description: A photo that comes alive - a koi pond, autumn leaves, cherry blossom over a lake, a rainy neon street, a snowy cabin, a swaying tree, and under the sea a shoal of fish, a turtle, jellyfish, manta rays and glowing waves at night.
+description: A photo that comes alive - a koi pond, autumn leaves, cherry blossom over a lake, a rainy neon street, a snowy cabin, a swaying tree, and under the sea a shoal of fish, a turtle, jellyfish, manta rays and glowing waves at night; and in the air a flock of birds at sunset, butterflies over a meadow and fireflies over a lily pond.
 ---
 
 # Living Scene
@@ -17,10 +17,12 @@ surface, lines of light move across the stones, koi swim with bending bodies and
 surface, and the pointer leaves ripples that push the pads and send the fish darting away. Other designs bring rain,
 snow, falling petals and leaves, a lake that mirrors the picture above it, and a tree that sways in the wind. Under the
 sea, rays of light fan down through the water while a shoal of fish moves as one, turtles row across the shallows,
-jellyfish pulse and manta rays glide past; and on a night shore, glowing waves roll in.
+jellyfish pulse and manta rays glide past; and on a night shore, glowing waves roll in. In the air, a flock of birds
+turns over a lake at sunset, butterflies flutter and settle on a meadow that waves in the wind, and fireflies blink over
+a lily pond at dusk.
 
 It is **one engine with many designs**. A scene is made of layers (the picture, its surface, the light, the creatures,
-what floats, what falls, and what the pointer does), each with its own settings, and a design is a ready-made set of
+what floats, what falls, what flies, and what the pointer does), each with its own settings, and a design is a ready-made set of
 them. More designs are planned: see the [roadmap](/animation-engine/roadmap#phase-14).
 
 It suits spas, gardens, hotels, restaurants, travel and nature brands: any site whose opening picture could move.
@@ -28,7 +30,8 @@ It suits spas, gardens, hotels, restaurants, travel and nature brands: any site 
 **See it live:** the [Living Scene demo](https://demos.unysonplus.com/animation-engine/living-scene/) shows every design.
 
 *Needs Animation Engine 1.6.24 or later. The designs below the koi pond need Living Scene 1.0.2 or later; the under-water
-designs and the night shore need Living Scene 1.0.5 or later.*
+designs and the night shore need Living Scene 1.0.5 or later; the birds, the meadow and the lily pond at dusk need
+Living Scene 1.0.6 or later.*
 
 <img src="/img/animation-engine/living-scene/koi-pond-live.webp" alt="A koi pond seen from above: green and turquoise stones under rippled water, five koi in orange, white and gold, and lily pads with pink flowers round the edges" width="660" />
 
@@ -47,6 +50,9 @@ designs and the night shore need Living Scene 1.0.5 or later.*
 | **Under water: jellyfish** | Deep blue water with light from above. See-through jellyfish pulse upwards and sink slowly, their tentacles trailing every move. |
 | **Under water: manta rays** | Open teal water with rays of light. Manta rays glide across with slow beats of their wings and come back from the other side; bubbles rise. |
 | **Night shore with glowing waves** | A beach under the stars. Crests of blue light roll in to the shore and wash along it, and the pointer leaves glowing rings on the water. |
+| **Birds over a lake at sunset** | An orange sky over a lake. A flock of about forty-five birds turns and wheels above the water as one, beating their wings and gliding; the pointer splits the flock. The lake ripples below the shore. |
+| **Meadow with butterflies** | An alpine meadow of yellow and blue flowers under snowy mountains. The field waves in the wind, more in the foreground; butterflies flutter in short hops and now and then settle on the flowers, opening and closing their wings. |
+| **Lily pond at dusk, from above, with fireflies** | The koi pond in the evening: darker water, koi and lily pads in the evening light, and fireflies drifting over it, each blinking on its own rhythm and lighting the water a little. |
 
 <img src="/img/animation-engine/living-scene/design-blossom-lake.webp" alt="Cherry blossom branches over a still lake at dusk, mirrored in the water below the shore line, with pink petals falling" width="660" />
 
@@ -67,6 +73,12 @@ designs and the night shore need Living Scene 1.0.5 or later.*
 <img src="/img/animation-engine/living-scene/design-sea-manta.webp" alt="Open teal water under the surface with rays of light and bubbles, a manta ray gliding with its wings raised" width="660" />
 
 <img src="/img/animation-engine/living-scene/design-night-shore.webp" alt="A beach at night under a starry sky, the waves lit with glowing blue crests along the shore" width="660" />
+
+<img src="/img/animation-engine/living-scene/design-sunset-birds.webp" alt="An orange and red sunset sky over a calm lake with a dark wooded island, a flock of birds flying across the sky" width="660" />
+
+<img src="/img/animation-engine/living-scene/design-meadow.webp" alt="A green meadow full of yellow and blue wildflowers sloping up to pine woods and snowy mountains, with colourful butterflies over it" width="660" />
+
+<img src="/img/animation-engine/living-scene/design-lily-dusk.webp" alt="A dark pond seen from above at dusk with koi, lily pads with pink water lilies, and small yellow-green fireflies glowing over the water" width="660" />
 
 ## Add it
 
@@ -98,7 +110,7 @@ override it.
 
 | Option | What it does |
 | --- | --- |
-| **Surface** | **Water**: slow waves bend the picture, as if seen through the surface. **Under water**: the whole picture sways slowly, as if seen through the sea (no ripples). **Reflection (a lake)**: below the line, the picture above it is mirrored as a rippling lake, darker and with the lake bed showing nearer. **Heat shimmer**: the air wavers, most near the bottom. **Wind sway**: what grows above the line (a tree, tall grass) bends in the wind, more the higher it is, with a flutter of leaves. **None**. |
+| **Surface** | **Water**: slow waves bend the picture, as if seen through the surface. **Under water**: the whole picture sways slowly, as if seen through the sea (no ripples). **Reflection (a lake)**: below the line, the picture above it is mirrored as a rippling lake, darker and with the lake bed showing nearer. **Heat shimmer**: the air wavers, most near the bottom. **Wind sway**: what grows above the line (a tree, tall grass) bends in the wind, more the higher it is, with a flutter of leaves. **Field in the wind**: what grows below the line (grass, flowers) waves in the wind, more the nearer it is (towards the bottom), while the sky and the hills above the line stay still. **None**. |
 | **Surface line (% down the picture)** | Where the water, the lake or the ground begins, as a share of the picture's height from the top. It belongs to the picture, so it stays on the shore when a phone crops it. 0 = the whole picture. Empty = the design's line. |
 | **Number of waves** | 4 to 30 (18). More waves = a busier, smaller ripple. |
 | **Wave speed** | 0.1 to 3 (1). |
@@ -164,6 +176,20 @@ snow, petals and leaves aside as it moves through them.
 
 <img src="/img/animation-engine/living-scene/design-rainy-street-phone.webp" alt="The rainy neon street on a phone: the same street in a tall frame, rain falling and small splash rings on the road" width="195" />
 
+## Flying
+
+| Option | What it does |
+| --- | --- |
+| **Flying** | As the design sets, **A flock of birds** (dark shapes that fly as one above the surface line, beating their wings and gliding), **Butterflies** (they flutter in short hops, drift with the wind and now and then settle on the field below the line), **Fireflies** (small lights that drift and blink, each on its own rhythm, lighting the ground a little), or Nothing. |
+| **Evening light** | As the design sets, **Day**, **Dusk** or **Night**: darkens what swims and floats (koi, pads), so they match a picture taken in the evening, while what flies keeps its own light. Use it with a dark picture. |
+| **How many** | 1 to 12 (5 = about 46 birds, 7 butterflies or 34 fireflies). Phones show about 60% as many birds and fireflies. |
+| **Size** / **Speed** | 0.4 to 2.5 and 0.2 to 3 (both 1). |
+| **Colour** | Of the birds, the butterflies' wings (one colour for all) or the fireflies' light. Empty = their own: dark birds, butterflies in orange, blue, yellow, white and pink, yellow-green lights. |
+
+What flies is drawn in front of the picture and of what swims and floats, under anything falling. With **The creatures**
+(Pointer tab) set to dart away, the pointer splits the flock, startles the butterflies off their flowers and scatters the
+fireflies; set to come, the birds and the fireflies gather towards it. A dropped pebble scares them all off.
+
 ## Pointer
 
 | Option | What it does |
@@ -212,6 +238,9 @@ On a phone there is no pointer that hovers, so the scene lives by itself, and a 
 - For the shoal, the jellyfish and the manta rays, use a photo taken under water, looking across (with the Under water
   surface). For turtles, a sea floor seen from straight above (with the Water surface). For glowing waves, a night
   sea seen from the beach: set the Surface line on the horizon and the Shore line where the waves reach the sand.
+- For birds, use a sky with water or land below a clear horizon, and set the Surface line on it: the birds keep above
+  it. For butterflies, a field seen from its own height with the Field surface, its line where the field begins (the
+  butterflies settle below it). Fireflies want a dark picture, with Evening light at Dusk or Night.
 - Wind sway moves everything above the line, so it suits a tree or grass against a plain sky; clouds or buildings
   above the line would sway too.
 - The design pictures are free stock photos (Pixabay licence: free for commercial use, no credit needed).

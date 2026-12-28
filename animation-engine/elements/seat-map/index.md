@@ -25,7 +25,7 @@ The seats are made in the [Shop](/extensions/shop): a performance is a Shop prod
 seat is one item in stock. Write the plan there first; see [Seats](/extensions/shop/seats). The element only shows it
 and books it, so a change to the plan, a price or a sale shows up here at once.
 
-*Needs Animation Engine 1.6.24 or later and the Shop 1.0.11 or later. The 3D room came in Seat Map 1.0.1.*
+*Needs Animation Engine 1.6.24 or later and the Shop 1.0.11 or later. The 3D room came in Seat Map 1.0.1, its three looks in 1.0.2.*
 
 <img src="/img/animation-engine/seat-map/plan.webp" alt="A seating plan for Hamlet with a date picker, Fri 12 March 7.30pm chosen. A price key shows Premium $65, Standard $45 and Circle $30. Under a curved stage, the Stalls have rows A to L split by an aisle: three red Premium rows with a wheelchair space and a companion seat, then blue Standard rows, with four seats in row G ticked. Two seats in row A are greyed out. A tooltip reads Stalls C3, Premium, $65.00, Wheelchair space, Free. Under the Stalls, five grey Circle rows. At the bottom: Find me 4 seats together, Best seats; Standing $15.00 with a counter; 4 seats: Stalls G7 to G10, Total $180.00; Clear and Add to cart." width="1280" />
 
@@ -53,19 +53,45 @@ and flies to it:
 **Back to the room** flies back up. Picking a seat on the plan, or with **Best seats**, flies to it too (to the first of
 the seats found), unless **Fly to a seat when it is picked** is off.
 
+### Three looks
+
+<img src="/img/animation-engine/seat-map/looks.webp" alt="Four views of the same seating plan from above. Top left, the theatre: a gilt arch with red curtains, curved stalls, a balcony with a gilt rail and boxes on both side walls. Top right, the cinema: a big screen showing a dusk sky on a dark wall, steep straight rows and small blue step lights at the row ends. Bottom left, the hall: pale walls, a wooden floor, a low platform with a lectern and a screen on the wall, flat straight rows of chairs and a gallery at the back. Bottom right, the theatre with velvet seats: every free seat deep red with a warm gold light, sold seats dark." width="1248" />
+
+**Look** sets the room around the same seats:
+
+- **Theatre** (the default): a proscenium with gilt, curtains that part, a painted backdrop, a **chandelier** over the
+  stalls and **side boxes** on the walls by the stage. The boxes are part of the room, not seats to sell. The
+  chandelier hangs where it shows from the seats, so it is hidden in the overview, where it would sit over the stage.
+- **Cinema**: a big screen on a dark front wall (your **Backdrop** picture plays on it), side drapes, steep straight
+  rows of deep armchairs, and a small light at each end of every row.
+- **Hall**: pale walls, a wooden floor, a low platform with a lectern, a screen or banner on the wall (the
+  **Backdrop**), flat straight rows of stacking chairs and pendant lights. Further sections become a gallery.
+
+**Seats** colours the chairs: **in their price colours**, like the plan (the default), or **all in the seat colour,
+free seats lit in gold**: deep red velvet everywhere, a warm gold light on every seat still free, sold seats dark.
+The plan below keeps the price colours either way.
+
+**Light**: **Lit** (the default) has lamps, a stage light and soft reflections. **Flat** lights everything evenly
+with plain, matte colours, like a painted model, and is lighter work on slow devices.
+
 | Option (3D room tab) | What it does |
 | --- | --- |
 | **Show the room in 3D** | On by default. Off: the element is the plan alone, as in 1.0.0. |
+| **Look** | **Theatre**, **Cinema** or **Hall** (see above). |
+| **Seats** | **In their price colours** or **All in the seat colour, free seats lit in gold**. |
+| **Light** | **Lit** or **Flat**. |
+| **Chandelier**, **Side boxes** | Theatre look. On by default. |
 | **On phones** | **A button opens the room** (the default: the plan shows first, and a tap on **See the room in 3D** loads it), **Show the room, like on a computer**, or **No room**. |
 | **Height** | In % of the screen's height (62; at least 380 px). |
-| **Curve of the rows** | 0 = straight rows, like a cinema; 100 = tightly curved round the stage (60). |
+| **Curve of the rows** | 0 = straight rows; 100 = tightly curved round the stage (60). The cinema and hall keep straight rows. |
 | **Backdrop** | A picture on the stage, such as the show's artwork. It covers the opening without stretching; 16:9 suits it. |
-| **Curtains** | Red curtains that part after loading. Off: an open stage. |
+| **Curtains** | Theatre: curtains that part after loading (off: an open stage). Cinema: the drapes beside the screen. |
 | **Fly to a seat when it is picked** | On by default. Off: picking only changes the seat's colour. |
-| **Walls**, **Curtains and pelmet**, **Gilt trim** | The room's colours: dark plum, theatre red and gold by default. |
+| **Walls**, **Curtains and pelmet**, **Gilt trim** | The room's colours. Empty = the look's own (theatre: dark plum, red and gold; cinema: near black, wine and steel; hall: warm white, slate and brass). |
+| **Seat colour**, **Free seat light** | For velvet seats: deep red and gold by default. |
 
 The 3D room is loaded only when it comes near the screen (on phones, only when asked for): about 590 KB of three.js
-plus 17 KB for the room, with a progress bar while it loads. Every shader is prepared before the room shows, so the
+plus 26 KB for the room, with a progress bar while it loads. Every shader is prepared before the room shows, so the
 first frame does not stutter, and the room draws only while something moves.
 
 **Where the room is left out:** on a device without WebGL the room hides itself and the plan carries on; with less

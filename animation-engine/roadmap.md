@@ -451,6 +451,8 @@ It is built in two halves: the selling (in the Shop) and the showing (the elemen
   **Hall** (a flat floor and a platform, for talks and concerts). Each look has light and materials made for it.
   Colours, the seat shape and the backdrop can be changed. Your own room as a 3D model, with its seats named, comes
   later, if people ask for it.
+  *Built 29 December 2026 in Seat Map 1.0.2: see [Three looks](/animation-engine/seat-map#three-looks). Velvet seats
+  with gold for free ones and a flat, painted light are options; the side boxes are scenery, not seats to sell.*
 - **15e · Docs, a demo page, and the playhouse template** switched onto the element.
 
 *Less motion:* the 2D plan, and no camera flight. *On phones:* the 2D plan first, with the 3D room on a tap. The

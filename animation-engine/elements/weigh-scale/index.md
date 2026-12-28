@@ -107,7 +107,9 @@ light section.
 
 - **Screen readers:** each button is read as "Add Double Heft, 412 g, £11.50", and each change is announced ("Fries
   is on the scale. 592 grams, £15.30 so far."). The moving numbers are hidden from screen readers so they do not chatter.
-- **On phones** (760 px and narrower) the scale sits under the buttons, about 280 px wide.
+- **Layout:** when the element is 820 px wide or more, the buttons sit beside the scale, level with its body, so the
+  needle stays in view while tapping. Narrower (a phone, or a narrow column) the scale sits under the buttons. On phones
+  (760 px and narrower) the scale is about 280 px wide.
 - **Less motion:** nothing falls or thuds; the needle and the numbers jump straight to the new weight.
 - **The static preview** of a template (a copy with no WordPress behind it) adds to its preview basket like the
   Shop's own buttons.

@@ -454,6 +454,9 @@ It is built in two halves: the selling (in the Shop) and the showing (the elemen
   *Built 29 December 2026 in Seat Map 1.0.2: see [Three looks](/animation-engine/seat-map#three-looks). Velvet seats
   with gold for free ones and a flat, painted light are options; the side boxes are scenery, not seats to sell.*
 - **15e · Docs, a demo page, and the playhouse template** switched onto the element.
+  *Done 29 December 2026: the [Seat Map docs](/animation-engine/seat-map) cover the plan, the 3D room and the looks;
+  the free playhouse template is built on the element (theatre look, velvet seats, real Shop seats, no page script); the
+  demo page on demos.unysonplus.com is being made.*
 
 *Less motion:* the 2D plan, and no camera flight. *On phones:* the 2D plan first, with the 3D room on a tap. The
 seat view still works, as a still picture from that seat. *Suits:* theatres, cinemas, concert halls, comedy clubs,
@@ -469,7 +472,7 @@ place of GSAP) shipped in Animation Engine 1.5.34: see [the scroll core](/animat
 motion core for every module) shipped in Animation Engine 1.5.35 and 1.5.36: see [the motion core](/animation-engine/motion-core).
 Phase 12 (added 9 December 2026) started with 12a, the loader-to-header-logo handoff; **Phase 12 is complete** (14 December 2026, with 12j).
 [Phase 14](#phase-14), the Living Scene (added 27 December 2026), came before the rest of Phase 13, since a team was waiting for it.
-**Phases 13 and 14 are complete** (28 December 2026, with Living Scene 1.0.8). [Phase 15](#phase-15), the Seat Map, is next.
+**Phases 13 and 14 are complete** (28 December 2026, with Living Scene 1.0.8). **[Phase 15](#phase-15), the Seat Map, is complete** (29 December 2026, with Seat Map 1.0.2). No phase is planned after it yet.
 
 ## Open ideas
 
@@ -483,7 +486,7 @@ product photo in every colour the product comes in by recolouring the photo itse
 crosses out the words of a sentence as the visitor scrolls, until only the headline is left. [Scroll Line](/animation-engine/scroll-line) (1.6.17)
 draws one line down the whole page, through the shapes placed on its way. [Hanging Badge and Passes on a Strap](/animation-engine/hanging-badge) (1.6.17)
 hang a two-sided pass, or a row of small cards, from a printed strap that swings. [Photo Prints](/animation-engine/photo-prints) (1.6.20)
-scatters photos over the page as paper prints that turn over, and can open the page with the first one. [Image Sequence](/animation-engine/image-sequence#play-on-arrival-then-scroll) (1.6.20) can play by itself on arrival and then follow the scroll, and a product you drag to turn can turn with the scroll too. [Scroll Counter](/animation-engine/scroll-counter) (1.6.20) is a number or a clock that counts with a film, a story or the page. [Travelling Picture](/animation-engine/travelling-picture) (1.6.22) keeps one object on screen down the whole page, and [Loose Pieces](/animation-engine/loose-pieces) (1.6.22) burst open with the page and drift around its content. [Sports Court](/animation-engine/sports-court) (a download) shows a padel, tennis, pickleball or five-a-side court from above, then tilts into it and serves a ball that lands as the heading's full stop.
+scatters photos over the page as paper prints that turn over, and can open the page with the first one. [Image Sequence](/animation-engine/image-sequence#play-on-arrival-then-scroll) (1.6.20) can play by itself on arrival and then follow the scroll, and a product you drag to turn can turn with the scroll too. [Scroll Counter](/animation-engine/scroll-counter) (1.6.20) is a number or a clock that counts with a film, a story or the page. [Travelling Picture](/animation-engine/travelling-picture) (1.6.22) keeps one object on screen down the whole page, and [Loose Pieces](/animation-engine/loose-pieces) (1.6.22) burst open with the page and drift around its content. [Sports Court](/animation-engine/sports-court) (a download) shows a padel, tennis, pickleball or five-a-side court from above, then tilts into it and serves a ball that lands as the heading's full stop. [Dot Crowd](/animation-engine/dot-crowd) (a download) lights up a crowd of dots to a percentage, for a rollout, a goal or seats filling. [Book Shelf](/animation-engine/book-shelf) (a download) shows a bookshop's Shop products on a bookcase, and opens each book to its first line on the way to the cart.
 
 ## How a plan gets here
 

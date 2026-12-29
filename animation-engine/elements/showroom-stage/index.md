@@ -25,6 +25,10 @@ short muted clip filmed from the same place, the product turning on its stand, s
 
 *Needs Animation Engine 1.6.24 or later.*
 
+**See it live:** the [Showroom Stage demo page](https://demos.unysonplus.com/animation-engine/showroom-stage/) opens
+with the glass doors over four cars (one with a clip), then shows the plain settle opening, three picks with a lighter
+shade and a lower stage, and how it looks on phones.
+
 ## Add it
 
 Builder palette → **Animation Engine** → **Showroom Stage**. Put it first on the page, in a section with no top or
@@ -100,7 +104,7 @@ phones then load that (in its sizes) instead.
 | **Title**, **Title tag** | H1 (the default: this is usually the page's main heading), H2 or a paragraph. `<em>` starts the second line. |
 | **Title size** | On a wide screen, 32 to 140 px (88 by default). It gets smaller on narrower screens. |
 | **Space above the heading** | Room for a header that sits over the photo, 24 to 260 px. |
-| **Text colour**, **Second line colour** | White and a warm peach by default. |
+| **Text colour**, **Second line colour** | White and a warm peach by default. They hold over a theme's heading, paragraph and link colours (since 1.0.2). |
 | **Shade** | How dark the top and bottom of the photo get, so the words and the picks read. 0 = none. |
 
 ### Opening

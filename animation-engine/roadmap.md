@@ -490,8 +490,13 @@ can be read without the script.
   *Built 29 December 2026 in Shop 1.0.16: see [For developers](/extensions/shop/developers#adding-to-the-cart-from-your-own-element-windowfwshopcart).
   Product Stage 1.0.2 also keeps its garnish off the picks and the words.*
 
-**Next:** fixes in four engine modules found on the demo pages (Backgrounds, Model Viewer, Scrollytelling, Load-up
-Scene). Charts come later.
+- **16f · Fixes found on the demo pages.** Four modules needed a workaround on their demo pages.
+  *Done 29 December 2026: the Backgrounds canvas width, the Model Viewer offset and the Scrollytelling phone backdrop
+  were fixed in Animation Engine 1.6.44. Load-up Scene 1.0.6 keeps a followed section's own padding as room at the top,
+  so its words no longer slide under the site header. The space Scrollytelling's demo menu keeps on the right is the
+  page's choice (it clears the chat button), so it stays.*
+
+**Next:** charts.
 
 ## Order of work
 

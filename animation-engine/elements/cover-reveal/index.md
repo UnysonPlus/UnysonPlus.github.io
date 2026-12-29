@@ -21,6 +21,10 @@ corner, e.g. "Lumen GT *Edition One* · 99 cars".
 
 *Needs Animation Engine 1.6.24 or later.*
 
+**See it live:** the [Cover Reveal demo page](https://demos.unysonplus.com/animation-engine/cover-reveal/) shows the
+cover lifting up, a cover that slides off to the left beside one that fades, and a reveal that fills a column beside a
+taller text.
+
 ## Add it
 
 Builder palette → **Animation Engine** → **Cover Reveal**.
@@ -81,7 +85,7 @@ caption appears a second after the click.
 | --- | --- |
 | **How the cover goes** | See above. |
 | **Shape** | The photo's own shape (the default), 16:9, 3:2, 4:3, square, 4:5, or **Fill the column**: as tall as the column it is in, for a photo beside a block of text. |
-| **Smallest height** | 160 to 800 px (300 by default). |
+| **Smallest height** | 160 to 800 px (300 by default). On screens up to 600 px wide it is not used, so the box keeps its ratio and the whole product shows (since 1.0.1). |
 | **Corners** | 0 to 40 px. |
 | **Background** | Shows only while the photos load. |
 

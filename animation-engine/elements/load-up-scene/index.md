@@ -49,6 +49,11 @@ You don't set the height of the sections: **Its length (screens)** does it. More
 | **The drive** | The truck drives past your towns. The street grows with the list. |
 | **The empty driveway** | The camera rises over the empty driveway, with your words painted on the ground. |
 
+While the scene follows a part, its content stays on screen and the part scrolls under it. Its section's own top and
+bottom padding moves onto that content, so the words keep the same room from the top of the screen (and from the site
+header) as on the page without 3D. Set the room with the section's padding as usual. If the Flexbox inside has its own
+padding, that is used instead. (Load-up Scene 1.0.6)
+
 <img src="/img/animation-engine/load-up-scene/loaded.webp" alt="The trailer loaded to the top with a sofa, boxes, a fridge and tires, beside the words: You pay for the space it takes up, 595 dollars" width="1280" />
 
 <img src="/img/animation-engine/load-up-scene/towns.webp" alt="The truck and its loaded trailer driving down a street of wooden houses, past large solid letters with the names of towns" width="1280" />

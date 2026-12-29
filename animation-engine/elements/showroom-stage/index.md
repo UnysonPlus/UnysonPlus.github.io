@@ -82,6 +82,11 @@ phones then load that (in its sizes) instead.
   photos change at once, the bar does not move on by itself and no clip plays.
 - Without JavaScript the first photo shows, and the picks are plain links that show their photo.
 - The first photo is loaded first and at high priority, as it is the largest thing on the screen; the others wait.
+  Since 1.0.4 they wait for the script: the page asks for no other photo until the stage has opened (a moment after
+  the doors part), or until the visitor points at or tabs to a pick, or until a second before the stage moves on by
+  itself. Before, a phone fetched every photo at once, while the doors were still closed, which slowed the first
+  screen. Visitors without the script still get every photo: a plain copy of each sits in a `<noscript>` tag, so the
+  pick links show them as before.
 
 ## Options
 

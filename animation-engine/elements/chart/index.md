@@ -74,7 +74,8 @@ in up to five steps.
 | Option | What it does |
 | --- | --- |
 | **Height** | Of the drawing, 160 to 600 px (300 by default). A donut is as wide as it is high (and never wider than its column). |
-| **First series**, **Second series**, **Third series** | The site's accent colour, a soft grey-blue and a warm amber by default. A donut gives its slices these three in turn, each round a little lighter. |
+| **First series**, **Second series**, **Third series** | The site's accent colour, a soft grey-blue and a warm amber by default. |
+| **Fourth colour**, **Fifth colour** | Donut only: the fourth and fifth slices, a soft violet and a muted rose by default (since 1.0.1). A donut gives its slices the five colours in turn, each round a little lighter. |
 | **Text colour** | The labels, numbers, key, title and note. Empty = the text colour around it. |
 | **Smooth lines** | Line and area: curves through the points (they never swing past a point or below 0), or straight lines. |
 | **Dots on the line** | A dot on each point. |
@@ -99,7 +100,7 @@ and tap elsewhere to hide it.
 - **Without the script**, in the page builder and in the Live Editor, the finished chart shows.
 - **Less motion:** when the visitor asks for less motion (and the Animation Engine respects it), the finished chart shows
   at once. The tips still work.
-- **Many labels:** with more than eight rows, every second label is hidden on phones so they don't run into each other.
+- **Many labels:** a line or area chart measures its labels and shows only as many as fit side by side: every second, every third and so on, so long labels such as "Q1 2025" never run into each other (since 1.0.1). On bar charts, with more than eight rows every second label is hidden on phones, and a label too long for its bar is cut with "…".
 - **Colours on any theme:** set a **Text colour** and it holds over the theme's heading colours too.
 - For a single number that counts up as you scroll, use [Scroll Counter](/animation-engine/scroll-counter); for a crowd of
   dots lighting up to a percentage, [Dot Crowd](/animation-engine/dot-crowd).

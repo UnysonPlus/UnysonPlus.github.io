@@ -519,8 +519,9 @@ can be read without the script.
   *Built 30 December 2026 as Command Palette 1.0.0: see [Command Palette](/animation-engine/command-palette).*
 - **16k · Release Notes Feed.** A short list of recent releases (version, date and a tag such as New, Improved or
   Fixed), with the newest sliding in at the top so the product looks active. Each entry can link to its changelog.
+  *Built 30 December 2026 as Release Notes Feed 1.0.0: see [Release Notes Feed](/animation-engine/release-notes).*
 
-**Next:** 16k, the Release Notes Feed.
+**Phase 16 is complete** (30 December 2026, with the Release Notes Feed).
 
 ## Order of work
 
@@ -529,7 +530,7 @@ place of GSAP) shipped in Animation Engine 1.5.34: see [the scroll core](/animat
 motion core for every module) shipped in Animation Engine 1.5.35 and 1.5.36: see [the motion core](/animation-engine/motion-core).
 Phase 12 (added 9 December 2026) started with 12a, the loader-to-header-logo handoff; **Phase 12 is complete** (14 December 2026, with 12j).
 [Phase 14](#phase-14), the Living Scene (added 27 December 2026), came before the rest of Phase 13, since a team was waiting for it.
-**Phases 13 and 14 are complete** (28 December 2026, with Living Scene 1.0.8). **[Phase 15](#phase-15), the Seat Map, is complete** (29 December 2026, with Seat Map 1.0.2). [Phase 16](#phase-16), elements for apps and software sites, is under way.
+**Phases 13 and 14 are complete** (28 December 2026, with Living Scene 1.0.8). **[Phase 15](#phase-15), the Seat Map, is complete** (29 December 2026, with Seat Map 1.0.2). **[Phase 16](#phase-16), elements for apps and software sites, is complete** (30 December 2026, with Release Notes Feed 1.0.0).
 
 ## Open ideas
 

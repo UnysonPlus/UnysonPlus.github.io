@@ -20,6 +20,8 @@ open a result with Enter. Each result can link to a page, so it doubles as a "ju
 
 *Needs Animation Engine 1.6.24 or later.*
 
+**See it live:** [the Command Palette demo page](https://demos.unysonplus.com/animation-engine/command-palette/).
+
 <img src="/img/animation-engine/command-palette/examples.webp" alt="Three Command Palettes. Left: a light window with inv typed in the search box and three results under the headings Pages and Actions, Invoices, New invoice and Invite a teammate, with the letters i, n and v in purple and New invoice chosen; each row has its keyboard keys on the right, and a line of key hints runs along the bottom. Middle: a dark window with deploy typed and two results, Deploy to production and Deploy preview, the word Deploy in cyan and the second row chosen. Right: a light window with the empty search box and the full list of pages and actions." width="1200" />
 
 ## Add it

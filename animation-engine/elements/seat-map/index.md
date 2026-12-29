@@ -27,6 +27,8 @@ and books it, so a change to the plan, a price or a sale shows up here at once.
 
 *Needs Animation Engine 1.6.24 or later and the Shop 1.0.11 or later. The 3D room came in Seat Map 1.0.1, its three looks in 1.0.2.*
 
+*From Seat Map 1.0.7, adding to the cart goes through the Shop's shared cart (`window.fwShopCart`, Shop 1.0.16 or later), so it adds to the cart, updates the cart count and answers the same way as every other selling element. With an older Shop it adds the seats as before. See [For developers](/extensions/shop/developers#adding-to-the-cart-from-your-own-element-windowfwshopcart).*
+
 **See it live:** the [Seat Map demo page](https://demos.unysonplus.com/animation-engine/seat-map/) shows a show with
 two performances to choose from, round seats, and a plan in a dark boxed panel.
 

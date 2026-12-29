@@ -249,6 +249,38 @@ filter (settings `cart_icon`, `cart_label`, `cart_count` = `items` / `always` / 
 the `fw-shop-cart-changed` event on `document` (`detail.count`), which an open small cart answers by reading the
 cart again. Classes: `.fw-shop-hcart`, `__btn`, `__count`, `__panel`; the panel's content `.fw-shop-mini`.
 
+### Adding to the cart from your own element: `window.fwShopCart`
+
+*Shop 1.0.16 or later.* The Shop's script (`shop.js`, on every page that shows a product or a Shop element) offers
+one cart for any element that sells, so a custom element adds, counts and flies to the cart exactly as the Shop's own
+and the Library's selling elements do (Product Stage, Product Wall, Product Arc, Book Shelf, Menu Book, Weigh Scale,
+Seat Map). It asks for the REST key itself, so a cached page still works.
+
+```js
+var cart = window.fwShopCart;
+if (!cart) { location.href = productUrl; return; } // an older Shop: send the visitor to the product
+cart.add({ variant: 12, qty: 1 }, { from: myElement, fly: myElement.querySelector('img'), open: true })
+	.then(function (j) {
+		// j: the Shop's answer: ok, message, count, line, cart_url, cart_label; plus results, one per line
+		note.textContent = j.ok ? j.message : (j.message || 'Could not add it.');
+	});
+```
+
+| Call | What it does |
+|---|---|
+| `add( lines, opts )` | Adds one line or several. `lines`: a variant id, `{ variant, qty, addons… }` (anything `POST cart/add` takes), or a list of them, sent one after another; it stops at the first that fails. On success it sets every cart count, sends a bubbling `fw-shop-cart-added` from `opts.from` (or the document; `detail`: `line`, `count`, `variant`, which is a list when several lines went in), flies to the cart and bumps it. Resolves (never rejects) to the last answer with `ok` true only when every line went in, and `results`, every answer in order, so a caller can tell which went in. A lost connection resolves to `{ ok: false, message }`. |
+| `opts.fly`, `opts.flyOpts` | A picture to fly to the header's cart (the first cart count that can be seen). `flyOpts`: `max` (largest width in pixels, default 220), `part` (share of the picture's width, default 1), `x` (where across the picture it starts, 0-1, default 0.5), `turn` (degrees it turns on the way), `cut: true` for a see-through cut-out (no card shadow), `cls` (a class of your own on the flying picture). |
+| `opts.icon` + `opts.from` | Instead of a picture, a small icon (an image address) rises from `opts.from` and rides up to the cart. |
+| `opts.open` | Opens the header's cart afterwards, when it can be seen. |
+| `post( path, body )` | Any Shop REST call with the key, for example `post('seats/add', {…})`. Resolves to the answer's JSON. |
+| `count( n )` | Sets every cart count on the page and sends `fw-shop-cart-changed`. |
+| `fly( img, flyOpts )`, `flyIcon( from, url )` | The flights on their own; both bump the cart when they land and resolve then. |
+| `bump()`, `target()`, `open()` | Bump the cart (class `fw-shop-bump`), find the cart count that can be seen (`null` when none), open the header's cart. |
+
+With less motion (`prefers-reduced-motion`) nothing flies; the cart just counts. The flying picture has the class
+`fw-shop-fly` (`fw-shop-fly--icon`, `fw-shop-fly--cut`), fixed on top of the page; the bump is
+`@keyframes fw-shop-bump`. `window.fwShopCart.version` is `1`.
+
 ## Add-ons
 
 A product's add-on groups are in its meta, `FW_Shop_Products::get( $id )['addons']` (and `has_addons`):

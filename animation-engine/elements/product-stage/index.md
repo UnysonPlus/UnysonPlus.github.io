@@ -24,6 +24,8 @@ It works for any product line: juices, perfume, sneakers, candles, ice cream, co
 
 *Needs Animation Engine 1.6.24 or later. The Shop is optional.*
 
+*From Product Stage 1.0.3, adding to the cart goes through the Shop's shared cart (`window.fwShopCart`, Shop 1.0.16 or later), so it adds to the cart, updates the cart count and answers the same way as every other selling element. With an older Shop, the button opens the product's page instead. See [For developers](/extensions/shop/developers#adding-to-the-cart-from-your-own-element-windowfwshopcart).*
+
 <img src="/img/animation-engine/product-stage/hero.webp" alt="A bottle of orange juice with a blank cream label printed Pulpwright, No. 1, standing in an orange glow on a dark background. Orange slices, a carrot slice and leaves float round it, the words Blood Orange faintly slide behind it, the name Blood Orange and Carrot with its text, $4.80 and an Add to order button on the left, and four picks with a small bottle each on the right." width="620" />
 
 **See it live:** the [Product Stage demo page](https://demos.unysonplus.com/animation-engine/product-stage/) shows

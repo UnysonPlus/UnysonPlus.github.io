@@ -24,6 +24,8 @@ part of the fun.
 each one's weight is its **Weight** field (under Shipping), its price is its price and its picture is its featured
 image.*
 
+*From Weigh Scale 1.0.4, adding to the cart goes through the Shop's shared cart (`window.fwShopCart`, Shop 1.0.16 or later), so it adds to the cart, updates the cart count and answers the same way as every other selling element. With an older Shop, the scale says it could not add the pile; update the Shop. See [For developers](/extensions/shop/developers#adding-to-the-cart-from-your-own-element-windowfwshopcart).*
+
 **See it live:** the [Weigh Scale demo page](https://demos.unysonplus.com/animation-engine/weigh-scale/) shows a
 pizza shop's scale, one in your own colours, a small one, and a counter outside the scale that reads the pile.
 

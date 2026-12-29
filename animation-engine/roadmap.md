@@ -484,8 +484,14 @@ can be read without the script.
   *Done 29 December 2026: 22 downloads were fixed. They now load their smaller (minified) files, and they keep their
   own text colours under a theme's paragraph and link colours.*
 
+- **16e · One cart for every selling element.** The seven Library elements that sell (Product Stage, Product Wall,
+  Product Arc, Book Shelf, Menu Book, Weigh Scale, Seat Map) each carried their own copy of adding to the cart. The
+  Shop now has one, so they all add, count and answer the same way; with an older Shop their button opens the product.
+  *Built 29 December 2026 in Shop 1.0.16: see [For developers](/extensions/shop/developers#adding-to-the-cart-from-your-own-element-windowfwshopcart).
+  Product Stage 1.0.2 also keeps its garnish off the picks and the words.*
+
 **Next:** fixes in four engine modules found on the demo pages (Backgrounds, Model Viewer, Scrollytelling, Load-up
-Scene), then one shared add-to-cart part for the shop elements. Charts come later.
+Scene). Charts come later.
 
 ## Order of work
 

@@ -23,6 +23,8 @@ It suits restaurants, takeaways, bakeries and cafés: any shop whose products ar
 the line under each one is its short description, the weight is its **Weight** field (under Shipping), and the photo is
 its featured image.*
 
+*From Menu Book 1.0.4, adding to the cart goes through the Shop's shared cart (`window.fwShopCart`, Shop 1.0.16 or later), so it adds to the cart, updates the cart count and answers the same way as every other selling element. With an older Shop, **+** opens the dish's own page instead. See [For developers](/extensions/shop/developers#adding-to-the-cart-from-your-own-element-windowfwshopcart).*
+
 **See it live:** the [Menu Book demo page](https://demos.unysonplus.com/animation-engine/menu-book/) shows a
 four-course menu, a dark book in your own colours, a fading book without the page turn, and a plain one.
 

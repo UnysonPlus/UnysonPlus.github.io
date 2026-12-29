@@ -25,6 +25,8 @@ It suits bookshops, record and comic shops, stationers, and anything sold in spi
 
 *Needs Animation Engine 1.6.24 or later and the Shop 1.0.1 or later.*
 
+*From Book Shelf 1.0.3, adding to the cart goes through the Shop's shared cart (`window.fwShopCart`, Shop 1.0.16 or later), so it adds to the cart, updates the cart count and answers the same way as every other selling element. With an older Shop, **+** opens the book's page instead. See [For developers](/extensions/shop/developers#adding-to-the-cart-from-your-own-element-windowfwshopcart).*
+
 **See it live:** the [Book Shelf demo page](https://demos.unysonplus.com/animation-engine/book-shelf/) shows a painted
 case with picture lights, a walnut case whose pile is always shown, a black case eight books across, and the pile
 with its bookplate.

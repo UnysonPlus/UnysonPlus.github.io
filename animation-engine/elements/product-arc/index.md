@@ -22,6 +22,8 @@ where a few products deserve the whole screen.
 
 *Needs Animation Engine 1.6.24 and the Shop extension 1.0.1 or later. The products come from **Shop › Products**.*
 
+*From Product Arc 1.0.5, adding to the cart goes through the Shop's shared cart (`window.fwShopCart`, Shop 1.0.16 or later), so it adds to the cart, updates the cart count and answers the same way as every other selling element. With an older Shop, the panel shows **See the product** instead of the add button. See [For developers](/extensions/shop/developers#adding-to-the-cart-from-your-own-element-windowfwshopcart).*
+
 <img src="/img/animation-engine/product-arc/examples.webp" alt="Left, a computer view: a large Margherita pizza in the middle, two smaller pizzas on each side going down a faint arc, round arrow buttons, the name Margherita, a line of description, size buttons 10, 12 and 14 inch with 12 inch chosen, the price $11.00 and an Add to cart button. Right, the same board on a phone: one pizza on each side, the name between the arrows, the description, the size buttons, $9.00 and Add to cart." width="930" />
 
 Try it on the **[live demo page](https://demos.unysonplus.com/animation-engine/product-arc/)**.

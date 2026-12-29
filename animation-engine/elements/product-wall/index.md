@@ -24,6 +24,8 @@ stock there.
 
 *Needs Animation Engine 1.6.24 or later and the Shop 1.0.1 or later.*
 
+*From Product Wall 1.0.4, adding to the cart goes through the Shop's shared cart (`window.fwShopCart`, Shop 1.0.16 or later), so it adds to the cart, updates the cart count and answers the same way as every other selling element. With an older Shop, the panel shows **See the product** instead of the add button. See [For developers](/extensions/shop/developers#adding-to-the-cart-from-your-own-element-windowfwshopcart).*
+
 **See it live:** the [Product Wall demo page](https://demos.unysonplus.com/animation-engine/product-wall/) shows a
 wall of glass vessels, one with a boxed panel, one where a small icon flies to the cart, tiles named on hover, and a
 smaller wall of two columns.

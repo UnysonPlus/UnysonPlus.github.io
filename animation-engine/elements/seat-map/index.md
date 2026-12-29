@@ -70,19 +70,64 @@ the seats found), unless **Fly to a seat when it is picked** is off.
 - **Hall**: pale walls, a wooden floor, a low platform with a lectern, a screen or banner on the wall (the
   **Backdrop**), flat straight rows of stacking chairs and pendant lights. Further sections become a gallery.
 
-**Seats** colours the chairs: **in their price colours**, like the plan (the default), or **all in the seat colour,
-free seats lit in gold**: deep red velvet everywhere, a warm gold light on every seat still free, sold seats dark.
-The plan below keeps the price colours either way.
+**Seats** colours the chairs: **in their price colours**, like the plan (the default), or **free seats in gold, taken
+ones in the seat colour**: every seat still free is gold with a faint warm light, and every sold seat is the **Taken
+seat colour** (deep red velvet by default), so the free seats stand out across the house at a glance. House seats are
+darker still. The plan below keeps the price colours either way. (Before 1.0.5 this choice made every seat red and only
+lit the free ones; it now paints them gold, which reads far better from the back of the house.)
 
 **Light**: **Lit** (the default) has lamps, a stage light and soft reflections. **Flat** lights everything evenly
 with plain, matte colours, like a painted model, and is lighter work on slow devices.
+
+### The Rich finish
+
+<img src="/img/animation-engine/seat-map/rich-house.webp" alt="The theatre with the Rich finish, seen from high at the back of the house: a carved gilt proscenium with fluted columns and a crest, a closed red velvet curtain with a swagged valance and a pool of spotlight in its middle, a row of footlights, boxes with red seats on both side walls, glowing wall lamps, a red balcony front with a gilt rail, and curved rows of gold seats on a red carpet." width="785" />
+
+**Finish** sets how the room is made. **Simple** (the default) uses plain shaded colours and is the lightest. **Rich**
+builds the room from photographed materials, with light that behaves like a real house:
+
+- **Velvet** on the seats and the curtains, with its weave and a soft sheen; **carpet** with a pattern on the floor and
+  the steps (wooden boards in the hall), a **brass nosing** on every step, **silk** on the walls.
+- **Carved gilt**: the theatre's arch becomes a proscenium with fluted columns, a crest, a moulded frame and a valance
+  with a gilt rope and tassels; the stage gets boards, a wooden apron and a brass lip, with footlights along its front.
+- **Light**: four house lights and a wash with soft shadows, a **follow spot** from the back of the house, and a glow
+  (bloom) round every lamp. When the curtain rises the house lights dim, the lamps fade and the spot moves from the
+  curtain to the stage.
+- The cushioned theatre seats have arms and iron standards.
+
+Rich loads about **0.9 MB of textures** besides three.js and asks more of the graphics card, so keep it for a room that
+leads the page (a theatre's booking page, a venue's home page). The textures are CC0 photographs (Poly Haven) that ship
+with the element, so nothing is fetched from another site. The cinema and the hall get the materials and the light too;
+the carved proscenium, the follow spot and the cushioned seats are the theatre's.
+
+**First view** sets where the camera starts: **over the seats, close to the stage** (the default), or **from the back
+of the house**, high up, framing the whole arch and every row whatever the size of the room. The camera is placed by
+measuring, so a bigger room moves it further back rather than cutting off the arch or the back row.
+
+**Curtain at the start** (theatre, with **Curtains** on): **parts when the room has loaded** (the default), or **stays
+closed under a spotlight**, the way a house looks before the show; it rises as the camera flies to a picked seat, and
+closes again on **Back to the room**.
+
+<img src="/img/animation-engine/seat-map/rich-seat.webp" alt="The view from Circle D7 with the Rich finish: the carved gilt proscenium with its crest, the red velvet curtains risen to the sides, an empty stage of wooden boards under a warm light, footlights along the brass lip, and the gold velvet seat backs in front at the bottom. A line at the bottom reads The view from Circle D7, with a Back to the room button on the right." width="785" />
+
+**The seating plan** sets where the 2D plan goes: **under the room** (the default), or **behind a "See the seating plan"
+button**, so the room leads and the plan is one click away. The button sits under the room, says **Hide the seating
+plan** while the plan is open, and is a real button with `aria-expanded`. The plan cannot be switched off: it is the way
+to book with a keyboard or a screen reader. It shows by itself, and the button goes away, whenever the room cannot be
+the way in: on a phone set to open the room with a tap, on a device without WebGL, or if the room fails to load.
+
+<img src="/img/animation-engine/seat-map/rich-phone.webp" alt="The Rich theatre on a phone, from the back of the house: the gilt proscenium and the closed red curtain at the top, then the balcony front with its gilt rail and the curved rows of gold seats below, all inside the tall frame." width="390" />
 
 | Option (3D room tab) | What it does |
 | --- | --- |
 | **Show the room in 3D** | On by default. Off: the element is the plan alone, as in 1.0.0. |
 | **Look** | **Theatre**, **Cinema** or **Hall** (see above). |
-| **Seats** | **In their price colours** or **All in the seat colour, free seats lit in gold**. |
+| **Seats** | **In their price colours** or **Free seats in gold, taken ones in the seat colour**. |
 | **Light** | **Lit** or **Flat**. |
+| **Finish** | **Simple** (the default) or **Rich** (see [The Rich finish](#the-rich-finish)). With Rich, **Light** is always lit. |
+| **First view** | **Over the seats, close to the stage** or **From the back of the house**. |
+| **Curtain at the start** | **Parts when the room has loaded** or **Stays closed under a spotlight** (until a seat is picked). |
+| **The seating plan** | **Under the room** or **Behind a "See the seating plan" button**. |
 | **Chandelier**, **Side boxes** | Theatre look. On by default. |
 | **On phones** | **A button opens the room** (the default: the plan shows first, and a tap on **See the room in 3D** loads it), **Show the room, like on a computer**, or **No room**. |
 | **Height** | In % of the screen's height (62; at least 380 px). |
@@ -91,14 +136,15 @@ with plain, matte colours, like a painted model, and is lighter work on slow dev
 | **Curtains** | Theatre: curtains that part after loading (off: an open stage). Cinema: the drapes beside the screen. |
 | **Fly to a seat when it is picked** | On by default. Off: picking only changes the seat's colour. |
 | **Walls**, **Curtains and pelmet**, **Gilt trim** | The room's colours. Empty = the look's own (theatre: dark plum, red and gold; cinema: near black, wine and steel; hall: warm white, slate and brass). |
-| **Seat colour**, **Free seat light** | For velvet seats: deep red and gold by default. |
+| **Taken seat colour**, **Free seat colour** | For the gold seats: deep red and gold by default. |
 
-The 3D room is loaded only when it comes near the screen (on phones, only when asked for): about 590 KB of three.js
-plus 26 KB for the room, with a progress bar while it loads. Every shader is prepared before the room shows, so the
+The 3D room is loaded only when it comes near the screen (on phones, only when asked for): about 600 KB of three.js
+plus 48 KB for the room (and 0.9 MB of textures for the Rich finish), with a progress bar while it loads. Every shader is prepared before the room shows, so the
 first frame does not stutter, and the room draws only while something moves.
 
 **Where the room is left out:** on a device without WebGL the room hides itself and the plan carries on; with less
-motion, the curtains are already open and the camera cuts to a seat instead of flying; in the page builder and the
+motion, the curtains are already open (or, with **Stays closed**, open at once when a seat is picked) and the camera
+cuts to a seat instead of flying; in the page builder and the
 Live Editor only the plan shows. The canvas is a picture with a label for screen readers, and the plan below remains
 the way to book with a keyboard or a screen reader.
 

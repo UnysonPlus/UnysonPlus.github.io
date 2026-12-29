@@ -512,13 +512,14 @@ can be read without the script.
 - **16i · Integrations Hub.** Your logo in the middle and the apps it connects to around it, joined by lines. Small
   pulses run along the lines when it comes into view; hovering or focusing a logo names it and lights its line. Each
   logo can link to its own page.
+  *Built 30 December 2026 as Integrations Hub 1.0.0: see [Integrations Hub](/animation-engine/integrations-hub).*
 - **16j · Command Palette.** A quick-search window like an app's, which types a query and shows the matching results
   one by one, with their keyboard keys. It cycles through a few queries, each result can be a link, and visitors can
   type into it to filter the list.
 - **16k · Release Notes Feed.** A short list of recent releases (version, date and a tag such as New, Improved or
   Fixed), with the newest sliding in at the top so the product looks active. Each entry can link to its changelog.
 
-**Next:** 16i, the Integrations Hub.
+**Next:** 16j, the Command Palette.
 
 ## Order of work
 

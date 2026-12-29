@@ -114,7 +114,7 @@ screen readers** (e.g. "Code examples").
 | Option | What it does |
 | --- | --- |
 | **Theme** | **Dark** (near-black) or **Light** (near-white with a hairline border). |
-| **Window** | **Title bar with three dots**, **Title bar without dots**, or **No title bar** (the tabs sit straight on top of the code, and no file name shows). |
+| **Window** | **Title bar with three dots**, **Title bar without dots**, or **No title bar** (the tabs sit straight on top of the code, and no file name shows; with a single tab there is no bar at all: just the code, with the copy button in its top-right corner, 1.0.1 or later). |
 | **Line numbers** | Numbers in the left margin. Off by default. |
 | **Blinking caret** | Keeps the caret blinking at the end once the code is typed. Off: it shows only while typing. |
 | **Code size** | 11 to 22 px (phones use 1 px less). |

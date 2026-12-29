@@ -121,8 +121,8 @@ card never changes size while it plays.
 
 | Option | What it does |
 | --- | --- |
-| **Card** | **Light** (white with a hairline border), **Dark** (near-black), or **No card** (the picture panel and the words only). |
-| **Picture height** | 110 to 320 px; the picture panel is at least this tall. |
+| **Card** | **Light** (white with a hairline border), **Dark** (near-black), or **No card**: no card around it, but the picture keeps its own soft panel, with the words under it. |
+| **Picture height** | 110 to 320 px. The Settings picture is always exactly this tall: its rows shrink to fit (Settings 1.0.1 or later). The others are at least this tall and grow when their content needs more: the week grid needs about 150 px and the log about 180 px. |
 | **Corner rounding** | 0 to 32 px (the picture panel is 6 px less). |
 | **Accent** | Bars B, the switches, the lit slot, the newest log line. Empty = the site's accent colour. |
 | **Card background**, **Text colour** | Empty = the card's own. |
@@ -131,7 +131,9 @@ card never changes size while it plays.
 
 - Keep the rows and log lines short: one line each, as they would be in the product. Long words are cut with "…" on
   narrow cards.
-- Use the same **Picture height** for every card in a row, so the titles line up.
+- Use the same **Picture height** for every card in a row, so the titles line up. With a week grid or a log in the row,
+  use 180 px or more, so none of them grows taller than the rest.
+- The A/B number takes its size from the card, so it fits on narrow cards (four across) too.
 - For a moving picture of code, use [Code Tabs](/animation-engine/code-tabs); for a crowd of users lighting up, use
   [Dot Crowd](/animation-engine/dot-crowd).
 - Two more effects app pages often use need no new element: a pinned story told step by step as you scroll (a release

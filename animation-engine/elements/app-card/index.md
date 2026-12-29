@@ -27,6 +27,10 @@ sharp, take your colours, and can be read without the script.
 
 *Needs Animation Engine 1.6.24 or later.*
 
+**See it live:** the [App Card demo page](https://demos.unysonplus.com/animation-engine/app-card/) shows four light
+cards two by two, a dark row three across in your own accent colour, the plain look beside a text block, and cards
+that play again each time they come into view.
+
 <img src="/img/animation-engine/app-card/examples.webp" alt="Four white feature cards. A/B test: grey and red bars in pairs, the red ones taller, and +12.4% sign-ups, B over A, with a key for A current and B new, above the title Test before you ship. Settings: three rows, Require approval for production and Tell the team in chat switched on, Allow releases at weekends off, and the line Approved by Maya, 2 min ago, above Approvals that fit your team. Week grid: rows Mon to Fri of grey busy slots, the last five Friday slots dashed, one Tuesday slot lit red, and a key busy, quiet hours, goes out, above Quiet hours. Activity log: four dated lines from 09:41 Maya turned on new-checkout for 10% to 10:31 Jon approved the release, the last one outlined, above Every change, written down." width="1100" />
 
 ## Add it

@@ -98,6 +98,7 @@ the bottom on phones.
 | --- | --- |
 | **Bookcase** | **Painted off-white** (cornice, panelled sides, plinth), **Walnut** or **Black**. |
 | **Shelf labels** | The brass plate with the category name. |
+| **Corner rounding** | 0 to 40 px (14). The case is cut to the rounded corners and keeps its shadow. Use 0 for a case that runs to the edges of the screen. Book Shelf 1.0.2 or later. |
 | **Picture lights** | Three brass lamps along the top with a warm glow (one on phones). |
 | **Books across** | How many books fill the width (12); the books are sized to fit, from 70 to 150 px wide. On phones they are 96 px wide and the shelf scrolls sideways. |
 | **Turn, least** / **Turn, most** | How far each book is turned to show its spine, in degrees (36 to 46). Each book gets its own turn between the two. |

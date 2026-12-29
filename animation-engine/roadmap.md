@@ -465,6 +465,28 @@ lecture halls, dinner shows; any event sold by the seat.
 **Build order:** 15a and 15b together, since the plan is no use without seats to sell, then 15c, then 15d, then 15e.
 The Shop owner reviews 15a before it ships.
 
+## Phase 16: Elements for apps and software sites {#phase-16}
+
+*Added 29 December 2026.* Software and app sites show what the product does: code a developer would write, and the
+small screens of the app itself. These Library downloads draw both as sharp, live HTML in your own colours, so they
+can be read without the script.
+
+- **16a · Code Tabs.** A code window with tabs for each language or step. It types the code in, cycles the tabs on
+  its own, and has a Copy button. Colours come from a small built-in highlighter.
+  *Built 29 December 2026 as Code Tabs 1.0.0: see [Code Tabs](/animation-engine/code-tabs).*
+- **16b · App Card.** A feature card whose picture is a little piece of the app that plays when it comes into view:
+  an A/B test, a settings panel, a week grid, an activity log.
+  *Built 29 December 2026 as App Card 1.0.0: see [App Card](/animation-engine/app-card).*
+- **16c · Pinned story and word fill.** Already covered by [Scrollytelling](/animation-engine/scrollytelling) and
+  [Scroll Text Highlight](/animation-engine/scroll-text-highlight), so nothing new is built.
+- **16d · A health check of every Library download.** Each one was tested on a page at 1440 px, on a phone and with
+  less motion, on localhost and on the demo pages.
+  *Done 29 December 2026: 22 downloads were fixed. They now load their smaller (minified) files, and they keep their
+  own text colours under a theme's paragraph and link colours.*
+
+**Next:** fixes in four engine modules found on the demo pages (Backgrounds, Model Viewer, Scrollytelling, Load-up
+Scene), then one shared add-to-cart part for the shop elements. Charts come later.
+
 ## Order of work
 
 Decided 25 November 2026: **Phase 9 first, then Phase 7, then Phase 8, then Phase 10.** Phase 9 (the scroll core, in
@@ -472,7 +494,7 @@ place of GSAP) shipped in Animation Engine 1.5.34: see [the scroll core](/animat
 motion core for every module) shipped in Animation Engine 1.5.35 and 1.5.36: see [the motion core](/animation-engine/motion-core).
 Phase 12 (added 9 December 2026) started with 12a, the loader-to-header-logo handoff; **Phase 12 is complete** (14 December 2026, with 12j).
 [Phase 14](#phase-14), the Living Scene (added 27 December 2026), came before the rest of Phase 13, since a team was waiting for it.
-**Phases 13 and 14 are complete** (28 December 2026, with Living Scene 1.0.8). **[Phase 15](#phase-15), the Seat Map, is complete** (29 December 2026, with Seat Map 1.0.2). No phase is planned after it yet.
+**Phases 13 and 14 are complete** (28 December 2026, with Living Scene 1.0.8). **[Phase 15](#phase-15), the Seat Map, is complete** (29 December 2026, with Seat Map 1.0.2). [Phase 16](#phase-16), elements for apps and software sites, is under way.
 
 ## Open ideas
 

@@ -23,6 +23,10 @@ readers hear the whole code at once instead of the typing.
 
 *Needs Animation Engine 1.6.24 or later.*
 
+**See it live:** the [Code Tabs demo page](https://demos.unysonplus.com/animation-engine/code-tabs/) shows a
+dark window that types and cycles beside a pitch, three numbered steps with line numbers, a single YAML file with
+no window dots, and a window in your own accent colour.
+
 <img src="/img/animation-engine/code-tabs/examples.webp" alt="Two code windows. Top: a dark window with three grey dots, the tabs JavaScript, Python and Go with Python chosen, the file name checkout.py and a Copy button; the Python code shows from your_sdk import flags, a grey comment, an if line with the text new-checkout in green, and a blue render_checkout call with the number 2 in amber. Bottom: a light window with line numbers and the tabs Install, Config, Deploy, HTML, CSS and SQL, Config chosen, showing a JSON file with blue keys, green text, an amber number and false in the accent colour." width="1100" />
 
 ## Add it

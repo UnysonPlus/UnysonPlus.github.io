@@ -22,6 +22,10 @@ seats sold, a fund filling), and any number that is easier to feel as people tha
 
 *Needs Animation Engine 1.6.24 or later.*
 
+**See it live:** the [Dot Crowd demo page](https://demos.unysonplus.com/animation-engine/dot-crowd/) shows a rollout
+looping through its stages in a frame, an alarm stage, a goal filling on view, a crowd that follows the scroll, and
+buttons that set it from a script.
+
 <img src="/img/animation-engine/dot-crowd/examples.webp" alt="Two dark framed panels. Top: a chip checkout-v2 top left, a state chip healthy top right, a wide field of small dots with about half of them lit orange in small clusters, and along the bottom 50% of users and step chips 1%, 10% and 50% lit, 100% not yet. Bottom: the same panel in an alarm stage, the state chip reading stepped back in red, a tenth of the dots lit red, 10% of users, and the chips 1% and 10% lit red." width="1036" />
 
 ## Add it

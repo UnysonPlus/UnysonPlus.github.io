@@ -130,7 +130,7 @@ a picker**. A row of dates then shows above the plan, and a click on one loads i
 
 | Option | What it does |
 | --- | --- |
-| **Heading** and **Heading tag** | Empty = the performance's name. H2 (the default), H3 or a paragraph. |
+| **Heading** and **Heading tag** | Empty = the show's name, as the Shop gives it (its **Show name**, or the one category the performances share), or the performance's title when there is none. The performance buttons show each one's **Performance label** ("Fri 9 Jan, 7:30 pm") when it has one (Seat Map 1.0.4 with Shop 1.0.15 or later; see [Seats](/extensions/shop/seats)). H2 (the default), H3 or a paragraph. |
 | **Seats** | **Chairs** (a back and a seat; the default) or **Dots**. |
 | **Seat numbers on the seats** | Off by default. The number always shows in the tooltip when a seat is pointed at or reached with the keyboard. |
 | **Price key** | The price bands with their colours and prices, plus Taken and Your pick, above the plan. On by default. |

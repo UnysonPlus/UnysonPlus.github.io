@@ -47,6 +47,12 @@ choice "out today" on the product, and the builder changes with it.
 - **Reduced motion:** nothing flies and nothing bounces. Picks appear in place and the lid simply opens.
 - **Without JavaScript** the element shows a button to the product's own page, where the same add-ons are an
   ordinary form.
+- **Nothing jumps while the page loads.** The first step, its choices and the Undo / Add to cart bar are in the
+  page from the start, so the builder takes its full room before its script runs and the content below it never
+  moves (a good layout-shift score in PageSpeed). On a phone the bar's space stays reserved when it lifts into the
+  fixed bottom bar.
+- **The bowl picture is sized for the screen.** A picture chosen from the Media Library is offered in its smaller
+  sizes too, so a phone downloads a small copy rather than the full file.
 
 ## How to set it up
 

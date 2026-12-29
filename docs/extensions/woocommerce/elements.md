@@ -90,6 +90,13 @@ leaks into the rest of the site.
 The same renderer backs both this element and the **Mini Cart** header/footer element, so the cart
 behaves identically whether it lives in page content or in your site chrome.
 
+On phones the dropdown always stays on the screen. It is never wider than the screen, and as it
+opens it moves sideways so it sits 12px inside the edge, wherever the cart icon is in the header:
+left, centred, or next to the menu button. (Before WooCommerce extension 1.0.76 it hung from the
+icon's right edge and could run off the left side of a phone.) As a header element it also keeps its full size in a
+collapsed phone header, so the icon, its count and the dropdown are never cut off. The drawer always fills the right
+side of the screen, up to 400px wide.
+
 ### Account · Cart · Checkout · Order Tracking
 
 The classic commerce pages as builder elements, so those pages can carry your normal header, footer

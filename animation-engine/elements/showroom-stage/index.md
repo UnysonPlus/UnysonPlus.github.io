@@ -50,7 +50,7 @@ bottom spacing.
 | --- | --- |
 | **None** | The photo is there from the start. |
 | **Settle** (the default) | The photo eases back from a little closer (1.12 times) into place over 2.4 seconds, and the heading and the picks rise in after it. |
-| **Doors** | A plain screen in the loading colour, with the **Brand word** and a count to 100% under it, stays while the first photo loads. Then two tinted glass doors, with the brand word etched across them (split in half) and a steel handle on each, slide apart, and the photo settles behind them. |
+| **Doors** | A plain screen in the loading colour, with the **Brand word** and a count to 100% under it, stays only until the first photo is ready to show (since 1.0.1, the doors open the moment it is, with no extra wait). Then two tinted glass doors, with the brand word etched across them (split in half) and a steel handle on each, slide apart, and the photo settles behind them. |
 
 <img src="/img/animation-engine/showroom-stage/doors.webp" alt="Two dark tinted glass doors halfway open over the showroom photo. The left door carries the etched letters AURO and the right one VANE, each with a thin steel handle bar near the opening. The car on its turntable shows in the gap, and the heading is still faint behind the glass." width="550" />
 
@@ -61,8 +61,10 @@ first thing a visitor sees. It never stays longer than seven seconds, even on a 
 
 On a phone the whole photo is shown, top to bottom, at about half the height of the screen, and fades into a plain
 background above and below, so the product is never cut off at the sides of a tall screen. The heading sits above it and
-the picks stand two by two under it. Clips do not play on phones. Upload a smaller **Phone photo** (about 1200 wide) for
-each pick if you have one; phones then load that instead.
+the picks stand two by two under it. Clips do not play on phones. Since 1.0.1 every photo is offered in all the sizes
+WordPress made of it, so a phone or a small screen loads a size that fits rather than the full photo. A **Phone photo**
+(about 1200 wide) is still worth uploading for each pick when the photo is very large or a different crop suits a phone;
+phones then load that (in its sizes) instead.
 
 <img src="/img/animation-engine/showroom-stage/phone.webp" alt="The same stage on a phone. The heading Welcome to the house of Aurovane on a dark background, the showroom photo across the middle with the white car on its turntable, fading out at its top and bottom, and the four picks two by two under it." width="260" />
 

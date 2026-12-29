@@ -159,8 +159,13 @@ It also means **the HTML is the same for every visitor**, so the page stays safe
 page cache or a CDN. (The alternative — deciding from the request's `Accept` header — produces
 different HTML for different browsers, and a cache that does not know that will serve the wrong one.)
 
-An image whose srcset is only partly converted is left alone, rather than being offered an incomplete
-set of widths.
+**When some widths have no AVIF copy.** A copy is kept only when it comes out smaller than the file it
+would replace, so now and then one width of an image has none (or the background job has not reached
+it yet). Since 1.2.21 the other widths are still offered as AVIF: the missing one is simply left out
+of the AVIF list, and the browser takes the next larger AVIF instead. The one condition is that the
+**largest width has its copy**. Without it a wide screen would be given a smaller picture stretched,
+so in that case the image is left as it is, with no AVIF source. Before 1.2.21 a single missing width
+switched AVIF off for the whole image.
 
 ### A `<picture>` you wrote yourself
 

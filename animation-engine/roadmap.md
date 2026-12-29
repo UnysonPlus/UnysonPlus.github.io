@@ -496,7 +496,14 @@ can be read without the script.
   so its words no longer slide under the site header. The space Scrollytelling's demo menu keeps on the right is the
   page's choice (it clears the chat button), so it stays.*
 
-**Next:** charts.
+- **16g · Chart.** One download for the numbers a product page shows: a line or area, bars side by side or stacked,
+  or a donut or ring. You type the data into a small table (labels, and up to three series with a name and a colour)
+  and add a prefix or suffix ($, %, k). It draws in when it comes into view (the line traces, the bars grow, the donut
+  sweeps) and shows each value on hover or tap. It is sharp SVG in your own colours, can be read without the script,
+  gives screen readers the values as a table, and shows the finished chart with less motion.
+  *Built 29 December 2026 as Chart 1.0.0: see [Chart](/animation-engine/chart).*
+
+**Next:** no item is planned after 16g yet.
 
 ## Order of work
 

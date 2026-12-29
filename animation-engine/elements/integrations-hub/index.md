@@ -20,6 +20,8 @@ line. Each logo can link to its own page, such as the help article for that inte
 
 *Needs Animation Engine 1.6.24 or later.*
 
+**See it live:** [the Integrations Hub demo page](https://demos.unysonplus.com/animation-engine/integrations-hub/).
+
 <img src="/img/animation-engine/integrations-hub/examples.webp" alt="Three Integrations Hubs. Left: six square app tiles in a ring round a larger tile in the middle; the top tile is hovered, so its name, Payments, shows under it and its line to the middle is blue. Middle: twelve round tiles in two rings, each with its name under it, joined to the middle by straight lines, with green pulses on some of them. Right: the two-sides layout, four app names on the left and four on the right, curving into the tile in the middle, with short blue pulses running along the lines." width="1200" />
 
 ## Add it
@@ -42,7 +44,7 @@ It is centred in its column and grows to the **Width** you set, shrinking to fit
 | **Layout** | **Around**: the apps in a ring round your logo. **Two sides**: half the apps in a column on the left, half on the right, with curved lines into your logo between them. On a narrow column or a phone (under about 560 px), Two sides turns into the ring, because two columns of logos do not fit there. |
 | **Width (px)** | The widest it grows to, 280 to 1200 (640 by default). Everything inside, tiles and letters included, scales with it. |
 | **Lines** | **Curved** (a gentle bow) or **Straight**. |
-| **Logo tiles** | **Card**: a rounded square with a soft shadow. **Circle**: a round badge. **Plain**: the logo alone, no tile. |
+| **Logo tiles** | **Card**: a rounded square with a soft shadow. **Circle**: a round badge. **Plain**: the logo alone, no tile; the lines then stop at the logo's edge, so they never show through an outline icon. |
 | **Names** | **On hover and focus**: a small dark label under the logo. **Always, under each logo**: the names stay visible, which helps when the logos alone are not well known. |
 
 ## Motion and colours

@@ -54,7 +54,7 @@ bottom spacing.
 | --- | --- |
 | **None** | The photo is there from the start. |
 | **Settle** (the default) | The photo eases back from a little closer (1.12 times) into place over 2.4 seconds, and the heading and the picks rise in after it. |
-| **Doors** | A plain screen in the loading colour, with the **Brand word** and a count to 100% under it, stays only until the first photo is ready to show (since 1.0.1, the doors open the moment it is, with no extra wait). Then two tinted glass doors, with the brand word etched across them (split in half) and a steel handle on each, slide apart, and the photo settles behind them. |
+| **Doors** | A plain screen in the loading colour, with the **Brand word** and a count to 100% under it, stays only until the first photo is ready to show (since 1.0.1, the doors open the moment it is, with no extra wait). Then two tinted glass doors, with the brand word etched across them (split in half) and a steel handle on each, slide apart, and the photo settles behind them. The glass fades as the doors start to slide, so the page is clear soon after they open (since 1.0.3). |
 
 <img src="/img/animation-engine/showroom-stage/doors.webp" alt="Two dark tinted glass doors halfway open over the showroom photo. The left door carries the etched letters AURO and the right one VANE, each with a thin steel handle bar near the opening. The car on its turntable shows in the gap, and the heading is still faint behind the glass." width="550" />
 

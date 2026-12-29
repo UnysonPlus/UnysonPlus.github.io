@@ -105,7 +105,8 @@ Every answer, however many boxes it uses, is stored and emailed as one readable 
 - **Answer tags** for the success message and emails: `{order_total}`, `{order_summary}`, `{payment_ref}`,
   `{payment_method}`, `{payment_instructions}`, and `{payment_link}` (a link to pay by card later, handy in
   a Pay later email), `{subscription_ref}`, `{subscription_price}`, `{subscription_cancel_link}`.
-- The **currency** is set once for every form in Forms Settings → Payments.
+- The **currency** is set once for every form in Forms Settings → Payments. A [Starter Site](/extensions/template-library/starter-sites#forms-that-take-payments)
+  whose forms take money brings its currency with it (since Forms 2.1.3), on a site that has taken no form payments yet.
 - The form-type picker has an **Order form** and a **Donation** form to start from.
 
 ### One payment system for the whole site

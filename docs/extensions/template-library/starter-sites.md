@@ -73,6 +73,7 @@ Unyson+ version it needs.
 - **A shop comes with its products.** When the site you export from has a [Shop](/extensions/shop), its products,
   categories, add-ons and shop settings come along, and the shop pages on the new site show them. See [A shop](#a-shop)
   below.
+- **Forms that take money keep their currency.** See [Forms that take payments](#forms-that-take-payments) below.
 
 ### If it needs an extension
 
@@ -141,6 +142,23 @@ What happens on your site:
   they were, unless you have changed them since.
 
 This needs Template Library 1.1.18 and Shop 1.0.5 or later, on the site you export from and on the one you import into.
+
+### Forms that take payments
+
+When a page in the Starter Site has a form that takes money (a donation form, an order form, a deposit), the Starter
+Site carries the [form currency](/extensions/forms#prices-totals-and-payments) from Forms Settings → Payments. A charity template made in
+pounds then shows £3, £8 and £15 on its donation buttons on the new site, not $3, $8 and $15.
+
+- **It is set only on a site that has taken no form payments yet.** A site that has already taken payments through its
+  forms keeps its own currency. The preview says so before you import ("this site keeps USD…"), and the import ends with
+  a note: change it yourself in Forms Settings → Payments if the template's forms should use the template's currency.
+- **A form "takes money"** when its **Take payment** action is on, or it has a Product, Amount or Calculated field. That
+  includes a saved form from the forms library placed on one of the pages. Without such a form, the currency is left out.
+- **Only the currency travels.** Payment keys, coupons and the payments themselves stay with the site they came from.
+  The decimals and the currency sign follow the currency (no decimals for yen, for instance).
+- **Undo** puts your old currency back, unless you have changed it since the import.
+
+This needs Forms 2.1.3 or later, on the site you export from and on the one you import into.
 
 ### For developers: add your extension's data
 

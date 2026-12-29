@@ -137,6 +137,7 @@ it is also in every email.
 | **Terms page** | When filled in, the buyer must tick "I agree to the terms" |
 | **Tell me about new orders at** | Who gets the new-order email. Empty: the site's admin email. |
 | **Order numbers start with** | `S-` gives S-1001, S-1002… |
+| **Add to cart button** | The words on a product page's button. Empty: "Add to cart". |
 | **Keep items for a buyer who is paying** | While someone is on a payment page nobody else can buy their items; after this many minutes they are offered again |
 | **Packing slips: Return address, Note at the bottom** | What a printed packing slip says under "From" and at its foot. [Packing slips →](/extensions/shop/orders#packing-slips) |
 

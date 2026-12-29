@@ -59,6 +59,9 @@ The shop page lists every published product, newest first unless you set an **Or
 category has a page of its own, linked across the top.
 
 - **Products in a row**, **Products in a row on phones** and **Products on a page** are in **Shop → Settings → The shop page**.
+- **Heading** (same place) is the title at the top of the shop page, "Products" when empty. Write your own, such as
+  "All the books": it is also the page's title in the browser tab and in search results (unless the SEO extension has
+  its own title for the page). A category page is headed with the category's name alone, for example "Fiction".
 - A product on sale shows its old price crossed out and a **Sale** flag. A product that ran out shows
   **Out of stock**.
 
@@ -69,6 +72,9 @@ category has a page of its own, linked across the top.
 - Choosing an option changes the **price**, the **stock line**, the **SKU** and the **picture** to that
   variant's.
 - A choice that is out of stock, or that you do not offer, is shown faded and crossed out.
+- The button says **Add to cart** while the shop sells. To say something else ("Add to my pile", "Book it"), fill in
+  **Add to cart button** in **Shop → Settings → Checkout**. The Products element's own Add to cart words are set on
+  the element.
 - Under it come the **Description**, the **specifications**, and **You may also like** (other products from
   the same categories).
 
@@ -118,11 +124,12 @@ A physical product's **weight** and **size** are shown the same way, under **Shi
 | Part | What is in it |
 | --- | --- |
 | **What the shop does** | Catalog mode or selling online, with what is still to set up. [Selling →](/extensions/shop/selling) |
-| **Checkout** | (when selling) the cart and checkout pages, who can buy, terms, new-order emails, order numbers |
+| **Checkout** | (when selling) the cart and checkout pages, who can buy, terms, new-order emails, order numbers, the Add to cart button's words |
 | **Prices and products you do not sell online** | Whether prices show, and what the button on a product does. [Catalog mode →](/extensions/shop/catalog-mode) |
 | **Money and measures** | The currency your prices are in, and the units for weight and size |
 | **Stock** | The "running low" level, and the address that is told about it. [Stock →](/extensions/shop/stock) |
-| **The shop page** | Products in a row, products in a row on phones, products on a page, and the three addresses |
+| **Packing slips** | (when selling) the return address and the note printed on packing slips. [Orders →](/extensions/shop/orders#packing-slips) |
+| **The shop page** | The heading, products in a row, products in a row on phones, products on a page, and the three addresses |
 
 - **Currency**: once the shared [Payments](/extensions/payments) system is switched on, the shop uses its currency, so
   prices and payments always agree.

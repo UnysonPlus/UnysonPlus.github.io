@@ -364,6 +364,21 @@ add_filter( 'unysonplus_shop_packing_slip_html', function ( $html, $orders ) {
 }, 10, 2 );
 ```
 
+## The shop's own words
+
+Two settings in `fw_ext_shop` (both travel in a Shop file export), since Shop 1.0.15:
+
+- `shop_title`: the shop page's heading. The shop applies it through `get_the_archive_title` and WordPress's
+  `post_type_archive_title` filter, so the browser title and the SEO extension's `%%post_type_plural%%` /
+  `%%archive_title%%` tags on the archive follow it. On a category page `get_the_archive_title` returns the
+  category's plain name.
+- `add_label`: the product page's Add to cart button (`FW_Shop_Pages::add_to_cart()`), its text and `data-label`.
+  The Products element's `add_label` attribute and the header cart's labels are separate.
+
+```php
+FW_Shop_Settings::save( array( 'shop_title' => 'All the books', 'add_label' => 'Add to my pile' ) );
+```
+
 ## Hooks
 
 | Action | When |

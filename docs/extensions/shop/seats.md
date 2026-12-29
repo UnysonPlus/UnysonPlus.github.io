@@ -21,7 +21,14 @@ another. Put the performances of a show in one category, so a page can list them
 
 1. **Shop → Products → Add New.** Give it the show's name and date ("Hamlet – Fri 12 March, 7:30 pm"), a
    picture and a description, as for any product.
-2. In the **Seating plan** box, tick **Sell this product seat by seat**.
+2. In the **Seating plan** box, tick **Sell this product seat by seat**, then name the performance in short:
+   - **Performance label**: "Fri 12 March, 7.30pm". The Seat Map's list of performances shows it, and so does the
+     cart. Empty: the product's title.
+   - **Show name**: "Hamlet". It comes first on the cart line. Empty: the product's category, when it has just one,
+     so a show whose performances share a category needs nothing here.
+
+   With both, the cart, the checkout, the order and the emails read **Hamlet, Fri 12 March, 7.30pm** with the seat
+   (Stalls D22) beneath. A label that already starts with the show's name is not given it twice.
 3. Type the **price bands**, one per line: name, price, colour on the map.
 
    ```text
@@ -90,7 +97,8 @@ more. If more get in the cart another way, the cart says how many to take out an
 ## Another performance in the same room
 
 Make the next performance's product, tick **Sell this product seat by seat**, choose the first performance in **Copy
-the plan of**, and save. The rows, bands, stage label, limit and standing room are copied; what was sold is not.
+the plan of**, and save. The rows, bands, stage label, limit, standing room and show name are copied; what was sold
+is not. Each performance keeps its own **Performance label**.
 Each performance keeps its own **SKU start**, so its seats get their own SKUs (`HAMLET-0313-A7`).
 
 ## Changing a plan that is already selling
@@ -128,7 +136,8 @@ FW_Shop_Seats::parse( $text, $bands );          // the rows as data, with errors
 FW_Shop_Seats::plan( $product_id );             // the product's parsed plan, or null
 FW_Shop_Seats::generate( $product_id, $confirm ); // make the seats; WP_Error 'fw_shop_seats_sold' lists sold seats it would remove
 FW_Shop_Seats::copy( $from_id, $to_id );        // the same room for another performance
-FW_Shop_Seats::map( $product_id );              // bands, sections, rows, seats { id, label, x, band, kind, restricted, state free|taken|house, price }
+FW_Shop_Seats::map( $product_id );              // title, label, show, bands, sections, rows, seats { id, label, x, band, kind, restricted, state free|taken|house, price }
+FW_Shop_Seats::names( $product_id );            // { show, label, name }: name is what a cart line says ("Hamlet, Fri 12 March, 7.30pm")
 FW_Shop_Seats::add( $product_id, $seat_ids, $standing ); // into the cart, within the limit: { ok, added, taken, message }
 ```
 
@@ -139,7 +148,10 @@ Over REST (namespace `fw-shop/v1`, answers are never cached):
 - `POST /seats/add` with `product`, `seats` (variant ids) and `standing` (a count) → `{ ok, added, taken, message,
   count, cart_url }`. A logged-in browser sends `X-WP-Nonce` (see [Developers](./developers.md)).
 
-The settings live in the product's `seats` meta: `{ on, layout, bands [{ key, name, price, color }], stage, limit,
+The map's `label` (the Performance label, or the title) is what a performance picker should show, and `show` the
+show's name (since Shop 1.0.15).
+
+The settings live in the product's `seats` meta: `{ on, show, label, layout, bands [{ key, name, price, color }], stage, limit,
 standing { name, count, price }, prefix, built }`.
 
 ## Limits

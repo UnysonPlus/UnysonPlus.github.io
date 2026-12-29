@@ -73,12 +73,39 @@ The files are kept in `wp-content/uploads/unysonplus/asset-optimizer/fonts/`.
 
 | Covered | Not covered |
 | --- | --- |
-| Google Fonts and Bunny Fonts linked as a stylesheet, however the link got into the page (Typography in Theme Settings, a plugin, a pasted `<link>`) | A font service named inside a CSS file with `@import` |
+| Google Fonts and Bunny Fonts linked as a stylesheet, however the link got into the page (Typography in Theme Settings, a plugin, a pasted `<link>`) | An `@import` inside a stylesheet the optimizer does not combine or trim (an excluded or external file), or one with a media condition |
 | The same link when [Load web-font stylesheets without blocking](/extensions/asset-optimizer/css#load-web-font-stylesheets-without-blocking) had already made it non-blocking | Fonts loaded by a script (a font-loader snippet, an embed) |
-| | Adobe Fonts and other services whose licence does not allow a copy |
+| Google Fonts and Bunny Fonts named with `@import` in a `<style>` block of the page, or in a stylesheet the optimizer combines or trims (since 1.2.20) | Adobe Fonts and other services whose licence does not allow a copy |
 
 The page is not touched in the dashboard, in the page builder and Live Editor, or on addresses in
 **Exclude URLs**.
+
+### Fonts loaded with `@import` {#fonts-loaded-with-import}
+
+A theme or a child theme often loads its fonts with a line at the top of its stylesheet:
+
+```css
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap");
+```
+
+That line is slower than a link: the browser has to download the stylesheet before it learns that it
+must fetch a second one from the font service, and the page stays blank until both have arrived.
+
+Since Asset Optimizer 1.2.20 this is covered. When the line is in a `<style>` block of the page, or in
+a stylesheet the optimizer combines (**Combine CSS**) or trims (**Remove unused CSS**), the copy of the
+fonts on your site is used instead:
+
+- the font list goes into the page, just before that stylesheet;
+- the page links a copy of the stylesheet without the `@import` line (its name ends in `-lf.css`). Your
+  own file is never changed;
+- nothing is requested from the font service.
+
+As with a linked font, the first view of a page still uses the service while the copy is made. A
+stylesheet that imports several font lists is switched over once all of them have been copied.
+
+Left as they are: an `@import` with a condition after the address (`@import url(...) screen;`), and an
+`@import` in a stylesheet the optimizer does not process, because that file is served as written. For
+those, turn on **Combine CSS**, or load the font with a link or from **Theme Settings › Typography**.
 
 ## Only the alphabets your site uses
 

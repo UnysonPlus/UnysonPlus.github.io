@@ -117,6 +117,7 @@ phones then load that (in its sizes) instead.
 | Option | What it does |
 | --- | --- |
 | **Opening** | None, Settle or Doors (see above). |
+| **Opening speed** | **Normal** or **Quick** (since 1.0.5). Quick finishes the whole opening about a second after the first photo is ready: the doors slide off and the glass fades within 0.8 s, and the heading and picks arrive by about 1 s, instead of about 2.5 s. The first screen settles sooner, which helps the page's speed score (its Speed Index). Visitors who ask for less motion still get no opening. |
 | **Brand word** | Doors only: on the loading screen and etched across the doors. |
 | **Loading screen colour**, **Loading screen text** | Doors only. A warm beige and near-black by default. |
 | **Door tint** | Doors only: the colour of the glass. |

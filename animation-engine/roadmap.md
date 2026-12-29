@@ -503,7 +503,22 @@ can be read without the script.
   gives screen readers the values as a table, and shows the finished chart with less motion.
   *Built 29 December 2026 as Chart 1.0.0: see [Chart](/animation-engine/chart).*
 
-**Next:** no item is planned after 16g yet.
+*Added 30 December 2026, in this order:*
+
+- **16h · Device Tour.** A laptop or phone frame holding real screenshots of the app. As the page scrolls, the screen
+  scrolls inside the frame, and numbered callouts point at features on the way, each with a short line of words. It can
+  switch between screens (a dashboard, then settings). It reads without the script as the frame and its first screen.
+  *Built 30 December 2026 as Device Tour 1.0.0: see [Device Tour](/animation-engine/device-tour).*
+- **16i · Integrations Hub.** Your logo in the middle and the apps it connects to around it, joined by lines. Small
+  pulses run along the lines when it comes into view; hovering or focusing a logo names it and lights its line. Each
+  logo can link to its own page.
+- **16j · Command Palette.** A quick-search window like an app's, which types a query and shows the matching results
+  one by one, with their keyboard keys. It cycles through a few queries, each result can be a link, and visitors can
+  type into it to filter the list.
+- **16k · Release Notes Feed.** A short list of recent releases (version, date and a tag such as New, Improved or
+  Fixed), with the newest sliding in at the top so the product looks active. Each entry can link to its changelog.
+
+**Next:** 16i, the Integrations Hub.
 
 ## Order of work
 

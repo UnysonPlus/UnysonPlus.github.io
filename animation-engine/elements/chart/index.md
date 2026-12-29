@@ -23,6 +23,8 @@ script.
 
 *Needs Animation Engine 1.6.24 or later.*
 
+**See it live:** [the Chart demo page](https://demos.unysonplus.com/animation-engine/chart/).
+
 <img src="/img/animation-engine/chart/examples.webp" alt="Three charts side by side. Sign-ups by month: two smooth lines from January to June, a red one for last year rising from 18 to 41 and a grey-blue one for this year rising from 24 to 73, with a scale from 0 to 80 and a key. Plans sold: stacked bars from January to October in blue, grey and amber for Free, Pro and Team, growing from about 170 to 510. Where visitors come from: a donut with 8,540 visits in the middle, split into Search, Direct, Social, Email and Other." width="1200" />
 
 ## Add it

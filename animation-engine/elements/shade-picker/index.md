@@ -136,6 +136,17 @@ The photo is a normal image in the page, so search engines see it. If the browse
 
 Nothing is drawn while nothing changes. The second photo loads when the element comes on screen, and the clip only when the visitor first moves over, touches or tabs into the element.
 
+**The canvas starts on the visitor's first action** (since Shade Picker 1.0.1). While the page loads, the element fetches and measures the photo and shows its controls, but it does not create its WebGL canvas. The canvas is made the first time the visitor does anything on the page: moves the pointer, touches the screen, scrolls or presses a key. Until then the [starting picture](#starting-picture) (or the plain photo) shows the same view, so nothing looks different.
+
+Why: the first frame of a WebGL canvas can hold the page up for a tenth of a second or more on a computer that has no graphics card and draws it on the processor. Doing that work while the page loads slows the load for those visitors and shows up as blocking time in a speed test.
+
+What to know:
+
+- A shade picked before the canvas exists (a tap on a phone as the very first action, or a key press) starts the canvas, and the colour then spreads from the picked spot as usual, a moment later.
+- **Try it on** before the canvas exists starts it first, then turns to the second picture.
+- Without a starting picture, the plain photo shows until the first action, in its own colour and not in the starting shade. Set a **Starting Picture** when the starting shade is not the photo's own colour.
+- When WebGL turns out not to work on the first action, the element falls back to the plain photo and the list of shades at that point.
+
 ## Starting picture
 
 When the page opens, the browser first shows the plain photo. The effect needs a moment to start (a second or so on a slow phone), and only then does the photo take the colours of the shade shown first. If that shade changes the backdrop, the whole first screen changes colour a moment after the page appeared. Visitors see a flash of the wrong colour, and speed tests count the screen as unfinished until then, which lowers the Speed Index.

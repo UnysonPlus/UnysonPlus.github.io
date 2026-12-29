@@ -20,6 +20,8 @@ Use it on a home page next to the features, on a pricing page, or in a "What's n
 
 *Needs Animation Engine 1.6.24 or later.*
 
+**See it live:** [the Release Notes Feed demo page](https://demos.unysonplus.com/animation-engine/release-notes/).
+
 <img src="/img/animation-engine/release-notes/examples.webp" alt="Three Release Notes Feeds. Left, the Timeline style: a heading What's new, then four releases on a thin vertical line with a dot each; the newest dot is blue with a soft ring, and each release has a tag (New, Improved, Fixed, New), a version, a date, a bold title and a sentence, with an All releases link at the bottom. Middle, the Cards style: a green heading Changelog over three white cards, the newest with a green outline and a small pulsing dot by its version. Right, the Compact style: four one-line rows with the tag, version, date and title, separated by thin lines." width="1200" />
 
 ## Add it
@@ -47,7 +49,7 @@ It is centred in its column and grows to the **Width** you set.
 | **Pulsing dot on the newest** | A small dot that pulses beside the newest release's version (in Timeline, its own dot on the line pulses). |
 | **Accent** | The New tag, the newest dot, the newest card's outline, the heading and the links. Improved, Fixed and Security tags keep their own purple, green and orange. |
 | **Card background** | The cards' colour (Cards style only); in Timeline it is also the inside of the older dots. |
-| **Text** | The text colour. Empty to use the page's own, so it works on light and dark sections alike. |
+| **Text** | The text colour. Empty to use the page's own, so it works on light and dark sections alike. When you set it (light text on a dark band, say), the tag colours lean toward it so they stay readable. |
 
 ## Behaviour and limits
 

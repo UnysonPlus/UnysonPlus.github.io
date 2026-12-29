@@ -23,6 +23,8 @@ own 3D model as a `.glb` file.
 
 *Needs Animation Engine 1.6.24 or later.*
 
+**See it live:** [the Dust to Form demo page](https://demos.unysonplus.com/animation-engine/dust-form/).
+
 <img src="/img/animation-engine/dust-form/examples.webp" alt="Three moments of Dust to Form. Left: a colonnade made of grey pigment dots, with a ribbon of blue pigment along the floor, captioned Then it finds a form. Middle: the same colonnade as solid white stone with soft shadows, captioned Then we give it a room. Right: an alarm clock model in white stone with a wisp of blue pigment beside it, captioned Then it takes shape." width="1200" />
 
 ## Add it

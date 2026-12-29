@@ -21,6 +21,8 @@ Use it behind a big heading in a first screen, or as a small accent of ink in th
 
 *Needs Animation Engine 1.6.24 or later.*
 
+**See it live:** [the Ink Smoke demo page](https://demos.unysonplus.com/animation-engine/ink-smoke/).
+
 <img src="/img/animation-engine/ink-smoke/examples.webp" alt="Two sections with Ink Smoke. At the top, a big heading, New painting, given room, with a cloud of blue ink drifting over its right half, thick and grainy in the middle with pale feathered swirls at the edges. Below, a section with the heading Behind the content, in a classic section, and a smaller cloud of deep pink ink in the right corner, sitting under the heading's last word." width="1000" />
 
 ## Add it
@@ -47,7 +49,7 @@ sections and classic sections alike.
 | **Opening bloom** | The burst of ink when the section first comes into view. Turn it off to let the ink build up from the drift and the pointer only. |
 | **Across** / **Down** | Where it blooms, in % of the section from its left and top edges. |
 | **Strength** | How big and how strong it is. 100 fills a full-screen first screen; 40 to 50 makes a small accent in a corner. |
-| **On phones: across / down / strength** | The same three for phones (under 800 px wide). A phone is narrow, so a bloom in the middle covers the text: move it to an empty corner and make it smaller. |
+| **On phones: across / down / strength** | The same three for phones: any screen under 800 px wide when the ink blooms (it checks the width each time, so a narrowed desktop window uses them too). A phone is narrow, so a bloom in the middle covers the text: move it to an empty corner and make it smaller. |
 
 ## Motion
 

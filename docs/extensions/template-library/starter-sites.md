@@ -112,8 +112,10 @@ or takeaway template arrives ready to sell:
 - **Every product**, with its variants, prices, sale prices, stock, pictures, extra fields and downloads.
 - **The categories.** A Products element that shows one category (say "Buns") shows the same category on the new site:
   it is matched by its name in the address (`buns`), not by its number, which is different on every site.
-- **The products of a Product Form.** A [Product Form](/extensions/shop/product-form) points at the imported
-  products on the new site, also when one came in under a new address because the site already had a product there.
+- **The products of a Product Form and a Product Builder.** A [Product Form](/extensions/shop/product-form) and a
+  [Product Builder](/extensions/shop/product-builder) point at the imported products on the new site, also when one
+  came in under a new address because the site already had a product there. (The Product Builder needs Shop 1.0.17 or
+  later on both sites: before it, an imported builder pointed at the old site's product and showed nothing.)
 - **The [add-ons](/extensions/shop/add-ons)**, with their pictures and their stock links: a "Box of 6" still draws its
   flavours from the single buns' stock.
 - **The shop settings**: the currency, the button, units, the low-stock level, how long a cart holds stock, and the

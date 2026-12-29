@@ -25,6 +25,10 @@ It suits bookshops, record and comic shops, stationers, and anything sold in spi
 
 *Needs Animation Engine 1.6.24 or later and the Shop 1.0.1 or later.*
 
+**See it live:** the [Book Shelf demo page](https://demos.unysonplus.com/animation-engine/book-shelf/) shows a painted
+case with picture lights, a walnut case whose pile is always shown, a black case eight books across, and the pile
+with its bookplate.
+
 <img src="/img/animation-engine/book-shelf/examples.webp" alt="Left, a painted off-white bookcase with three brass picture lights and three shelves labelled Slow Fiction, Maps and Far Places, and Nature and Seasons, eight books on each, every one turned to show its cover and spine, with a price and a yellow plus button under it. One book has come off the top shelf and lies open: the inside of its cover is dotted, with a small paper bookplate, and the first page reads Chapter one, There were eleven apple trees and my grandmother knew each of them by name. Right, the same bookcase on a phone, three books showing per shelf, and at the bottom a dark bar with one gold spine, 1 book, $11.73 and a View pile button." width="1568" />
 
 ## Add it

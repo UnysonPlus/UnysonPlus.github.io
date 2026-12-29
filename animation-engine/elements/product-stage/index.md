@@ -103,7 +103,7 @@ For every product:
 | **The page takes the product's colour** | Sets `--stage-tint` and `--stage-tint-deep` on the page and changes them with each pick, so headings, links and buttons elsewhere can follow the chosen product: use `var(--stage-tint)` in Custom CSS or a preset. |
 | **Entrance** | The words, the product and the picks rise in as the page opens, from 10% opacity (never from nothing, so the first paint already shows them). |
 
-The garnish is kept clear of the words and the picks: a piece that would land on them is moved to the free side.
+The garnish is kept clear of the words and the picks in every layout: a piece that would land on them, allowing for its float and the pointer drift, moves out of the way by the shortest route, and one with no room left is not shown (Product Stage 1.0.2 or later).
 
 ## Colours
 

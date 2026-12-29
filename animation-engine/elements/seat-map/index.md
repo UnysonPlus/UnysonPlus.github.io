@@ -27,6 +27,9 @@ and books it, so a change to the plan, a price or a sale shows up here at once.
 
 *Needs Animation Engine 1.6.24 or later and the Shop 1.0.11 or later. The 3D room came in Seat Map 1.0.1, its three looks in 1.0.2.*
 
+**See it live:** the [Seat Map demo page](https://demos.unysonplus.com/animation-engine/seat-map/) shows a show with
+two performances to choose from, round seats, and a plan in a dark boxed panel.
+
 <img src="/img/animation-engine/seat-map/plan.webp" alt="A seating plan for Hamlet with a date picker, Fri 12 March 7.30pm chosen. A price key shows Premium $65, Standard $45 and Circle $30. Under a curved stage, the Stalls have rows A to L split by an aisle: three red Premium rows with a wheelchair space and a companion seat, then blue Standard rows, with four seats in row G ticked. Two seats in row A are greyed out. A tooltip reads Stalls C3, Premium, $65.00, Wheelchair space, Free. Under the Stalls, five grey Circle rows. At the bottom: Find me 4 seats together, Best seats; Standing $15.00 with a counter; 4 seats: Stalls G7 to G10, Total $180.00; Clear and Add to cart." width="1280" />
 
 ## The room in 3D

@@ -22,6 +22,8 @@ so it stays sharp, and your screenshots stay readable and real.
 
 *Needs Animation Engine 1.6.24 or later.*
 
+**See it live:** [the Device Tour demo page](https://demos.unysonplus.com/animation-engine/device-tour/).
+
 <img src="/img/animation-engine/device-tour/examples.webp" alt="Two Device Tours. On the left, a dark laptop shows a shop dashboard scrolled to its revenue chart, with a blue numbered mark 2 on the chart; above it are two tabs, Overview and Orders, and beside it a list of five numbered callouts with the second, One clear chart, lit up. On the right, a phone shows the same dashboard scrolled to its recent activity, with mark 3, and the line 3 · Activity, Orders as they come in, written under the phone." width="1200" />
 
 ## Add it
@@ -104,5 +106,7 @@ In every motion, the callout nearest the middle of the screen is the one that li
 
 - Use the same width for every screenshot of one tour, so the screens line up when they change.
 - Point the marks at something the sentence talks about, and keep each sentence to one line of benefit.
+- Put a mark on an edge or a corner of what it points at (a card's top-left corner, say), not on its words: the
+  mark grows a little and rings while it is lit, and would cover the first letters of a heading.
 - For a small piece of the app that plays inside a feature card, use [App Card](/animation-engine/app-card); for code,
   [Code Tabs](/animation-engine/code-tabs).

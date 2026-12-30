@@ -1,9 +1,9 @@
 ---
 sidebar_position: 4.6
-title: "Product Builder: Build a Bowl, Pizza or Plate From Above"
-sidebar_label: "Product Builder (build it from above)"
-description: "The Unyson+ Shop's Product Builder element lets customers build one product from its add-ons and watch it come together: a bowl, plate or pizza seen from straight above fills as they tap or drag each choice in, with step tabs, Undo and the price on the Add to cart button."
-keywords: [build your own bowl wordpress, burrito bowl builder, poke bowl builder, salad builder wordpress, pizza builder wordpress, food product configurator, add-ons builder, visual product builder, restaurant online ordering wordpress]
+title: "Product Builder: Build a Bowl, Pizza, Plate or Bouquet"
+sidebar_label: "Product Builder (bowl or bouquet)"
+description: "The Unyson+ Shop's Product Builder element lets customers build one product from its add-ons and watch it come together: a bowl, plate or pizza seen from straight above fills as they tap or drag each choice in, with step tabs, Undo and the price on the Add to cart button. A bouquet layout builds a wrapped bouquet stem by stem."
+keywords: [build your own bowl wordpress, burrito bowl builder, poke bowl builder, salad builder wordpress, pizza builder wordpress, food product configurator, add-ons builder, visual product builder, restaurant online ordering wordpress, build your own bouquet wordpress, florist bouquet builder, flower shop wordpress]
 ---
 
 # Product Builder: build it from above
@@ -11,7 +11,8 @@ keywords: [build your own bowl wordpress, burrito bowl builder, poke bowl builde
 The **Product Builder** element (shortcode `shop_product_builder`) turns one product's [add-on groups](./add-ons)
 into a small game: the customer sees the bowl (or plate, or pizza) from straight above and watches it fill as
 they pick. It is made for food built in steps, such as a burrito, poke or salad bowl, a pizza, or a plate with
-sides. For a box of several items counted with **+** and **−**, use the [Product Form](./product-form) instead.
+sides. A second layout, the [bouquet](#the-bouquet-layout), builds a wrapped bouquet stem by stem for a florist.
+For a box of several items counted with **+** and **−**, use the [Product Form](./product-form) instead.
 
 <img src="/img/extensions/shop/product-builder.png" alt="A Product Builder: a paper bowl from above holding rice, chicken, steak and six toppings, beside step tabs (Base, Protein, Toppings, Salsa), a tray of toppings with ticks on the chosen ones, Undo and an Add to cart button showing £18.00" width="1280" />
 
@@ -75,6 +76,37 @@ choice "out today" on the product, and the builder changes with it.
 A Shop Cart in the header (Theme Settings → Header → Add element → Shop Cart) gives the bowl somewhere to fly to.
 Without one, the count still updates and the message still shows.
 
+## The bouquet layout
+
+Set **Look → Layout** to **Bouquet, from the front** and the same element builds a wrapped bouquet instead of a
+bowl. The steps, the tray, Undo and Add to cart work as before; what changes is the picture and the counting.
+
+<img src="/img/extensions/shop/product-builder-bouquet.webp" alt="A Product Builder in the bouquet layout: a kraft-paper wrap holding roses, ranunculus, anemones, tulips, sweet peas, sea holly and eucalyptus, fanned out, beside the step tabs Flowers and Greenery, a tray of tall stem cards with a count on each chosen one and a minus button, Undo and an Add to cart button showing $34.60" width="1200" />
+
+- **Each pick is a stem.** It drops into the wrap from above and every stem glides to a new place, so the bouquet
+  re-fans as it grows: a few stems stand close together, a full bouquet spreads wide like a dome. The stems sway
+  gently.
+- **Flowers in front, greenery behind.** The front and centre places go to the flowers; the group set as **the
+  group that goes behind** (Greenery, by default the last group) takes the back and outer places.
+- **Counts.** In a group that lets a choice be picked more than once (the add-on group's *can be picked more than
+  once* setting), each tap adds another stem: two roses, three tulips. The dish shows how many are in, and a **−**
+  takes one out. The cart line keeps the counts ("Flowers: 2 × Garden rose, 3 × Tulip"). In a group without counts
+  a second tap takes the stem out again, as in the bowl.
+- **The wrap.** Upload two pictures of the same wrap, both see-through around it: the **back** (the whole wrap) and
+  the **front** (only the front fold left). The stems are drawn between them, so they sit inside the paper, and
+  below the **top of the wrap** line they are kept inside the back picture's outline so nothing pokes out at the
+  sides. Without pictures it draws a plain kraft wrap with a twine bow.
+- **Start with a bouquet.** **Start with** puts stems in the wrap when the page opens (one per line, a choice's
+  name and how many: "Garden rose 2"), so the first screen is not empty. Visitors can take them out; they are not in
+  the Undo history. After the bouquet is added to the cart, the wrap starts again from the same stems.
+- **On a phone** the stage scales down to fit (up to 340 px wide). **Reduced motion:** no drop and no sway.
+- Up to 24 stems are drawn; more still count and are sold.
+
+**Setting it up:** make the product with two add-on groups, for example **Flowers** (up to 15, can be picked more
+than once) and **Greenery** (up to 8, can be picked more than once). Give every choice a **cut-out** of the whole
+stem: a tall see-through picture with the flower head at the top and the stem's end at the bottom (about 1 : 2).
+The cut-out is drawn in the wrap and on the dish.
+
 ## Options
 
 **Content**
@@ -96,6 +128,15 @@ Without one, the count still updates and the message still shows.
 
 | Option | What it does | Default |
 | --- | --- | --- |
+| Layout | **Bowl, from above**, or **Bouquet, from the front**. | Bowl |
+| Bouquet: wrap, back / wrap, front | The two wrap pictures (see above). Empty = a plain drawn kraft wrap. | — |
+| Bouquet: wrap width (%) | The wrap pictures' width, as a share of the stage; they sit at the bottom, centred. | 91 |
+| Bouquet: top of the wrap (%) | Above this line the stems show freely; below it they stay inside the back picture's outline. | 45 |
+| Bouquet: tie point across / down (%) | Where the stems meet (the twine), from the left and from the top of the stage. | 51 / 84 |
+| Bouquet: stem length (%) | Each stem picture's height, as a share of the stage. | 69 |
+| Bouquet: widest fan (degrees) | How far the outer stems lean in a full bouquet. | 44 |
+| Bouquet: the group that goes behind | Its stems take the back and outer places (greenery). | The last group |
+| Bouquet: start with | Stems already in the wrap, one per line: "Garden rose 2". | Empty |
 | Container picture | The empty bowl, plate or box from above. Empty = a plain drawn bowl. | — |
 | Inside (%) | How wide the floor is, as a share of the picture; the food is kept inside it. | 90 |
 | Inside, up or down (%) | Moves the floor for a container photographed slightly from the side. | 0 |
@@ -115,8 +156,8 @@ Plus the usual **Styling**, **Animations** and **Advanced** tabs.
 
 - One product per element, and its default variant. A product with options (size, colour) belongs on its own
   page.
-- Each choice is picked once. The builder does not count several of the same choice; that is what the
-  [Product Form](./product-form) is for.
+- In the bowl layout each choice is picked once; for a box of several of the same thing use the
+  [Product Form](./product-form). The bouquet layout counts stems in groups that allow it.
 - Up to 12 places round the rim. That is the sum of the rim groups' "most" numbers (a group with no limit counts
   all its choices). With more than 12, later picks still count but are not drawn.
 - The price on the button is added up in the browser so it can change at once. The price that counts is worked
@@ -124,8 +165,10 @@ Plus the usual **Styling**, **Animations** and **Advanced** tabs.
 
 ## For developers
 
-- Shortcode: `[shop_product_builder product="39" middle_group="last" lid_label="Your name"]`
-- Cart: `POST fw-shop/v1/cart/add` with `{ variant, qty: 1, addons: { group: { choice: 1 } } }`; the server
+- Shortcode: `[shop_product_builder product="39" middle_group="last" lid_label="Your name"]`; a bouquet:
+  `[shop_product_builder product="52" arrangement="bouquet" start_with="Garden rose 2"]`
+- Cart: `POST fw-shop/v1/cart/add` with `{ variant, qty: 1, addons: { group: { choice: n } } }` (n is 1 in the
+  bowl, the stem count in a bouquet); the server
   prices it. The element then updates every `[data-fw-shop-count]` and fires `fw-shop-cart-changed` on
   `document`, like the rest of the shop.
 - Events (they bubble from the element): `fw-shop-builder-change` `{ picks, ready }` on every pick, and
